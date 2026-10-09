@@ -35,6 +35,8 @@ def health(
     try:
         get_admin_client().table("app_settings").select("key").limit(1).execute()
         body["database"] = {"status": "ok", "latency_ms": round((time.perf_counter() - started) * 1000)}
+        # Tên mô hình AI đang dùng (không phải bí mật) + đã có khóa hay chưa (không lộ giá trị khóa)
+        body["ai"] = {"model": settings.gemini_model, "key_configured": settings.gemini_api_key is not None}
         return body
     except Exception as exc:
         logger.warning("Health check CSDL lỗi: %s", exc)

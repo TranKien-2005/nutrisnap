@@ -29,7 +29,18 @@ class Settings(BaseSettings):
 
     # --- Gemini (dùng từ GĐ5) ---
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-2.5-flash-lite"
+    gemini_model: str = "gemini-3.5-flash-lite"   # đổi mô hình chỉ cần đổi biến môi trường GEMINI_MODEL
+    gemini_timeout_s: float = 25.0                # thời gian chờ tối đa cho 1 lần gọi Gemini
+    gemini_max_attempts: int = 3                  # số lần thử khi gặp 429 / 5xx / mất kết nối
+    gemini_total_budget_s: float = 50.0           # tổng thời gian tối đa cho cả các lần thử (giữ request < 60 s)
+
+    # --- Nhận diện ảnh (U06) ---
+    max_upload_mb: float = 8.0                    # ảnh gốc tối đa (app đã nén về ~1024 px, thường < 500 KB)
+    image_max_side: int = 1024                    # cạnh dài sau khi thu nhỏ (mục 4.3)
+    low_confidence_threshold: float = 0.6         # BR13: dưới ngưỡng -> app tô vàng
+    default_daily_scan_limit: int = 20            # BR14, ghi đè bằng app_settings.daily_scan_limit
+    signed_url_ttl_s: int = 3600                  # thời hạn link xem ảnh private
+    app_timezone: str = "Asia/Ho_Chi_Minh"        # để tính "hôm nay" khi đếm lượt quét
 
     # --- CORS: danh sách origin của web admin, cách nhau bằng dấu phẩy ---
     # App Android không bị CORS chặn (CORS chỉ áp dụng cho trình duyệt).
