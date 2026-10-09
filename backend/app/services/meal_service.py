@@ -128,6 +128,26 @@ def copy_item_rows(db, items: list[dict]) -> list[dict]:
     return rows
 
 
+def insert_meal(db, user_id: str, *, meal_type: str, eaten_at: datetime, item_rows: list[dict],
+                source: str = "manual", image_path: str | None = None, ai_request_id: int | None = None,
+                note: str | None = None) -> dict:
+    """Ghi bữa ăn + các món (USER client, RLS kiểm tra quyền). Dùng chung cho POST /meals và
+    "thêm vào nhật ký" từ thực đơn gợi ý. Lỗi khi ghi món thì xóa bữa vừa tạo (không để bữa rỗng)."""
+    try:
+        meal = db.table("meals").insert({
+            "user_id": user_id, "meal_type": meal_type, "eaten_at": eaten_at.isoformat(),
+            "image_path": image_path, "ai_request_id": ai_request_id, "source": source, "note": note,
+        }).execute().data[0]
+    except APIError as exc:
+        raise db_error(exc)
+    try:
+        db.table("meal_items").insert([{**r, "meal_id": meal["id"]} for r in item_rows]).execute()
+    except APIError as exc:
+        db.table("meals").delete().eq("id", meal["id"]).execute()
+        raise db_error(exc)
+    return meal
+
+
 def replace_items(db, meal_id: int, rows: list[dict]) -> None:
     """Thay toàn bộ món của bữa trong MỘT transaction (hàm SQL replace_meal_items, 07_gd6.sql)."""
     try:

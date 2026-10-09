@@ -38,20 +38,10 @@ def create_meal(body: MealCreate, user: CurrentUserDep, settings: SettingsDep):
 
     # Ghi bữa ăn rồi các món (RLS kiểm tra ai_request_id và image_path thuộc người dùng)
     is_ai = body.ai_request_id is not None or any(i.ai_label for i in body.items)
-    try:
-        meal = db.table("meals").insert({
-            "user_id": user.id, "meal_type": body.meal_type,
-            "eaten_at": (body.eaten_at or datetime.now(timezone.utc)).isoformat(),
-            "image_path": body.image_path, "ai_request_id": body.ai_request_id,
-            "source": "ai" if is_ai else "manual", "note": body.note,
-        }).execute().data[0]
-    except APIError as exc:
-        raise ms.db_error(exc)
-    try:
-        db.table("meal_items").insert([{**r, "meal_id": meal["id"]} for r in item_rows]).execute()
-    except APIError as exc:
-        db.table("meals").delete().eq("id", meal["id"]).execute()    # không để lại bữa ăn rỗng
-        raise ms.db_error(exc)
+    meal = ms.insert_meal(db, user.id, meal_type=body.meal_type,
+                          eaten_at=body.eaten_at or datetime.now(timezone.utc), item_rows=item_rows,
+                          source="ai" if is_ai else "manual", image_path=body.image_path,
+                          ai_request_id=body.ai_request_id, note=body.note)
 
     # Phản hồi nhận diện sai (U07 / BR16): người dùng đổi tên món so với AI và đã bật chia sẻ
     feedback = _record_feedback(db, user.id, meal["id"], body, item_rows)
