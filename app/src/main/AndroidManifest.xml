@@ -49,6 +49,8 @@
         <activity android:name=".ui.meal.RecognizeResultActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.food.MyFoodsActivity" />
         <activity android:name=".ui.food.CustomFoodActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.stats.WaterActivity" />
+        <activity android:name=".ui.stats.WeightActivity" android:windowSoftInputMode="adjustResize" />
 
         <!-- Cấp cho app camera quyền GHI tạm thời vào đúng 1 file ảnh trong thư mục cache của NutriSnap -->
         <provider

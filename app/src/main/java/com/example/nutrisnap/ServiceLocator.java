@@ -10,6 +10,7 @@ import com.example.nutrisnap.data.repository.AuthRepository;
 import com.example.nutrisnap.data.repository.FoodRepository;
 import com.example.nutrisnap.data.repository.MealRepository;
 import com.example.nutrisnap.data.repository.ProfileRepository;
+import com.example.nutrisnap.data.repository.StatsRepository;
 
 /**
  * Nơi tạo và giữ các đối tượng dùng chung (một bản duy nhất cho cả app).
@@ -22,6 +23,7 @@ public final class ServiceLocator {
     private static ProfileRepository profileRepository;
     private static MealRepository mealRepository;
     private static FoodRepository foodRepository;
+    private static StatsRepository statsRepository;
 
     private ServiceLocator() { }
 
@@ -33,6 +35,7 @@ public final class ServiceLocator {
         profileRepository = new ProfileRepository(api);
         mealRepository = new MealRepository(api);
         foodRepository = new FoodRepository(api);
+        statsRepository = new StatsRepository(api);
     }
 
     public static SessionManager session() {
@@ -53,6 +56,15 @@ public final class ServiceLocator {
 
     public static FoodRepository foods() {
         return foodRepository;
+    }
+
+    public static StatsRepository stats() {
+        return statsRepository;
+    }
+
+    /** Chỉ dùng trong unit test. */
+    public static void setStatsForTest(StatsRepository stats) {
+        statsRepository = stats;
     }
 
     /** Chỉ dùng trong unit test: thay repository thật bằng bản giả (không gọi mạng). */

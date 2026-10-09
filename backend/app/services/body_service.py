@@ -27,6 +27,19 @@ UNUSUAL_LONG_PCT = 5.0
 RECALC_MIN_DIFF_KCAL = 50          # mục tiêu mới lệch ≥ 50 kcal mới gợi ý tính lại
 
 
+def vn_num(x: float, digits: int = 1) -> str:
+    """Số kiểu Việt Nam cho câu hiển thị: 5.9 -> "5,9"; 1387 -> "1.387"."""
+    t = f"{x:,.{digits}f}"
+    return t.translate(str.maketrans(",.", ".,"))   # đổi chỗ dấu phẩy / dấu chấm
+
+
+def gap_text(days: float) -> str:
+    """Khoảng cách giữa 2 lần ghi, dễ đọc: dưới 1 ngày tính theo giờ."""
+    if days < 1:
+        return f"khoảng {max(1, round(days * 24))} giờ"
+    return f"{vn_num(days, 1).removesuffix(',0')} ngày"
+
+
 def water_goal(goal_water_ml: int | None, weight_kg: float | None) -> dict:
     """Mục tiêu nước: goals.water_ml nếu có (người dùng đã đặt / app đã tính); chưa có thì GỢI Ý theo cân nặng."""
     if goal_water_ml:
@@ -49,9 +62,9 @@ def weight_change(prev: dict | None, new_kg: float, new_at: datetime) -> dict:
     days = abs((new_at - prev_at).total_seconds()) / 86400
     reason = None
     if days <= UNUSUAL_SHORT_DAYS and abs(change) >= UNUSUAL_SHORT_KG:
-        reason = f"Chênh {abs(change):.1f} kg so với lần ghi cách {days:.1f} ngày"
+        reason = f"Chênh {vn_num(abs(change))} kg so với lần ghi cách {gap_text(days)}"
     elif days <= UNUSUAL_LONG_DAYS and abs(change) >= UNUSUAL_LONG_PCT / 100 * prev_kg:
-        reason = f"Chênh {abs(change):.1f} kg (≥ {UNUSUAL_LONG_PCT:.0f}% cân nặng) trong {days:.0f} ngày"
+        reason = f"Chênh {vn_num(abs(change))} kg (≥ {UNUSUAL_LONG_PCT:.0f}% cân nặng) trong {gap_text(days)}"
     return {"previous_kg": prev_kg, "previous_at": prev_at.isoformat(), "change_kg": change,
             "days_between": round(days, 1), "unusual": reason is not None, "reason": reason}
 
@@ -76,8 +89,9 @@ def goal_suggestion(profile: dict, goal: dict | None, new_weight: float, min_kca
     current = float(goal["daily_kcal"])
     diff = r.daily_kcal - current
     should = abs(diff) >= RECALC_MIN_DIFF_KCAL
-    reason = (f"Với cân nặng {new_weight:.1f} kg, mục tiêu tính theo công thức là {r.daily_kcal} kcal/ngày "
-              f"(hiện tại {current:.0f} kcal, chênh {diff:+.0f} kcal).")
+    sign = "+" if diff >= 0 else "−"
+    reason = (f"Với cân nặng {vn_num(new_weight)} kg, mục tiêu tính theo công thức là {vn_num(r.daily_kcal, 0)} "
+              f"kcal/ngày (hiện tại {vn_num(current, 0)} kcal, chênh {sign}{vn_num(abs(diff), 0)} kcal).")
     if not should:
         reason += f" Chênh dưới {RECALC_MIN_DIFF_KCAL} kcal nên chưa cần đổi."
     return {"should_recalculate": should, "reason": reason, "current_kcal": current,

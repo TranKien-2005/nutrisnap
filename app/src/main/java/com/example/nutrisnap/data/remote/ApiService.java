@@ -22,6 +22,15 @@ import com.example.nutrisnap.data.model.MealModels.MyFood;
 import com.example.nutrisnap.data.model.MealModels.RecognizeResponse;
 import com.example.nutrisnap.data.model.MealModels.SuggestIn;
 import com.example.nutrisnap.data.model.ProfileModels.GoalUpdate;
+import com.example.nutrisnap.data.model.StatsModels.RangeResponse;
+import com.example.nutrisnap.data.model.StatsModels.SummaryResponse;
+import com.example.nutrisnap.data.model.StatsModels.WaterDay;
+import com.example.nutrisnap.data.model.StatsModels.WaterGoalIn;
+import com.example.nutrisnap.data.model.StatsModels.WaterIn;
+import com.example.nutrisnap.data.model.StatsModels.WaterRange;
+import com.example.nutrisnap.data.model.StatsModels.WeightIn;
+import com.example.nutrisnap.data.model.StatsModels.WeightRange;
+import com.example.nutrisnap.data.model.StatsModels.WeightSaved;
 import com.example.nutrisnap.data.model.ProfileModels.MeResponse;
 import com.example.nutrisnap.data.model.ProfileModels.ProfileUpdate;
 import com.example.nutrisnap.data.model.TokenResponse;
@@ -144,4 +153,43 @@ public interface ApiService {
 
     @POST("foods/suggest")
     Call<CustomFoodResult> suggestFood(@Body SuggestIn body);
+
+    // ---------- Thống kê, nước, cân nặng (U12, U13, U14) ----------
+    /** from / to: yyyy-MM-dd theo giờ Việt Nam. */
+    @GET("stats/range")
+    Call<RangeResponse> statsRange(@Query("from") String from, @Query("to") String to);
+
+    @GET("stats/summary")
+    Call<SummaryResponse> statsSummary(@Query("from") String from, @Query("to") String to);
+
+    @POST("water")
+    Call<WaterDay> addWater(@Body WaterIn body);
+
+    @GET("water")
+    Call<WaterDay> waterOfDay(@Query("date") String date);
+
+    @DELETE("water/{id}")
+    Call<Void> deleteWater(@Path("id") long id);
+
+    @GET("water/range")
+    Call<WaterRange> waterRange(@Query("from") String from, @Query("to") String to);
+
+    @PUT("me/goal/water")
+    Call<MeResponse> setWaterGoal(@Body WaterGoalIn body);
+
+    @POST("weight")
+    Call<WeightSaved> addWeight(@Body WeightIn body);
+
+    @GET("weight")
+    Call<WeightRange> weightRange(@Query("from") String from, @Query("to") String to);
+
+    @PUT("weight/{id}")
+    Call<WeightSaved> updateWeight(@Path("id") long id, @Body WeightIn body);
+
+    @DELETE("weight/{id}")
+    Call<Void> deleteWeight(@Path("id") long id);
+
+    /** Chỉ gọi khi người dùng ĐỒNG Ý với gợi ý tính lại mục tiêu. */
+    @POST("me/goal/recalculate")
+    Call<MeResponse> recalculateGoal();
 }

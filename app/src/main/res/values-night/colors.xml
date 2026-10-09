@@ -8,4 +8,7 @@
     <color name="placeholder_bg">#1F81C784</color>
     <color name="chat_bot_bg">#FF37474F</color>
     <color name="status_rejected_bg">#FF5C1A1A</color>
+    <color name="chart_text">#FFE0E0E0</color>
+    <color name="chart_grid">#33FFFFFF</color>
+    <color name="chart_goal">#FFCFD8DC</color>
 </resources>

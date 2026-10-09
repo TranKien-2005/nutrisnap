@@ -19,6 +19,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // MPAndroidChart chỉ phát hành trên JitPack; giới hạn đúng nhóm này để thư viện khác không bị tải từ JitPack
+        maven("https://jitpack.io") {
+            content { includeGroup("com.github.PhilJay") }
+        }
     }
 }
 

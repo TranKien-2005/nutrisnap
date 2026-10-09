@@ -18,6 +18,7 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 | [10_giai_doan_6a.md](10_giai_doan_6a.md) | GĐ6A: nhật ký theo ngày (múi giờ VN), sửa / xóa / sao chép bữa, /stats/daily, món tự tạo và đề xuất, khẩu phần, kiểm thử tích hợp |
 | [11_giai_doan_6b.md](11_giai_doan_6b.md) | GĐ6B: điều hướng 4 tab, trang chủ từ /stats/daily, nhật ký (sửa / xóa / sao chép), chọn khẩu phần, món của tôi, java.time, làm mới dữ liệu |
 | [12_giai_doan_7a.md](12_giai_doan_7a.md) | GĐ7A: /stats/range, /stats/summary (mục tiêu theo ngày, ngày không ghi), /water, /weight, tính lại mục tiêu khi xác nhận, dữ liệu mẫu, kiểm thử tích hợp |
+| [13_giai_doan_7b.md](13_giai_doan_7b.md) | GĐ7B: chọn MPAndroidChart, tab Thống kê (7 / 30 / tùy chọn, ngày không ghi, mục tiêu theo ngày), nước uống lạc quan + Hoàn tác, cân nặng (hỏi lại khi lệch, không tự đổi mục tiêu) |
 | [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
 
 ## Sơ đồ (PlantUML, thư mục `diagrams/`)

@@ -136,3 +136,9 @@ def test_goal_suggestion_only_suggests():
     assert goal == GOAL                                          # không sửa mục tiêu đầu vào
     assert bs.goal_suggestion(PROFILE, None, 60, 1500, date(2026, 10, 9))["should_recalculate"] is False
     assert bs.goal_suggestion({"gender": "male"}, goal, 60, 1500, date(2026, 10, 9))["suggested_kcal"] is None
+
+
+def test_reason_text_vietnamese_format():
+    from app.services.body_service import vn_num, gap_text
+    assert vn_num(5.9) == "5,9" and vn_num(1387, 0) == "1.387"
+    assert gap_text(0.7) == "khoảng 17 giờ" and gap_text(2.0) == "2 ngày" and gap_text(1.5) == "1,5 ngày"

@@ -14,9 +14,11 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.nutrisnap.R;
 import com.example.nutrisnap.ui.food.MyFoodsActivity;
+import com.example.nutrisnap.ui.stats.WaterActivity;
+import com.example.nutrisnap.ui.stats.WeightActivity;
 import com.example.nutrisnap.viewmodel.ProfileViewModel;
 
-/** Tab Hồ sơ: tên, email; mở màn hồ sơ / mục tiêu (U05) và "Món của tôi" (U09). */
+/** Tab Hồ sơ: tên, email; mở hồ sơ / mục tiêu (U05), "Món của tôi" (U09), cân nặng (U14), nước uống (U13). */
 public class MeFragment extends Fragment {
 
     @Nullable
@@ -32,6 +34,10 @@ public class MeFragment extends Fragment {
                 startActivity(new Intent(requireContext(), ProfileActivity.class)));
         v.findViewById(R.id.btnMeFoods).setOnClickListener(b ->
                 startActivity(new Intent(requireContext(), MyFoodsActivity.class)));
+        v.findViewById(R.id.btnMeWeight).setOnClickListener(b ->
+                startActivity(new Intent(requireContext(), WeightActivity.class)));
+        v.findViewById(R.id.btnMeWater).setOnClickListener(b ->
+                startActivity(new Intent(requireContext(), WaterActivity.class)));
         vm.me().observe(getViewLifecycleOwner(), r -> {
             if (r == null || r.data == null) return;
             String name = r.data.profile != null ? r.data.profile.displayName : null;

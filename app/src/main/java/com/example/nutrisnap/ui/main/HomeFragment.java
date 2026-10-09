@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.nutrisnap.R;
+import com.example.nutrisnap.data.BodyChanges;
 import com.example.nutrisnap.data.MealChanges;
 import com.example.nutrisnap.data.model.MealModels.DailyStats;
 import com.example.nutrisnap.data.model.MealModels.MealOut;
@@ -25,6 +26,7 @@ import com.example.nutrisnap.ui.common.SlowServerNotice;
 import com.example.nutrisnap.ui.diary.MealAdapter;
 import com.example.nutrisnap.ui.diary.MealDetailSheet;
 import com.example.nutrisnap.ui.profile.ProfileActivity;
+import com.example.nutrisnap.ui.stats.WaterActivity;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.HomeInsight;
 import com.example.nutrisnap.utils.Resource;
@@ -45,6 +47,7 @@ import java.util.Locale;
 public class HomeFragment extends Fragment {
 
     private static final Locale VI = new Locale("vi", "VN");
+    private static final int UNDO_MS = 5000;
     private HomeViewModel vm;
     private ProfileViewModel profileVm;
     private MealAdapter adapter;
@@ -79,6 +82,21 @@ public class HomeFragment extends Fragment {
             if (requireActivity() instanceof MainShellActivity) ((MainShellActivity) requireActivity()).openDiary();
         });
         view.findViewById(R.id.btnHomeRetry).setOnClickListener(v -> vm.refresh());
+        view.findViewById(R.id.btnWater200).setOnClickListener(v -> vm.addWater(200));
+        view.findViewById(R.id.btnWater500).setOnClickListener(v -> vm.addWater(500));
+        view.findViewById(R.id.cardWater).setOnClickListener(v -> startActivity(new Intent(requireContext(), WaterActivity.class)));
+        vm.waterDisplay().observe(getViewLifecycleOwner(), ml -> renderWater(view));
+        vm.waterAdded().observe(getViewLifecycleOwner(), e -> {
+            HomeViewModel.WaterAdded a = e.getIfNotHandled();
+            if (a == null) return;
+            Snackbar.make(view, getString(R.string.water_added, a.ml), UNDO_MS)    // 5 giây: đủ thời gian bấm Hoàn tác
+                    .setAction(R.string.action_undo, b -> vm.undoWater(a.logId, a.ml))
+                    .setAnchorView(requireActivity().findViewById(R.id.fabSnap)).show();
+        });
+        vm.message().observe(getViewLifecycleOwner(), e -> {
+            String m = e.getIfNotHandled();
+            if (m != null) Snackbar.make(view, m, Snackbar.LENGTH_LONG).show();
+        });
         swipe.setOnRefreshListener(() -> {
             vm.refresh();
             profileVm.load();
@@ -106,6 +124,9 @@ public class HomeFragment extends Fragment {
 
         // Có bữa ăn được thêm / sửa / xóa ở bất kỳ màn hình nào -> tải lại (chỉ khi tab đang hiện)
         MealChanges.version().observe(getViewLifecycleOwner(), v -> {
+            if (!isHidden()) vm.refreshIfStale();
+        });
+        BodyChanges.version().observe(getViewLifecycleOwner(), v -> {
             if (!isHidden()) vm.refreshIfStale();
         });
     }
@@ -176,10 +197,7 @@ public class HomeFragment extends Fragment {
         setMacro(v, R.id.tvFat, R.id.barFat, R.string.macro_fat, s.consumed.fat,
                 s.goal != null ? s.goal.fat : null, R.color.macro_fat, overColor);
 
-        Integer waterGoal = s.goal != null ? s.goal.waterMl : null;
-        ((TextView) v.findViewById(R.id.tvWater)).setText(waterGoal != null
-                ? getString(R.string.water_progress, fmt(s.waterMl), fmt(waterGoal))
-                : getString(R.string.water_only, fmt(s.waterMl)));
+        renderWater(v);
 
         ((TextView) v.findViewById(R.id.tvInsight)).setText(
                 HomeInsight.build(s, ZonedDateTime.now(DateUtils.VN).getHour()));
@@ -188,6 +206,17 @@ public class HomeFragment extends Fragment {
         adapter.submit(meals, getResources().getStringArray(R.array.meal_types));
         v.findViewById(R.id.tvEmptyMeals).setVisibility(data.isEmpty() ? View.VISIBLE : View.GONE);
         v.findViewById(R.id.rvTodayMeals).setVisibility(data.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    /** Nước: tổng hiển thị = số backend + phần đang chờ (cập nhật lạc quan). */
+    private void renderWater(View v) {
+        Resource<HomeViewModel.HomeData> r = vm.state().getValue();
+        if (r == null || r.data == null) return;
+        Integer shown = vm.waterDisplay().getValue();
+        int total = shown != null ? shown : r.data.stats.waterMl;
+        Integer goal = r.data.stats.goal != null ? r.data.stats.goal.waterMl : null;
+        ((TextView) v.findViewById(R.id.tvWater)).setText(goal != null
+                ? getString(R.string.water_progress, fmt(total), fmt(goal)) : getString(R.string.water_only, fmt(total)));
     }
 
     /** "Protein 68 / 110 g" + thanh tiến độ; vượt thì thanh đỏ và thêm chữ "(vượt 10 g)". */

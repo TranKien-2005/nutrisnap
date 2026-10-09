@@ -283,8 +283,9 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- ===== Nước uống (U13, ghi nước làm ở GĐ7) ===== -->
+                <!-- ===== Nước uống (U13): +200 / +500 cập nhật lạc quan, bấm thẻ mở màn Nước ===== -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardWater"
                     style="@style/Widget.Material3.CardView.Elevated"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -311,6 +312,21 @@
                             android:layout_marginStart="@dimen/space_s"
                             android:layout_weight="1"
                             tools:text="1.200 / 2.300 ml" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWater200"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/space_xs"
+                            android:text="@string/action_water_200" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWater500"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/action_water_500" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

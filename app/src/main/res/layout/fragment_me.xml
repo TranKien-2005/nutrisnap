@@ -51,6 +51,24 @@
             android:text="@string/my_foods_title"
             app:icon="@drawable/ic_diary" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMeWeight"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/weight_title"
+            app:icon="@drawable/ic_stats" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMeWater"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/water_title"
+            app:icon="@drawable/ic_water" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

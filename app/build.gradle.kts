@@ -57,6 +57,7 @@ dependencies {
     implementation(libs.glide)            // hiển thị ảnh bữa ăn (signed URL)
     implementation(libs.exifinterface)    // đọc hướng xoay EXIF của ảnh
     implementation(libs.swiperefreshlayout)   // kéo để làm mới (trang chủ, nhật ký)
+    implementation(libs.mpandroidchart)       // biểu đồ (GĐ7): cột calo / nước, tròn macro, đường cân nặng
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     testImplementation(libs.junit)
     testImplementation(libs.core.testing)     // InstantTaskExecutorRule: test LiveData của ViewModel

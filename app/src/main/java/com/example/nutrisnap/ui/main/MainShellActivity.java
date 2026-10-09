@@ -19,6 +19,7 @@ import com.example.nutrisnap.ui.diary.MealActionHost;
 import com.example.nutrisnap.ui.meal.CaptureActivity;
 import com.example.nutrisnap.ui.meal.RecognizeResultActivity;
 import com.example.nutrisnap.ui.profile.MeFragment;
+import com.example.nutrisnap.ui.stats.StatsFragment;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.viewmodel.MealActionsViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -123,7 +124,7 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     private static Fragment createTab(int i) {
         switch (i) {
             case 1: return new DiaryFragment();
-            case 2: return new StatsPlaceholderFragment();
+            case 2: return new StatsFragment();
             case 3: return new MeFragment();
             default: return new HomeFragment();
         }

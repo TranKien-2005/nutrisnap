@@ -265,7 +265,6 @@
     <string name="macro_eaten_only">%1$s  %2$d g</string>
     <string name="water_only">%1$s ml</string>
     <string name="action_open_diary">Xem nhật ký</string>
-    <string name="stats_coming">Thống kê 7 / 30 ngày, biểu đồ và cân nặng sẽ có ở giai đoạn 7.</string>
 
     <!-- ===== GĐ6B: nhật ký (U10) ===== -->
     <string name="day_total">Tổng: %1$s kcal · P %2$.1f g · C %3$.1f g · F %4$.1f g</string>
@@ -332,4 +331,79 @@
 Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="action_use_existing">Dùng món có sẵn</string>
     <string name="action_create_anyway">Vẫn tạo</string>
+
+    <!-- ===== GĐ7B: thống kê (U12) ===== -->
+    <string name="range_90_days">90 ngày</string>
+    <string name="range_custom">Tùy chọn</string>
+    <string name="range_custom_title">Chọn khoảng ngày</string>
+    <string name="stats_empty">Chưa đủ dữ liệu để thống kê. Hãy ghi bữa ăn vài ngày rồi quay lại.</string>
+    <string name="chart_no_data">Chưa có dữ liệu</string>
+    <string name="chart_macro_center">% năng lượng</string>
+    <string name="tile_avg">Trung bình / ngày có ghi</string>
+    <string name="tile_logged">Ngày có ghi bữa ăn</string>
+    <string name="tile_on_target">Ngày đạt mục tiêu (±%1$d%%)</string>
+    <string name="tile_goal">Mục tiêu trung bình</string>
+    <string name="status_on_target">Đạt</string>
+    <string name="status_over">Vượt</string>
+    <string name="status_under">Thấp hơn</string>
+    <string name="legend_goal">Mục tiêu</string>
+    <string name="legend_water">Nước</string>
+    <string name="legend_water_ml">Nước (ml)</string>
+    <string name="legend_weight">Cân nặng (kg)</string>
+    <string name="kcal_note_status">Đạt: %1$d ngày · Vượt: %2$d ngày · Thấp hơn: %3$d ngày</string>
+    <string name="kcal_note_not_logged">Không ghi (không vẽ cột, không tính vào trung bình): %1$s</string>
+    <string name="kcal_note_zero">Có ghi nhưng 0 kcal: %1$s</string>
+    <string name="cd_chart_kcal">Biểu đồ calo %1$d ngày, %2$d ngày có ghi. %3$s</string>
+    <string name="macro_pct_text">Protein %1$s%% · Carb %2$s%% · Fat %3$s%%</string>
+    <string name="top_food_line">%1$d. %2$s: %3$d lần (%4$d ngày)</string>
+    <string name="section_water_chart">Nước uống theo ngày</string>
+    <string name="action_details">Chi tiết</string>
+    <string name="weight_note">%1$s → %2$s kg (thay đổi %3$s)</string>
+    <string name="weight_none_in_range">Chưa có lần ghi cân nặng nào trong khoảng này</string>
+    <string name="chart_target_weight">Mục tiêu %1$s kg</string>
+
+    <!-- ===== GĐ7B: nước uống (U13) ===== -->
+    <string name="water_title">Nước uống</string>
+    <string name="action_water_500">+500 ml</string>
+    <string name="action_water_custom">Nhập số</string>
+    <string name="action_set_water_goal">Đặt mục tiêu nước</string>
+    <string name="water_custom_title">Thêm lượng nước</string>
+    <string name="hint_water_ml">Số ml (1–2000)</string>
+    <string name="water_goal_title">Mục tiêu nước mỗi ngày</string>
+    <string name="hint_water_goal">Số ml (500–6000)</string>
+    <string name="err_number">Vui lòng nhập một số</string>
+    <string name="water_added">Đã thêm %1$d ml</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="water_remaining">Còn %1$s ml</string>
+    <string name="water_goal_from_profile">Mục tiêu theo hồ sơ</string>
+    <string name="water_goal_suggested">Mức gợi ý theo cân nặng (tham khảo)</string>
+    <string name="water_goal_none">Chưa có mục tiêu nước</string>
+    <string name="section_water_entries">Các lần uống</string>
+    <string name="water_empty_day">Chưa ghi lần uống nào trong ngày này</string>
+    <string name="section_water_week">7 ngày gần nhất</string>
+    <string name="water_entry">%1$s ml</string>
+    <string name="water_delete_title">Xóa lần ghi?</string>
+    <string name="water_delete_body">Xóa %1$s ml lúc %2$s?</string>
+
+    <!-- ===== GĐ7B: cân nặng (U14), giọng văn trung tính ===== -->
+    <string name="weight_title">Cân nặng</string>
+    <string name="action_save_weight">Lưu cân nặng</string>
+    <string name="today">Hôm nay</string>
+    <string name="err_weight_range">Từ 25 đến 300 kg</string>
+    <string name="section_weight_history">Lịch sử</string>
+    <string name="weight_last">Lần ghi gần nhất: %1$s kg (%2$s)</string>
+    <string name="weight_saved">Đã lưu %1$s kg</string>
+    <string name="weight_change_prev">%1$s so với lần trước</string>
+    <string name="weight_range_summary">Trong %1$d ngày: %2$s → %3$s kg (%4$s)</string>
+    <string name="weight_target_ref">Cân nặng mục tiêu: %1$s kg</string>
+    <string name="weight_unusual_title">Có nhập nhầm không?</string>
+    <string name="action_weight_correct">Số này đúng</string>
+    <string name="action_reenter">Nhập lại</string>
+    <string name="goal_suggest_title">Xem lại mục tiêu calo?</string>
+    <string name="goal_suggest_body">Mục tiêu hiện tại: %1$s kcal/ngày\nTheo công thức với cân nặng mới: %2$s kcal/ngày\n\nMục tiêu chỉ thay đổi khi bạn chọn Cập nhật.</string>
+    <string name="action_update_goal">Cập nhật mục tiêu</string>
+    <string name="action_later">Để sau</string>
+    <string name="weight_delete_title">Xóa lần ghi cân nặng?</string>
+    <string name="weight_delete_body">Xóa %1$s kg (%2$s)?</string>
+    <string name="weight_edit_title">Sửa cân nặng (%1$s)</string>
 </resources>

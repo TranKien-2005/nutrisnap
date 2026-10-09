@@ -23,4 +23,8 @@
     <color name="placeholder_stroke">#FF90A4AE</color>
     <color name="chat_bot_bg">#FFECEFF1</color>
     <color name="status_rejected_bg">#FFFDECEA</color>
+    <!-- Biểu đồ (GĐ7) -->
+    <color name="chart_text">#FF424242</color>
+    <color name="chart_grid">#1F000000</color>
+    <color name="chart_goal">#FF37474F</color>
 </resources>
