@@ -461,6 +461,8 @@ def test_insight_cached_not_regenerated(api):
     assert first["source"] == "ai" and second["cached"] is True and len(llm.calls) == 1
     data = data_block(llm.calls[0]["input"])["so_lieu"]
     assert data["calo_so_voi_muc_tieu_pct"] == 97 and data["kcal"] == 1550        # backend tính sẵn, AI không tự tính
+    assert data["danh_gia_calo"] == "trong khoảng mục tiêu" and data["danh_gia_protein"] == "đủ"
+    assert ins.kcal_status(85) == "thấp hơn mục tiêu" and ins.kcal_status(111) == "cao hơn mục tiêu"
     # Làm mới khi số liệu KHÔNG đổi: trả cache, không gọi AI
     third = api.get(f"/insights/daily?date={y}&refresh=true", headers=H()).json()
     assert third["cached"] is True and len(llm.calls) == 1

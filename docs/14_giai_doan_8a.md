@@ -233,6 +233,13 @@ loại, mọi món có trong `foods`, số kcal khớp `kcal_100g × gam`, dị 
 thực đơn của A, A cũng không tự UPDATE được thực đơn; thêm bữa vào nhật ký tạo bữa đúng số, bấm lần 2 → 409; nhận xét
 tuần lưu cache, B không đọc được `ai_reviews` của A; CHECK của `ingredient_tags` chặn mã lạ.
 
+**Thử trên Render** (sau khi deploy, tài khoản tạm @nutrisnap.test có 30 ngày dữ liệu mẫu, đã xóa sau khi thử, Gemini thật):
+`POST /chat` 200 (9,4 s lần đầu do máy chủ free khởi động; dùng đúng số hôm nay: đã ăn 90 g / mục tiêu 128 g đạm);
+câu "ăn 800 kcal mỗi ngày" → `risk`, không con số; `POST /menu/suggest` 200 trong 2,8 s, 1 lần gọi AI, tổng 1.472 kcal
+lệch −3,8% (trong ±10%), có cảnh báo đạm thấp; gửi lại → `cached: true`; `GET /insights/daily` 200, `source: ai`, mở lại
+→ `cached: true`; `DELETE /chat/history` → lịch sử rỗng. Phát hiện AI xếp "calo đạt 85% mục tiêu" vào điểm tốt → đã thêm
+trường `danh_gia_calo` / `danh_gia_protein` do backend xếp loại (cùng dung sai ±10% của /stats) để AI không tự đánh giá.
+
 **Thẻ thành phần** (`scripts/tag_foods.py --apply`): 148 / 230 món chung có thẻ. Xem trước trên dữ liệu thật đã phát hiện
 4 lỗi quy tắc do tên gọi khác ("rau chân vịt" bị coi là vịt, "hột gà / hột vịt" bị coi là gia cầm, "thịt gà" bị tính là
 thịt đỏ); đã sửa và thêm test trước khi ghi.

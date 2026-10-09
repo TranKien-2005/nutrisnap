@@ -27,6 +27,8 @@ MIN_DAYS_WEEK = 4
 
 INSIGHT_SYSTEM = """Bạn viết nhận xét ngắn về ăn uống cho người dùng ứng dụng NutriSnap.
 - CHỈ dùng số trong DỮ LIỆU; không tự tính thêm, không bịa số.
+- Dùng đúng các trường danh_gia_* do hệ thống xếp loại: "trong khoảng mục tiêu" / "đủ" mới là điểm tốt; "thấp hơn",
+  "cao hơn", "hơi thấp", "thấp" thuộc điểm cần chú ý.
 - Giọng trung tính, ấm áp, không phán xét: không dùng các từ "thất bại", "tồi tệ", "kém", "lười", "tội lỗi", "béo phì".
 - good: 1–2 điểm tốt; attention: 0–2 điểm cần chú ý (nói nhẹ nhàng); suggestion: MỘT gợi ý nhỏ, cụ thể, dễ làm.
 - Mỗi câu tối đa khoảng 25 từ, tiếng Việt.
@@ -52,6 +54,20 @@ def _pct(a, b):
     return round(a / b * 100) if a is not None and b else None
 
 
+def kcal_status(pct: int | None) -> str | None:
+    """Backend tự xếp loại (dung sai goal_tolerance_pct, như /stats), AI không tự đánh giá "đạt" hay không."""
+    if pct is None:
+        return None
+    tol = cfg.get_float("goal_tolerance_pct", 10)
+    return "trong khoảng mục tiêu" if abs(pct - 100) <= tol else ("cao hơn mục tiêu" if pct > 100 else "thấp hơn mục tiêu")
+
+
+def protein_status(pct: int | None) -> str | None:
+    if pct is None:
+        return None
+    return "đủ" if pct >= 90 else ("hơi thấp" if pct >= 75 else "thấp")
+
+
 # ---------- Số liệu tổng hợp đưa cho AI ----------
 
 def daily_aggregates(s: dict) -> dict:
@@ -60,8 +76,10 @@ def daily_aggregates(s: dict) -> dict:
     return {"ngay": str(s["date"]), "so_bua": s["meal_count"], "kcal": round(c["kcal"]), "protein_g": round(c["protein"]),
             "muc_tieu_kcal": round(g["kcal"]) if g.get("kcal") else None,
             "calo_so_voi_muc_tieu_pct": _pct(c["kcal"], g.get("kcal")),
+            "danh_gia_calo": kcal_status(_pct(c["kcal"], g.get("kcal"))),
             "muc_tieu_protein_g": round(g["protein"]) if g.get("protein") else None,
             "protein_so_voi_muc_tieu_pct": _pct(c["protein"], g.get("protein")),
+            "danh_gia_protein": protein_status(_pct(c["protein"], g.get("protein"))),
             "ty_le_nang_luong_pct": m, "nuoc_ml": s.get("water_ml", 0),
             "muc_tieu_nuoc_ml": g.get("water_ml"), "nuoc_so_voi_muc_tieu_pct": _pct(s.get("water_ml", 0), g.get("water_ml"))}
 
@@ -76,8 +94,10 @@ def weekly_aggregates(summary: dict, first: date, last: date) -> dict:
             "so_ngay_trong_ky": summary["days_total"], "kcal_tb_ngay_co_ghi": round(avg["kcal"]) if avg else None,
             "muc_tieu_kcal_tb": round(goal_kcal) if goal_kcal else None,
             "calo_tb_so_voi_muc_tieu_pct": _pct(avg.get("kcal"), goal_kcal),
+            "danh_gia_calo": kcal_status(_pct(avg.get("kcal"), goal_kcal)),
             "protein_tb_g": round(avg["protein"]) if avg else None,
             "protein_tb_so_voi_muc_tieu_pct": _pct(avg.get("protein"), gp),
+            "danh_gia_protein": protein_status(_pct(avg.get("protein"), gp)),
             "ngay_dat": summary["days_on_target"], "ngay_vuot": summary["days_over"], "ngay_thap_hon": summary["days_under"],
             "dung_sai_pct": summary["tolerance_pct"], "ty_le_nang_luong_pct": summary.get("macro_energy_pct"),
             "nuoc_tb_ml": (summary.get("water") or {}).get("average_ml_per_logged_day"),
