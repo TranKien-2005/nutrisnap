@@ -172,12 +172,12 @@ CSV kết quả: file, nhãn đúng, nhãn AI, code món khớp, status, đúng 
 - [x] `ai_requests` có bản ghi (mô hình, trạng thái, độ trễ; không có ảnh)
 - [x] Khóa không có trong log (0 lần) và không có trong Git (kể cả lịch sử)
 - [x] `/meals` tự tính lại dinh dưỡng (gửi `manual_kcal` sai vẫn lưu đúng 312 kcal cho 400 g phở)
-- [ ] Trên Render: đổi `GEMINI_MODEL` thành `gemini-3.5-flash-lite` (mục 8.8) rồi thử `/ai/recognize`
+- [x] Trên Render: đã đổi `GEMINI_MODEL` thành `gemini-3.5-flash-lite`; thử thật ngày 09/10/2026: ảnh phở → Phở bò (0,95, 12,2 s), ảnh bàn phím → `is_food = false` (7,3 s)
 - [ ] Đánh giá ≥ 30 ảnh món Việt tự chụp (số liệu cho báo cáo)
 
 ## 8.8. Việc cần làm trên Render
 
-Biến `GEMINI_MODEL` trên Render vẫn là `gemini-2.5-flash-lite` (giá trị cũ từ lần tạo Blueprint; sửa `render.yaml`
+(Đã làm xong.) Lúc đầu biến `GEMINI_MODEL` trên Render là `gemini-2.5-flash-lite` (giá trị cũ từ lần tạo Blueprint; sửa `render.yaml`
 không tự cập nhật biến đã có). Render → service **nutrisnap-api** → **Environment** → sửa `GEMINI_MODEL` =
 `gemini-3.5-flash-lite` → **Save Changes**. Kiểm tra: `/health?deep=true` phải hiện `"ai": {"model": "gemini-3.5-flash-lite", ...}`.
 
