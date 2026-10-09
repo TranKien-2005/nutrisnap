@@ -187,7 +187,9 @@ def test_custom_food_in_meal_keeps_history_after_edit(client, users):
     # Sửa số liệu món gốc: bữa đã ghi KHÔNG đổi ngầm
     r = client.put(f"/foods/custom/{food['id']}", json={**body, "kcal": 400, "carb": 85}, headers=a.headers)
     assert r.status_code == 200, r.text
-    assert client.get(f"/meals/{m['id']}", headers=a.headers).json()["items"][0]["kcal"] == 300.0
+    got = client.get(f"/meals/{m['id']}", headers=a.headers).json()["items"][0]
+    assert got["kcal"] == 300.0                       # số đã ghi giữ nguyên
+    assert got["kcal_100g"] == 200.0                  # số liệu HIỆN TẠI để app xem trước khi sửa gam
     # Sửa món trong bữa mà không đổi gam -> vẫn giữ; đổi gam -> tính theo số liệu mới
     item = m["items"][0]
     keep = client.put(f"/meals/{m['id']}", json={"items": [{"id": item["id"], "food_id": food["id"], "grams": 200}]},

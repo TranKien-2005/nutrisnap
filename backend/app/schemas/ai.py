@@ -93,6 +93,11 @@ class MealItemOut(BaseModel):
     fat: float
     ai_confidence: float | None = None
     is_manual: bool = Field(False, description="true: số liệu do người dùng tự nhập (không tính từ CSDL)")
+    # Số liệu / 100 g HIỆN TẠI của món gốc, để app xem trước khi sửa số gam (null: món đã xóa / chưa có số liệu)
+    kcal_100g: float | None = None
+    protein_100g: float | None = None
+    carb_100g: float | None = None
+    fat_100g: float | None = None
 
 
 class MealOut(BaseModel):

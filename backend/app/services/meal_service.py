@@ -21,7 +21,8 @@ from app.services.food_matching import FOOD_COLUMNS, nutrition_for
 logger = logging.getLogger(__name__)
 
 BUCKET = "meal-images"
-ITEM_COLUMNS = "id, food_id, name_snapshot, ai_label, grams, kcal, protein, carb, fat, ai_confidence, is_manual"
+ITEM_COLUMNS = ("id, food_id, name_snapshot, ai_label, grams, kcal, protein, carb, fat, ai_confidence, is_manual, "
+                "foods(kcal_100g, protein_100g, carb_100g, fat_100g)")
 MEAL_COLUMNS = ("id, meal_type, eaten_at, image_path, source, note, total_kcal, total_protein, total_carb, "
                 f"total_fat, meal_items({ITEM_COLUMNS})")
 TOTAL_COLUMNS = "id, meal_type, total_kcal, total_protein, total_carb, total_fat"
@@ -138,7 +139,14 @@ def replace_items(db, meal_id: int, rows: list[dict]) -> None:
 # ---------- Đọc bữa ăn ----------
 
 def normalize_meal(meal: dict) -> dict:
-    meal["items"] = sorted(meal.pop("meal_items", None) or [], key=lambda i: i["id"])
+    items = sorted(meal.pop("meal_items", None) or [], key=lambda i: i["id"])
+    for it in items:
+        # Số liệu / 100 g HIỆN TẠI của món gốc (null nếu món đã xóa / chưa có số liệu / nhập tay):
+        # app dùng để xem trước khi người dùng đổi số gam ở màn sửa bữa. Số đã ghi vẫn là kcal / protein...
+        food = it.pop("foods", None) or {}
+        for k in ("kcal_100g", "protein_100g", "carb_100g", "fat_100g"):
+            it[k] = food.get(k)
+    meal["items"] = items
     return meal
 
 
