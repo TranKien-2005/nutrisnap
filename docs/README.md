@@ -1,6 +1,6 @@
 # Tài liệu NutriSnap
 
-Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07).
+Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08).
 
 ## Mục lục
 
@@ -13,6 +13,7 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 | [05_giai_doan_2.md](05_giai_doan_2.md) | GĐ2: rà soát schema, phân quyền, hướng dẫn Supabase / Render, kiểm thử RLS, checklist |
 | [06_giai_doan_3.md](06_giai_doan_3.md) | GĐ3: dữ liệu thực phẩm, nguồn số liệu, tìm kiếm không dấu, ánh xạ nhãn dataset, checklist |
 | [07_giai_doan_4.md](07_giai_doan_4.md) | GĐ4: tài khoản và hồ sơ trên Android: API /auth, /me; MVVM; lưu token bằng Keystore; CalorieCalculator; checklist |
+| [08_giai_doan_5a.md](08_giai_doan_5a.md) | GĐ5A: nhận diện món bằng Gemini (backend): /ai/recognize, /meals, độ ổn định, riêng tư, đánh giá thử |
 | [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
 
 ## Sơ đồ (PlantUML, thư mục `diagrams/`)
