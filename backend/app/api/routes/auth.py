@@ -125,10 +125,10 @@ def forgot_password(body: ForgotPasswordRequest):
         if err.code == "RATE_LIMITED" or err.status_code >= 500:
             raise err
         # Lỗi khác (ví dụ email không tồn tại): vẫn trả thông báo chung, không tiết lộ email có tài khoản hay không
-    return MessageResponse(message="Nếu email đã đăng ký, bạn sẽ nhận được mã 6 số để đặt lại mật khẩu")
+    return MessageResponse(message="Nếu email đã đăng ký, bạn sẽ nhận được mã xác nhận để đặt lại mật khẩu")
 
 
-@router.post("/reset", response_model=MessageResponse, summary="Đặt lại mật khẩu bằng mã 6 số")
+@router.post("/reset", response_model=MessageResponse, summary="Đặt lại mật khẩu bằng mã trong email")
 def reset_password(body: ResetPasswordRequest):
     try:
         res = new_auth_client().auth.verify_otp({"email": body.email, "token": body.code, "type": "recovery"})

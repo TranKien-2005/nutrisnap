@@ -89,7 +89,8 @@ public class AuthViewModel extends ViewModel {
     public void resetPassword(String email, String code, String password, String confirm) {
         if (isBusy(resetState)) return;
         Map<String, String> errors = new HashMap<>();
-        if (code == null || !code.trim().matches("\\d{6}")) errors.put(F_CODE, "Mã gồm 6 chữ số trong email");
+        // Độ dài mã theo cài đặt "Email OTP length" của Supabase (6–10 chữ số)
+        if (code == null || !code.trim().matches("\\d{6,10}")) errors.put(F_CODE, "Nhập đủ mã số trong email (6–10 chữ số)");
         String pwError = Validators.passwordError(password);
         if (pwError != null) errors.put(F_PASSWORD, pwError);
         if (confirm == null || !confirm.equals(password)) errors.put(F_CONFIRM, "Mật khẩu xác nhận không khớp");

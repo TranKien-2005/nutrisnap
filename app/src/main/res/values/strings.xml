@@ -162,9 +162,9 @@
     <string name="register_check_email_title">Kiểm tra email</string>
     <string name="register_check_email_body">Chúng tôi đã gửi link xác nhận tới email của bạn. Hãy bấm link đó rồi quay lại đăng nhập.</string>
     <string name="forgot_title">Quên mật khẩu</string>
-    <string name="forgot_step1_hint">Nhập email đã đăng ký, chúng tôi sẽ gửi mã 6 số để đặt lại mật khẩu.</string>
-    <string name="forgot_step2_hint">Nhập mã 6 số trong email và mật khẩu mới.</string>
-    <string name="hint_reset_code">Mã xác nhận (6 số)</string>
+    <string name="forgot_step1_hint">Nhập email đã đăng ký, chúng tôi sẽ gửi mã xác nhận để đặt lại mật khẩu.</string>
+    <string name="forgot_step2_hint">Nhập mã xác nhận trong email và mật khẩu mới.</string>
+    <string name="hint_reset_code">Mã xác nhận trong email</string>
     <string name="hint_new_password">Mật khẩu mới</string>
     <string name="hint_current_password">Mật khẩu hiện tại</string>
     <string name="action_send_code">Gửi mã</string>

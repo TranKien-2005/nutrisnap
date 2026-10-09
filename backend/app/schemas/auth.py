@@ -40,7 +40,7 @@ class ForgotPasswordRequest(BaseModel):
 
 class ResetPasswordRequest(BaseModel):
     email: str
-    code: str = Field(pattern=r"^\d{6}$", description="Mã 6 số trong email")
+    code: str = Field(pattern=r"^\d{6,10}$", description="Mã trong email (6–10 chữ số, theo cài đặt Email OTP length của Supabase)")
     new_password: str
 
     _email = field_validator("email")(check_email)

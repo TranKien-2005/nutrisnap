@@ -12,8 +12,8 @@ Backend GĐ2 chưa có API tài khoản, nên GĐ4 bổ sung (app chỉ nói chu
 | `POST /auth/register` | Đăng ký (U01); `requires_email_confirmation` = true nếu dự án bật xác nhận email | 409 `EMAIL_TAKEN`, 422 `VALIDATION_ERROR` / `WEAK_PASSWORD`, 429 `RATE_LIMITED` |
 | `POST /auth/login` | Đăng nhập, trả token + `profile_completed` | 401 `INVALID_CREDENTIALS`, 403 `ACCOUNT_LOCKED` / `EMAIL_NOT_CONFIRMED`, 429 |
 | `POST /auth/refresh` | Làm mới access token | 401 `REFRESH_INVALID` |
-| `POST /auth/forgot` | Gửi mã 6 số qua email (luôn trả cùng thông báo, không lộ email có tồn tại hay không) | 429 |
-| `POST /auth/reset` | Mã 6 số + mật khẩu mới | 400 `INVALID_CODE` |
+| `POST /auth/forgot` | Gửi mã xác nhận qua email (luôn trả cùng thông báo, không lộ email có tồn tại hay không) | 429 |
+| `POST /auth/reset` | Mã trong email (6–10 chữ số) + mật khẩu mới | 400 `INVALID_CODE` |
 | `POST /auth/logout` | Thu hồi refresh token của phiên | |
 | `POST /auth/change-password` | Đổi mật khẩu, kiểm tra mật khẩu cũ (U05) | 400 `WRONG_PASSWORD`, 422 `SAME_PASSWORD` |
 | `GET /me` | Hồ sơ + mục tiêu đang dùng + `profile_completed` | |
@@ -143,12 +143,36 @@ tính tay sai (ghi 1598,75 thay vì 1588,75); code đúng, test bắt được l
 
 ## 7.7. Thiết lập trên Supabase (bắt buộc trước khi thử đăng ký / quên mật khẩu)
 
-**1. Tắt "Confirm email" khi phát triển và demo.** Authentication > Sign In / Providers > Email > tắt *Confirm email* > Save.
-Lý do: dịch vụ email mặc định của Supabase gói Free chỉ gửi được vài email mỗi giờ; bật xác nhận email thì
-mỗi lần đăng ký tốn 1 email và nhanh chóng bị chặn ("Đã gửi quá nhiều email"). App vẫn hỗ trợ cả hai chế độ.
-Khi triển khai thật: bật lại và cấu hình SMTP riêng (Authentication > Emails > SMTP Settings).
+**1. Tắt "Confirm email" khi phát triển và demo.** Authentication > **Sign In / Providers** > phần
+**User Signups** (phía trên danh sách nhà cung cấp) > tắt *Confirm email* > **Save changes**.
+(Ô này không nằm trong khung cài đặt "Email" của nhà cung cấp.)
+Lý do: email gửi tới địa chỉ thử bị trả về làm giảm uy tín gửi thư; dịch vụ email mặc định còn giới hạn
+vài email mỗi giờ. App vẫn hỗ trợ cả hai chế độ (`requires_email_confirmation`).
 
-**2. Sửa mẫu email đặt lại mật khẩu để có mã 6 số.** Authentication > Emails > Templates > *Reset Password*, thay nội dung bằng:
+**2. Cấu hình SMTP riêng bằng Gmail (miễn phí).** Gói Free dùng máy chủ email mặc định thì **không sửa được
+mẫu email** và chỉ gửi được vài email mỗi giờ. Với SMTP Gmail: khoảng 500 email/ngày, sửa được mẫu.
+
+a) Tạo App Password cho Gmail: https://myaccount.google.com > *Security* > bật **2-Step Verification**
+   > tìm **App passwords** > tên ứng dụng `Supabase NutriSnap` > *Create* > copy mật khẩu 16 ký tự
+   (chỉ hiện một lần, không gửi cho ai, không lưu vào repo).
+
+b) Supabase > Authentication > **Emails** > tab **SMTP Settings** > bật *Enable custom SMTP*:
+
+| Ô | Giá trị |
+|---|---|
+| Sender email | địa chỉ Gmail của bạn |
+| Sender name | `NutriSnap` |
+| Host | `smtp.gmail.com` |
+| Port | `465` |
+| Username | địa chỉ Gmail của bạn |
+| Password | App Password 16 ký tự (bỏ khoảng trắng) |
+| Minimum interval between emails | `60` giây (mặc định) |
+
+c) Authentication > **Rate Limits**: sau khi có SMTP riêng, có thể tăng *Rate limit for sending emails*
+   (ví dụ 30/giờ) cho buổi demo.
+
+**3. Sửa mẫu email đặt lại mật khẩu để gửi mã số.** Authentication > Emails > Templates > **Reset password**
+> chế độ **Source**, thay nội dung bằng:
 
 ```html
 <h2>Đặt lại mật khẩu NutriSnap</h2>
@@ -157,6 +181,8 @@ Khi triển khai thật: bật lại và cấu hình SMTP riêng (Authentication
 <p>Nhập mã này trong ứng dụng NutriSnap. Mã có hiệu lực trong 1 giờ.</p>
 <p>Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này.</p>
 ```
+
+Độ dài mã theo ô **Email OTP length** (Sign In / Providers > Email); app và backend chấp nhận 6–10 chữ số.
 
 ## 7.8. Cách chạy và kiểm tra
 
@@ -184,7 +210,7 @@ Lưu ý khi gõ trên emulator: nếu Gboard đang bật tiếng Việt kiểu T
 | Đăng ký | Hợp lệ | Chuyển sang Thiết lập hồ sơ |
 | Đăng nhập | Sai mật khẩu | "Email hoặc mật khẩu không đúng." |
 | Đăng nhập | Đúng, đã có hồ sơ | Vào thẳng trang chủ |
-| Quên mật khẩu | Nhập email → Gửi mã → nhập mã 6 số + mật khẩu mới | "Đã đặt lại mật khẩu…", đăng nhập bằng mật khẩu mới |
+| Quên mật khẩu | Nhập email → Gửi mã → nhập mã trong email + mật khẩu mới | "Đã đặt lại mật khẩu…", đăng nhập bằng mật khẩu mới |
 | Thiết lập hồ sơ | Nhập đủ thông tin | Thẻ "Chỉ số của bạn" cập nhật ngay khi sửa từng ô |
 | Thiết lập hồ sơ | Ngày sinh dưới 18 tuổi hoặc tích "mang thai" | Chip "Giảm cân" bị khóa + cảnh báo |
 | Thiết lập hồ sơ | Kéo tốc độ lên 0,75 | Cảnh báo "giảm khá nhanh" |
@@ -210,7 +236,7 @@ Lưu ý khi gõ trên emulator: nếu Gboard đang bật tiếng Việt kiểu T
 - [x] Mất mạng không làm app đóng đột ngột
 - [x] Xoay màn hình không mất dữ liệu đang nhập
 - [x] Token lưu mã hóa bằng Android Keystore; không có khóa API nào trong app
-- [ ] Quên mật khẩu bằng mã 6 số (cần sửa mẫu email, mục 7.7, và email thật)
+- [ ] Quên mật khẩu bằng mã trong email (cần SMTP Gmail + sửa mẫu email, mục 7.7, và email thật)
 
 ## 7.11. Điểm quan trọng khi bảo vệ
 
