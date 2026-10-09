@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.nutrisnap.ui.common.EdgeToEdgeActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.nutrisnap.R;
@@ -22,7 +22,7 @@ import static com.example.nutrisnap.ui.auth.LoginActivity.text;
  * U02 quên mật khẩu bằng mã OTP 6 số:
  * bước 1 gửi mã về email (POST /auth/forgot) -> bước 2 nhập mã + mật khẩu mới (POST /auth/reset).
  */
-public class ForgotPasswordActivity extends AppCompatActivity {
+public class ForgotPasswordActivity extends EdgeToEdgeActivity {
 
     public static final String EXTRA_EMAIL = "email";
 

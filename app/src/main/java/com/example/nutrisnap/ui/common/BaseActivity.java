@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.nutrisnap.ServiceLocator;
 import com.example.nutrisnap.ui.auth.LoginActivity;
@@ -14,7 +13,7 @@ import com.example.nutrisnap.ui.auth.LoginActivity;
  * Màn hình cần đăng nhập kế thừa lớp này: khi phiên hết hạn (refresh token cũng hết hạn,
  * bị thu hồi, tài khoản bị khóa) thì tự đưa người dùng về màn đăng nhập.
  */
-public abstract class BaseActivity extends AppCompatActivity {
+public abstract class BaseActivity extends EdgeToEdgeActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {

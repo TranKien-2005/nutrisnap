@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.nutrisnap.ui.common.EdgeToEdgeActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.nutrisnap.R;
@@ -17,7 +17,7 @@ import com.example.nutrisnap.utils.Resource;
 import com.example.nutrisnap.viewmodel.SplashViewModel;
 
 /** Màn khởi động (launcher): quyết định vào Đăng nhập / Thiết lập hồ sơ / Trang chủ. */
-public class SplashActivity extends AppCompatActivity {
+public class SplashActivity extends EdgeToEdgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

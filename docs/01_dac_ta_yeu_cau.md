@@ -66,7 +66,7 @@ Tài liệu GĐ1, tổng hợp từ mục 7, 8, 9 của `NutriSnap_TaiLieu_KeHoa
 
 | Mã | Quy tắc |
 |---|---|
-| BR01 | Mật khẩu tối thiểu 8 ký tự, có cả chữ và số. Email đúng định dạng và chưa tồn tại. |
+| BR01 | Mật khẩu 8–72 ký tự, có chữ thường, chữ hoa, chữ số và ký tự đặc biệt (cập nhật GĐ4 cho khớp cấu hình Supabase Auth). Email đúng định dạng và chưa tồn tại. |
 | BR02 | Đăng ký bắt buộc tích đồng ý điều khoản; lưu `consent_terms_at`. |
 | BR03 | Sai mật khẩu 5 lần liên tiếp: chặn đăng nhập 15 phút. Tài khoản `is_locked` không đăng nhập được, hiện lý do. |
 | BR04 | Giới hạn hồ sơ: chiều cao 100–250 cm, cân nặng 25–300 kg, tuổi 13–100. |

@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.nutrisnap.ui.common.EdgeToEdgeActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.nutrisnap.R;
@@ -18,7 +18,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 /** U02: đăng nhập. Layout: res/layout/activity_login.xml */
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends EdgeToEdgeActivity {
 
     private AuthViewModel vm;
 

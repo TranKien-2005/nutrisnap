@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.nutrisnap.ui.common.EdgeToEdgeActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.nutrisnap.R;
@@ -21,7 +21,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import static com.example.nutrisnap.ui.auth.LoginActivity.text;
 
 /** U01: đăng ký tài khoản. Layout: res/layout/activity_register.xml */
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends EdgeToEdgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
