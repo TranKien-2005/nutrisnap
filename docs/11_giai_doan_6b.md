@@ -122,7 +122,7 @@ responding" (lỗi của emulator, không phải app). Nên thử lại trên đ
 - [x] Mất mạng hoặc server chậm không làm app đóng đột ngột (thẻ lỗi + Thử lại, giữ số cũ, thông báo máy chủ khởi động)
 - [x] Giữ trạng thái khi xoay màn hình / quay lại (ViewModel + SavedStateHandle; ngày nhật ký, bữa đang sửa)
 - [x] Unit test: xem trước khẩu phần, ngày giờ quanh nửa đêm, ViewModel đang tải / rỗng / lỗi / thành công
-- [ ] Thử lại toàn bộ trên điện thoại thật
+- [x] Thử lại toàn bộ trên điện thoại thật (Redmi Note 13, Android 15, 09/10/2026: đạt)
 
 ## 11.11. Giới hạn, việc để sau
 
