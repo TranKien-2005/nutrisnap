@@ -1,6 +1,6 @@
 # Tài liệu NutriSnap
 
-Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08). GĐ5B: chụp ảnh, nhận diện, xác nhận bữa ăn trên Android (file 09).
+Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08). GĐ5B: chụp ảnh, nhận diện, xác nhận bữa ăn trên Android (file 09). GĐ6A: nhật ký, thống kê ngày, món tự tạo phía backend (file 10).
 
 ## Mục lục
 
@@ -15,6 +15,7 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 | [07_giai_doan_4.md](07_giai_doan_4.md) | GĐ4: tài khoản và hồ sơ trên Android: API /auth, /me; MVVM; lưu token bằng Keystore; CalorieCalculator; checklist |
 | [08_giai_doan_5a.md](08_giai_doan_5a.md) | GĐ5A: nhận diện món bằng Gemini (backend): /ai/recognize, /meals, độ ổn định, riêng tư, đánh giá thử |
 | [09_giai_doan_5b.md](09_giai_doan_5b.md) | GĐ5B: chụp ảnh (Intent + FileProvider), Photo Picker, ImageUtils, màn kết quả U07, tìm món / nhập tay, xử lý lỗi, kết quả kiểm thử |
+| [10_giai_doan_6a.md](10_giai_doan_6a.md) | GĐ6A: nhật ký theo ngày (múi giờ VN), sửa / xóa / sao chép bữa, /stats/daily, món tự tạo và đề xuất, khẩu phần, kiểm thử tích hợp |
 | [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
 
 ## Sơ đồ (PlantUML, thư mục `diagrams/`)
