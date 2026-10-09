@@ -17,7 +17,7 @@
     <string name="hint_email">Email</string>
     <string name="hint_password">Mật khẩu</string>
     <string name="hint_password_confirm">Nhập lại mật khẩu</string>
-    <string name="helper_password">Tối thiểu 8 ký tự, có cả chữ và số</string>
+    <string name="helper_password">Tối thiểu 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt</string>
     <string name="action_login">Đăng nhập</string>
     <string name="action_register">Đăng ký</string>
     <string name="action_forgot_password">Quên mật khẩu?</string>
@@ -141,4 +141,63 @@
     <!-- ===== Tuyên bố miễn trừ (NF12) ===== -->
     <string name="disclaimer_reference">Các con số chỉ mang tính tham khảo.</string>
     <string name="disclaimer_app">NutriSnap không thay thế bác sĩ hay chuyên gia dinh dưỡng.</string>
+
+    <!-- ===== GĐ4: trạng thái chung ===== -->
+    <string name="server_waking">Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_ok">Đã hiểu</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_agree">Đồng ý</string>
+    <string name="action_close">Đóng</string>
+
+    <!-- ===== GĐ4: đăng ký / quên mật khẩu ===== -->
+    <string name="terms_title">Điều khoản và chính sách bảo mật</string>
+    <string name="terms_body">• NutriSnap lưu thông tin sức khỏe bạn cung cấp (chiều cao, cân nặng, bữa ăn) để tính toán và tư vấn.
+
+• Ảnh món ăn được gửi tới dịch vụ AI bên thứ ba (Google Gemini) để nhận diện; không kèm tên hay email của bạn.
+
+• Bạn có thể xuất hoặc xóa toàn bộ dữ liệu trong phần Cài đặt.
+
+• Các con số chỉ mang tính tham khảo, không thay thế bác sĩ hay chuyên gia dinh dưỡng.</string>
+    <string name="register_check_email_title">Kiểm tra email</string>
+    <string name="register_check_email_body">Chúng tôi đã gửi link xác nhận tới email của bạn. Hãy bấm link đó rồi quay lại đăng nhập.</string>
+    <string name="forgot_title">Quên mật khẩu</string>
+    <string name="forgot_step1_hint">Nhập email đã đăng ký, chúng tôi sẽ gửi mã 6 số để đặt lại mật khẩu.</string>
+    <string name="forgot_step2_hint">Nhập mã 6 số trong email và mật khẩu mới.</string>
+    <string name="hint_reset_code">Mã xác nhận (6 số)</string>
+    <string name="hint_new_password">Mật khẩu mới</string>
+    <string name="hint_current_password">Mật khẩu hiện tại</string>
+    <string name="action_send_code">Gửi mã</string>
+    <string name="action_resend_code">Gửi lại mã</string>
+    <string name="action_reset_password">Đặt lại mật khẩu</string>
+    <string name="reset_success">Đã đặt lại mật khẩu. Vui lòng đăng nhập bằng mật khẩu mới.</string>
+
+    <!-- ===== GĐ4: hồ sơ ===== -->
+    <string name="profile_edit_title">Sửa hồ sơ và mục tiêu</string>
+    <string name="label_pace_value">Tốc độ: %1$s kg/tuần</string>
+    <string name="result_bmi">BMI: %1$s (%2$s)</string>
+    <string name="result_bmr_tdee">BMR: %1$s kcal · TDEE: %2$s kcal</string>
+    <string name="result_target">Mục tiêu: %1$s kcal/ngày</string>
+    <string name="result_macros">Protein %1$d g · Carb %2$d g · Fat %3$d g · Nước %4$s ml</string>
+    <string name="warn_lose_not_allowed">Với độ tuổi dưới 18, đang mang thai / cho con bú hoặc có bệnh lý, mục tiêu giảm cân đã bị tắt. Hãy hỏi ý kiến bác sĩ hoặc chuyên gia dinh dưỡng.</string>
+    <string name="no_name">bạn</string>
+    <string name="profile_incomplete">Chưa có đủ thông tin cơ thể</string>
+    <string name="no_goal">Chưa đặt mục tiêu</string>
+    <string name="goal_summary">%1$s · %2$s kcal/ngày</string>
+    <string name="password_changed">Đã đổi mật khẩu</string>
+    <string name="logout_confirm_title">Đăng xuất?</string>
+    <string name="logout_confirm_body">Bạn sẽ cần đăng nhập lại để tiếp tục dùng NutriSnap.</string>
+    <string name="coming_soon_settings">Cài đặt sẽ có ở giai đoạn 10</string>
+
+    <!-- ===== GĐ4: trang chủ ===== -->
+    <string name="home_greeting">Chào %1$s 👋</string>
+    <string name="home_disclaimer">Mục tiêu được tính theo hồ sơ của bạn và chỉ mang tính tham khảo. Ghi bữa ăn sẽ có ở các giai đoạn tiếp theo.</string>
+    <string name="kcal_value">%1$s kcal</string>
+    <string name="macro_protein">Protein</string>
+    <string name="macro_carb">Carb</string>
+    <string name="macro_fat">Fat</string>
+    <string name="macro_progress">%1$s  %2$d / %3$d g</string>
+    <string name="water_progress">%1$s / %2$s ml</string>
+    <string name="coming_soon_tab">Chức năng này sẽ có ở giai đoạn 6–8</string>
+    <string name="coming_soon_snap">Chụp ảnh nhận diện món sẽ có ở giai đoạn 5</string>
 </resources>

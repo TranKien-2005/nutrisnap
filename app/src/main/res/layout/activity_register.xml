@@ -93,6 +93,14 @@
             android:layout_height="wrap_content"
             android:text="@string/action_view_terms" />
 
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:textColor="?attr/colorError"
+            android:visibility="gone" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
@@ -106,6 +114,16 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_s"
             android:indeterminate="true"
+            android:visibility="gone" />
+
+        <!-- Hiện sau 5 giây chờ: máy chủ Render gói free đang khởi động -->
+        <TextView
+            android:id="@+id/tvNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceBodySmall"
             android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

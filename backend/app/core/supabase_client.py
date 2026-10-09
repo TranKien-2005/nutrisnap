@@ -23,6 +23,20 @@ def get_admin_client() -> Client:
     )
 
 
+def new_auth_client() -> Client:
+    """Client mới (khóa publishable) cho các thao tác Auth: đăng ký, đăng nhập, làm mới token.
+
+    Tạo mới mỗi lần vì client của supabase-py tự lưu phiên đăng nhập bên trong; dùng chung
+    giữa nhiều người dùng sẽ lẫn phiên của nhau.
+    """
+    s = get_settings()
+    return create_client(
+        s.supabase_url,
+        s.supabase_publishable_key.get_secret_value(),
+        options=ClientOptions(auto_refresh_token=False, persist_session=False),
+    )
+
+
 def get_user_client(access_token: str) -> Client:
     """Tạo client mới cho từng request (mỗi request một token khác nhau)."""
     s = get_settings()

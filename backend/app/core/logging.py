@@ -23,6 +23,9 @@ class RequestContextFilter(logging.Filter):
 
 
 def setup_logging(level: str = "INFO") -> None:
+    # Console Windows mặc định không phải UTF-8 -> log tiếng Việt bị lỗi mã hóa
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     handler = logging.StreamHandler(sys.stdout)
     handler.addFilter(RequestContextFilter())
     handler.setFormatter(logging.Formatter(

@@ -6,7 +6,7 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin, foods, health, me
+from app.api.routes import admin, auth, foods, health, me
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import request_id_ctx, setup_logging
@@ -59,6 +59,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
 
     app.include_router(health.router)
+    app.include_router(auth.router)
     app.include_router(me.router)
     app.include_router(foods.router)
     app.include_router(admin.router)
