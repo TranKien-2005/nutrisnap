@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một dòng bữa ăn: dùng ở trang chủ (U11) và nhật ký (U10) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Material3.CardView.Outlined"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_s">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_s">
+
+        <!-- Ảnh bữa ăn (Glide + signed URL); bữa nhập tay hiện icon mặc định -->
+        <ImageView
+            android:id="@+id/ivMealThumb"
+            android:layout_width="@dimen/meal_thumb_size"
+            android:layout_height="@dimen/meal_thumb_size"
+            android:background="@drawable/bg_placeholder"
+            android:contentDescription="@string/cd_meal_image"
+            android:scaleType="centerCrop"
+            app:srcCompat="@drawable/ic_image"
+            app:tint="@color/placeholder_stroke" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_m"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvMealType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                tools:text="Bữa trưa · 12:15" />
+
+            <TextView
+                android:id="@+id/tvMealItems"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                tools:text="Cơm tấm sườn, canh chua" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMealKcal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_s"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorPrimary"
+            tools:text="682 kcal" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

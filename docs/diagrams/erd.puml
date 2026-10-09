@@ -1,0 +1,267 @@
+@startuml erd
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Sơ đồ ERD (PostgreSQL / Supabase)
+hide circle
+hide methods
+skinparam linetype ortho
+
+' ===== Tài khoản =====
+entity "auth.users\n(Supabase Auth)" as users {
+  * id : uuid <<PK>>
+  --
+  email : text
+  encrypted_password : text
+}
+
+entity profiles {
+  * id : uuid <<PK, FK auth.users>>
+  --
+  display_name : text
+  avatar_path : text
+  * role : text  (user | support | content_admin | super_admin)
+  gender : text
+  birth_date : date
+  height_cm : numeric
+  weight_kg : numeric
+  activity_level : text
+  diet_type : text
+  allergies : text[]
+  health_flags : text[]
+  * share_images_for_training : boolean
+  consent_terms_at : timestamptz
+  * is_locked : boolean
+  locked_reason : text
+  created_at / updated_at
+}
+
+entity goals {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * goal_type : text  (lose | maintain | gain | muscle)
+  target_weight_kg : numeric
+  pace_kg_per_week : numeric
+  bmr : numeric
+  tdee : numeric
+  * daily_kcal : numeric
+  protein_g / carb_g / fat_g : numeric
+  water_ml : int
+  * is_active : boolean
+  created_at
+}
+
+' ===== Thực phẩm =====
+entity foods {
+  * id : bigserial <<PK>>
+  --
+  * name_vi : text
+  name_en : text
+  category : text
+  * kcal_100g : numeric
+  protein_100g / carb_100g / fat_100g
+  fiber_100g / sodium_mg_100g
+  default_serving_g : numeric
+  serving_label : text
+  source : text  (VN_FCT | USDA | custom)
+  image_url : text
+  owner_id : uuid <<FK>>  (null = món chung)
+  created_by : uuid <<FK>>
+  * status : text  (pending | approved | rejected)
+  reject_reason : text
+  reviewed_by : uuid <<FK>>
+  reviewed_at : timestamptz
+  * is_deleted : boolean
+  created_at / updated_at
+}
+
+entity food_aliases {
+  * id : bigserial <<PK>>
+  --
+  * food_id : bigint <<FK>>
+  * alias : text
+  * alias_unaccent : text
+}
+
+' ===== Bữa ăn =====
+entity meals {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * meal_type : text  (breakfast | lunch | dinner | snack)
+  * eaten_at : timestamptz
+  image_path : text
+  ai_request_id : bigint <<FK>>
+  total_kcal / total_protein
+  total_carb / total_fat
+  * source : text  (ai | manual)
+  note : text
+  created_at / updated_at
+}
+
+entity meal_items {
+  * id : bigserial <<PK>>
+  --
+  * meal_id : bigint <<FK>>
+  food_id : bigint <<FK>>
+  * name_snapshot : text
+  ai_label : text
+  * grams : numeric
+  kcal / protein / carb / fat
+  ai_confidence : numeric
+}
+
+entity water_logs {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * amount_ml : int
+  logged_at : timestamptz
+}
+
+entity weight_logs {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * weight_kg : numeric
+  logged_at : timestamptz
+}
+
+' ===== AI =====
+entity ai_requests {
+  * id : bigserial <<PK>>
+  --
+  user_id : uuid <<FK>>
+  * kind : text  (recognize | chat | menu | review)
+  model : text
+  * is_fallback : boolean
+  * status : text  (success | error | quota)
+  latency_ms : int
+  error : text
+  created_at
+}
+
+entity ai_feedback {
+  * id : bigserial <<PK>>
+  --
+  user_id : uuid <<FK>>
+  meal_id : bigint <<FK>>
+  ai_request_id : bigint <<FK>>
+  image_path : text
+  ai_label : text
+  correct_label : text
+  note : text
+  * can_use_for_training : boolean
+  * status : text  (pending | accepted | rejected)
+  reviewed_by : uuid <<FK>>
+  reviewed_at : timestamptz
+  created_at
+}
+
+entity chat_messages {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * role : text  (user | assistant)
+  * content : text
+  * is_reported : boolean
+  report_reason : text
+  created_at
+}
+
+entity ai_reviews {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * period : text  (day | week)
+  * period_start : date
+  * content : text
+  created_at
+}
+
+' ===== Hỗ trợ, nội dung, hệ thống =====
+entity support_tickets {
+  * id : bigserial <<PK>>
+  --
+  user_id : uuid <<FK>>
+  * type : text  (bug | feedback | data_export | data_deletion)
+  * content : text
+  * status : text  (open | in_progress | done)
+  admin_reply : text
+  handled_by : uuid <<FK>>
+  created_at / resolved_at
+}
+
+entity user_notifications {
+  * id : bigserial <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  notification_id : bigint <<FK>>
+  * title : text
+  body : text
+  read_at : timestamptz
+  created_at
+}
+
+entity notifications {
+  * id : bigserial <<PK>>
+  --
+  * title : text
+  body : text
+  target : text
+  scheduled_at / sent_at
+  created_by : uuid <<FK>>
+}
+
+entity articles {
+  * id : bigserial <<PK>>
+  --
+  * title : text
+  body : text
+  * category : text  (article | faq | menu)
+  * status : text  (draft | published | hidden)
+  created_by : uuid <<FK>>
+  created_at / updated_at
+}
+
+entity audit_logs {
+  * id : bigserial <<PK>>
+  --
+  actor_id : uuid <<FK>>
+  * action : text
+  entity / entity_id : text
+  before / after : jsonb
+  ip : text
+  created_at
+}
+
+entity app_settings {
+  * key : text <<PK>>
+  --
+  value : jsonb
+  updated_at
+}
+
+' ===== Quan hệ =====
+users ||--|| profiles
+profiles ||--o{ goals
+profiles ||--o{ meals
+profiles ||--o{ water_logs
+profiles ||--o{ weight_logs
+profiles ||--o{ chat_messages
+profiles ||--o{ ai_reviews
+profiles |o--o{ foods : "sở hữu / đề xuất"
+profiles |o--o{ ai_requests
+profiles |o--o{ ai_feedback
+profiles |o--o{ support_tickets
+profiles ||--o{ user_notifications
+profiles |o--o{ audit_logs : "actor"
+
+foods ||--o{ food_aliases
+foods |o--o{ meal_items
+meals ||--|{ meal_items
+ai_requests |o--o{ meals
+ai_requests |o--o{ ai_feedback
+meals |o--o{ ai_feedback
+notifications |o--o{ user_notifications
+@enduml

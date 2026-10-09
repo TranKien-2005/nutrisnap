@@ -1,0 +1,10 @@
+# Không đưa vào Docker image: bí mật, môi trường ảo, file tạm, test
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+scripts/

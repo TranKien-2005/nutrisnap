@@ -1,0 +1,40 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# ===== Bí mật: KHÔNG BAO GIỜ commit =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.temp/
+
+# ===== Python (backend) =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===== Android build =====
+app/build/
+
+# ===== Công cụ, file tạm =====
+.vscode/
+*.log
+Thumbs.db

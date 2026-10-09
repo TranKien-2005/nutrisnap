@@ -1,0 +1,61 @@
+@startuml kien_truc
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Sơ đồ kiến trúc thành phần
+
+package "App Android (Java, MVVM)" as Android {
+  [UI\nActivity / Fragment / Adapter] as AUI
+  [ViewModel\nLiveData] as AVM
+  [Repository] as ARepo
+  [Retrofit + OkHttp\nAuthInterceptor] as ANet
+  [TokenManager\nEncryptedSharedPreferences] as AToken
+  [Room\n(cache, offline)] as ARoom
+  AUI --> AVM
+  AVM --> ARepo
+  ARepo --> ANet
+  ARepo --> ARoom
+  ANet --> AToken
+}
+
+package "Web admin" as Web {
+  [Trang quản trị\nHTML/JS hoặc React] as WUI
+}
+
+package "Backend FastAPI" as Backend {
+  [Middleware\nJWT, rate limit, log] as BMid
+  [Routers\n/auth /me /foods /ai /meals\n/stats /chat /menu /admin] as BRouter
+  [Services\nRecognition, Nutrition,\nChat, Stats] as BSvc
+  [AI Client\nGemini + HF fallback] as BAI
+  BMid --> BRouter
+  BRouter --> BSvc
+  BSvc --> BAI
+}
+
+cloud "Supabase" {
+  database "Postgres\n(RLS)" as PG
+  [Storage\nmeal-images (private)\nfood-images] as ST
+  [Auth\n(JWT)] as SA
+}
+
+cloud "Google AI Studio" {
+  [Gemini API\n(Flash / Flash-Lite)] as GM
+}
+
+cloud "Hugging Face" {
+  [Mô hình phân loại\ntinh chỉnh trên 30VNFoods] as HF
+}
+
+ANet --> BMid : HTTPS + JWT
+WUI --> BMid : HTTPS + JWT (role admin)
+BSvc --> PG : service key\n(chỉ ở server)
+BSvc --> ST : signed URL
+BSvc --> SA
+BAI --> GM : GEMINI_API_KEY\n(biến môi trường)
+BAI --> HF
+
+note bottom of Android
+  App chỉ giữ token đăng nhập.
+  Không có khóa Gemini hay khóa
+  service của Supabase trong APK.
+end note
+@enduml

@@ -1,0 +1,56 @@
+@startuml usecase_tong_quat
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Sơ đồ use case tổng quát
+left to right direction
+
+actor "Khách" as Guest
+actor "Người dùng" as User
+actor "Admin" as Admin
+actor "Gemini API" as Gemini <<hệ thống>>
+actor "Mô hình HF\n(dự phòng)" as HF <<hệ thống>>
+
+Guest <|-- User
+
+rectangle "Ứng dụng Android NutriSnap" {
+  usecase "Đăng ký / Đăng nhập\n(U01, U02)" as UC_Auth
+  usecase "Quản lý hồ sơ và mục tiêu\n(U03, U04, U05)" as UC_Profile
+  usecase "Ghi bữa ăn bằng ảnh\n(U06, U07)" as UC_Snap
+  usecase "Ghi bữa ăn thủ công\n(U08, U09)" as UC_Manual
+  usecase "Xem nhật ký, trang chủ\n(U10, U11)" as UC_Diary
+  usecase "Thống kê, nước, cân nặng\n(U12, U13, U14)" as UC_Stats
+  usecase "Tư vấn AI\n(U15, U16, U17, U18)" as UC_AI
+  usecase "Tiện ích, cài đặt, phản hồi\n(U19 - U23)" as UC_Util
+}
+
+rectangle "Trang web quản trị" {
+  usecase "Đăng nhập, phân quyền\n(A01)" as UC_AdminAuth
+  usecase "Dashboard, báo cáo\n(A02, A11)" as UC_Dash
+  usecase "Quản lý người dùng\n(A03, A14)" as UC_Users
+  usecase "Quản lý món ăn\n(A04, A05)" as UC_Foods
+  usecase "Quản lý AI\n(A06, A07, A08)" as UC_AIAdmin
+  usecase "Nội dung, thông báo\n(A09, A10)" as UC_Content
+  usecase "Audit log, cấu hình\n(A12, A13)" as UC_System
+}
+
+Guest --> UC_Auth
+User --> UC_Profile
+User --> UC_Snap
+User --> UC_Manual
+User --> UC_Diary
+User --> UC_Stats
+User --> UC_AI
+User --> UC_Util
+
+Admin --> UC_AdminAuth
+Admin --> UC_Dash
+Admin --> UC_Users
+Admin --> UC_Foods
+Admin --> UC_AIAdmin
+Admin --> UC_Content
+Admin --> UC_System
+
+UC_Snap --> Gemini
+UC_Snap --> HF
+UC_AI --> Gemini
+@enduml

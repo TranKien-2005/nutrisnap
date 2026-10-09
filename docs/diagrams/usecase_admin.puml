@@ -1,0 +1,74 @@
+@startuml usecase_admin
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Use case chi tiết của admin
+left to right direction
+
+actor "Admin" as Admin
+actor "support" as Support
+actor "content_admin" as Content
+actor "super_admin" as Super
+Admin <|-- Support
+Admin <|-- Content
+Admin <|-- Super
+
+package "Chung (mọi vai trò admin)" {
+  usecase "A01 Đăng nhập, phân quyền" as A01
+  usecase "A02 Dashboard tổng quan" as A02
+}
+
+package "Hỗ trợ người dùng" {
+  usecase "A03 Quản lý người dùng\n(tìm, khóa / mở khóa)" as A03
+  usecase "Đổi vai trò người dùng" as A03b
+  usecase "A14 Hỗ trợ, yêu cầu xóa dữ liệu" as A14
+}
+
+package "Nội dung và dữ liệu món ăn" {
+  usecase "A04 Quản lý CSDL món ăn" as A04
+  usecase "Nhập CSV / Excel hàng loạt" as A04b
+  usecase "A05 Duyệt món người dùng đề xuất" as A05
+  usecase "A09 Quản lý bài viết, FAQ" as A09
+  usecase "A10 Gửi thông báo" as A10
+}
+
+package "AI" {
+  usecase "A06 Xử lý phản hồi nhận diện sai,\ndữ liệu huấn luyện" as A06
+  usecase "A07 Giám sát AI" as A07
+  usecase "A08 Quản lý chatbot" as A08
+}
+
+package "Hệ thống" {
+  usecase "A11 Báo cáo, xuất dữ liệu" as A11
+  usecase "A12 Xem audit log" as A12
+  usecase "A13 Cấu hình hệ thống" as A13
+}
+
+Admin --> A01
+Admin --> A02
+
+Support --> A03
+Support --> A14
+Content --> A04
+Content --> A05
+Content --> A09
+Content --> A06
+
+Super --> A03b
+Super --> A07
+Super --> A08
+Super --> A10
+Super --> A11
+Super --> A12
+Super --> A13
+
+A03b ..> A03 : <<extend>>
+A04b ..> A04 : <<extend>>
+A05 ..> A04 : <<include>>
+
+note right of Super
+  super_admin được làm mọi việc
+  của support và content_admin.
+  Backend kiểm tra vai trò ở mọi
+  API /admin/*, không chỉ ẩn nút.
+end note
+@enduml

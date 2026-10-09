@@ -1,0 +1,51 @@
+# Tài liệu NutriSnap
+
+Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05).
+
+## Mục lục
+
+| File | Nội dung |
+|---|---|
+| [01_dac_ta_yeu_cau.md](01_dac_ta_yeu_cau.md) | Tác nhân, yêu cầu chức năng U01–U23 / A01–A14 (kèm API, giai đoạn), quy tắc nghiệp vụ BR01–BR20, yêu cầu phi chức năng có cách đo |
+| [02_dac_ta_use_case.md](02_dac_ta_use_case.md) | Đặc tả chi tiết U01, U02, U03+U04 (kèm ví dụ tính tay), U06, U07, U15, A01, A04 |
+| [03_thiet_ke_csdl.md](03_thiet_ke_csdl.md) | Giải thích ERD, 17 điều chỉnh so với schema ban đầu, các quyết định thiết kế |
+| [04_wireframe.md](04_wireframe.md) | 11 màn hình, quy ước giao diện, cách xem |
+| [05_giai_doan_2.md](05_giai_doan_2.md) | GĐ2: rà soát schema, phân quyền, hướng dẫn Supabase / Render, kiểm thử RLS, checklist |
+| [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
+
+## Sơ đồ (PlantUML, thư mục `diagrams/`)
+
+| File | Sơ đồ |
+|---|---|
+| `usecase_tong_quat.puml` | Use case tổng quát |
+| `usecase_nguoi_dung.puml` | Use case chi tiết người dùng (include / extend) |
+| `usecase_admin.puml` | Use case admin theo 3 vai trò |
+| `seq_u06_u07_chup_anh.puml` | Tuần tự: chụp ảnh, nhận diện, lưu bữa ăn (luồng chính) |
+| `seq_u01_u02_xac_thuc.puml` | Tuần tự: đăng ký, đăng nhập, làm mới token |
+| `seq_u15_chatbot.puml` | Tuần tự: chatbot |
+| `erd.puml` | ERD 18 bảng (+ auth.users của Supabase) |
+| `kien_truc.puml` | Kiến trúc thành phần |
+| `dieu_huong_man_hinh.puml` | Điều hướng màn hình app |
+
+Ảnh PNG đã render sẵn nằm trong `images/`.
+
+## Cách xem và xuất sơ đồ
+
+**Cách 1, VS Code:** cài extension *PlantUML* (jebbs.plantuml), mở file `.puml`, bấm `Alt + D` để xem trước. Xuất ảnh: chuột phải, chọn *Export Current Diagram*.
+
+**Cách 2, dòng lệnh** (cần Java 11+; không cần Graphviz vì sơ đồ dùng `!pragma layout smetana`):
+
+```bash
+# tải plantuml.jar tại https://plantuml.com/download
+cd docs/diagrams
+java -jar plantuml.jar -charset UTF-8 -tpng -o ../images *.puml
+```
+
+**Cách 3, trực tuyến:** dán nội dung file vào https://www.plantuml.com/plantuml (với file có `!include _style.iuml` thì dán nội dung `_style.iuml` vào thay dòng đó).
+
+## Nghiệm thu GĐ1
+
+- [ ] Nhóm thống nhất danh sách yêu cầu và quy tắc nghiệp vụ
+- [ ] Giảng viên duyệt ERD (`erd.puml`, `03_thiet_ke_csdl.md`)
+- [ ] Giảng viên duyệt wireframe (chụp Preview 11 màn hình)
+- [ ] Sơ đồ use case và tuần tự được đưa vào chương Phân tích thiết kế của báo cáo

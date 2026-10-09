@@ -1,0 +1,20 @@
+' Kiểu dùng chung cho mọi sơ đồ NutriSnap (được !include ở đầu mỗi file)
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam ArrowColor #37474F
+skinparam ActorBorderColor #2E7D32
+skinparam ActorBackgroundColor #E8F5E9
+skinparam UsecaseBorderColor #2E7D32
+skinparam UsecaseBackgroundColor #F1F8E9
+skinparam PackageBorderColor #90A4AE
+skinparam PackageBackgroundColor #FAFAFA
+skinparam ParticipantBorderColor #2E7D32
+skinparam ParticipantBackgroundColor #F1F8E9
+skinparam SequenceLifeLineBorderColor #90A4AE
+skinparam NoteBackgroundColor #FFF8E1
+skinparam NoteBorderColor #FFB300
+skinparam ClassBorderColor #2E7D32
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #E8F5E9

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chế độ tối: dùng tông sáng hơn để đủ tương phản trên nền tối -->
+    <color name="brand_primary">#FF81C784</color>
+    <color name="brand_on_primary">#FF003909</color>
+    <color name="brand_primary_container">#FF1B5E20</color>
+    <color name="status_warning_bg">#FF3E2E00</color>
+    <color name="placeholder_bg">#1F81C784</color>
+    <color name="chat_bot_bg">#FF37474F</color>
+</resources>

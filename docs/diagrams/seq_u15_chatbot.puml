@@ -1,0 +1,36 @@
+@startuml seq_u15_chatbot
+!include _style.iuml
+title Sơ đồ tuần tự U15: chatbot tư vấn dinh dưỡng
+autonumber
+
+actor "Người dùng" as User
+participant "ChatFragment" as UI
+participant "ChatViewModel" as VM
+participant "FastAPI /chat" as API
+database "Postgres" as DB
+participant "Gemini API" as Gemini
+
+User -> UI : Nhập câu hỏi, bấm Gửi
+UI -> VM : send(text)
+VM --> UI : Thêm bong bóng câu hỏi,\nhiện "đang trả lời..."
+VM -> API : POST /chat {message}
+API -> DB : Đếm tin nhắn hôm nay của user
+alt Vượt giới hạn mỗi ngày
+  API --> VM : 429
+  VM --> UI : "Bạn đã dùng hết lượt hỏi hôm nay"
+else Còn lượt
+  API -> DB : Lấy ngữ cảnh: mục tiêu, calo mục tiêu,\ntóm tắt 7 ngày, dị ứng, chế độ ăn,\n10 tin nhắn gần nhất
+  API -> Gemini : system prompt (vai trò, giới hạn an toàn)\n+ ngữ cảnh (không có tên, email) + câu hỏi
+  Gemini --> API : Câu trả lời
+  API -> API : Gắn dòng cuối "Tham khảo, không thay thế bác sĩ"
+  API -> DB : Lưu chat_messages (user + assistant),\nghi ai_requests
+  API --> VM : 200 {reply}
+  VM --> UI : Hiện câu trả lời
+end
+
+opt Người dùng báo cáo câu trả lời
+  User -> UI : Nhấn giữ tin nhắn, chọn "Báo cáo"
+  UI -> API : POST /chat/{id}/report {reason}
+  API -> DB : is_reported = true (admin xem ở A08)
+end
+@enduml

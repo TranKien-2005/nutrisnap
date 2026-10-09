@@ -1,0 +1,41 @@
+@startuml dieu_huong_man_hinh
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Sơ đồ điều hướng màn hình (app Android)
+
+[*] --> Splash
+Splash --> DangNhap : chưa có token
+Splash --> TrangChu : có token,\nđã có hồ sơ
+Splash --> ThietLapHoSo : có token,\nchưa có hồ sơ
+
+state "Đăng nhập\nactivity_login" as DangNhap
+state "Đăng ký\nactivity_register" as DangKy
+state "Thiết lập hồ sơ\nactivity_profile_setup" as ThietLapHoSo
+
+DangNhap --> DangKy : "Tạo tài khoản"
+DangKy --> ThietLapHoSo : đăng ký thành công
+DangNhap --> ThietLapHoSo : chưa có hồ sơ
+DangNhap --> TrangChu : thành công
+
+state "Khung chính (activity_main_shell)\nBottomNavigation 4 tab + nút chụp" as Shell {
+  state "Trang chủ\nfragment_home" as TrangChu
+  state "Nhật ký\nfragment_diary" as NhatKy
+  state "Thống kê\nfragment_stats" as ThongKe
+  state "Chatbot\nfragment_chat" as Chat
+  TrangChu --> NhatKy
+  NhatKy --> ThongKe
+  ThongKe --> Chat
+}
+
+state "Chụp ảnh\nactivity_capture" as Chup
+state "Kết quả nhận diện\nactivity_recognize_result" as KetQua
+state "Hồ sơ\nactivity_profile" as HoSo
+
+Shell --> Chup : nút chụp ảnh (FAB)
+Chup --> KetQua : nhận diện xong
+KetQua --> TrangChu : lưu bữa ăn
+KetQua --> Chup : chụp lại
+TrangChu --> HoSo : ảnh đại diện
+HoSo --> DangNhap : đăng xuất
+HoSo --> ThietLapHoSo : sửa mục tiêu
+@enduml

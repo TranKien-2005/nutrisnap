@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khung nét đứt đánh dấu vùng sẽ thay bằng ảnh / biểu đồ thật ở các GĐ sau -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/placeholder_bg" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/placeholder_stroke"
+        android:dashWidth="6dp"
+        android:dashGap="4dp" />
+    <corners android:radius="12dp" />
+</shape>

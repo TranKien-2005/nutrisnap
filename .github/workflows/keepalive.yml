@@ -1,0 +1,22 @@
+# Gọi /health?deep=true mỗi 3 ngày: đánh thức backend trên Render và tạo truy vấn tới
+# Supabase, để dự án Supabase gói free không bị tạm dừng vì "không hoạt động" (~1 tuần).
+# Cần tạo secret BACKEND_URL ở GitHub: Settings > Secrets and variables > Actions.
+# Lưu ý: GitHub tự tắt lịch chạy nếu repo không có commit nào trong 60 ngày.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "0 1 */3 * *"     # 08:00 giờ Việt Nam, mỗi 3 ngày
+  workflow_dispatch: {}        # cho phép bấm chạy tay
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+        run: |
+          # Render free có thể mất tới ~1 phút để khởi động lại, nên cho phép thử lại
+          curl --fail --silent --show-error --retry 5 --retry-delay 20 --max-time 90 \
+            "$BACKEND_URL/health?deep=true"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tin nhắn của chatbot: căn trái; nhấn giữ để báo cáo (A08) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingEnd="48dp"
+    android:paddingBottom="@dimen/space_s">
+
+    <TextView
+        android:id="@+id/tvContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:background="@drawable/bg_chat_bot"
+        android:padding="@dimen/space_m"
+        android:textIsSelectable="true"
+        tools:text="Bạn đã ăn 68 g / 144 g protein. Bữa tối có thể thêm 150 g ức gà (khoảng 46 g protein).\n\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ." />
+</FrameLayout>

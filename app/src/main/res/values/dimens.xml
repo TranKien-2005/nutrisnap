@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Khoảng cách chuẩn theo lưới 8dp -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">16dp</dimen>
+    <dimen name="space_l">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="calorie_ring_size">160dp</dimen>
+    <dimen name="chart_height">200dp</dimen>
+    <dimen name="meal_thumb_size">56dp</dimen>
+</resources>

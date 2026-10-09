@@ -1,0 +1,85 @@
+@startuml usecase_nguoi_dung
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Use case chi tiết của người dùng
+left to right direction
+
+actor "Khách" as Guest
+actor "Người dùng" as User
+actor "Gemini API" as Gemini <<hệ thống>>
+actor "Mô hình HF" as HF <<hệ thống>>
+Guest <|-- User
+
+package "Tài khoản và hồ sơ" {
+  usecase "U01 Đăng ký" as U01
+  usecase "U02 Đăng nhập / đăng xuất\n/ quên mật khẩu" as U02
+  usecase "U03 Thiết lập hồ sơ, mục tiêu" as U03
+  usecase "U04 Tính BMI, BMR, TDEE,\nmục tiêu calo và macro" as U04
+  usecase "U05 Quản lý hồ sơ cá nhân" as U05
+}
+
+package "Ghi nhận bữa ăn" {
+  usecase "U06 Chụp ảnh, nhận diện món" as U06
+  usecase "U07 Xác nhận, chỉnh sửa,\nlưu bữa ăn" as U07
+  usecase "U08 Tìm món, nhập thủ công" as U08
+  usecase "U09 Món tự tạo,\nđề xuất món mới" as U09
+  usecase "U10 Nhật ký ăn uống" as U10
+  usecase "U20 Báo nhận diện sai" as U20
+}
+
+package "Theo dõi và thống kê" {
+  usecase "U11 Trang chủ hôm nay" as U11
+  usecase "U12 Thống kê, biểu đồ" as U12
+  usecase "U13 Theo dõi nước uống" as U13
+  usecase "U14 Theo dõi cân nặng" as U14
+}
+
+package "Tư vấn AI" {
+  usecase "U15 Chatbot dinh dưỡng" as U15
+  usecase "U16 Gợi ý thực đơn" as U16
+  usecase "U17 Nhận xét cuối ngày/tuần" as U17
+  usecase "U18 Cảnh báo thông minh" as U18
+}
+
+package "Tiện ích" {
+  usecase "U19 Nhắc nhở, thông báo" as U19
+  usecase "U21 Cài đặt, xuất / xóa dữ liệu" as U21
+  usecase "U22 Thành tựu, chuỗi ngày" as U22
+  usecase "U23 Offline và đồng bộ" as U23
+}
+
+Guest --> U01
+Guest --> U02
+User --> U03
+User --> U05
+User --> U06
+User --> U08
+User --> U09
+User --> U10
+User --> U11
+User --> U12
+User --> U13
+User --> U14
+User --> U15
+User --> U16
+User --> U17
+User --> U19
+User --> U21
+User --> U22
+User --> U23
+
+' Quan hệ include / extend giữa các use case
+U03 ..> U04 : <<include>>
+U14 ..> U04 : <<extend>>\n(tính lại mục tiêu)
+U06 ..> U07 : <<include>>
+U20 ..> U06 : <<extend>>\n(kết quả sai)
+U08 ..> U07 : <<include>>
+U09 ..> U08 : <<extend>>\n(không tìm thấy món)
+U18 ..> U11 : <<extend>>
+
+U06 --> Gemini
+U06 --> HF
+U15 --> Gemini
+U16 --> Gemini
+U17 --> Gemini
+@enduml

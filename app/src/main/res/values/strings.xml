@@ -1,0 +1,144 @@
+<resources>
+    <string name="app_name">NutriSnap</string>
+
+    <!-- ===== Điều hướng ===== -->
+    <string name="nav_home">Hôm nay</string>
+    <string name="nav_diary">Nhật ký</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="nav_chat">Tư vấn</string>
+    <string name="title_profile">Hồ sơ</string>
+
+    <!-- ===== Đăng nhập, đăng ký (U01, U02) ===== -->
+    <string name="login_subtitle">Chụp bữa ăn, biết ngay dinh dưỡng</string>
+    <string name="login_no_account">Chưa có tài khoản?</string>
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Chỉ mất chưa tới một phút</string>
+    <string name="register_terms">Tôi đồng ý với Điều khoản và Chính sách bảo mật, bao gồm việc lưu dữ liệu sức khỏe và gửi ảnh món ăn tới dịch vụ AI bên thứ ba để nhận diện.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="hint_password_confirm">Nhập lại mật khẩu</string>
+    <string name="helper_password">Tối thiểu 8 ký tự, có cả chữ và số</string>
+    <string name="action_login">Đăng nhập</string>
+    <string name="action_register">Đăng ký</string>
+    <string name="action_forgot_password">Quên mật khẩu?</string>
+    <string name="action_view_terms">Xem điều khoản</string>
+
+    <!-- ===== Hồ sơ, mục tiêu (U03, U04, U05) ===== -->
+    <string name="profile_setup_title">Thiết lập hồ sơ</string>
+    <string name="section_basic_info">Thông tin cơ bản</string>
+    <string name="section_goal">Mục tiêu</string>
+    <string name="section_diet">Chế độ ăn và sức khỏe</string>
+    <string name="section_result">Chỉ số của bạn</string>
+    <string name="hint_display_name">Tên hiển thị</string>
+    <string name="hint_birth_date">Ngày sinh</string>
+    <string name="hint_height">Chiều cao</string>
+    <string name="hint_weight">Cân nặng</string>
+    <string name="hint_activity_level">Mức vận động</string>
+    <string name="hint_target_weight">Cân nặng mục tiêu</string>
+    <string name="hint_diet_type">Chế độ ăn</string>
+    <string name="hint_allergies">Dị ứng, thực phẩm kiêng</string>
+    <string name="helper_allergies">Cách nhau bằng dấu phẩy</string>
+    <string name="gender_male">Nam</string>
+    <string name="gender_female">Nữ</string>
+    <string name="goal_lose">Giảm cân</string>
+    <string name="goal_maintain">Duy trì</string>
+    <string name="goal_gain">Tăng cân</string>
+    <string name="goal_muscle">Tăng cơ</string>
+    <string name="label_pace">Tốc độ mong muốn</string>
+    <string name="flag_pregnant">Đang mang thai hoặc cho con bú</string>
+    <string name="flag_condition">Có bệnh lý cần theo dõi (tiểu đường, thận, tim mạch…)</string>
+    <string name="action_save_profile">Lưu và bắt đầu</string>
+    <string name="action_edit_profile">Sửa hồ sơ và mục tiêu</string>
+    <string name="action_change_password">Đổi mật khẩu</string>
+    <string name="action_settings">Cài đặt</string>
+    <string name="action_logout">Đăng xuất</string>
+    <string name="label_share_images">Cho phép dùng ảnh để cải thiện AI</string>
+    <string name="cd_avatar">Ảnh đại diện</string>
+
+    <string-array name="activity_levels">
+        <item>Ít vận động (ngồi nhiều)</item>
+        <item>Vận động nhẹ (1–3 buổi/tuần)</item>
+        <item>Vận động vừa (3–5 buổi/tuần)</item>
+        <item>Vận động nhiều (6–7 buổi/tuần)</item>
+        <item>Rất nhiều (lao động nặng, tập 2 lần/ngày)</item>
+    </string-array>
+    <string-array name="diet_types">
+        <item>Bình thường</item>
+        <item>Ăn chay có trứng sữa</item>
+        <item>Thuần chay</item>
+        <item>Ít tinh bột</item>
+    </string-array>
+
+    <!-- ===== Trang chủ (U11) ===== -->
+    <string name="label_kcal_remaining">kcal còn lại</string>
+    <string name="label_kcal_eaten">Đã ăn</string>
+    <string name="label_kcal_target">Mục tiêu</string>
+    <string name="action_water_200">+200 ml</string>
+    <string name="section_today_meals">Bữa ăn hôm nay</string>
+    <string name="empty_meals_today">Chưa ghi bữa nào. Bấm \"Chụp món\" để bắt đầu.</string>
+
+    <!-- ===== Chụp ảnh, kết quả (U06, U07, U20) ===== -->
+    <string name="action_snap">Chụp món</string>
+    <string name="capture_title">Ghi bữa ăn</string>
+    <string name="capture_hint">Chụp từ trên xuống, thấy rõ toàn bộ đĩa / tô, đủ ánh sáng</string>
+    <string name="capture_analyzing">Đang nhận diện món ăn…</string>
+    <string name="action_take_photo">Chụp ảnh</string>
+    <string name="action_pick_gallery">Thư viện</string>
+    <string name="action_manual_entry">Nhập thủ công</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="label_meal_type">Loại bữa</string>
+    <string name="label_eaten_at">Giờ ăn</string>
+    <string name="meal_breakfast">Sáng</string>
+    <string name="meal_lunch">Trưa</string>
+    <string name="meal_dinner">Tối</string>
+    <string name="meal_snack">Bữa phụ</string>
+    <string-array name="meal_types">
+        <item>Bữa sáng</item>
+        <item>Bữa trưa</item>
+        <item>Bữa tối</item>
+        <item>Bữa phụ</item>
+    </string-array>
+    <string name="result_title">Kết quả nhận diện</string>
+    <string name="result_disclaimer">Kết quả là ước lượng, hãy kiểm tra trước khi lưu. Món tô vàng là món AI chưa chắc chắn.</string>
+    <string name="result_no_data">Chưa có dữ liệu dinh dưỡng, bấm tên món để chọn món gần nhất</string>
+    <string name="label_total">Tổng cộng</string>
+    <string name="action_add_missing_item">Thêm món bị sót</string>
+    <string name="action_remove_item">Xóa món</string>
+    <string name="action_report_wrong">Kết quả sai?</string>
+    <string name="action_retake">Chụp lại</string>
+    <string name="action_save_meal">Lưu bữa ăn</string>
+    <string name="cd_meal_image">Ảnh bữa ăn</string>
+
+    <!-- ===== Nhật ký (U10) ===== -->
+    <string name="cd_prev_day">Ngày trước</string>
+    <string name="cd_next_day">Ngày sau</string>
+    <string name="empty_meals_day">Không có bữa ăn nào trong ngày này</string>
+
+    <!-- ===== Thống kê (U12, U14) ===== -->
+    <string name="range_7_days">7 ngày</string>
+    <string name="range_30_days">30 ngày</string>
+    <string name="label_avg_per_day">Trung bình / ngày</string>
+    <string name="label_days_on_target">Ngày đạt mục tiêu</string>
+    <string name="section_kcal_chart">Calo theo ngày</string>
+    <string name="section_macro_chart">Tỷ lệ macro</string>
+    <string name="section_weight_chart">Cân nặng</string>
+    <string name="section_top_foods">Món ăn thường gặp</string>
+    <string name="placeholder_bar_chart">Biểu đồ cột calo (MPAndroidChart, GĐ7)</string>
+    <string name="placeholder_pie_chart">Biểu đồ tròn protein / carb / fat (GĐ7)</string>
+    <string name="placeholder_line_chart">Biểu đồ đường cân nặng (GĐ7)</string>
+    <string name="action_log_weight">Cập nhật cân nặng</string>
+
+    <!-- ===== Chatbot (U15) ===== -->
+    <string name="chat_title">Trợ lý dinh dưỡng</string>
+    <string name="chat_subtitle">Tham khảo, không thay thế bác sĩ</string>
+    <string name="chat_typing">Đang trả lời…</string>
+    <string name="chat_hint">Hỏi về bữa ăn, dinh dưỡng…</string>
+    <string name="chat_suggest_1">Hôm nay mình ăn đủ protein chưa?</string>
+    <string name="chat_suggest_2">Món nào thay cơm ít calo hơn?</string>
+    <string name="chat_suggest_3">Tối nay nên ăn gì?</string>
+    <string name="action_send">Gửi</string>
+
+    <!-- ===== Tuyên bố miễn trừ (NF12) ===== -->
+    <string name="disclaimer_reference">Các con số chỉ mang tính tham khảo.</string>
+    <string name="disclaimer_app">NutriSnap không thay thế bác sĩ hay chuyên gia dinh dưỡng.</string>
+</resources>

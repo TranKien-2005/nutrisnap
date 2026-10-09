@@ -1,0 +1,84 @@
+@startuml seq_u06_u07_chup_anh
+!include _style.iuml
+title Sơ đồ tuần tự U06 + U07: chụp ảnh, nhận diện món và lưu bữa ăn
+autonumber
+
+actor "Người dùng" as User
+participant "CaptureActivity\n/ ResultActivity" as UI
+participant "MealViewModel" as VM
+participant "MealRepository\n(Retrofit)" as Repo
+participant "FastAPI\n/ai/recognize" as API
+participant "Supabase\nStorage" as Storage
+participant "Gemini API" as Gemini
+participant "Mô hình HF\n(dự phòng)" as HF
+database "Supabase\nPostgres" as DB
+
+== U06: chụp ảnh và nhận diện ==
+User -> UI : Bấm "Chụp ảnh" (hoặc chọn từ thư viện)
+UI -> UI : Xin quyền camera, mở Intent camera
+User -> UI : Chụp xong, chọn loại bữa\n(mặc định theo giờ)
+UI -> VM : recognize(imageUri, mealType)
+VM -> VM : Nén ảnh: cạnh dài <= 1024 px, JPEG 80%
+VM -> UI : LiveData state = LOADING\n(hiện tiến trình + nút Hủy)
+VM -> Repo : recognize(file, mealType)
+Repo -> API : POST multipart (ảnh, meal_type)\nAuthorization: Bearer JWT
+
+API -> API : Kiểm tra JWT, loại/kích thước file,\nsố lần quét hôm nay < giới hạn
+API -> Storage : Upload meal-images/{user_id}/{yyyy}/{mm}/{uuid}.jpg
+Storage --> API : image_path
+
+API -> Gemini : Ảnh + prompt (mục 5.2), yêu cầu JSON\n(không gửi tên, email)
+alt Gemini trả kết quả
+  Gemini --> API : {is_food, items[name_vi, grams, confidence]}
+else Lỗi RESOURCE_EXHAUSTED / quá thời gian
+  API -> API : Thử lại 1-2 lần, độ trễ tăng dần
+  API -> HF : Ảnh (khi vẫn lỗi)
+  HF --> API : Tên món (top-k) + gram mặc định của món
+end
+API -> DB : Ghi ai_requests (model, status, latency_ms)
+
+alt is_food = false
+  API --> Repo : 200 {is_food: false, items: []}
+  Repo --> VM : Kết quả
+  VM --> UI : Thông báo "Không nhận ra món ăn",\ngợi ý chụp lại
+else Có món ăn
+  loop Mỗi món AI trả về
+    API -> DB : Tìm trong foods / food_aliases\n(không dấu, gần đúng)
+    DB --> API : kcal_100g, protein_100g, ...
+    API -> API : kcal = kcal_100g / 100 x grams\n(không khớp: matched = false)
+  end
+  API --> Repo : 200 {image_path, ai_request_id, items[...], total_kcal}
+  Repo --> VM : RecognizeResponse
+  VM --> UI : state = SUCCESS, chuyển sang màn kết quả
+  UI -> User : Danh sách món, tổng calo; món có confidence < 0.6\nđược tô vàng; nhắc "Kết quả là ước lượng"
+end
+
+== U07: xác nhận, chỉnh sửa và lưu ==
+User -> UI : Đổi tên món, sửa số gam, xóa / thêm món
+UI -> VM : updateItem(...)
+VM -> VM : Tính lại calo, macro ngay trên máy
+VM --> UI : Cập nhật tổng calo
+User -> UI : Bấm "Lưu bữa ăn"
+UI -> VM : saveMeal()
+VM -> Repo : POST /meals {meal_type, eaten_at, image_path,\nai_request_id, items[food_id, grams, ai_label]}
+Repo -> API : POST /meals
+API -> DB : Insert meals + meal_items (một transaction)
+opt Người dùng đã sửa tên món so với AI
+  API -> DB : Insert ai_feedback (status = pending,\ncan_use_for_training theo đồng ý)
+end
+API --> Repo : 201 Meal
+Repo --> VM : Thành công
+VM --> UI : Về trang chủ, tổng calo hôm nay cập nhật
+
+== Xử lý lỗi phía app ==
+note over UI, Repo
+  Mất mạng (IOException): báo "Không có kết nối", cho thử lại hoặc nhập tay (U08).
+  401 Unauthorized: AuthInterceptor gọi /auth/refresh rồi gửi lại; refresh lỗi thì về màn đăng nhập.
+  429 (hết lượt quét hôm nay) / 503 (AI quá tải): thông báo thân thiện, gợi ý nhập tay.
+  Người dùng bấm Hủy: call.cancel(), không đổi dữ liệu.
+end note
+note over API, Storage
+  Ảnh đã upload nhưng không được lưu thành bữa ăn
+  (người dùng hủy) sẽ bị job dọn dẹp xóa sau 24 giờ.
+end note
+@enduml

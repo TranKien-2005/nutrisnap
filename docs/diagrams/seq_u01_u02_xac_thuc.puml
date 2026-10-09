@@ -1,0 +1,79 @@
+@startuml seq_u01_u02_xac_thuc
+!include _style.iuml
+title Sơ đồ tuần tự U01, U02: đăng ký, đăng nhập, tự làm mới token
+autonumber
+
+actor "Người dùng" as User
+participant "Login / Register\nActivity" as UI
+participant "AuthViewModel" as VM
+participant "AuthRepository" as Repo
+participant "TokenManager\n(EncryptedSharedPreferences)" as Token
+participant "AuthInterceptor\n(OkHttp)" as Inter
+participant "FastAPI" as API
+participant "Supabase Auth" as SAuth
+database "Postgres\n(profiles)" as DB
+
+== U01: đăng ký ==
+User -> UI : Nhập email, mật khẩu, xác nhận,\ntích đồng ý điều khoản
+UI -> VM : register(email, pass, confirm, agreed)
+VM -> VM : Kiểm tra định dạng email, mật khẩu >= 8 ký tự,\nhai mật khẩu trùng, đã tích đồng ý
+alt Dữ liệu không hợp lệ
+  VM --> UI : Hiện lỗi ngay dưới ô nhập
+else Hợp lệ
+  VM -> Repo : register(...)
+  Repo -> API : POST /auth/register
+  API -> SAuth : sign_up(email, password)
+  alt Email đã tồn tại
+    SAuth --> API : Lỗi
+    API --> Repo : 409 Conflict
+    Repo --> VM : Lỗi "Email đã được sử dụng"
+  else Thành công
+    SAuth --> API : user_id
+    API -> DB : Insert profiles(id = user_id, consent_terms_at = now())
+    API --> Repo : 201 {access_token, refresh_token}
+    Repo -> Token : Lưu token (đã mã hóa)
+    VM --> UI : Chuyển sang màn thiết lập hồ sơ (U03)
+  end
+end
+
+== U02: đăng nhập ==
+User -> UI : Nhập email, mật khẩu
+UI -> VM : login(email, pass)
+VM -> Repo : login(...)
+Repo -> API : POST /auth/login
+API -> SAuth : sign_in_with_password
+SAuth --> API : session (JWT)
+API -> DB : Đọc profiles.is_locked
+alt Tài khoản bị khóa
+  API --> Repo : 403 {reason}
+  VM --> UI : "Tài khoản đã bị khóa: <lý do>"
+else Sai mật khẩu nhiều lần
+  API --> Repo : 429
+  VM --> UI : "Thử lại sau ít phút"
+else Thành công
+  API --> Repo : 200 {access_token, refresh_token, profile_completed}
+  Repo -> Token : Lưu token
+  VM --> UI : profile_completed ? Trang chủ : Thiết lập hồ sơ
+end
+
+== Gọi API bất kỳ khi token hết hạn ==
+Inter -> Token : Lấy access_token
+Inter -> API : GET /meals (Bearer access_token)
+API --> Inter : 401 Unauthorized
+Inter -> API : POST /auth/refresh (refresh_token)
+alt Refresh thành công
+  API --> Inter : Token mới
+  Inter -> Token : Lưu token mới
+  Inter -> API : Gửi lại GET /meals
+  API --> Inter : 200
+else Refresh hết hạn
+  Inter -> Token : Xóa token
+  Inter --> UI : Sự kiện "phiên hết hạn", về màn đăng nhập
+end
+
+== Đăng xuất ==
+User -> UI : Bấm "Đăng xuất"
+UI -> VM : logout()
+VM -> Token : Xóa toàn bộ token cục bộ
+VM --> UI : Về màn đăng nhập
+@enduml
