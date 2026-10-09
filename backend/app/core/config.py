@@ -40,7 +40,13 @@ class Settings(BaseSettings):
     low_confidence_threshold: float = 0.6         # BR13: dưới ngưỡng -> app tô vàng
     default_daily_scan_limit: int = 20            # BR14, ghi đè bằng app_settings.daily_scan_limit
     signed_url_ttl_s: int = 3600                  # thời hạn link xem ảnh private
-    app_timezone: str = "Asia/Ho_Chi_Minh"        # để tính "hôm nay" khi đếm lượt quét
+    app_timezone: str = "Asia/Ho_Chi_Minh"        # múi giờ người dùng: "hôm nay", ngày của bữa ăn
+
+    # --- Nhật ký, món tự tạo (GĐ6) ---
+    meals_range_max_days: int = 92                # GET /meals?from=&to=: khoảng tối đa (1 quý)
+    custom_food_daily_limit: int = 20             # số món riêng tạo mới / người / ngày
+    custom_food_total_limit: int = 300            # tổng số món riêng đang dùng / người
+    suggest_daily_limit: int = 5                  # số đề xuất món / người / ngày
 
     # --- CORS: danh sách origin của web admin, cách nhau bằng dấu phẩy ---
     # App Android không bị CORS chặn (CORS chỉ áp dụng cho trình duyệt).

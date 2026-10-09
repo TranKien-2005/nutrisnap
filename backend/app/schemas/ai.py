@@ -92,6 +92,7 @@ class MealItemOut(BaseModel):
     carb: float
     fat: float
     ai_confidence: float | None = None
+    is_manual: bool = Field(False, description="true: số liệu do người dùng tự nhập (không tính từ CSDL)")
 
 
 class MealOut(BaseModel):
@@ -99,6 +100,7 @@ class MealOut(BaseModel):
     meal_type: str
     eaten_at: datetime
     image_path: str | None
+    image_url: str | None = Field(None, description="Signed URL xem ảnh, hết hạn sau 1 giờ")
     source: str
     note: str | None = None
     total_kcal: float

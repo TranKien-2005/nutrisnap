@@ -1,0 +1,82 @@
+"""Thống kê ngày cho trang chủ (U11).
+
+GET /stats/daily là NGUỒN DUY NHẤT của các con số trên trang chủ. "Đã ăn" được cộng từ meals.total_*
+của đúng tập bữa mà GET /meals?date= trả về (cùng hàm meal_service.meals_in_range, cùng khoảng giờ
+Việt Nam) -> hai màn hình luôn cùng một số sau mọi lần thêm / sửa / xóa.
+"""
+from datetime import date
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query
+
+from app.api.deps import CurrentUserDep
+from app.core.config import Settings, get_settings
+from app.core.supabase_client import get_user_client
+from app.schemas.meals import DailyStats
+from app.services import meal_service as ms
+from app.services.daytime import day_bounds_utc, today_local
+
+router = APIRouter(prefix="/stats", tags=["Thống kê"])
+
+MEAL_TYPES = ("breakfast", "lunch", "dinner", "snack")
+GOAL_COLUMNS = "id, goal_type, daily_kcal, protein_g, carb_g, fat_g, water_ml, created_at"
+
+
+def goal_for_day(db, user_id: str, day_end_iso: str) -> dict | None:
+    """Mục tiêu có hiệu lực trong ngày: bản ghi goals MỚI NHẤT được tạo trước khi ngày đó kết thúc.
+    Xem ngày cũ thì so với mục tiêu lúc đó (đổi mục tiêu hôm nay không làm đổi kết quả hôm qua).
+    Ngày trước cả mục tiêu đầu tiên: dùng mục tiêu đang hoạt động."""
+    rows = (db.table("goals").select(GOAL_COLUMNS).eq("user_id", user_id)
+            .lt("created_at", day_end_iso).order("created_at", desc=True).limit(1).execute().data)
+    if not rows:
+        rows = (db.table("goals").select(GOAL_COLUMNS).eq("user_id", user_id).eq("is_active", True)
+                .limit(1).execute().data)
+    return rows[0] if rows else None
+
+
+def build_daily_stats(day: date, tz: str, meals: list[dict], goal: dict | None, water_ml: int) -> dict:
+    """Phần tính toán thuần (không gọi CSDL) để unit test."""
+    consumed = ms.sum_totals(meals)
+    by_type = {}
+    for t in MEAL_TYPES:
+        of_type = [m for m in meals if m["meal_type"] == t]
+        by_type[t] = {**ms.sum_totals(of_type), "meal_count": len(of_type)}
+
+    out = {"date": day, "timezone": tz, "consumed": consumed, "by_meal_type": by_type,
+           "meal_count": len(meals), "water_ml": water_ml}
+    if goal:
+        target = {"kcal": float(goal["daily_kcal"]),
+                  "protein": _f(goal.get("protein_g")), "carb": _f(goal.get("carb_g")), "fat": _f(goal.get("fat_g"))}
+        out["goal"] = {"goal_id": goal["id"], "goal_type": goal["goal_type"], **target,
+                       "water_ml": goal.get("water_ml")}
+        # Macro chưa đặt mục tiêu thì phần còn lại / vượt là 0 (không tự đặt mục tiêu thay người dùng)
+        out["remaining"] = {n: round(max((target[n] or 0) - consumed[n], 0), 1) if target[n] is not None else 0
+                            for n in ms.NUTRIENTS}
+        out["over"] = {n: round(max(consumed[n] - target[n], 0), 1) if target[n] is not None else 0
+                       for n in ms.NUTRIENTS}
+        out["kcal_percent"] = round(consumed["kcal"] / target["kcal"] * 100, 1)
+        out["is_over_kcal"] = consumed["kcal"] > target["kcal"]
+    return out
+
+
+def _f(v):
+    return float(v) if v is not None else None
+
+
+@router.get("/daily", response_model=DailyStats, summary="Tổng hợp một ngày cho trang chủ (U11)")
+def daily_stats(
+    user: CurrentUserDep,
+    settings: Annotated[Settings, Depends(get_settings)],
+    day: Annotated[date | None, Query(alias="date", description="YYYY-MM-DD (giờ Việt Nam); bỏ trống = hôm nay")] = None,
+):
+    tz = settings.app_timezone
+    day = day or today_local(tz)
+    start, end = day_bounds_utc(day, tz)
+    db = get_user_client(user.access_token)
+
+    # Chỉ lấy cột tổng (nhẹ hơn cả danh sách món), nhưng CÙNG hàm và CÙNG khoảng với GET /meals
+    meals, _ = ms.meals_in_range(db, user.id, start, end, columns=ms.TOTAL_COLUMNS)
+    goal = goal_for_day(db, user.id, end.isoformat())
+    water = (db.table("water_logs").select("amount_ml").eq("user_id", user.id)
+             .gte("logged_at", start.isoformat()).lt("logged_at", end.isoformat()).execute().data or [])
+    return build_daily_stats(day, tz, meals, goal, sum(int(w["amount_ml"]) for w in water))
