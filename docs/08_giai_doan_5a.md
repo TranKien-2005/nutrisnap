@@ -11,7 +11,7 @@ người dùng chỉnh. Phần app Android là GĐ5B.
 | SDK | `pip install google-genai` (bản 2.29.0), API **`client.interactions.create`** | [Libraries](https://ai.google.dev/gemini-api/docs/libraries) |
 | Gửi ảnh | `{"type": "image", "data": <base64>, "mime_type": "image/jpeg"}`; tổng request < 20 MB; hỗ trợ JPEG, PNG, WebP, HEIC, HEIF | [Image understanding](https://ai.google.dev/gemini-api/docs/image-understanding) |
 | Ép JSON | `response_format={"type": "text", "mime_type": "application/json", "schema": <JSON Schema>}` | [Structured output](https://ai.google.dev/gemini-api/docs/structured-output) |
-| Hạn mức free | Không công bố số cố định trên tài liệu; xem tại AI Studio. Tính **theo dự án**, không theo khóa; reset 0 giờ giờ Thái Bình Dương; vượt hạn mức trả 429 | [Rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), [AI Studio](https://aistudio.google.com/rate-limit) |
+| Hạn mức free | Không công bố số cố định trên tài liệu; xem tại AI Studio. Tính **theo dự án**, không theo khóa; reset 0 giờ giờ Thái Bình Dương; vượt hạn mức trả 429. **Dự án của nhóm (AI Studio, 09/10/2026): `gemini-3.5-flash-lite` 15 RPM · 250.000 TPM · 500 RPD** | [Rate limits](https://ai.google.dev/gemini-api/docs/rate-limits), [AI Studio](https://aistudio.google.com/rate-limit) |
 
 Mẫu code ở mục 5.2 của tài liệu kế hoạch (`generate_content`, `gemini-2.5-flash-lite`) đã cũ; code GĐ5A dùng
 API và mô hình theo tài liệu hiện hành. Đổi mô hình chỉ cần đổi biến môi trường `GEMINI_MODEL`.
@@ -97,7 +97,7 @@ Mã lỗi: 401 chưa đăng nhập · 413 `IMAGE_TOO_LARGE` · 415 `UNSUPPORTED_
 | Thử lại | 429 / `RESOURCE_EXHAUSTED` / 5xx / timeout: tối đa 3 lần, chờ 1 s, 2 s, 4 s (+ ngẫu nhiên); 401 / 403 / 404 (khóa sai, mô hình sai) không thử lại |
 | JSON hỏng | Thử lại đúng 1 lần; vẫn hỏng → 502 `AI_BAD_RESPONSE` |
 | Thời gian | Mỗi lần gọi tối đa 25 s, tổng tất cả lần thử tối đa 50 s (giữ request dưới ~60 s) |
-| Hạn mức người dùng | 20 lượt **thành công** / người / ngày (giờ Việt Nam), sửa trong `app_settings.daily_scan_limit`; lượt lỗi do AI không bị trừ; tài khoản admin không giới hạn (để chạy đánh giá) |
+| Hạn mức người dùng | 20 lượt **thành công** / người / ngày (500 RPD của dự án ≈ 25 người dùng hết lượt mỗi ngày; 15 RPM nên script đánh giá giữ `--delay` ≥ 4 s) (giờ Việt Nam), sửa trong `app_settings.daily_scan_limit`; lượt lỗi do AI không bị trừ; tài khoản admin không giới hạn (để chạy đánh giá) |
 | Ghi nhận | Mỗi lần gọi ghi 1 dòng `ai_requests`: người dùng, mô hình, `success` / `error` / `quota`, độ trễ, mã lỗi. **Không lưu ảnh hay nội dung trả lời** |
 | Dọn ảnh | Ảnh không phải đồ ăn / nhận diện lỗi bị xóa ngay. Ảnh của lượt nhận diện mà người dùng không lưu bữa ăn vẫn còn: cần job dọn dẹp (đề xuất ở GĐ10) |
 

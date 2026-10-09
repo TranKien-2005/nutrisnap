@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Wireframe U06 (bước 1): chọn nguồn ảnh, loại bữa; trạng thái đang nhận diện + nút Hủy.
-     Bản tối thiểu dùng Intent camera hệ thống; GĐ5 có thể thay vùng xem trước bằng CameraX PreviewView. -->
+<!-- U06 (bước 1): chọn nguồn ảnh, loại bữa; trạng thái đang nhận diện + nút Hủy; lỗi + Thử lại.
+     Dùng Intent camera hệ thống (CameraX để sau khi nghiệm thu). -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -72,6 +72,18 @@
                     android:text="@string/capture_analyzing"
                     android:textColor="@color/white" />
 
+                <!-- Hiện sau 15 giây: máy chủ Render đang khởi động hoặc AI đang bận -->
+                <TextView
+                    android:id="@+id/tvSlow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_l"
+                    android:text="@string/capture_slow"
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCancel"
                     style="@style/Widget.Material3.Button.OutlinedButton"
@@ -82,6 +94,51 @@
                     android:textColor="@color/white" />
             </LinearLayout>
         </FrameLayout>
+
+        <!-- Lỗi (mất mạng, hết lượt, máy chủ lỗi...) + nút Thử lại với cùng ảnh -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardError"
+            style="@style/Widget.Material3.CardView.Filled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:visibility="gone"
+            app:cardBackgroundColor="?attr/colorErrorContainer"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_s">
+
+                <TextView
+                    android:id="@+id/tvError"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="?attr/colorOnErrorContainer"
+                    tools:text="Không có kết nối mạng. Vui lòng kiểm tra Wi-Fi hoặc dữ liệu di động." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRetry"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_retry" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Có ảnh nhưng chưa có kết quả (ví dụ app vừa được khôi phục sau khi bị tắt ngầm) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecognize"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/action_recognize"
+            android:visibility="gone" />
 
         <!-- Loại bữa: mặc định chọn theo giờ hiện tại -->
         <TextView

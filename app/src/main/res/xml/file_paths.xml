@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thư mục FileProvider được phép chia sẻ: chỉ cache/captures (ảnh chụp tạm, xóa sau khi gửi).
+     Dùng cache (không phải bộ nhớ ngoài) nên ảnh không hiện trong thư viện ảnh và bị xóa khi gỡ app. -->
+<paths>
+    <cache-path name="captures" path="captures/" />
+</paths>

@@ -100,7 +100,7 @@
     </string-array>
     <string name="result_title">Kết quả nhận diện</string>
     <string name="result_disclaimer">Kết quả là ước lượng, hãy kiểm tra trước khi lưu. Món tô vàng là món AI chưa chắc chắn.</string>
-    <string name="result_no_data">Chưa có dữ liệu dinh dưỡng, bấm tên món để chọn món gần nhất</string>
+    <string name="result_no_data">Chưa có dữ liệu dinh dưỡng. Hãy nhập calo của phần ăn hoặc chọn món gần nhất.</string>
     <string name="label_total">Tổng cộng</string>
     <string name="action_add_missing_item">Thêm món bị sót</string>
     <string name="action_remove_item">Xóa món</string>
@@ -199,5 +199,63 @@
     <string name="macro_progress">%1$s  %2$d / %3$d g</string>
     <string name="water_progress">%1$s / %2$s ml</string>
     <string name="coming_soon_tab">Chức năng này sẽ có ở giai đoạn 6–8</string>
-    <string name="coming_soon_snap">Chụp ảnh nhận diện món sẽ có ở giai đoạn 5</string>
+
+    <!-- ===== GĐ5B: chụp ảnh, nhận diện (U06) ===== -->
+    <string name="capture_slow">Máy chủ đang khởi động hoặc AI đang bận, vui lòng chờ thêm (lần đầu có thể mất tới 1–2 phút)…</string>
+    <string name="action_recognize">Nhận diện ảnh này</string>
+    <string name="scans_left">Bạn còn %1$d lượt quét ảnh hôm nay</string>
+    <string name="not_food_title">Không thấy món ăn</string>
+    <string name="not_food_body">Ảnh này có vẻ không phải đồ ăn. Hãy chụp lại: từ trên xuống, đủ sáng, thấy rõ toàn bộ đĩa / tô.</string>
+    <string name="no_camera_app">Máy không có ứng dụng camera. Hãy chọn ảnh từ thư viện.</string>
+    <string name="camera_file_error">Không chuẩn bị được chỗ lưu ảnh. Vui lòng thử lại.</string>
+    <string name="err_network_scan">Không có kết nối mạng nên chưa nhận diện được. Kiểm tra Wi-Fi / dữ liệu di động rồi bấm Thử lại.</string>
+    <string name="err_timeout_scan">Máy chủ phản hồi quá lâu (có thể đang khởi động). Bấm Thử lại sau ít giây.</string>
+    <string name="err_ai_quota">Dịch vụ AI đang quá tải (hết hạn mức miễn phí). Vui lòng thử lại sau ít phút hoặc nhập thủ công.</string>
+    <string name="err_image_too_large">Ảnh quá lớn. Hãy chọn ảnh khác.</string>
+
+    <!-- ===== GĐ5B: kết quả, xác nhận (U07) ===== -->
+    <string name="manual_entry_title">Nhập bữa ăn</string>
+    <string name="result_empty_items">Chưa có món nào. Bấm "Thêm món bị sót" để tìm món.</string>
+    <string name="result_low_confidence">AI chưa chắc chắn, hãy kiểm tra tên món và số gam</string>
+    <string name="result_no_data_short">Chưa có dữ liệu</string>
+    <string name="result_unresolved">Còn %1$d món chưa có dữ liệu: nhập calo hoặc chọn món khác trước khi lưu</string>
+    <string name="action_enter_kcal">Nhập calo</string>
+    <string name="action_pick_other_food">Chọn món khác</string>
+    <string name="cd_grams_slider">Số gam</string>
+    <string name="food_name_editable">%1$s ✎</string>
+    <string name="ai_confidence">AI %1$d%%</string>
+    <string name="ai_recognized_as">AI nhận diện: %1$s</string>
+    <string name="serving_default_label">1 phần</string>
+    <string name="serving_hint">Khẩu phần mẫu: %1$s = %2$.0f g (bấm để dùng)</string>
+    <string name="item_nutrition">%1$.0f kcal · P %2$.1f g · C %3$.1f g · F %4$.1f g</string>
+    <string name="item_manual_suffix">%1$s (nhập tay ✎)</string>
+    <string name="macros_short">P %1$.1f g · C %2$.1f g · F %3$.1f g</string>
+    <string name="saving">Đang lưu…</string>
+    <string name="meal_saved">Đã lưu bữa ăn: %1$s kcal</string>
+    <string name="discard_title">Bỏ bữa ăn này?</string>
+    <string name="discard_body">Các món và chỉnh sửa trên màn hình sẽ không được lưu.</string>
+    <string name="action_discard">Bỏ</string>
+    <string name="action_keep_editing">Tiếp tục sửa</string>
+
+    <!-- ===== GĐ5B: tìm món, nhập tay (U08) ===== -->
+    <string name="search_title_add">Thêm món</string>
+    <string name="search_title_change">Đổi món</string>
+    <string name="hint_search_food">Tên món (gõ không dấu được)</string>
+    <string name="search_type_more">Gõ ít nhất 2 ký tự, ví dụ: pho bo, com tam</string>
+    <string name="search_no_result">Không tìm thấy món phù hợp. Thử tên khác hoặc nhập tay.</string>
+    <string name="search_error">Không tìm được, vui lòng thử lại</string>
+    <string name="search_item_no_data">Chưa có dữ liệu dinh dưỡng (sẽ cần nhập tay)</string>
+    <string name="action_not_in_list">Không có trong danh sách? Nhập tay</string>
+    <string name="manual_title_new">Nhập tay món ăn</string>
+    <string name="manual_title_for">Nhập dinh dưỡng: %1$s</string>
+    <string name="manual_hint">Nhập cho CẢ phần ăn (xem trên bao bì hoặc tự ước lượng). P = protein, C = carb, F = fat (gam), có thể bỏ trống.</string>
+    <string name="hint_food_name">Tên món</string>
+    <string name="hint_grams">Số gam</string>
+    <string name="hint_kcal_portion">Calo (kcal)</string>
+    <string name="hint_protein_g">P (g)</string>
+    <string name="hint_carb_g">C (g)</string>
+    <string name="hint_fat_g">F (g)</string>
+    <string name="err_required">Không được để trống</string>
+    <string name="err_grams_range">Từ 1 đến 5000 g</string>
+    <string name="err_kcal_range">Từ 0 đến 10000 kcal</string>
 </resources>

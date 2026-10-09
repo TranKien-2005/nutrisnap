@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một món AI nhận diện được (U07). Confidence < 0.6: đổi nền thẻ sang status_warning_bg (BR13).
-     Món không khớp CSDL: hiện tvNoData, buộc người dùng bấm tên món để chọn lại. -->
+<!-- Một món trên màn kết quả (U07).
+     - AI không chắc chắn (low_confidence): nền vàng status_warning_bg + viền status_warning (BR13)
+     - Chưa có dữ liệu (no_data / not_found, chưa nhập tay): viền đỏ + dòng "Chưa có dữ liệu" + 2 nút xử lý
+     saveEnabled=false: các ô nhập trùng id giữa nhiều món, không để Android tự khôi phục (dữ liệu đã ở ViewModel). -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -22,13 +24,15 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <!-- Bấm vào tên để mở hộp tìm món trong CSDL và đổi tên -->
+            <!-- Bấm vào tên để tìm và đổi sang món khác trong CSDL -->
             <TextView
                 android:id="@+id/tvFoodName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="?attr/selectableItemBackground"
+                android:drawablePadding="@dimen/space_xs"
+                android:paddingVertical="@dimen/space_xs"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 tools:text="Cơm tấm sườn ✎" />
 
@@ -38,6 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:clickable="false"
+                android:focusable="false"
                 tools:text="AI 92%" />
 
             <com.google.android.material.button.MaterialButton
@@ -49,15 +54,63 @@
                 app:icon="@drawable/ic_delete" />
         </LinearLayout>
 
+        <!-- Tên AI gốc khi khác tên món trong CSDL, ví dụ "AI: Chả giò chiên" -->
         <TextView
-            android:id="@+id/tvNoData"
+            android:id="@+id/tvAiName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/result_no_data"
-            android:textColor="?attr/colorError"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:visibility="gone"
+            tools:text="AI nhận diện: Chả giò chiên"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvLowConfidence"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/result_low_confidence"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textStyle="bold"
             android:visibility="gone" />
 
-        <!-- Sửa khẩu phần: thanh trượt + ô số, đồng bộ hai chiều -->
+        <!-- Món chưa có dữ liệu dinh dưỡng -->
+        <LinearLayout
+            android:id="@+id/layoutNoData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/result_no_data"
+                android:textColor="?attr/colorError" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnterManual"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_s"
+                    android:text="@string/action_enter_kcal" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPickOther"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_pick_other_food" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Sửa khẩu phần: thanh trượt (10–1500 g, bước 10) + ô số (1–5000 g), đồng bộ hai chiều -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -69,12 +122,15 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:contentDescription="@string/cd_grams_slider"
+                android:saveEnabled="false"
                 android:stepSize="10"
-                android:value="350"
-                android:valueFrom="0"
-                android:valueTo="1000" />
+                android:value="100"
+                android:valueFrom="10"
+                android:valueTo="1500" />
 
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilGrams"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                 android:layout_width="104dp"
                 android:layout_height="wrap_content"
@@ -84,16 +140,29 @@
                     android:id="@+id/etGrams"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
+                    android:imeOptions="actionDone"
+                    android:inputType="numberDecimal"
+                    android:maxLength="6"
+                    android:saveEnabled="false"
                     tools:text="350" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tvItemNutrition"
+            android:id="@+id/tvServingHint"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBodySmall"
+            android:visibility="gone"
+            tools:text="Khẩu phần mẫu: 1 tô = 500 g"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvItemNutrition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             tools:text="595 kcal · P 28 g · C 77 g · F 19 g" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

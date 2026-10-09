@@ -81,15 +81,34 @@
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 tools:text="P 32 g · C 88 g · F 22 g" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvItems"
+            <!-- Món chưa có dữ liệu: phải xử lý trước khi lưu -->
+            <TextView
+                android:id="@+id/tvUnresolved"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
-                android:nestedScrollingEnabled="false"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="2"
-                tools:listitem="@layout/item_recognized_food" />
+                android:textColor="?attr/colorError"
+                android:visibility="gone"
+                tools:text="Còn 1 món chưa có dữ liệu: nhập calo hoặc chọn món khác"
+                tools:visibility="visible" />
+
+            <!-- Danh sách món: thường ≤ 10 món nên thêm thẳng vào LinearLayout (không cần RecyclerView,
+                 tránh lỗi ô nhập bị tái sử dụng khi cuộn). Mỗi món: layout/item_recognized_food.xml -->
+            <LinearLayout
+                android:id="@+id/containerItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmptyItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_m"
+                android:text="@string/result_empty_items"
+                android:visibility="gone" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddItem"
@@ -139,15 +158,8 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <!-- U20: báo kết quả sai -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnReportWrong"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="@dimen/space_s"
-                android:text="@string/action_report_wrong" />
+            <!-- Nút "Kết quả sai?" (U20) chưa làm ở GĐ5: khi người dùng đổi món so với AI và đã bật
+                 "Cho phép dùng ảnh để cải thiện AI", backend tự ghi ai_feedback lúc lưu. -->
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

@@ -7,6 +7,7 @@ import com.example.nutrisnap.data.local.TokenStore;
 import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.data.remote.ApiService;
 import com.example.nutrisnap.data.repository.AuthRepository;
+import com.example.nutrisnap.data.repository.MealRepository;
 import com.example.nutrisnap.data.repository.ProfileRepository;
 
 /**
@@ -18,6 +19,7 @@ public final class ServiceLocator {
     private static SessionManager session;
     private static AuthRepository authRepository;
     private static ProfileRepository profileRepository;
+    private static MealRepository mealRepository;
 
     private ServiceLocator() { }
 
@@ -27,6 +29,7 @@ public final class ServiceLocator {
         ApiService api = ApiClient.create(session);
         authRepository = new AuthRepository(api, session);
         profileRepository = new ProfileRepository(api);
+        mealRepository = new MealRepository(api);
     }
 
     public static SessionManager session() {
@@ -39,5 +42,9 @@ public final class ServiceLocator {
 
     public static ProfileRepository profile() {
         return profileRepository;
+    }
+
+    public static MealRepository meals() {
+        return mealRepository;
     }
 }

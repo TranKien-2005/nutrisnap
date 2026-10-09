@@ -18,11 +18,18 @@ public final class SlowServerNotice {
     private final TextView view;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable show;
+    private final long delayMs;
 
     public SlowServerNotice(TextView view) {
+        this(view, DELAY_MS, R.string.server_waking);
+    }
+
+    /** Thao tác vốn đã lâu (nhận diện AI ~6–12 s) thì chờ lâu hơn mới báo, với câu riêng. */
+    public SlowServerNotice(TextView view, long delayMs, int textRes) {
         this.view = view;
+        this.delayMs = delayMs;
         this.show = () -> {
-            view.setText(R.string.server_waking);
+            view.setText(textRes);
             view.setVisibility(View.VISIBLE);
         };
     }
@@ -31,7 +38,7 @@ public final class SlowServerNotice {
     public void setLoading(boolean loading) {
         handler.removeCallbacks(show);
         if (loading) {
-            handler.postDelayed(show, DELAY_MS);
+            handler.postDelayed(show, delayMs);
         } else {
             view.setVisibility(View.GONE);
         }

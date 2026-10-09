@@ -6,9 +6,13 @@ import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
+import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -44,6 +48,7 @@ public final class ApiClient {
                 .readTimeout(60, TimeUnit.SECONDS)
                 .writeTimeout(60, TimeUnit.SECONDS)
                 .callTimeout(150, TimeUnit.SECONDS)      // tổng cả các lần thử lại
+                .addInterceptor(ApiClient::perRequestReadTimeout)
                 .addInterceptor(new RetryInterceptor());
         if (BuildConfig.DEBUG) {
             // Chỉ log dòng "POST /auth/login 200" ở bản debug; KHÔNG log body (có mật khẩu, token)
@@ -53,6 +58,18 @@ public final class ApiClient {
             b.addInterceptor(logging);
         }
         return b;
+    }
+
+    /**
+     * Request có header "Read-Timeout-Seconds" (ApiService.SLOW_CALL, ví dụ nhận diện AI) được chờ đọc lâu hơn
+     * mức chung 60 s. Header chỉ dùng trong app, bị gỡ trước khi gửi lên server.
+     */
+    private static Response perRequestReadTimeout(Interceptor.Chain chain) throws IOException {
+        Request request = chain.request();
+        String seconds = request.header("Read-Timeout-Seconds");
+        if (seconds == null) return chain.proceed(request);
+        Request stripped = request.newBuilder().removeHeader("Read-Timeout-Seconds").build();
+        return chain.withReadTimeout(Integer.parseInt(seconds), TimeUnit.SECONDS).proceed(stripped);
     }
 
     private static Retrofit retrofit(OkHttpClient client) {
