@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.nutrisnap.R;
 import com.example.nutrisnap.data.model.MealItemDraft;
 import com.example.nutrisnap.viewmodel.MealResultViewModel;
+import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -56,10 +57,12 @@ public class ManualItemDialog extends DialogFragment {
         TextInputEditText etProtein = view.findViewById(R.id.etProtein);
         TextInputEditText etCarb = view.findViewById(R.id.etCarb);
         TextInputEditText etFat = view.findViewById(R.id.etFat);
+        MaterialCheckBox cbSave = view.findViewById(R.id.cbSaveAsMine);
 
         // Món có trong CSDL (no_data) giữ tên CSDL; món nhập tay / không tìm thấy thì cho sửa tên
         boolean editableName = item == null || item.foodId == null;
         tilName.setVisibility(editableName ? View.VISIBLE : View.GONE);
+        cbSave.setVisibility(editableName ? View.VISIBLE : View.GONE);
         if (savedInstanceState == null) {
             String name = item != null ? item.name : requireArguments().getString(ARG_NAME);
             etName.setText(name);
@@ -90,7 +93,11 @@ public class ManualItemDialog extends DialogFragment {
             if (grams == null || grams <= 0 || grams > 5000) { tilGrams.setError(getString(R.string.err_grams_range)); ok = false; }
             if (kcal == null || kcal < 0 || kcal > 10000) { tilKcal.setError(getString(R.string.err_kcal_range)); ok = false; }
             if (!ok) return;
-            vm.setManual(index, editableName ? name : null, grams, kcal, parse(etProtein), parse(etCarb), parse(etFat));
+            if (editableName && cbSave.isChecked()) {
+                vm.saveManualAsCustom(index, name, grams, kcal, parse(etProtein), parse(etCarb), parse(etFat));
+            } else {
+                vm.setManual(index, editableName ? name : null, grams, kcal, parse(etProtein), parse(etCarb), parse(etFat));
+            }
             dismiss();
         }));
         return dialog;

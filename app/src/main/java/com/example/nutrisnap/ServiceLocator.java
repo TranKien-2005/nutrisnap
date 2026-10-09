@@ -7,6 +7,7 @@ import com.example.nutrisnap.data.local.TokenStore;
 import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.data.remote.ApiService;
 import com.example.nutrisnap.data.repository.AuthRepository;
+import com.example.nutrisnap.data.repository.FoodRepository;
 import com.example.nutrisnap.data.repository.MealRepository;
 import com.example.nutrisnap.data.repository.ProfileRepository;
 
@@ -20,6 +21,7 @@ public final class ServiceLocator {
     private static AuthRepository authRepository;
     private static ProfileRepository profileRepository;
     private static MealRepository mealRepository;
+    private static FoodRepository foodRepository;
 
     private ServiceLocator() { }
 
@@ -30,6 +32,7 @@ public final class ServiceLocator {
         authRepository = new AuthRepository(api, session);
         profileRepository = new ProfileRepository(api);
         mealRepository = new MealRepository(api);
+        foodRepository = new FoodRepository(api);
     }
 
     public static SessionManager session() {
@@ -46,5 +49,15 @@ public final class ServiceLocator {
 
     public static MealRepository meals() {
         return mealRepository;
+    }
+
+    public static FoodRepository foods() {
+        return foodRepository;
+    }
+
+    /** Chỉ dùng trong unit test: thay repository thật bằng bản giả (không gọi mạng). */
+    public static void setForTest(MealRepository meals, FoodRepository foods) {
+        mealRepository = meals;
+        foodRepository = foods;
     }
 }

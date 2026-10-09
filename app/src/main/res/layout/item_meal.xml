@@ -23,8 +23,7 @@
             android:background="@drawable/bg_placeholder"
             android:contentDescription="@string/cd_meal_image"
             android:scaleType="centerCrop"
-            app:srcCompat="@drawable/ic_image"
-            app:tint="@color/placeholder_stroke" />
+            app:srcCompat="@drawable/ic_image" />
 
         <LinearLayout
             android:layout_width="0dp"

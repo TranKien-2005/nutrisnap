@@ -22,4 +22,5 @@
     <color name="placeholder_bg">#0F2E7D32</color>
     <color name="placeholder_stroke">#FF90A4AE</color>
     <color name="chat_bot_bg">#FFECEFF1</color>
+    <color name="status_rejected_bg">#FFFDECEA</color>
 </resources>

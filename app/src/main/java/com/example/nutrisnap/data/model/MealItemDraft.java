@@ -5,11 +5,13 @@ import androidx.annotation.Nullable;
 
 import com.example.nutrisnap.data.model.MealModels.FoodItem;
 import com.example.nutrisnap.data.model.MealModels.MealItemIn;
+import com.example.nutrisnap.data.model.MealModels.MealItemOut;
 import com.example.nutrisnap.data.model.MealModels.RecognizedItem;
 import com.example.nutrisnap.utils.NutritionCalculator;
 import com.example.nutrisnap.utils.NutritionCalculator.Nutrition;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Một món trên màn kết quả (U07) mà người dùng đang sửa. Lưu được bằng Gson vào SavedStateHandle
@@ -19,6 +21,10 @@ import java.util.List;
  * - Món trong CSDL có số liệu (kcal100g != null): tính theo số gam, đổi gam là tính lại ngay
  * - Món chưa có số liệu / không tìm thấy / nhập tay: người dùng nhập calo, macro của CẢ phần ăn (manual*)
  * Không có cả hai -> món "chưa có dữ liệu", chưa lưu được (không tự điền số).
+ *
+ * Chế độ SỬA bữa đã lưu (U10): món cũ mang itemId và số ĐÃ GHI (logged*). Chừng nào chưa đổi món / số gam
+ * thì hiển thị đúng số đã ghi (backend cũng giữ nguyên, xem meal_service.build_item_rows); đổi rồi mới
+ * xem trước theo số liệu / 100 g hiện tại.
  */
 public class MealItemDraft {
 
@@ -32,6 +38,11 @@ public class MealItemDraft {
     public Double manualKcal, manualProtein, manualCarb, manualFat;
     public Double defaultServingG;
     public String servingLabel;
+    // --- Chỉ có khi sửa bữa đã lưu ---
+    public Long itemId;
+    public Long loggedFoodId;
+    public Double loggedGrams;
+    public Double loggedKcal, loggedProtein, loggedCarb, loggedFat;
 
     /** Món từ kết quả nhận diện. */
     public static MealItemDraft fromRecognized(@NonNull RecognizedItem r) {
@@ -53,9 +64,40 @@ public class MealItemDraft {
 
     /** Món người dùng thêm từ ô tìm kiếm: số gam mặc định = khẩu phần mẫu, không có thì 100 g. */
     public static MealItemDraft fromFood(@NonNull FoodItem f) {
+        return fromFood(f, f.defaultServingG != null && f.defaultServingG > 0 ? f.defaultServingG : 100);
+    }
+
+    /** Món thêm với số gam đã chọn qua khẩu phần × số lượng (U08). */
+    public static MealItemDraft fromFood(@NonNull FoodItem f, double grams) {
         MealItemDraft d = new MealItemDraft();
         d.applyFood(f);
-        d.grams = f.defaultServingG != null && f.defaultServingG > 0 ? f.defaultServingG : 100;
+        d.grams = grams;
+        return d;
+    }
+
+    /** Món của một bữa ĐÃ LƯU (mở màn sửa từ nhật ký). */
+    public static MealItemDraft fromMealItem(@NonNull MealItemOut o) {
+        MealItemDraft d = new MealItemDraft();
+        d.itemId = o.id;
+        d.foodId = o.foodId;
+        d.name = o.nameSnapshot;
+        d.aiName = o.aiLabel;
+        d.aiConfidence = o.aiConfidence;
+        d.grams = o.grams;
+        if (o.isManual) {
+            d.setManual(o.kcal, o.protein, o.carb, o.fat);
+        } else {
+            d.kcal100g = o.kcal100g;
+            d.protein100g = o.protein100g;
+            d.carb100g = o.carb100g;
+            d.fat100g = o.fat100g;
+        }
+        d.loggedFoodId = o.foodId;
+        d.loggedGrams = o.grams;
+        d.loggedKcal = o.kcal;
+        d.loggedProtein = o.protein;
+        d.loggedCarb = o.carb;
+        d.loggedFat = o.fat;
         return d;
     }
 
@@ -81,9 +123,11 @@ public class MealItemDraft {
         servingLabel = f.servingLabel;
         lowConfidence = false;            // người dùng đã tự chọn món: không cần tô vàng nữa
         clearManual();
+        loggedGrams = null;               // đã đổi món: không còn dùng số đã ghi
     }
 
     public void setManual(double kcal, @Nullable Double protein, @Nullable Double carb, @Nullable Double fat) {
+        loggedGrams = null;               // người dùng tự nhập số mới
         manualKcal = kcal;
         manualProtein = protein;
         manualCarb = carb;
@@ -104,8 +148,17 @@ public class MealItemDraft {
     }
 
     /** Dinh dưỡng của phần ăn; null = chưa có dữ liệu. */
+    /** Món cũ của bữa đã lưu mà chưa đổi món / số gam / số nhập tay. */
+    public boolean isUnchangedLogged() {
+        return itemId != null && loggedGrams != null && loggedKcal != null
+                && loggedGrams == grams && Objects.equals(loggedFoodId, foodId);
+    }
+
     @Nullable
     public Nutrition nutrition() {
+        if (isUnchangedLogged()) {
+            return new Nutrition(loggedKcal, orZero(loggedProtein), orZero(loggedCarb), orZero(loggedFat));
+        }
         if (hasDatabaseNutrition()) {
             return NutritionCalculator.forGrams(kcal100g, protein100g, carb100g, fat100g, grams);
         }
@@ -120,13 +173,20 @@ public class MealItemDraft {
         return grams > 0 && grams <= 5000 && nutrition() != null;
     }
 
+    /** Món chưa có dữ liệu (cần nhập tay hoặc chọn món khác). */
+    public boolean needsData() {
+        return !isUnchangedLogged() && !hasDatabaseNutrition() && !hasManualNutrition();
+    }
+
     /** Dữ liệu gửi POST /meals. Món có số liệu chỉ gửi food_id + gam: backend tự tính lại. */
     public MealItemIn toRequest() {
         MealItemIn in = new MealItemIn();
+        in.id = itemId;
         in.foodId = foodId;
         in.grams = grams;
         if (foodId == null) in.name = name;
-        if (!hasDatabaseNutrition()) {
+        // Món không có food_id luôn phải gửi kèm số nhập tay (backend bắt buộc name + manual_kcal)
+        if (foodId == null || (!hasDatabaseNutrition() && !isUnchangedLogged())) {
             in.manualKcal = manualKcal;
             in.manualProtein = manualProtein;
             in.manualCarb = manualCarb;

@@ -191,14 +191,12 @@
 
     <!-- ===== GĐ4: trang chủ ===== -->
     <string name="home_greeting">Chào %1$s 👋</string>
-    <string name="home_disclaimer">Mục tiêu được tính theo hồ sơ của bạn và chỉ mang tính tham khảo. Ghi bữa ăn sẽ có ở các giai đoạn tiếp theo.</string>
     <string name="kcal_value">%1$s kcal</string>
     <string name="macro_protein">Protein</string>
     <string name="macro_carb">Carb</string>
     <string name="macro_fat">Fat</string>
     <string name="macro_progress">%1$s  %2$d / %3$d g</string>
     <string name="water_progress">%1$s / %2$s ml</string>
-    <string name="coming_soon_tab">Chức năng này sẽ có ở giai đoạn 6–8</string>
 
     <!-- ===== GĐ5B: chụp ảnh, nhận diện (U06) ===== -->
     <string name="capture_slow">Máy chủ đang khởi động hoặc AI đang bận, vui lòng chờ thêm (lần đầu có thể mất tới 1–2 phút)…</string>
@@ -258,4 +256,80 @@
     <string name="err_required">Không được để trống</string>
     <string name="err_grams_range">Từ 1 đến 5000 g</string>
     <string name="err_kcal_range">Từ 0 đến 10000 kcal</string>
+
+    <!-- ===== GĐ6B: trang chủ (U11) ===== -->
+    <string name="label_kcal_over">kcal vượt mục tiêu</string>
+    <string name="label_kcal_eaten_short">kcal đã ăn</string>
+    <string name="over_badge">⚠ Vượt %1$s kcal</string>
+    <string name="macro_over">(vượt %1$d g)</string>
+    <string name="macro_eaten_only">%1$s  %2$d g</string>
+    <string name="water_only">%1$s ml</string>
+    <string name="action_open_diary">Xem nhật ký</string>
+    <string name="stats_coming">Thống kê 7 / 30 ngày, biểu đồ và cân nặng sẽ có ở giai đoạn 7.</string>
+
+    <!-- ===== GĐ6B: nhật ký (U10) ===== -->
+    <string name="day_total">Tổng: %1$s kcal · P %2$.1f g · C %3$.1f g · F %4$.1f g</string>
+    <string name="loading_short">Đang tải…</string>
+    <string name="pick_day">Chọn ngày</string>
+    <string name="action_add_manual_meal">Thêm bữa nhập tay</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="action_delete">Xóa</string>
+    <string name="delete_meal_title">Xóa bữa ăn?</string>
+    <string name="delete_meal_body">Bữa ăn này (%1$s kcal) và ảnh của nó sẽ bị xóa vĩnh viễn. Tổng của ngày sẽ được cập nhật lại.</string>
+    <string name="copy_meal_pick_date">Sao chép sang ngày</string>
+    <string name="copy_meal_pick_time">Giờ ăn của bữa mới</string>
+    <string name="edit_meal_title">Sửa bữa ăn</string>
+    <string name="meal_updated">Đã lưu thay đổi: %1$s kcal</string>
+    <string name="manual_tag">(nhập tay)</string>
+
+    <!-- ===== GĐ6B: khẩu phần (U08) ===== -->
+    <string name="label_serving">Khẩu phần</string>
+    <string name="label_quantity">Số lượng</string>
+    <string name="symbol_minus">−</string>
+    <string name="symbol_plus">+</string>
+    <string name="cd_decrease">Giảm số lượng</string>
+    <string name="cd_increase">Tăng số lượng</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_change">Đổi</string>
+    <string name="err_quantity">Số lượng từ 0,25 đến 20 (tổng tối đa 5000 g)</string>
+    <string name="label_save_as_mine">Lưu thành món của tôi (lần sau tìm được ngay)</string>
+
+    <!-- ===== GĐ6B: món của tôi, đề xuất (U09) ===== -->
+    <string name="my_foods_title">Món của tôi</string>
+    <string name="my_foods_empty">Chưa có món nào. Bấm "Tạo món" để thêm món riêng của bạn.</string>
+    <string name="kind_all">Tất cả</string>
+    <string name="kind_custom">Món riêng</string>
+    <string name="kind_suggestion">Đề xuất</string>
+    <string name="status_custom">Món riêng</string>
+    <string name="status_pending">Chờ duyệt</string>
+    <string name="status_approved">Đã duyệt</string>
+    <string name="status_rejected">Bị từ chối</string>
+    <string name="reject_reason">Lý do từ chối: %1$s</string>
+    <string name="action_new_food">Tạo món</string>
+    <string name="action_suggest">Gửi đề xuất</string>
+    <string name="action_resuggest">Gửi lại đề xuất</string>
+    <string name="suggest_title">Gửi đề xuất cho quản trị viên</string>
+    <string name="suggest_body">Đề xuất đưa "%1$s" vào cơ sở dữ liệu chung. Quản trị viên sẽ kiểm tra số liệu trước khi duyệt.</string>
+    <string name="hint_source_ref">Nguồn số liệu (bao bì, website…), không bắt buộc</string>
+    <string name="delete_food_title">Xóa món?</string>
+    <string name="delete_food_body">Xóa "%1$s" khỏi Món của tôi? Các bữa ăn đã ghi vẫn giữ nguyên số liệu.</string>
+    <string name="custom_food_new_title">Tạo món của tôi</string>
+    <string name="custom_food_edit_title">Sửa món của tôi</string>
+    <string name="section_serving">Khẩu phần mẫu</string>
+    <string name="section_nutrition_per_serving">Dinh dưỡng của 1 khẩu phần (xem trên bao bì)</string>
+    <string name="hint_serving_label">Tên khẩu phần (1 cái, 1 chén)</string>
+    <string name="hint_serving_grams">Khối lượng</string>
+    <string name="label_suggest_to_admin">Gửi đề xuất cho quản trị viên đưa vào cơ sở dữ liệu chung</string>
+    <string name="custom_food_privacy">Món của tôi chỉ bạn nhìn thấy. Món được đề xuất sẽ hiện cho mọi người sau khi quản trị viên duyệt.</string>
+    <string name="action_send_suggestion">Lưu và gửi đề xuất</string>
+    <string name="food_saved">Đã lưu món</string>
+    <string name="suggest_sent">Đã gửi đề xuất, chờ quản trị viên duyệt</string>
+    <string name="duplicate_title">Đã có món trùng tên</string>
+    <string name="duplicate_body">Cơ sở dữ liệu đã có:
+%1$s
+
+Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
+    <string name="action_use_existing">Dùng món có sẵn</string>
+    <string name="action_create_anyway">Vẫn tạo</string>
 </resources>

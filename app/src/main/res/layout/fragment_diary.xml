@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Wireframe U10: nhật ký theo ngày - đổi ngày, tổng ngày, danh sách bữa (vuốt / nhấn giữ để sửa, xóa, sao chép) -->
+<!-- U10: nhật ký theo ngày - đổi ngày (trước / sau, lịch), tổng ngày (backend cộng), bữa theo loại.
+     Bấm vào bữa: xem chi tiết + Sửa / Sao chép / Xóa. Kéo xuống để làm mới. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -51,7 +52,7 @@
             app:icon="@drawable/ic_chevron_right" />
     </LinearLayout>
 
-    <!-- Tổng của ngày đang xem; phải khớp tổng các bữa bên dưới (nghiệm thu GĐ6) -->
+    <!-- Tổng của ngày đang xem: do backend cộng, luôn bằng trang chủ (nghiệm thu GĐ6) -->
     <com.google.android.material.card.MaterialCardView
         style="@style/Widget.Material3.CardView.Filled"
         android:layout_width="match_parent"
@@ -64,40 +65,74 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="@dimen/space_m"
-            tools:text="Tổng: 1.246 / 1.918 kcal · P 68 g · C 150 g · F 38 g" />
+            tools:text="Tổng: 1.246 kcal · P 68 g · C 150 g · F 38 g" />
     </com.google.android.material.card.MaterialCardView>
 
-    <FrameLayout
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeDiary"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvMeals"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:padding="@dimen/screen_padding"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="4"
-            tools:listitem="@layout/item_meal" />
+            android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/tvEmpty"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/empty_meals_day"
-            android:visibility="gone" />
-    </FrameLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMeals"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:padding="@dimen/screen_padding"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="4"
+                tools:listitem="@layout/item_meal" />
 
-    <!-- Thêm bữa nhập tay cho ngày đang xem (U08) -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressDiary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <!-- Rỗng hoặc lỗi (kèm nút Thử lại) -->
+            <LinearLayout
+                android:id="@+id/layoutDiaryMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/space_l"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvEmpty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/empty_meals_day" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDiaryRetry"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_retry"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- Thêm bữa nhập tay cho ngày đang xem (U08); chừa chỗ cho nút Chụp món nổi -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddManual"
         style="@style/Widget.Material3.Button.TonalButton"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/screen_padding"
-        android:text="@string/action_manual_entry"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/space_m"
+        android:text="@string/action_add_manual_meal"
         app:icon="@drawable/ic_add" />
 </LinearLayout>

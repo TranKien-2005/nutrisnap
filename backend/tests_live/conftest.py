@@ -30,7 +30,9 @@ class LiveUser:
         self.id = admin.auth.admin.create_user(
             {"email": self.email, "password": self.password, "email_confirm": True}).user.id
         r = client.post("/auth/login", json={"email": self.email, "password": self.password})
-        assert r.status_code == 200, r.text
+        if r.status_code != 200:
+            admin.auth.admin.delete_user(self.id)
+            raise AssertionError(r.text)
         self.headers = {"Authorization": f"Bearer {r.json()['access_token']}"}
 
     def cleanup(self):
@@ -53,7 +55,11 @@ def client():
 
 @pytest.fixture(scope="session")
 def users(client):
-    a, b = LiveUser(client, "a"), LiveUser(client, "b")
-    yield a, b
-    a.cleanup()
-    b.cleanup()
+    made = []
+    try:
+        made.append(LiveUser(client, "a"))
+        made.append(LiveUser(client, "b"))
+        yield made[0], made[1]
+    finally:   # lỗi giữa chừng (ví dụ Supabase giới hạn đăng nhập) vẫn xóa tài khoản đã tạo
+        for u in made:
+            u.cleanup()

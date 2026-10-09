@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tiêu đề nhóm trong nhật ký: Bữa sáng / Bữa trưa / Bữa tối / Bữa phụ -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/space_s"
+    android:paddingBottom="@dimen/space_xs"
+    android:textAppearance="@style/TextAppearance.NutriSnap.Section"
+    tools:text="Bữa trưa" />

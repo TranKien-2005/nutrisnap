@@ -33,6 +33,8 @@ android {
         }
     }
     compileOptions {
+        // java.time (LocalDate, ZonedDateTime...) chỉ có sẵn từ Android 8 (API 26); minSdk 24 cần desugaring
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -54,7 +56,10 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.glide)            // hiển thị ảnh bữa ăn (signed URL)
     implementation(libs.exifinterface)    // đọc hướng xoay EXIF của ảnh
+    implementation(libs.swiperefreshlayout)   // kéo để làm mới (trang chủ, nhật ký)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     testImplementation(libs.junit)
+    testImplementation(libs.core.testing)     // InstantTaskExecutorRule: test LiveData của ViewModel
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }

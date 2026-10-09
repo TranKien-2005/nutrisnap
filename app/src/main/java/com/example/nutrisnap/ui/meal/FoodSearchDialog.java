@@ -63,7 +63,12 @@ public class FoodSearchDialog extends DialogFragment {
         TextView tvStatus = view.findViewById(R.id.tvSearchStatus);
         RecyclerView rv = view.findViewById(R.id.rvResults);
         FoodAdapter adapter = new FoodAdapter(food -> {
-            vm.chooseFood(index, food);
+            if (food.kcal100g != null) {
+                // Có số liệu: chọn khẩu phần + số lượng, xem trước dinh dưỡng (U08)
+                ServingPickerDialog.newInstance(index, food).show(getParentFragmentManager(), ServingPickerDialog.TAG);
+            } else {
+                vm.chooseFood(index, food);   // chưa có số liệu: thêm luôn, màn kết quả yêu cầu nhập tay
+            }
             dismiss();
         });
         rv.setAdapter(adapter);

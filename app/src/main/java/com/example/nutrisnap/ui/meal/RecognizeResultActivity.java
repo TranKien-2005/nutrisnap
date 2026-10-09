@@ -14,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -26,6 +27,7 @@ import com.example.nutrisnap.data.model.MealModels.RecognizeResponse;
 import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.ui.common.BaseActivity;
 import com.example.nutrisnap.ui.main.MainShellActivity;
+import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.MealTypes;
 import com.example.nutrisnap.utils.NutritionCalculator.Nutrition;
 import com.example.nutrisnap.utils.Resource;
@@ -34,6 +36,9 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
+import com.google.android.material.datepicker.CalendarConstraints;
+import com.google.android.material.datepicker.DateValidatorPointBackward;
+import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.slider.Slider;
 import com.google.android.material.snackbar.Snackbar;
@@ -43,23 +48,28 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Locale;
 
 /**
  * U06 (kết quả) + U07 (xác nhận, sửa, lưu) + U08 (tìm / nhập tay món). Layout: activity_recognize_result.xml
  *
- * Mở theo 2 cách: có kết quả nhận diện (resultIntent) hoặc nhập thủ công từ đầu (manualIntent).
+ * Mở theo 3 cách: có kết quả nhận diện (resultIntent), nhập thủ công từ đầu (manualIntent),
+ * hoặc SỬA một bữa đã lưu từ nhật ký (editIntent, U10: PUT /meals/{id}).
  * Mọi chỉnh sửa nằm trong MealResultViewModel; Activity chỉ vẽ lại.
  */
 public class RecognizeResultActivity extends BaseActivity {
 
     private static final String EXTRA_RESULT = "result_json";
     private static final String EXTRA_MEAL_TYPE = "meal_type";
+    private static final String EXTRA_DAY = "day";              // yyyy-MM-dd: ngày đang xem ở nhật ký
+    private static final String EXTRA_MEAL = "meal_json";       // bữa đã lưu cần sửa
     private static final String TAG_TIME = "time_picker";
+    private static final String TAG_DATE = "date_picker";
+    private static final String STATE_PICK_DATE = "pick_date";
+    @Nullable private LocalDate pickedDate;                     // ngày vừa chọn, chờ chọn giờ
     private static final float SLIDER_MIN = 10f, SLIDER_MAX = 1500f;
     private static final Locale VI = new Locale("vi", "VN");
 
@@ -73,7 +83,18 @@ public class RecognizeResultActivity extends BaseActivity {
     }
 
     public static Intent manualIntent(Context ctx, @Nullable String mealType) {
-        return new Intent(ctx, RecognizeResultActivity.class).putExtra(EXTRA_MEAL_TYPE, mealType);
+        return manualIntent(ctx, mealType, null);
+    }
+
+    /** Nhập tay cho một ngày cụ thể (nút "Thêm bữa nhập tay" ở nhật ký). */
+    public static Intent manualIntent(Context ctx, @Nullable String mealType, @Nullable LocalDate day) {
+        return new Intent(ctx, RecognizeResultActivity.class).putExtra(EXTRA_MEAL_TYPE, mealType)
+                .putExtra(EXTRA_DAY, day != null ? DateUtils.toApi(day) : null);
+    }
+
+    /** Sửa bữa đã lưu (dữ liệu bữa vài KB, an toàn với giới hạn Intent). */
+    public static Intent editIntent(Context ctx, MealOut meal) {
+        return new Intent(ctx, RecognizeResultActivity.class).putExtra(EXTRA_MEAL, ApiClient.GSON.toJson(meal));
     }
 
     @Override
@@ -83,16 +104,26 @@ public class RecognizeResultActivity extends BaseActivity {
         vm = new ViewModelProvider(this).get(MealResultViewModel.class);
         root = findViewById(android.R.id.content);
 
-        String json = getIntent().getStringExtra(EXTRA_RESULT);
-        RecognizeResponse response = json != null ? ApiClient.GSON.fromJson(json, RecognizeResponse.class) : null;
-        if (response == null) {   // nhập thủ công: chưa có món nào, không có ảnh
-            response = new RecognizeResponse();
-            response.mealType = getIntent().getStringExtra(EXTRA_MEAL_TYPE);
+        if (savedInstanceState != null && savedInstanceState.getString(STATE_PICK_DATE) != null) {
+            pickedDate = DateUtils.fromApi(savedInstanceState.getString(STATE_PICK_DATE));
         }
-        vm.init(response);
+        String json = getIntent().getStringExtra(EXTRA_RESULT);
+        String mealJson = getIntent().getStringExtra(EXTRA_MEAL);
+        if (mealJson != null) {
+            vm.initFromMeal(ApiClient.GSON.fromJson(mealJson, MealOut.class));
+        } else {
+            RecognizeResponse response = json != null ? ApiClient.GSON.fromJson(json, RecognizeResponse.class) : null;
+            if (response == null) {   // nhập thủ công: chưa có món nào, không có ảnh
+                response = new RecognizeResponse();
+                response.mealType = getIntent().getStringExtra(EXTRA_MEAL_TYPE);
+            }
+            String day = getIntent().getStringExtra(EXTRA_DAY);
+            vm.init(response, day != null ? DateUtils.fromApi(day) : null);
+        }
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle(json != null ? R.string.result_title : R.string.manual_entry_title);
+        toolbar.setTitle(vm.isEditing() ? R.string.edit_meal_title
+                : json != null ? R.string.result_title : R.string.manual_entry_title);
         toolbar.setNavigationIcon(R.drawable.ic_chevron_left);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
@@ -114,7 +145,7 @@ public class RecognizeResultActivity extends BaseActivity {
 
         findViewById(R.id.btnAddItem).setOnClickListener(v ->
                 FoodSearchDialog.newInstance(-1, null).show(getSupportFragmentManager(), FoodSearchDialog.TAG));
-        btnRetake.setText(json != null ? R.string.action_retake : R.string.action_cancel);
+        btnRetake.setText(json != null && !vm.isEditing() ? R.string.action_retake : R.string.action_cancel);
         btnRetake.setOnClickListener(v -> confirmDiscard());
         btnSave.setOnClickListener(v -> vm.save());
 
@@ -135,7 +166,13 @@ public class RecognizeResultActivity extends BaseActivity {
             btnSave.setEnabled(!loading && r.status != Resource.Status.SUCCESS);
             btnSave.setText(loading ? R.string.saving : R.string.action_save_meal);
             if (r.status == Resource.Status.SUCCESS && r.data != null) {
-                goHome(r.data);
+                if (vm.isEditing()) {
+                    Toast.makeText(this, getString(R.string.meal_updated, String.format(VI, "%,.0f", r.data.totalKcal)),
+                            Toast.LENGTH_LONG).show();
+                    finish();     // quay về nhật ký; nhật ký + trang chủ tự tải lại (MealChanges)
+                } else {
+                    goHome(r.data);
+                }
             } else if (r.status == Resource.Status.ERROR && r.error != null) {
                 Snackbar.make(root, r.error.message, Snackbar.LENGTH_LONG).show();
             }
@@ -199,7 +236,7 @@ public class RecognizeResultActivity extends BaseActivity {
         tvLow.setVisibility(d.lowConfidence ? View.VISIBLE : View.GONE);
 
         // Chưa có dữ liệu dinh dưỡng: viền đỏ + nút nhập tay / chọn món khác
-        boolean noData = !d.hasDatabaseNutrition() && !d.hasManualNutrition();
+        boolean noData = d.needsData();
         layoutNoData.setVisibility(noData ? View.VISIBLE : View.GONE);
         if (noData) {
             card.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_over)));
@@ -280,30 +317,55 @@ public class RecognizeResultActivity extends BaseActivity {
         actMealType.setOnItemClickListener((parent, view, position, id) -> vm.setMealType(MealTypes.codeAt(position)));
 
         TextInputEditText etEatenAt = findViewById(R.id.etEatenAt);
-        SimpleDateFormat fmt = new SimpleDateFormat("HH:mm, dd/MM", VI);
         vm.eatenAt().observe(this, millis -> {
-            if (millis != null) etEatenAt.setText(fmt.format(new Date(millis)));
+            if (millis != null) etEatenAt.setText(DateUtils.timeAndDate(millis));
         });
+        // Chọn NGÀY rồi GIỜ: sửa bữa sang ngày khác được (U10). Không cho chọn ngày tương lai.
         etEatenAt.setOnClickListener(v -> {
-            Calendar c = Calendar.getInstance();
-            Long current = vm.eatenAt().getValue();
-            if (current != null) c.setTimeInMillis(current);
-            MaterialTimePicker picker = new MaterialTimePicker.Builder()
-                    .setTimeFormat(TimeFormat.CLOCK_24H)
-                    .setHour(c.get(Calendar.HOUR_OF_DAY))
-                    .setMinute(c.get(Calendar.MINUTE))
+            MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
                     .setTitleText(R.string.label_eaten_at)
+                    .setSelection(DateUtils.toPickerMillis(vm.eatenAtValue().toLocalDate()))
+                    .setCalendarConstraints(new CalendarConstraints.Builder()
+                            .setValidator(DateValidatorPointBackward.now()).build())
                     .build();
-            attachTimeListener(picker);
-            picker.show(getSupportFragmentManager(), TAG_TIME);
+            attachDateListener(picker);
+            picker.show(getSupportFragmentManager(), TAG_DATE);
         });
-        // Xoay màn hình khi hộp chọn giờ đang mở: hệ thống tạo lại hộp, phải gắn lại listener
+        // Xoay màn hình khi hộp chọn đang mở: hệ thống tạo lại hộp, phải gắn lại listener
+        @SuppressWarnings("unchecked")
+        MaterialDatePicker<Long> restoredDate = (MaterialDatePicker<Long>) getSupportFragmentManager().findFragmentByTag(TAG_DATE);
+        if (restoredDate != null) attachDateListener(restoredDate);
         MaterialTimePicker restored = (MaterialTimePicker) getSupportFragmentManager().findFragmentByTag(TAG_TIME);
         if (restored != null) attachTimeListener(restored);
     }
 
+    private void attachDateListener(MaterialDatePicker<Long> picker) {
+        picker.addOnPositiveButtonClickListener(sel -> {
+            pickedDate = DateUtils.fromPickerMillis(sel);
+            ZonedDateTime cur = vm.eatenAtValue();
+            MaterialTimePicker tp = new MaterialTimePicker.Builder()
+                    .setTimeFormat(TimeFormat.CLOCK_24H)
+                    .setHour(cur.getHour())
+                    .setMinute(cur.getMinute())
+                    .setTitleText(R.string.label_eaten_at)
+                    .build();
+            attachTimeListener(tp);
+            tp.show(getSupportFragmentManager(), TAG_TIME);
+        });
+    }
+
     private void attachTimeListener(MaterialTimePicker picker) {
-        picker.addOnPositiveButtonClickListener(v -> vm.setEatenTime(picker.getHour(), picker.getMinute()));
+        picker.addOnPositiveButtonClickListener(v -> {
+            LocalDate day = pickedDate != null ? pickedDate : vm.eatenAtValue().toLocalDate();
+            vm.setEatenAt(day, picker.getHour(), picker.getMinute());
+            pickedDate = null;
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        if (pickedDate != null) out.putString(STATE_PICK_DATE, DateUtils.toApi(pickedDate));
     }
 
     // ---------- Thoát, lưu ----------

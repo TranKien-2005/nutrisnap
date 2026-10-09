@@ -35,6 +35,16 @@ public final class Resource<T> {
         return new Resource<>(Status.ERROR, null, error);
     }
 
+    /** Đang tải lại nhưng vẫn giữ dữ liệu cũ trên màn hình (kéo để làm mới không làm trắng màn hình). */
+    public static <T> Resource<T> loading(@Nullable T oldData) {
+        return new Resource<>(Status.LOADING, oldData, null);
+    }
+
+    /** Tải lại lỗi nhưng còn dữ liệu cũ: màn hình giữ dữ liệu, chỉ báo lỗi nhỏ. */
+    public static <T> Resource<T> error(@NonNull ApiError error, @Nullable T oldData) {
+        return new Resource<>(Status.ERROR, oldData, error);
+    }
+
     public boolean isLoading() {
         return status == Status.LOADING;
     }

@@ -26,12 +26,19 @@ public final class ApiError {
     public final int httpStatus;          // 0 nếu không có phản hồi HTTP
     @Nullable public final String code;   // mã ổn định từ backend: INVALID_CREDENTIALS, EMAIL_TAKEN...
     @NonNull public final String message; // câu tiếng Việt để hiển thị
+    @Nullable public final JsonObject details;  // thông tin thêm, ví dụ món trùng tên khi 409 DUPLICATE_FOOD
 
     public ApiError(@NonNull Kind kind, int httpStatus, @Nullable String code, @NonNull String message) {
+        this(kind, httpStatus, code, message, null);
+    }
+
+    public ApiError(@NonNull Kind kind, int httpStatus, @Nullable String code, @NonNull String message,
+                    @Nullable JsonObject details) {
         this.kind = kind;
         this.httpStatus = httpStatus;
         this.code = code;
         this.message = message;
+        this.details = details;
     }
 
     public boolean is(String errorCode) {
@@ -58,12 +65,14 @@ public final class ApiError {
     public static ApiError fromResponse(int status, @Nullable ResponseBody body) {
         String code = null;
         String serverMessage = null;
+        JsonObject details = null;
         try {
             if (body != null) {
                 JsonObject err = JsonParser.parseString(body.string()).getAsJsonObject().getAsJsonObject("error");
                 if (err != null) {
                     code = err.has("code") ? err.get("code").getAsString() : null;
                     serverMessage = err.has("message") ? err.get("message").getAsString() : null;
+                    details = err.has("details") && err.get("details").isJsonObject() ? err.getAsJsonObject("details") : null;
                 }
             }
         } catch (Exception ignored) {
@@ -79,7 +88,7 @@ public final class ApiError {
         if (status >= 500) {
             return new ApiError(Kind.HTTP, status, code, "Máy chủ đang gặp sự cố, vui lòng thử lại sau.");
         }
-        return new ApiError(Kind.HTTP, status, code, messageFor(status, code, serverMessage));
+        return new ApiError(Kind.HTTP, status, code, messageFor(status, code, serverMessage), details);
     }
 
     /** Thông báo tiếng Việt theo mã lỗi; backend đã gửi tiếng Việt nên dùng lại khi phù hợp. */

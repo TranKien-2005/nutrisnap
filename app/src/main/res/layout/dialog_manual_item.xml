@@ -127,5 +127,14 @@
                     android:maxLength="6" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
+
+        <!-- Món không có trong CSDL: lưu thành món riêng để lần sau tìm được ngay (U08 + U09) -->
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbSaveAsMine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/label_save_as_mine"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

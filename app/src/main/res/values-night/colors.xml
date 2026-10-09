@@ -7,4 +7,5 @@
     <color name="status_warning_bg">#FF3E2E00</color>
     <color name="placeholder_bg">#1F81C784</color>
     <color name="chat_bot_bg">#FF37474F</color>
+    <color name="status_rejected_bg">#FF5C1A1A</color>
 </resources>

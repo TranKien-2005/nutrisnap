@@ -1,8 +1,13 @@
 package com.example.nutrisnap.data.repository;
 
+import com.example.nutrisnap.data.model.MealModels.DailyStats;
+import com.example.nutrisnap.data.model.MealModels.FoodDetail;
 import com.example.nutrisnap.data.model.MealModels.FoodSearchResponse;
+import com.example.nutrisnap.data.model.MealModels.MealCopy;
 import com.example.nutrisnap.data.model.MealModels.MealCreate;
+import com.example.nutrisnap.data.model.MealModels.MealListResponse;
 import com.example.nutrisnap.data.model.MealModels.MealOut;
+import com.example.nutrisnap.data.model.MealModels.MealUpdate;
 import com.example.nutrisnap.data.model.MealModels.RecognizeResponse;
 import com.example.nutrisnap.data.remote.ApiCall;
 import com.example.nutrisnap.data.remote.ApiService;
@@ -15,7 +20,10 @@ import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import retrofit2.Call;
 
-/** Nhận diện món (U06), tìm món (U08), lưu bữa ăn (U07). Trả về Call để màn hình hủy được. */
+/**
+ * Nhận diện món (U06), tìm món (U08), lưu / sửa / xóa / sao chép bữa ăn (U07, U10), thống kê ngày (U11).
+ * Trả về Call để màn hình hủy được. Không final để unit test thay bằng bản giả.
+ */
 public class MealRepository {
 
     private static final MediaType JPEG = MediaType.get("image/jpeg");
@@ -51,5 +59,29 @@ public class MealRepository {
 
     public Call<MealOut> createMeal(MealCreate body, ApiCall.Listener<MealOut> listener) {
         return ApiCall.enqueue(api.createMeal(body), listener);
+    }
+
+    public Call<FoodDetail> getFood(long id, ApiCall.Listener<FoodDetail> listener) {
+        return ApiCall.enqueue(api.getFood(id), listener);
+    }
+
+    public Call<MealListResponse> mealsOfDay(String date, ApiCall.Listener<MealListResponse> listener) {
+        return ApiCall.enqueue(api.mealsOfDay(date), listener);
+    }
+
+    public Call<DailyStats> dailyStats(String date, ApiCall.Listener<DailyStats> listener) {
+        return ApiCall.enqueue(api.dailyStats(date), listener);
+    }
+
+    public Call<MealOut> updateMeal(long id, MealUpdate body, ApiCall.Listener<MealOut> listener) {
+        return ApiCall.enqueue(api.updateMeal(id, body), listener);
+    }
+
+    public Call<Void> deleteMeal(long id, ApiCall.Listener<Void> listener) {
+        return ApiCall.enqueue(api.deleteMeal(id), listener);
+    }
+
+    public Call<MealOut> copyMeal(long id, MealCopy body, ApiCall.Listener<MealOut> listener) {
+        return ApiCall.enqueue(api.copyMeal(id, body), listener);
     }
 }
