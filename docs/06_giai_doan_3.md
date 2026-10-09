@@ -59,30 +59,30 @@ File mẫu: [data/foods/foods_template.csv](../data/foods/foods_template.csv). D
 1 đĩa cơm ≈ 350–450 g; 1 chén cơm ≈ 150 g; 1 ổ bánh mì kẹp ≈ 200 g; 1 chén canh ≈ 250 g;
 1 ly nước ≈ 250 ml ≈ 250 g. App tính `kcal = kcal_100g / 100 × số gam`.
 
-## 6.4. Danh sách món (192 món)
+## 6.4. Danh sách món (230 dòng)
 
-Bảng dưới là 181 món ban đầu; sau đó thêm 11 món cho nhãn VinaFood21 (mục 6.6), tổng **192 món: 87 có số liệu, 105 cần xác minh**.
+Gồm 192 món / nguyên liệu người dùng hay tìm + 38 nguyên liệu phụ dùng trong công thức (nước dùng,
+bột gạo, nước cốt dừa, pate, hành, tỏi...). Phân theo nguồn số liệu:
 
-| Nhóm | Số món | Có số liệu (USDA) | Cần xác minh |
-|---|---|---|---|
-| Cơm (gồm xôi) | 13 | 3 (cơm trắng, gạo lứt, xôi trắng) | 10 |
-| Bún / Phở / Mì | 25 | 2 (bún tươi, mì trứng) | 23 (gồm mì gói) |
-| Bánh | 20 | 2 (bánh mì không, sandwich) | 18 |
-| Món mặn | 20 | 2 (gà luộc, trứng chiên) | 18 |
-| Canh / Súp / Cháo | 10 | 0 | 10 |
-| Rau | 28 | 24 | 4 |
-| Trái cây | 15 | 15 | 0 |
-| Đồ uống | 13 | 8 | 5 |
-| Ăn vặt / Tráng miệng | 9 | 4 | 5 |
-| Nguyên liệu (thịt, cá, trứng, sữa đặc, gia vị) | 28 | 27 | 1 (nước mắm) |
-| **Tổng** | **181** | **87** | **94** |
+| Nhóm | Tổng | USDA (tra trực tiếp) | Tính từ công thức | Cần xác minh |
+|---|---|---|---|---|
+| Cơm (gồm xôi) | 13 | 3 | 10 | 0 |
+| Bún / Phở / Mì | 26 | 3 (gồm mì gói) | 23 | 0 |
+| Bánh | 22 | 2 | 20 | 0 |
+| Món mặn | 23 | 4 (gà luộc, trứng chiên, gà rán, gà nướng) | 17 | 2 (nem chua, lạp xưởng) |
+| Canh / Súp / Cháo | 12 | 0 | 12 | 0 |
+| Rau | 36 | 32 | 3 | 1 (dưa cải chua) |
+| Trái cây | 15 | 15 | 0 | 0 |
+| Đồ uống | 14 | 10 | 3 | 1 (nước mía) |
+| Ăn vặt / Tráng miệng | 12 | 4 | 8 | 0 |
+| Nguyên liệu (thịt, cá, bột, gia vị, nước dùng...) | 57 | 57 | 0 | 0 |
+| **Tổng** | **230** | **130** | **96** | **4** |
 
-Tên gọi: tên Việt, tên Anh tự sinh + 233 tên gọi khác (vùng miền, cách viết).
+Tên gọi: tên Việt, tên Anh tự sinh + 282 tên gọi khác (vùng miền, cách viết).
 
-**Việc của nhóm:** mở Bảng thành phần thực phẩm Việt Nam, với mỗi dòng `needs_verification = true`
-điền số liệu, sửa `source_ref` thành trang / mã món trong bảng, đổi `needs_verification` thành `false`,
-rồi chạy lại script nhập. Món nào bảng không có (đa số món chế biến), có thể tính từ công thức
-chuẩn (tổng nguyên liệu) và ghi rõ trong `source_ref` là "tính từ công thức".
+**4 món còn "cần xác minh"** vì không tính được tin cậy từ nguyên liệu tươi: nước mía (USDA không có),
+lạp xưởng (đồ khô, mất nước), nem chua (thịt sống lên men), dưa cải chua (đồ muối). Cần lấy từ
+Bảng TPTP Việt Nam hoặc nhãn bao bì.
 
 ## 6.5. Tìm kiếm không dấu
 
@@ -160,11 +160,14 @@ Hai món có ở cả hai dataset: bánh căn, bánh tét (dùng chung một b�
 ## 6.7. Các bước chạy
 
 ```powershell
-# 1. SQL Editor của Supabase: chạy supabase/05_foods_gd3.sql (1 lần)
+# 1. SQL Editor của Supabase: chạy supabase/05_foods_gd3.sql rồi 06_foods_recipe.sql (mỗi file 1 lần)
 cd D:\NutriSnap\backend
 
 # 2. (khi cập nhật số liệu USDA) tải SR Legacy CSV tại https://fdc.nal.usda.gov/download-datasets, giải nén
 .venv\Scripts\python scripts\usda_fill.py ..\data\foods\foods_vn.csv --sr-dir <thư mục SR Legacy>
+
+# 2b. Tính dinh dưỡng món chế biến từ công thức (sau khi sửa recipes.csv)
+.venv\Scripts\python scripts\recipe_calc.py ..\data\foods\foods_vn.csv ..\data\foods\recipes.csv
 
 # 3. Kiểm tra trước, không ghi CSDL
 .venv\Scripts\python scripts\import_foods.py ..\data\foods\foods_vn.csv --dry-run
@@ -181,8 +184,11 @@ trùng `code` · trùng tên (so sánh không dấu, giống ràng buộc UNIQUE
 `max(20%, 20 kcal)` so với `4P + 4(C − xơ) + 2·xơ + 9F` · "đã xác minh" mà thiếu số liệu hoặc nguồn
 vẫn ghi "CẦN XÁC MINH". Dòng lỗi bị bỏ qua và ghi vào `import_report.csv`.
 
-Ví dụ thực tế: dòng **bia** bị bắt vì 43 kcal mà công thức chỉ ra khoảng 16 kcal. Không phải lỗi:
-cồn cho 7 kcal/g, không nằm trong công thức. Đã đối chiếu USDA và ghi `[kcal-ok]` vào note.
+Ví dụ thực tế:
+- Dòng **bia** bị bắt vì 43 kcal mà công thức chỉ ra khoảng 16 kcal. Không phải lỗi:
+  cồn cho 7 kcal/g, không nằm trong công thức. Đã đối chiếu USDA và ghi `[kcal-ok]` vào note.
+- Dòng **mỡ heo** bị bắt vì 902 kcal vượt giới hạn 900. Lần này quy tắc sai chứ không phải dữ liệu:
+  chất béo nguyên chất cho khoảng 9,02 kcal/g. Đã nới giới hạn lên 920 ở cả script và CSDL (`06_foods_recipe.sql`).
 
 ## 6.8. Tự kiểm tra chất lượng dữ liệu
 
@@ -208,7 +214,7 @@ group by f.code having count(a.id) <= 1;
 
 | Kiểm thử | Kết quả |
 |---|---|
-| `pytest` (50 test: 17 GĐ2 + 33 GĐ3) | 50 passed |
+| `pytest` (51 test: 17 GĐ2 + 34 GĐ3) | 51 passed |
 | `import_foods.py` chạy 3 lần | foods = 181, aliases = 567, labels = 30 không đổi sau lần 2, 3 |
 | `food_data_report.py` | Đạt tất cả tiêu chí (10/10 câu tìm kiếm, 51/51 nhãn, 0 món thiếu nguồn) |
 | `rls_e2e_check.py --backend-url ...` | 32/32 PASS (gồm 7 phép thử mới về món riêng và /foods) |
@@ -217,10 +223,12 @@ group by f.code having count(a.id) <= 1;
 
 - [x] Gõ "pho bo", "com tam", "bun bo hue" ra đúng món đứng đầu (cả khi gõ có dấu, viết hoa, sai nhẹ)
 - [x] Mọi nhãn 30VNFoods (30/30) và VinaFood21 (21/21) có món tương ứng trong `foods`
-- [x] Không có dòng thiếu nguồn (0/192)
+- [x] Không có dòng thiếu nguồn (0/230)
 - [x] Script nhập chạy nhiều lần không tạo trùng
 - [x] `/foods` chỉ trả món chung + món riêng của người gọi
-- [ ] Điền số liệu cho 105 món "cần xác minh" từ Bảng TPTP Việt Nam (việc của nhóm)
+- [x] 226/230 dòng có số liệu (130 USDA + 96 tính từ công thức)
+- [ ] 4 món còn "cần xác minh" (nước mía, lạp xưởng, nem chua, dưa cải chua): lấy từ Bảng TPTP / bao bì
+- [ ] Rà công thức ước lượng, cân thực tế ít nhất 5 món chính (mục 6.12) để chốt số liệu cho báo cáo
 
 ## 6.11. Điểm quan trọng khi bảo vệ
 
@@ -233,3 +241,46 @@ group by f.code having count(a.id) <= 1;
    bỏ dấu; trigram (chia chuỗi thành cụm 3 ký tự) cho phép tìm gần đúng khi gõ sai.
 5. **Kiểm tra kcal theo Atwater (4-4-9):** phát hiện lỗi nhập liệu (đánh nhầm cột, thiếu số 0);
    ngoại lệ có lý do (cồn) được ghi nhận thay vì bỏ qua kiểm tra.
+6. **Tính từ công thức là phương pháp chuẩn trong dinh dưỡng** (recipe calculation): cộng dinh dưỡng
+   từng nguyên liệu theo số gam. Ghi nguyên liệu ở trạng thái đã nấu nên không cần hệ số hao hụt.
+   Hạn chế cần nói rõ: lượng nguyên liệu là ước lượng, mỗi quán nấu khác nhau; vì vậy app luôn cho
+   người dùng sửa số gam và món.
+
+## 6.12. Tính dinh dưỡng từ công thức
+
+**File:** [data/foods/recipes.csv](../data/foods/recipes.csv), 96 món, 633 dòng
+(`dish_code, ingredient_code, grams, note`). Mỗi món là **1 khẩu phần**, nguyên liệu ghi theo
+**trạng thái đã nấu**: bánh phở đã trụng, thịt đã chín, nước dùng, dầu thấm khi chiên.
+
+**Cách tính** (`backend/scripts/recipe_calc.py`):
+
+```
+dinh dưỡng món / 100 g = Σ (giá trị nguyên liệu / 100 × gam nguyên liệu) / Σ gam × 100
+```
+
+Ví dụ phở bò (563 g): bánh phở 200 g + bò tái 50 g + nạm 40 g + nước dùng bò 230 g + hành, giá,
+rau mùi 43 g → khoảng 439 kcal / tô (78 kcal / 100 g).
+
+Kiểm tra tự động (script và test `test_recipes_use_only_verified_ingredients`): nguyên liệu phải
+tồn tại và có số liệu gốc (USDA), không được là món tính từ công thức khác, số gam > 0.
+
+**Nguyên liệu thay thế** (USDA không có; ghi trong cột `note` của recipes.csv): rau muống → cải bó xôi;
+cá tra / basa / cá lóc → cá da trơn (channel catfish); chả lụa, xúc xích → giăm bông; mắm tôm → nước mắm;
+bánh tráng → bột gạo khô; lá lốt → xà lách; bì heo → thịt heo vai.
+
+**Nguồn ghi trong CSDL:** `source = 'recipe'`,
+`source_ref = "Tính từ công thức ƯỚC LƯỢNG (chưa cân thực tế) ..."`. Khi nhóm đã cân và sửa công thức,
+đổi `source_ref` thành "Tính từ công thức đã cân thực tế (ngày ...)".
+
+### Quy trình cân thực tế để chốt số liệu (đề xuất 5–10 món chính)
+
+Ưu tiên: phở bò, bún bò Huế, cơm tấm sườn, bánh mì thịt, bún thịt nướng, cơm gà, hủ tiếu, bánh xèo.
+
+1. Dụng cụ: cân bếp điện tử (độ chia 1 g), tô / hộp rỗng.
+2. Mua 1 phần ở 2–3 quán khác nhau để lấy trung bình.
+3. Cân tổng phần ăn (trừ khối lượng tô / hộp).
+4. Tách và cân riêng từng thành phần: tinh bột (bánh phở, cơm, bún), thịt / cá / trứng, rau,
+   nước dùng (đổ sang tô khác để cân), nước chấm.
+5. Ghi bảng: tên quán, ngày, từng thành phần (g); tính trung bình các quán.
+6. Sửa số gam trong `recipes.csv`, chạy `recipe_calc.py` rồi `import_foods.py`.
+7. Sửa `source_ref` các món đã cân; đưa bảng số liệu cân vào phụ lục báo cáo.

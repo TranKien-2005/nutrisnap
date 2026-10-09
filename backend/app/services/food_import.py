@@ -14,11 +14,11 @@ COLUMNS = ["code", "name_vi", "name_en", "category", "food_kind",
            "source", "source_ref", "needs_verification", "aliases", "note"]
 REQUIRED_TEXT = ["code", "name_vi", "category", "food_kind", "source", "source_ref", "needs_verification"]
 FOOD_KINDS = {"dish", "ingredient", "drink", "snack"}
-SOURCES = {"VN_FCT", "USDA", "custom"}
+SOURCES = {"VN_FCT", "USDA", "custom", "recipe"}   # recipe: tính từ công thức (recipes.csv)
 CODE_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # Giới hạn hợp lý (trên 100 g), giống CHECK trong CSDL
-RANGES = {"kcal_100g": (0, 900), "protein_100g": (0, 100), "carb_100g": (0, 100),
+RANGES = {"kcal_100g": (0, 920), "protein_100g": (0, 100), "carb_100g": (0, 100),
           "fat_100g": (0, 100), "fiber_100g": (0, 100), "sodium_mg_100g": (0, 50000),
           "default_serving_g": (0.1, 5000)}
 MACROS = ["kcal_100g", "protein_100g", "carb_100g", "fat_100g"]

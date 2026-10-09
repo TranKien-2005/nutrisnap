@@ -131,3 +131,25 @@ def test_every_dataset_label_maps_to_a_food_in_file():
     assert not missing, f"nhãn chưa có món: {missing}"
     assert sum(l["dataset"] == "30VNFoods" for l in labels) == 30
     assert sum(l["dataset"] == "VinaFood21" for l in labels) == 21
+
+
+def test_recipes_use_only_verified_ingredients():
+    """Công thức chỉ được dùng nguyên liệu có số liệu đã xác minh, và món tính từ công thức phải ghi nguồn 'recipe'."""
+    with open(DATA_FILE, encoding="utf-8-sig", newline="") as f:
+        foods = {r["code"]: r for r in csv.DictReader(f)}
+    with open(DATA_FILE.with_name("recipes.csv"), encoding="utf-8-sig", newline="") as f:
+        recipes = list(csv.DictReader(f))
+    dishes = {r["dish_code"] for r in recipes}
+    problems = []
+    for r in recipes:
+        ing = foods.get(r["ingredient_code"])
+        if ing is None:
+            problems.append(f"{r['dish_code']}: thiếu nguyên liệu {r['ingredient_code']}")
+        elif ing["needs_verification"] != "false" or ing["source"] == "recipe":
+            problems.append(f"{r['dish_code']}: nguyên liệu {r['ingredient_code']} chưa có số liệu gốc")
+        if float(r["grams"]) <= 0:
+            problems.append(f"{r['dish_code']}: số gam không hợp lệ")
+    for d in dishes:
+        if foods[d]["source"] != "recipe" or foods[d]["needs_verification"] != "false":
+            problems.append(f"{d}: chưa chạy recipe_calc.py")
+    assert not problems, problems
