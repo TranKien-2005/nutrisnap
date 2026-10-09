@@ -1,6 +1,6 @@
 # Tài liệu NutriSnap
 
-Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08). GĐ5B: chụp ảnh, nhận diện, xác nhận bữa ăn trên Android (file 09). GĐ6A: nhật ký, thống kê ngày, món tự tạo phía backend (file 10). GĐ6B: trang chủ, nhật ký, nhập tay, món tự tạo trên Android (file 11).
+Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08). GĐ5B: chụp ảnh, nhận diện, xác nhận bữa ăn trên Android (file 09). GĐ6A: nhật ký, thống kê ngày, món tự tạo phía backend (file 10). GĐ6B: trang chủ, nhật ký, nhập tay, món tự tạo trên Android (file 11). GĐ7A: thống kê, nước uống, cân nặng phía backend (file 12).
 
 ## Mục lục
 
@@ -17,6 +17,7 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 | [09_giai_doan_5b.md](09_giai_doan_5b.md) | GĐ5B: chụp ảnh (Intent + FileProvider), Photo Picker, ImageUtils, màn kết quả U07, tìm món / nhập tay, xử lý lỗi, kết quả kiểm thử |
 | [10_giai_doan_6a.md](10_giai_doan_6a.md) | GĐ6A: nhật ký theo ngày (múi giờ VN), sửa / xóa / sao chép bữa, /stats/daily, món tự tạo và đề xuất, khẩu phần, kiểm thử tích hợp |
 | [11_giai_doan_6b.md](11_giai_doan_6b.md) | GĐ6B: điều hướng 4 tab, trang chủ từ /stats/daily, nhật ký (sửa / xóa / sao chép), chọn khẩu phần, món của tôi, java.time, làm mới dữ liệu |
+| [12_giai_doan_7a.md](12_giai_doan_7a.md) | GĐ7A: /stats/range, /stats/summary (mục tiêu theo ngày, ngày không ghi), /water, /weight, tính lại mục tiêu khi xác nhận, dữ liệu mẫu, kiểm thử tích hợp |
 | [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
 
 ## Sơ đồ (PlantUML, thư mục `diagrams/`)
