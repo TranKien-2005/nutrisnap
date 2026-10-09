@@ -50,7 +50,9 @@ def list_menus(repo: RepoDep, limit: Annotated[int, Query(ge=1, le=50)] = 10):
 
 @router.get("/{menu_id}", response_model=MenuPlanOut, summary="Mở lại thực đơn đã lưu (không gọi AI)")
 def get_menu(repo: RepoDep, menu_id: MenuIdPath):
-    return {**_load(repo, menu_id), "cached": True}
+    plan = _load(repo, menu_id)
+    reason = menu_service.stale_reason(plan, repo.profile(), repo.active_goal())
+    return {**plan, "cached": True, "stale": reason is not None, "stale_reason": reason}
 
 
 @router.delete("/{menu_id}", status_code=status.HTTP_204_NO_CONTENT, summary="Xóa thực đơn")

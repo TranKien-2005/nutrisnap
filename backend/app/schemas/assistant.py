@@ -23,6 +23,17 @@ class ChatMessageOut(BaseModel):
     flags: list[str] = []
 
 
+class SupportLine(BaseModel):
+    name: str
+    number: str = Field(description="Số để app mở trình gọi điện (tel:)")
+    note: str | None = None
+
+
+class CrisisSupport(BaseModel):
+    group: Literal["minor", "adult", "unknown"] = Field(description="Nhóm tuổi dùng để chọn số hỗ trợ")
+    lines: list[SupportLine]
+
+
 class ChatReply(BaseModel):
     user_message: ChatMessageOut
     reply: ChatMessageOut
@@ -30,6 +41,7 @@ class ChatReply(BaseModel):
     used_ai: bool = Field(description="false: câu trả lời soạn sẵn (khủng hoảng), không gọi AI, không trừ lượt")
     limit: int
     remaining: int
+    support: CrisisSupport | None = Field(None, description="Chỉ có khi safety_mode = crisis")
 
 
 class ChatHistory(BaseModel):
@@ -112,6 +124,8 @@ class MenuPlanOut(BaseModel):
     model: str | None = None
     ai_attempts: int
     cached: bool = False
+    stale: bool = Field(False, description="true: dị ứng / chế độ ăn / mục tiêu đã đổi sau khi tạo (nên tạo lại)")
+    stale_reason: str | None = None
     created_at: datetime
 
 
@@ -152,7 +166,9 @@ class InsightOut(BaseModel):
     suggestion: str | None
     source: Literal["ai", "rule"] | None = Field(None, description="rule: nhận xét theo quy tắc (AI lỗi / vi phạm)")
     cached: bool
-    stale: bool = Field(description="Số liệu đã đổi sau khi nhận xét được tạo (có thể làm mới)")
+    stale: bool = Field(description="true: nhật ký đã đổi sau khi tạo nhận xét và CHƯA tạo lại được (chờ / hết lượt)."
+                                    " App hiện nhận xét kèm dòng báo lỗi thời")
+    next_refresh_at: datetime | None = Field(None, description="Khi stale: thời điểm mở lại sẽ tự tạo nhận xét mới")
     generated_at: datetime | None = None
     refresh_remaining: int
     data: dict = Field(description="Số liệu tổng hợp đã dùng (do backend tính)")

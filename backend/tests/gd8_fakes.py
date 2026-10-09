@@ -78,6 +78,8 @@ class FakeStore:
         self.profiles = {"user-a": dict(PROFILE_A), "user-b": {**PROFILE_A, "display_name": "Trần Văn Bình"}}
         self.goals = {"user-a": dict(GOAL), "user-b": dict(GOAL)}
         self.day = {}                       # (user, date) -> stats
+        self.meal_rows = {}                 # (user, date) -> [bữa ăn {id, meal_type, total_*}] (tính bằng build_daily_stats THẬT)
+        self.water = {}                     # (user, date) -> ml
         self.week = {}                      # user -> summary
         self.seq = 0
 
@@ -100,6 +102,10 @@ class FakeAiRepo:
         return self.s.goals.get(self.uid)
 
     def day_stats(self, d):
+        if (self.uid, d) in self.s.meal_rows:
+            from app.api.routes.stats import build_daily_stats
+            return build_daily_stats(d, "Asia/Ho_Chi_Minh", self.s.meal_rows[(self.uid, d)], self.s.goals.get(self.uid),
+                                     self.s.water.get((self.uid, d), 0))
         return self.s.day.get((self.uid, d)) or day_stats(d, kcal=0, protein=0, carb=0, fat=0, meals=0, water=0,
                                                             goal=self.s.goals.get(self.uid))
 

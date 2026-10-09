@@ -17,7 +17,8 @@ router = APIRouter(prefix="/chat", tags=["Chatbot"])
 def send(body: ChatIn, user: CurrentUserDep, repo: RepoDep, llm: LlmDep, settings: SettingsDep):
     turn, saved, limit, used = chat_service.answer(repo, llm, settings, body.message, exempt=user.role in EXEMPT_ROLES)
     return ChatReply(user_message=ChatMessageOut(**saved["user"]), reply=ChatMessageOut(**saved["assistant"]),
-                     safety_mode=turn.mode, used_ai=turn.used_ai, limit=limit, remaining=max(0, limit - used))
+                     safety_mode=turn.mode, used_ai=turn.used_ai, limit=limit, remaining=max(0, limit - used),
+                     support=turn.support)
 
 
 @router.get("/history", response_model=ChatHistory, summary="Lịch sử chat (mới nhất trước, phân trang theo before_id)")

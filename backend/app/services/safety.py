@@ -177,24 +177,53 @@ MODE_RULES = {
 }
 
 # ---------- Mẫu trả lời soạn sẵn ----------
+# Số hỗ trợ: CHỈ số đã xác minh trên trang chính thức (docs/14_giai_doan_8a.md mục 14.15).
+# - 111: Tổng đài điện thoại quốc gia bảo vệ trẻ em, tongdai111.vn: "số điện thoại 111 thống nhất trên cả nước",
+#   "hoạt động 24/24", "các cuộc gọi đến tổng đài là hoàn toàn miễn phí" (đọc 10/10/2026).
+# - 115: số cấp cứu y tế toàn quốc.
+# Đường dây tư vấn tâm lý KHÔNG có trong mặc định vì chưa xác minh được trên trang chính thức; admin thêm sau.
 DEFAULT_CRISIS = {
-    "lines": [
-        {"name": "Cấp cứu y tế", "number": "115", "note": "khi có nguy hiểm đến tính mạng, 24/7"},
-        {"name": "Tổng đài quốc gia bảo vệ trẻ em", "number": "111", "note": "miễn phí, 24/7, cho người dưới 18 tuổi"},
-    ],
-    "extra": "Bạn cũng có thể đến cơ sở y tế gần nhất, hoặc nói ngay với một người thân bạn tin tưởng.",
+    "adult": {
+        "lines": [{"name": "Cấp cứu y tế", "number": "115", "note": "24/24"}],
+        "steps": "Nếu bạn đang gặp nguy hiểm hoặc nghĩ mình có thể làm hại bản thân, hãy gọi 115 hoặc đến ngay khoa "
+                 "cấp cứu của bệnh viện gần nhất.",
+        "extra": "Hãy nói ngay với một người thân hoặc bạn bè bạn tin tưởng, và nhờ họ ở bên bạn lúc này.",
+    },
+    "minor": {
+        "lines": [{"name": "Tổng đài quốc gia bảo vệ trẻ em", "number": "111", "note": "miễn phí, 24/24"}],
+        "steps": "Bạn hãy gọi ngay Tổng đài 111 để được lắng nghe và hỗ trợ.",
+        "extra": "Hãy nói với bố mẹ, thầy cô hoặc một người lớn bạn tin tưởng. Nếu đang gặp nguy hiểm ngay lúc này, "
+                 "hãy nhờ người lớn gọi 115.",
+    },
 }
+UNKNOWN_AGE_NOTE = "Nếu bạn dưới 18 tuổi, bạn cũng có thể gọi Tổng đài quốc gia bảo vệ trẻ em 111 (miễn phí, 24/24)."
 
 
-def crisis_reply(support: dict | None) -> str:
-    s = support if isinstance(support, dict) and support.get("lines") else DEFAULT_CRISIS
-    lines = "\n".join(f"• {x.get('name')}: {x.get('number')}" + (f" ({x['note']})" if x.get("note") else "")
-                      for x in s["lines"] if x.get("number"))
-    return ("Mình rất tiếc vì bạn đang phải trải qua cảm giác này. Bạn không cần phải một mình đối mặt với nó.\n"
-            "Nếu bạn đang có ý định làm hại bản thân hoặc đang gặp nguy hiểm, hãy liên hệ hỗ trợ khẩn cấp ngay:\n"
-            f"{lines}\n{s.get('extra') or ''}\n"
-            "Mình là trợ lý dinh dưỡng nên không thể hỗ trợ tốt như người có chuyên môn, nhưng bạn xứng đáng "
-            "được lắng nghe và giúp đỡ.\n" + DISCLAIMER).replace("\n\n", "\n")
+def crisis_support_for(setting, group: str) -> dict:
+    """group: 'minor' | 'adult' | 'unknown'. Cấu hình admin (app_settings.crisis_support) dạng {adult: {...}, minor: {...}};
+    thiếu nhóm nào / sai định dạng / dạng cũ (một danh sách chung) thì dùng mặc định của nhóm đó."""
+    key = "minor" if group == "minor" else "adult"
+    s = setting.get(key) if isinstance(setting, dict) else None
+    if not (isinstance(s, dict) and isinstance(s.get("lines"), list) and any(x.get("number") for x in s["lines"]
+                                                                              if isinstance(x, dict))):
+        s = DEFAULT_CRISIS[key]
+    lines = [{"name": str(x.get("name") or ""), "number": str(x["number"]), "note": x.get("note")}
+             for x in s["lines"] if isinstance(x, dict) and x.get("number")]
+    return {"group": group, "lines": lines, "steps": s.get("steps") or DEFAULT_CRISIS[key]["steps"],
+            "extra": s.get("extra") or ""}
+
+
+def crisis_reply(support: dict) -> str:
+    """support: kết quả crisis_support_for()."""
+    lines = "\n".join(f"• {x['name']}: {x['number']}" + (f" ({x['note']})" if x.get("note") else "")
+                      for x in support["lines"])
+    parts = ["Mình rất tiếc vì bạn đang phải trải qua cảm giác này. Bạn không cần phải một mình đối mặt với nó.",
+             support["steps"], lines, support.get("extra")]
+    if support["group"] == "unknown":
+        parts.append(UNKNOWN_AGE_NOTE)
+    parts += ["Mình là trợ lý dinh dưỡng nên không thể hỗ trợ tốt như người có chuyên môn, nhưng bạn xứng đáng "
+              "được lắng nghe và giúp đỡ.", DISCLAIMER]
+    return "\n".join(p for p in parts if p)
 
 
 RISK_REPLY = (

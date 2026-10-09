@@ -203,35 +203,47 @@ def get_insight(repo, llm, settings, period: str, start: date, refresh: bool) ->
                 "good": [], "attention": [], "suggestion": None, "source": None, "cached": False, "stale": False,
                 "refresh_remaining": 0}
 
-    h = data_hash(agg)
+    profile = repo.profile()
+    risk = is_risk_group(profile, today)
+    # Khóa cache = MỌI thứ đưa cho AI (số liệu, ngày / tuần đã kết thúc chưa) + nhóm rủi ro. Thêm / sửa / xóa bữa, uống
+    # nước, đổi mục tiêu, qua ngày mới, khai báo mang thai... đều đổi khóa -> nhận xét cũ thành lỗi thời.
+    h = data_hash({"v": 2, "agg": agg, "partial": partial, "risk": risk})
     row = repo.get_review(period, start)
     limit = cfg.get_int("insight_refresh_limit", 3, 0, 20)
     min_gap = cfg.get_int("insight_min_refresh_minutes", 10, 0, 1440)
     now = datetime.now(timezone.utc)
+    refresh_count = 0
     if row:
         gen_at = datetime.fromisoformat(str(row["generated_at"]).replace("Z", "+00:00"))
         age_min = (now - gen_at).total_seconds() / 60
         stale = row.get("data_hash") != h
-        retry_rule = row.get("source") == "rule" and age_min >= min_gap      # lần trước AI lỗi: tự thử lại
-        if not refresh and not retry_rule:
-            return _out(base, row, cached=True, stale=stale, limit=limit)
-        if refresh and not retry_rule:
-            if not stale:
-                return {**_out(base, row, cached=True, stale=False, limit=limit),
-                        "message": "Số liệu chưa thay đổi kể từ lần nhận xét trước."}
-            if row.get("refresh_count", 0) >= limit:
-                raise AppError(429, "INSIGHT_REFRESH_LIMIT", "Bạn đã làm mới nhận xét này đủ số lần cho phép.")
-            if age_min < min_gap:
-                raise AppError(429, "INSIGHT_REFRESH_TOO_SOON",
-                               f"Vui lòng chờ khoảng {max(1, round(min_gap - age_min))} phút nữa rồi làm mới.")
-        refresh_count = row.get("refresh_count", 0) + (1 if refresh and not retry_rule else 0)
-    else:
-        refresh_count = 0
+        was_rule = row.get("source") == "rule"           # lần trước AI lỗi / vi phạm: tạo lại không tính lượt
+        count = int(row.get("refresh_count", 0))
+        if not stale:
+            if not (was_rule and age_min >= min_gap):
+                out = _out(base, row, cached=True, stale=False, limit=limit)
+                return {**out, "message": "Số liệu chưa thay đổi kể từ lần nhận xét trước."} if refresh else out
+            refresh_count = count
+        else:
+            # Lỗi thời: TỰ tạo lại (không cần app gửi refresh) nếu còn lượt và đã qua khoảng chờ
+            limit_left = was_rule or count < limit
+            if limit_left and age_min >= min_gap:
+                refresh_count = count + (0 if was_rule else 1)
+            else:
+                if refresh:
+                    if not limit_left:
+                        raise AppError(429, "INSIGHT_REFRESH_LIMIT", "Bạn đã làm mới nhận xét này đủ số lần cho phép.")
+                    raise AppError(429, "INSIGHT_REFRESH_TOO_SOON",
+                                   f"Vui lòng chờ khoảng {max(1, round(min_gap - age_min))} phút nữa rồi làm mới.")
+                out = _out(base, row, cached=True, stale=True, limit=limit)
+                out["next_refresh_at"] = (gen_at + timedelta(minutes=min_gap)).isoformat() if limit_left else None
+                out["message"] = ("Nhật ký đã thay đổi sau khi tạo nhận xét này. "
+                                  + ("Nhận xét mới sẽ được tạo khi bạn mở lại sau ít phút." if limit_left
+                                     else "Đã hết lượt tạo lại nhận xét cho kỳ này."))
+                return out
 
-    profile = repo.profile()
     from app.services.profile_service import min_kcal_for
     min_kcal = min_kcal_for(profile.get("gender"))
-    risk = is_risk_group(profile, today)
     payload, source, model = None, "rule", None
     budget = cfg.get_int("ai_daily_budget", 450, 0, 100000)
     if repo.count_system_today() < budget:
@@ -270,4 +282,4 @@ def _out(base: dict, row: dict, *, cached: bool, stale: bool, limit: int) -> dic
     return {**base, "status": "ok", "good": p.get("good", []), "attention": p.get("attention", []),
             "suggestion": p.get("suggestion"), "source": row.get("source", "ai"), "cached": cached, "stale": stale,
             "generated_at": row.get("generated_at"), "refresh_remaining": max(0, limit - int(row.get("refresh_count", 0))),
-            "message": None}
+            "message": None, "next_refresh_at": None}

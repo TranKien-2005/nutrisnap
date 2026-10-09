@@ -123,8 +123,25 @@ bị coi là tự gây nôn; đã thêm test hồi quy.
 - Ngày: số của `build_daily_stats` (giống /stats/daily); tuần (thứ Hai–Chủ nhật): `stats_days` + `summarize` (giống
   /stats/summary). Backend tính sẵn tỷ lệ so với mục tiêu (ví dụ `calo_so_voi_muc_tieu_pct: 97`), AI chỉ diễn đạt.
 - Chưa đủ dữ liệu: ngày < 2 bữa, tuần < 4 ngày có ghi → `insufficient_data`, không gọi AI.
-- Cache: `ai_reviews` (unique user + kỳ + ngày bắt đầu). Mở lại → trả cache (`stale = true` nếu nhật ký đã đổi). Làm mới:
-  số liệu chưa đổi → trả cache; tối đa 3 lần / nhận xét, cách nhau ≥ 10 phút.
+- Cache: `ai_reviews` (unique user + kỳ + ngày bắt đầu). **Khóa cache** (`data_hash`) = băm của MỌI thứ đưa cho AI
+  (toàn bộ số liệu tổng hợp: số bữa, kcal, macro, tỷ lệ so với mục tiêu, nước, mục tiêu; cờ ngày / tuần chưa kết thúc)
+  + nhóm rủi ro. Vì vậy thêm / sửa / xóa bữa, uống nước, đổi mục tiêu, qua ngày mới, khai báo mang thai đều làm nhận
+  xét cũ lỗi thời (bản đầu thiếu cờ "chưa kết thúc" và nhóm rủi ro, đã sửa trước GĐ8B).
+- Mở lại (GET), không cần app gửi gì thêm:
+
+  | Tình huống | Kết quả |
+  |---|---|
+  | Số liệu không đổi | Trả cache (`cached: true`), không gọi AI |
+  | Số liệu đổi, còn lượt và đã qua khoảng chờ 10 phút | **Tự tạo lại** (`cached: false`), trừ 1 lượt làm mới (tối đa 3 / nhận xét) |
+  | Số liệu đổi nhưng chưa qua khoảng chờ / hết lượt | Trả nội dung cũ kèm `stale: true`, `message` giải thích, `next_refresh_at` (null nếu hết lượt); `data` luôn là số HIỆN TẠI |
+  | Còn dưới 2 bữa (ví dụ vừa xóa bữa) | `insufficient_data`, không trả nhận xét cũ |
+  | Lần trước AI lỗi (`source: rule`) | Qua khoảng chờ thì tự thử AI lại, không trừ lượt |
+
+  `refresh=true` chỉ để người dùng chủ động bấm: số liệu chưa đổi → trả cache kèm thông báo; đổi nhưng chưa được tạo lại
+  → 429 `INSIGHT_REFRESH_TOO_SOON` / `INSIGHT_REFRESH_LIMIT`.
+- Thực đơn: khóa cache (`request_hash`) gồm yêu cầu + dị ứng + chế độ ăn + mục tiêu (id, kcal). `POST /menu/suggest` sau khi
+  đổi dị ứng / mục tiêu không bao giờ trả bản cũ; `GET /menu/{id}` tính lại khóa theo hồ sơ HIỆN TẠI và trả `stale: true`
+  + `stale_reason` nếu khác (app gợi ý tạo lại). Số liệu trong thực đơn là ảnh chụp lúc tạo (giống nhật ký).
 - Hậu kiểm: từ phán xét ("thất bại", "tồi tệ", "lười"...), nhóm rủi ro không có số kcal / kg, mục tiêu dưới mức tối thiểu;
   vi phạm, AI lỗi hoặc hết ngân sách → nhận xét THEO QUY TẮC (`source = rule`), lần mở sau tự thử AI lại.
 
@@ -167,7 +184,7 @@ TPM không phải giới hạn chặt (15 lượt / phút × ~4.500 token ≈ 68
 
 | File | Vai trò |
 |---|---|
-| `supabase/09_gd8.sql` | Migration (14.3) |
+| `supabase/09_gd8.sql`, `supabase/10_gd8_crisis.sql` | Migration (14.3), cấu hình số hỗ trợ theo nhóm tuổi (14.15) |
 | `backend/app/services/settings_service.py` | Đọc app_settings có cache + mặc định |
 | `backend/app/services/llm.py` | Gọi Gemini sinh văn bản / JSON, thử lại tăng dần |
 | `backend/app/services/safety.py` | An toàn nội dung 3 lớp, mẫu trả lời, từ phán xét |
@@ -224,9 +241,9 @@ curl -s "$API/insights/weekly" -H "Authorization: Bearer $T"
 
 ## 14.12. Kết quả kiểm thử
 
-**Unit test:** 207 test đạt (52 test GĐ8 mới, 155 test cũ không đổi).
+**Unit test:** 218 test đạt (63 test GĐ8, 155 test cũ không đổi). Trong đó 6 test mẫu khủng hoảng theo nhóm tuổi và 6 test khóa cache (thêm / sửa / xóa bữa, nước, mục tiêu, qua ngày mới, nhóm rủi ro, tuần, thực đơn khi đổi dị ứng / mục tiêu).
 
-**Test tích hợp** (`tests_live`, Supabase thật sau khi chạy 09_gd8.sql, Gemini giả): 5 test GĐ8 đạt, 15 test GĐ6–7 cũ vẫn
+**Test tích hợp** (`tests_live`, Supabase thật sau khi chạy 09_gd8.sql, Gemini giả): 6 test GĐ8 đạt (thêm `test_insight_follows_real_meal_changes`: thêm / sửa số gam / xóa bữa qua `/meals` thật → nhận xét ngày được tạo lại với số mới; còn 1 bữa → `insufficient_data`), 15 test GĐ6–7 cũ vẫn
 đạt. Kiểm tra: B không đọc / báo cáo / xóa được lịch sử chat của A (qua API và gọi thẳng PostgREST); người dùng không tự
 chèn được "câu trả lời của chatbot" (không có quyền INSERT); A xóa lịch sử thì sạch; thực đơn trên CSDL thật: food_id lạ bị
 loại, mọi món có trong `foods`, số kcal khớp `kcal_100g × gam`, dị ứng tôm không còn món hải sản; B không mở / xóa được
@@ -274,6 +291,28 @@ chế độ rủi ro (không gợi ý món "nhẹ", "ít calo" cho người có 
 - [x] Không dữ liệu định danh nào gửi tới Gemini (danh sách trường cố định + test)
 - [x] Chống prompt injection (vùng dữ liệu, quy tắc cố định, canary, test)
 - [x] Migration chạy lại được, có cách hoàn tác; khóa chỉ ở biến môi trường
+
+## 14.15. Mẫu trả lời khủng hoảng theo nhóm tuổi (sửa trước GĐ8B)
+
+| Nhóm | Xác định | Nội dung |
+|---|---|---|
+| `minor` | Hồ sơ dưới 18 tuổi, HOẶC câu hỏi nói tuổi dưới 18 ("em 15 tuổi") | Tổng đài quốc gia bảo vệ trẻ em **111** (miễn phí, 24/24); nói với bố mẹ, thầy cô, người lớn tin tưởng; nguy hiểm ngay thì nhờ người lớn gọi 115 |
+| `adult` | Hồ sơ từ 18 tuổi | Cấp cứu **115** hoặc đến ngay **khoa cấp cứu bệnh viện gần nhất**; nói với người thân để họ ở bên |
+| `unknown` | Chưa có ngày sinh, câu hỏi không nói tuổi | Như `adult` + một dòng "Nếu bạn dưới 18 tuổi, có thể gọi 111" |
+
+`POST /chat` trả thêm `support: {group, lines: [{name, number, note}]}` khi `safety_mode = crisis`, để app hiện nút gọi
+(`tel:`) thay vì bắt người dùng chép số. Cấu hình `app_settings.crisis_support` dạng `{adult: {lines, steps, extra},
+minor: {...}}`; nhóm nào thiếu / sai định dạng / còn dạng cũ thì dùng mặc định trong code (`supabase/10_gd8_crisis.sql`
+đổi dòng cấu hình sang dạng mới, chỉ khi còn dạng cũ).
+
+**Xác minh số (10/10/2026):**
+- 111: trang chính thức [tongdai111.vn](https://tongdai111.vn/) ghi "số điện thoại 111 thống nhất trên cả nước", "hoạt động
+  24/24", "các cuộc gọi đến tổng đài là hoàn toàn miễn phí". Trang không ghi giới hạn tuổi, nên mẫu chỉ ghi "hỗ trợ trẻ em",
+  không ghi "dưới 18".
+- 115: số cấp cứu y tế toàn quốc.
+- Đường dây tư vấn tâm lý (ví dụ "Ngày Mai" 096 306 1414): chỉ thấy trên danh bạ bên thứ ba (findahelpline, befrienders,
+  báo chí), giờ mở máy các nguồn không khớp, KHÔNG tìm được trang chính thức của đơn vị vận hành → **chưa thêm**. Khi
+  xác minh được, admin thêm vào `crisis_support.adult.lines` (không cần sửa code).
 
 ## 14.14. Điểm quan trọng khi bảo vệ
 

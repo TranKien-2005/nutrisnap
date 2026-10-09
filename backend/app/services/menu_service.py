@@ -296,6 +296,20 @@ def request_hash(req: dict, profile: dict, goal: dict) -> str:
     return hashlib.sha256(json.dumps(key, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:32]
 
 
+HASH_KEYS = ("days", "meal_types", "preferences", "avoid_food_ids", "avoid_terms", "start_date")
+
+
+def stale_reason(row: dict, profile: dict, goal: dict | None) -> str | None:
+    """Thực đơn đã lưu còn hợp hồ sơ hiện tại không: tính lại khóa từ yêu cầu đã lưu + dị ứng / chế độ ăn / mục tiêu
+    HIỆN TẠI; khác khóa lúc tạo -> lỗi thời (app gợi ý tạo lại; POST /menu/suggest cũng sẽ không trả bản cache này)."""
+    if not goal:
+        return "Bạn chưa có mục tiêu calo đang dùng"
+    req = {**(row.get("request") or {}), "start_date": str(row["start_date"])}
+    if request_hash({k: req.get(k) for k in HASH_KEYS}, profile, goal) != row.get("request_hash"):
+        return "Dị ứng, chế độ ăn hoặc mục tiêu calo đã thay đổi sau khi tạo thực đơn này"
+    return None
+
+
 # ---------- Quy trình chính ----------
 
 def build_ai_input(cands: list[dict], tgt: dict, req: dict, diet: dict, feedback: list[str]) -> str:
@@ -321,8 +335,7 @@ def generate(repo, llm, settings, req: dict) -> dict:
         raise AppError(422, "NO_GOAL", "Bạn cần đặt mục tiêu calo trước khi tạo thực đơn")
     meal_types = [m for m in MEAL_ORDER if m in set(req["meal_types"])]
     req = {**req, "meal_types": meal_types}
-    h = request_hash({k: req[k] for k in ("days", "meal_types", "preferences", "avoid_food_ids", "avoid_terms",
-                                          "start_date")}, profile, goal)
+    h = request_hash({k: req[k] for k in HASH_KEYS}, profile, goal)
     if not req.get("refresh"):
         cached = repo.find_cached_menu(h)
         if cached:

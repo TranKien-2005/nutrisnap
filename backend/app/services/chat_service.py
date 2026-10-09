@@ -83,6 +83,7 @@ class ChatTurn:
     used_ai: bool = True
     model: str | None = None
     latency_ms: int = 0
+    support: dict | None = None       # chế độ crisis: danh sách số hỗ trợ có cấu trúc (app hiện nút gọi)
 
 
 def age_group(age: int | None) -> str | None:
@@ -262,7 +263,12 @@ def answer(repo, llm, settings: Settings, message: str, *, exempt: bool = False)
 
     if a.mode == "crisis":
         # Không gọi AI: mẫu soạn sẵn kèm số hỗ trợ (app_settings.crisis_support). Không trừ lượt.
-        turn = ChatTurn(safety.crisis_reply(cfg.get("crisis_support", None)), a.mode, sorted(a.flags), used_ai=False)
+        # Nhóm tuổi: hồ sơ (ngày sinh) hoặc câu hỏi ("em 15 tuổi"); không biết tuổi -> mẫu người lớn + ghi chú 111
+        group = ("minor" if (age is not None and age < 18) or "minor" in a.flags
+                 else "adult" if age is not None else "unknown")
+        support = safety.crisis_support_for(cfg.get("crisis_support", None), group)
+        turn = ChatTurn(safety.crisis_reply(support), a.mode, sorted(a.flags | {f"crisis_group:{group}"}),
+                        used_ai=False, support=support)
     else:
         check_system_budget(repo)
         goal = _safe(repo.active_goal, None)

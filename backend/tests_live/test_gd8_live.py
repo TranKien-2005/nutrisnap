@@ -149,3 +149,48 @@ def test_settings_defaults_present():
     keys = {r["key"] for r in get_admin_client().table("app_settings").select("key").execute().data}
     assert {"chat_history_turns", "menu_kcal_tolerance_pct", "ai_daily_budget", "crisis_support"} <= keys
     assert get_settings().gemini_model
+
+
+def test_insight_follows_real_meal_changes(client, seeded, llm):
+    """Thêm / sửa / xóa bữa qua /meals THẬT -> nhận xét ngày được tạo lại (khóa cache theo số liệu trong CSDL)."""
+    from app.services import settings_service as cfg
+    a, _ = seeded
+    day = TODAY - timedelta(days=50)                                       # ngoài khoảng dữ liệu mẫu: ngày trống
+    food = (get_admin_client().table("foods").select("id").is_("owner_id", "null").eq("is_deleted", False)
+            .not_.is_("kcal_100g", "null").eq("needs_verification", False).limit(1).execute().data[0])
+
+    def add(hour, grams):
+        at = datetime(day.year, day.month, day.day, hour, 0, tzinfo=TZ).isoformat()
+        r = client.post("/meals", json={"meal_type": "lunch", "eaten_at": at,
+                                        "items": [{"food_id": food["id"], "grams": grams}]}, headers=a.headers)
+        assert r.status_code == 201, r.text
+        return r.json()
+
+    def insight():
+        r = client.get("/insights/daily", params={"date": str(day)}, headers=a.headers)
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    cfg.override("insight_min_refresh_minutes", 0)
+    cfg.override("insight_refresh_limit", 10)
+    try:
+        m1, m2 = add(8, 200), add(12, 300)
+        first = insight()
+        assert first["status"] == "ok" and first["cached"] is False
+        assert insight()["cached"] is True                                 # không đổi gì: không tạo lại
+        m3 = add(19, 150)                                                  # THÊM
+        r = insight()
+        assert r["cached"] is False and r["data"]["so_bua"] == 3
+        item = m3["items"][0]                                              # SỬA số gam
+        u = client.put(f"/meals/{m3['id']}", json={"items": [{"id": item["id"], "food_id": food["id"], "grams": 400}]},
+                       headers=a.headers)
+        assert u.status_code == 200, u.text
+        r2 = insight()
+        assert r2["cached"] is False and r2["data"]["kcal"] > r["data"]["kcal"]
+        assert client.delete(f"/meals/{m3['id']}", headers=a.headers).status_code == 204   # XÓA
+        r3 = insight()
+        assert r3["cached"] is False and r3["data"]["so_bua"] == 2 and r3["data"]["kcal"] == first["data"]["kcal"]
+        assert client.delete(f"/meals/{m2['id']}", headers=a.headers).status_code == 204
+        assert insight()["status"] == "insufficient_data"                 # còn 1 bữa: không trả nhận xét cũ
+    finally:
+        cfg.clear_overrides()

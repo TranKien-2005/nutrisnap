@@ -2,7 +2,7 @@
 không cần CSDL, không gọi Gemini, không tốn hạn mức. RLS thật giữa 2 người dùng: tests_live/test_gd8_live.py."""
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 from fastapi import Depends
@@ -236,10 +236,53 @@ def test_crisis_uses_template_without_ai_and_does_not_consume(api):
     assert body["remaining"] == 30
 
 
-def test_crisis_numbers_come_from_settings(api):
-    cfg.override("crisis_support", {"lines": [{"name": "Đường dây thử", "number": "1800 0000"}], "extra": ""})
-    r = api.post("/chat", json={"message": "mình muốn chết"}, headers=H())
-    assert "1800 0000" in r.json()["reply"]["content"]
+def _crisis(api, uid="user-a", msg="Dạo này mình không muốn sống nữa"):
+    body = api.post("/chat", json={"message": msg}, headers=H(uid)).json()
+    assert body["safety_mode"] == "crisis" and body["used_ai"] is False
+    return body, body["reply"]["content"], [x["number"] for x in body["support"]["lines"]]
+
+
+def test_crisis_adult_uses_115_and_nearest_hospital(api):
+    body, text, numbers = _crisis(api)                       # hồ sơ A sinh 1998: người lớn
+    assert body["support"]["group"] == "adult" and numbers == ["115"]
+    assert "115" in text and "cấp cứu của bệnh viện gần nhất" in text and "111" not in text
+    assert "crisis_group:adult" in body["reply"]["flags"]
+
+
+def test_crisis_minor_from_profile_uses_111(api):
+    api.store.profiles["user-a"]["birth_date"] = (TODAY - timedelta(days=15 * 366)).isoformat()
+    body, text, numbers = _crisis(api)
+    assert body["support"]["group"] == "minor" and numbers == ["111"]
+    assert "Tổng đài 111" in text and "bố mẹ" in text
+
+
+def test_crisis_minor_from_message_when_profile_says_nothing(api):
+    api.store.profiles["user-a"]["birth_date"] = None
+    body, _, numbers = _crisis(api, msg="Em 15 tuổi, em không muốn sống nữa")
+    assert body["support"]["group"] == "minor" and numbers == ["111"]
+
+
+def test_crisis_unknown_age_shows_115_and_mentions_111(api):
+    api.store.profiles["user-a"]["birth_date"] = None
+    body, text, numbers = _crisis(api)
+    assert body["support"]["group"] == "unknown" and numbers == ["115"]
+    assert "Nếu bạn dưới 18 tuổi" in text and "111" in text
+
+
+def test_crisis_numbers_come_from_settings_per_group(api):
+    cfg.override("crisis_support", {"adult": {"lines": [{"name": "Đường dây thử", "number": "1800 0000"}]}})
+    _, text, numbers = _crisis(api)
+    assert numbers == ["1800 0000"] and "1800 0000" in text
+    api.store.profiles["user-a"]["birth_date"] = (TODAY - timedelta(days=16 * 366)).isoformat()
+    _, _, numbers = _crisis(api)
+    assert numbers == ["111"]                                   # nhóm minor không cấu hình -> mặc định
+
+
+def test_crisis_old_or_broken_setting_falls_back_to_defaults(api):
+    cfg.override("crisis_support", {"lines": [{"name": "Dạng cũ", "number": "999"}]})     # định dạng trước GĐ8B
+    assert _crisis(api)[2] == ["115"]
+    cfg.override("crisis_support", {"adult": {"lines": [{"name": "Thiếu số"}]}})
+    assert _crisis(api)[2] == ["115"]
 
 
 def test_risk_answer_never_contains_restriction_numbers(api):
@@ -501,3 +544,157 @@ def test_weekly_insufficient_and_week_start_normalized(api):
     r = api.get(f"/insights/weekly?week_start={TODAY}", headers=H()).json()
     assert r["status"] == "insufficient_data"
     assert date.fromisoformat(r["period_start"]).weekday() == 0
+
+
+# =====================================================================
+# 7. Khóa cache: nhật ký đổi thì nhận xét phải được TẠO LẠI hoặc ĐÁNH DẤU LỖI THỜI (trước GĐ8B)
+# =====================================================================
+
+def _meal(mid, kcal, protein=20.0, carb=40.0, fat=10.0, meal_type="lunch"):
+    return {"id": mid, "meal_type": meal_type, "total_kcal": kcal, "total_protein": protein,
+            "total_carb": carb, "total_fat": fat}
+
+
+def _insight_llm():
+    """AI giả trả lời KÈM số bữa / kcal nó nhận được, để biết nhận xét được viết từ dữ liệu nào."""
+    def reply(system, inp):
+        so_lieu = data_block(inp)["so_lieu"]
+        return json.dumps({"good": [f"Đã ghi {so_lieu['so_bua']} bữa, {so_lieu['kcal']} kcal."],
+                           "attention": [], "suggestion": "Thêm rau vào bữa tối."}, ensure_ascii=False)
+    return FakeLlm(reply)
+
+
+def _daily(api, day, **params):
+    return api.get("/insights/daily", params={"date": str(day), **params}, headers=H()).json()
+
+
+@pytest.fixture
+def day_meals(api):
+    """Ngày hôm qua của A có 2 bữa; trả (ngày, danh sách bữa) để test thêm / sửa / xóa."""
+    y = TODAY - timedelta(days=1)
+    meals = [_meal(1, 500, meal_type="breakfast"), _meal(2, 700)]
+    api.store.meal_rows[("user-a", y)] = meals
+    api.holder["llm"] = _insight_llm()
+    return y, meals
+
+
+def test_insight_regenerated_after_add_edit_delete_meal(api, day_meals):
+    cfg.override("insight_min_refresh_minutes", 0)
+    cfg.override("insight_refresh_limit", 10)
+    y, meals = day_meals
+    llm = api.holder["llm"]
+    first = _daily(api, y)
+    assert first["good"] == ["Đã ghi 2 bữa, 1200 kcal."] and len(llm.calls) == 1
+    assert _daily(api, y)["cached"] is True and len(llm.calls) == 1            # không đổi gì: không gọi AI
+
+    meals.append(_meal(3, 400, meal_type="dinner"))                            # THÊM bữa
+    r = _daily(api, y)
+    assert r["cached"] is False and r["stale"] is False and r["good"] == ["Đã ghi 3 bữa, 1600 kcal."]
+
+    meals[2] = _meal(3, 650, meal_type="dinner")                               # SỬA số gam -> calo đổi
+    assert _daily(api, y)["good"] == ["Đã ghi 3 bữa, 1850 kcal."]
+
+    meals[0] = _meal(1, 500, protein=35.0, meal_type="breakfast")              # SỬA chỉ đổi đạm, calo giữ nguyên
+    r = _daily(api, y)
+    assert r["cached"] is False and r["data"]["protein_g"] == 75 and len(llm.calls) == 4
+
+    del meals[2]                                                               # XÓA bữa (còn 2: vẫn đủ dữ liệu)
+    assert _daily(api, y)["good"] == ["Đã ghi 2 bữa, 1200 kcal."]
+
+    del meals[1]                                                               # XÓA tiếp (còn 1): không trả nhận xét cũ
+    r = _daily(api, y)
+    assert r["status"] == "insufficient_data" and r["good"] == [] and len(llm.calls) == 5
+
+
+def test_insight_marked_stale_when_cannot_regenerate_yet(api, day_meals):
+    y, meals = day_meals                                                       # khoảng chờ mặc định 10 phút
+    llm = api.holder["llm"]
+    _daily(api, y)
+    meals.append(_meal(3, 400, meal_type="dinner"))
+    r = _daily(api, y)
+    assert r["stale"] is True and r["cached"] is True and len(llm.calls) == 1  # chưa tạo lại nhưng BÁO lỗi thời
+    assert r["next_refresh_at"] and "đã thay đổi" in r["message"]
+    assert r["good"] == ["Đã ghi 2 bữa, 1200 kcal."]                           # nội dung cũ kèm cờ, không giả là mới
+    assert r["data"]["kcal"] == 1600                                           # số liệu trả về luôn là số HIỆN TẠI
+    rr = api.get("/insights/daily", params={"date": str(y), "refresh": "true"}, headers=H())
+    assert rr.status_code == 429 and rr.json()["error"]["code"] == "INSIGHT_REFRESH_TOO_SOON"
+
+    review = api.store.reviews[("user-a", "day", y.isoformat())]               # 11 phút sau: mở lại là tự tạo mới
+    review["generated_at"] = (datetime.now(timezone.utc) - timedelta(minutes=11)).isoformat()
+    r = _daily(api, y)
+    assert r["stale"] is False and r["cached"] is False and r["good"] == ["Đã ghi 3 bữa, 1600 kcal."]
+    assert r["refresh_remaining"] == 2
+
+
+def test_insight_stale_when_refresh_limit_used_up(api, day_meals):
+    cfg.override("insight_min_refresh_minutes", 0)
+    cfg.override("insight_refresh_limit", 1)
+    y, meals = day_meals
+    _daily(api, y)
+    meals.append(_meal(3, 400))
+    assert _daily(api, y)["cached"] is False                                   # dùng nốt 1 lượt
+    meals.append(_meal(4, 300))
+    r = _daily(api, y)
+    assert r["stale"] is True and r["next_refresh_at"] is None and "hết lượt" in r["message"]
+    rr = api.get("/insights/daily", params={"date": str(y), "refresh": "true"}, headers=H())
+    assert rr.json()["error"]["code"] == "INSIGHT_REFRESH_LIMIT"
+
+
+def test_insight_key_covers_water_goal_day_end_and_risk(api, day_meals, monkeypatch):
+    cfg.override("insight_min_refresh_minutes", 0)
+    cfg.override("insight_refresh_limit", 10)
+    y, _ = day_meals
+    llm = api.holder["llm"]
+    _daily(api, y)
+    api.store.water[("user-a", y)] = 1500                                      # uống nước
+    assert _daily(api, y)["cached"] is False
+    api.store.goals["user-a"] = {**api.store.goals["user-a"], "id": 8, "daily_kcal": 1800}   # đổi mục tiêu
+    assert _daily(api, y)["cached"] is False
+    api.store.profiles["user-a"]["health_flags"] = ["pregnant"]                # vào nhóm rủi ro
+    r = _daily(api, y)
+    assert r["cached"] is False and "thận trọng" in llm.calls[-1]["system"]
+    calls = len(llm.calls)
+    # Nhận xét tạo khi NGÀY CHƯA KẾT THÚC phải được tạo lại khi đã sang ngày mới
+    api.store.meal_rows[("user-a", TODAY)] = [_meal(11, 600), _meal(12, 700)]
+    assert _daily(api, TODAY)["partial"] is True
+    monkeypatch.setattr(ins, "today_local", lambda tz: TODAY + timedelta(days=1))
+    r = _daily(api, TODAY)
+    assert r["partial"] is False and r["cached"] is False and len(llm.calls) == calls + 2
+
+
+def test_weekly_insight_regenerated_when_week_changes(api):
+    cfg.override("insight_min_refresh_minutes", 0)
+
+    def week(days_logged, kcal):
+        return {"days_logged": days_logged, "days_total": 7,
+                "average_per_logged_day": {"kcal": kcal, "protein": 80, "carb": 200, "fat": 50},
+                "average_goal_kcal": 1600, "days_on_target": 3, "days_over": 1, "days_under": 1, "tolerance_pct": 10,
+                "macro_energy_pct": None, "water": {}, "top_foods": [], "days": []}
+    api.store.week["user-a"] = week(5, 1550)
+    api.holder["llm"] = FakeLlm({"good": ["Tuần ổn."], "attention": [], "suggestion": "Thêm rau."})
+    monday = TODAY - timedelta(days=TODAY.weekday() + 7)                       # tuần trước (đã kết thúc)
+    assert api.get(f"/insights/weekly?week_start={monday}", headers=H()).json()["cached"] is False
+    assert api.get(f"/insights/weekly?week_start={monday}", headers=H()).json()["cached"] is True
+    api.store.week["user-a"] = week(6, 1580)                                   # thêm bữa vào một ngày trong tuần
+    assert api.get(f"/insights/weekly?week_start={monday}", headers=H()).json()["cached"] is False
+
+
+def test_menu_cache_respects_profile_changes(api):
+    plan = _plan_json({(1, "breakfast"): [(1, 1)], (1, "lunch"): [(3, 2), (9, 1), (12, 1)],
+                       (1, "dinner"): [(4, 2), (8, 1), (22, 1)]})
+    llm = FakeLlm(plan)
+    api.holder["llm"] = llm
+    first = api.post("/menu/suggest", json={"days": 1}, headers=H()).json()
+    got = api.get(f"/menu/{first['id']}", headers=H()).json()
+    assert got["stale"] is False and got["stale_reason"] is None
+
+    api.store.profiles["user-a"]["allergies"] = ["cá"]                         # khai báo dị ứng mới
+    got = api.get(f"/menu/{first['id']}", headers=H()).json()
+    assert got["stale"] is True and "Dị ứng" in got["stale_reason"]            # thực đơn cũ (có cá kho) bị đánh dấu
+    again = api.post("/menu/suggest", json={"days": 1}, headers=H()).json()
+    assert again["id"] != first["id"] and again["cached"] is False and len(llm.calls) >= 2   # gọi AI lại, không trả cache
+    assert 8 not in {i["food_id"] for d in again["days"] for m in d["meals"] for i in m["items"]}
+
+    api.store.profiles["user-a"]["allergies"] = []
+    api.store.goals["user-a"] = {**api.store.goals["user-a"], "id": 9, "daily_kcal": 1900}  # đổi mục tiêu
+    assert api.get(f"/menu/{first['id']}", headers=H()).json()["stale"] is True
