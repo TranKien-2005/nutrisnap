@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     custom_food_total_limit: int = 300            # tổng số món riêng đang dùng / người
     suggest_daily_limit: int = 5                  # số đề xuất món / người / ngày
 
+    # --- Thống kê (GĐ7) ---
+    stats_range_max_days: int = 366               # /stats/range, /stats/summary, /water/range, /weight: tối đa 1 năm
+
     # --- CORS: danh sách origin của web admin, cách nhau bằng dấu phẩy ---
     # App Android không bị CORS chặn (CORS chỉ áp dụng cho trình duyệt).
     cors_origins: Annotated[list[str], NoDecode] = []

@@ -10,7 +10,11 @@ from fastapi import APIRouter
 from app.api.deps import CurrentUserDep
 from app.core.errors import AppError
 from app.core.supabase_client import get_user_client
+from app.schemas.body import WaterGoalIn
 from app.schemas.profile import GoalUpdate, MeResponse, ProfileUpdate
+from app.core.config import get_settings
+from app.services import body_service
+from app.services.daytime import today_local
 from app.services.profile_service import RESTRICTED_FLAGS, age_on, is_profile_completed, min_kcal_for
 
 router = APIRouter(prefix="/me", tags=["Hồ sơ"])
@@ -73,4 +77,58 @@ def set_goal(body: GoalUpdate, user: CurrentUserDep):
     # Giữ lịch sử: tắt mục tiêu cũ rồi thêm mục tiêu mới (unique index đảm bảo chỉ 1 mục tiêu active)
     db.table("goals").update({"is_active": False}).eq("user_id", user.id).eq("is_active", True).execute()
     db.table("goals").insert({**body.model_dump(mode="json"), "user_id": user.id, "is_active": True}).execute()
+    return _load_me(user)
+
+
+GOAL_COPY = ("goal_type, target_weight_kg, pace_kg_per_week, bmr, tdee, daily_kcal, protein_g, carb_g, fat_g, water_ml")
+
+
+def _active_goal_row(db, user_id: str) -> dict:
+    rows = db.table("goals").select(GOAL_COPY).eq("user_id", user_id).eq("is_active", True).limit(1).execute().data
+    if not rows:
+        raise AppError(422, "NO_GOAL", "Bạn chưa đặt mục tiêu")
+    return rows[0]
+
+
+def _replace_goal(db, user_id: str, row: dict) -> None:
+    """Giữ lịch sử: tắt mục tiêu cũ rồi thêm mục tiêu mới (thống kê ngày cũ vẫn dùng mục tiêu cũ)."""
+    db.table("goals").update({"is_active": False}).eq("user_id", user_id).eq("is_active", True).execute()
+    db.table("goals").insert({**row, "user_id": user_id, "is_active": True}).execute()
+
+
+@router.post("/goal/recalculate", response_model=MeResponse,
+             summary="Tính lại mục tiêu theo cân nặng hiện tại (chỉ khi người dùng xác nhận)")
+def recalculate_goal(user: CurrentUserDep):
+    """Gọi SAU KHI người dùng đồng ý với gợi ý trả về từ POST /weight. Giữ nguyên loại mục tiêu, tốc độ,
+    cân nặng mục tiêu, mục tiêu nước (có thể do người dùng tự đặt); tính lại calo, macro theo BR05–BR09."""
+    db = get_user_client(user.access_token)
+    prof = db.table("profiles").select("gender, birth_date, height_cm, weight_kg, activity_level, health_flags").limit(1).execute()
+    profile = prof.data[0] if prof.data else {}
+    if any(not profile.get(k) for k in ("gender", "birth_date", "height_cm", "weight_kg", "activity_level")):
+        raise AppError(422, "PROFILE_INCOMPLETE", "Hồ sơ chưa đủ thông tin để tính lại mục tiêu")
+    goal = _active_goal_row(db, user.id)
+    weight = float(profile["weight_kg"])
+    if goal["goal_type"] == "lose":
+        if goal.get("target_weight_kg") and weight <= float(goal["target_weight_kg"]):
+            raise AppError(422, "TARGET_REACHED", "Cân nặng hiện tại đã bằng hoặc thấp hơn cân nặng mục tiêu. "
+                                                  "Hãy chọn mục tiêu mới trong phần Sửa hồ sơ và mục tiêu")
+        if age_on(date.fromisoformat(profile["birth_date"])) < 18 or RESTRICTED_FLAGS & set(profile.get("health_flags") or []):
+            raise AppError(422, "GOAL_NOT_ALLOWED", "Với hồ sơ hiện tại, hãy chọn lại mục tiêu trong phần Sửa hồ sơ")
+    r = body_service.calculate_for(profile, goal, weight, min_kcal_for(profile.get("gender")),
+                                    today_local(get_settings().app_timezone))
+    _replace_goal(db, user.id, {
+        "goal_type": goal["goal_type"], "target_weight_kg": goal.get("target_weight_kg"),
+        "pace_kg_per_week": goal.get("pace_kg_per_week"), "bmr": round(r.bmr, 1), "tdee": round(r.tdee, 1),
+        "daily_kcal": r.daily_kcal, "protein_g": r.protein_g, "carb_g": r.carb_g, "fat_g": r.fat_g,
+        "water_ml": goal.get("water_ml") or r.water_ml,
+    })
+    return _load_me(user)
+
+
+@router.put("/goal/water", response_model=MeResponse, summary="Tự đặt mục tiêu nước (U13)")
+def set_water_goal(body: WaterGoalIn, user: CurrentUserDep):
+    """Sao chép mục tiêu hiện tại với water_ml mới (giữ lịch sử, không sửa đè)."""
+    db = get_user_client(user.access_token)
+    goal = _active_goal_row(db, user.id)
+    _replace_goal(db, user.id, {**goal, "water_ml": body.water_ml})
     return _load_me(user)
