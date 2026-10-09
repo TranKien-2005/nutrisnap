@@ -74,12 +74,16 @@ def _ensure_not_locked(user_id: str) -> None:
 @router.post("/register", response_model=RegisterResponse, status_code=status.HTTP_201_CREATED,
              summary="Đăng ký tài khoản (U01)")
 def register(body: RegisterRequest):
+    # Trigger on_auth_user_created đọc các giá trị này để tạo profiles (01_schema.sql).
+    # Không gửi display_name rỗng: để trigger tự lấy phần trước @ của email làm tên mặc định.
+    metadata = {"accepted_terms": "true"}
+    if body.display_name and body.display_name.strip():
+        metadata["display_name"] = body.display_name.strip()
     try:
         res = new_auth_client().auth.sign_up({
             "email": body.email,
             "password": body.password,
-            # Trigger on_auth_user_created đọc 2 giá trị này để tạo profiles (01_schema.sql)
-            "options": {"data": {"accepted_terms": "true", "display_name": body.display_name or ""}},
+            "options": {"data": metadata},
         })
     except AuthApiError as exc:
         raise _to_app_error(exc, "REGISTER_FAILED")

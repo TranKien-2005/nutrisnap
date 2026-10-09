@@ -288,3 +288,12 @@ def test_goal_safety_rules(client, user_headers, fake_me_db):
     assert r.status_code == 422 and r.json()["error"]["code"] == "GOAL_NOT_ALLOWED"
     fake_me_db["profiles"][0].update(health_flags=[], birth_date="2012-01-01")
     assert client.put("/me/goal", json=GOAL, headers=h).json()["error"]["code"] == "GOAL_NOT_ALLOWED"
+
+
+def test_register_without_name_lets_trigger_use_email_prefix(client, fake_auth):
+    client.post("/auth/register", json={"email": "an@b.vn", "password": GOOD_PW, "accepted_terms": True})
+    data = fake_auth.calls[0][1]["options"]["data"]
+    assert "display_name" not in data            # không gửi chuỗi rỗng
+    client.post("/auth/register", json={"email": "an@b.vn", "password": GOOD_PW, "accepted_terms": True,
+                                        "display_name": "  Minh "})
+    assert fake_auth.calls[1][1]["options"]["data"]["display_name"] == "Minh"

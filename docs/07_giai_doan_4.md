@@ -189,7 +189,7 @@ c) Authentication > **Rate Limits**: sau khi có SMTP riêng, có thể tăng *R
 **Backend** (đã triển khai trên Render, không cần làm gì). Kiểm thử:
 ```powershell
 cd D:\NutriSnap\backend
-.venv\Scripts\python -m pytest -q                                   # 84 passed
+.venv\Scripts\python -m pytest -q                                   # 85 passed
 .venv\Scripts\python scripts\auth_e2e_check.py --backend-url https://nutrisnap-api-7oc3.onrender.com
 ```
 
@@ -223,14 +223,15 @@ Lưu ý khi gõ trên emulator: nếu Gboard đang bật tiếng Việt kiểu T
 
 | Kiểm thử | Kết quả |
 |---|---|
-| Backend `pytest` | 84 passed (33 test mới cho /auth và /me) |
+| Backend `pytest` | 85 passed (34 test mới cho /auth và /me) |
 | Android unit test | 18 passed (14 CalorieCalculator + 3 Validators + 1 mẫu) |
 | Emulator Pixel_8, backend Render thật | Đăng nhập sai báo lỗi đúng; đăng nhập → thiết lập hồ sơ (tên điền sẵn từ trigger) → số liệu khớp tính tay → lưu → trang chủ hiện 1.911 kcal; hồ sơ; đăng xuất → đăng nhập lại vào thẳng trang chủ; tắt app mở lại vẫn đăng nhập; mất mạng hiện lỗi + Thử lại, không crash; xoay màn hình giữ dữ liệu |
-| Lỗi tìm thấy và đã sửa | (1) Tiêu đề bị thanh trạng thái đè trên Android 15 → `EdgeToEdgeActivity` chừa khoảng cho thanh hệ thống và bàn phím; (2) log tiếng Việt lỗi mã hóa trên Windows → đặt UTF-8 cho log |
+| `auth_e2e_check.py` trên Render | 20/20 PASS (đăng ký, đăng nhập sai / đúng, hồ sơ, mục tiêu + lịch sử, refresh, đổi mật khẩu, thu hồi token khi đăng xuất) |
+| Lỗi tìm thấy và đã sửa | (1) Tiêu đề bị thanh trạng thái đè trên Android 15 → `EdgeToEdgeActivity` chừa khoảng cho thanh hệ thống và bàn phím; (2) log tiếng Việt lỗi mã hóa trên Windows → đặt UTF-8 cho log; (3) mã OTP của dự án dài 8 số → chấp nhận 6–10 số; (4) đăng ký không nhập tên lưu tên rỗng → không gửi tên rỗng để trigger lấy phần trước @ của email |
 
 ## 7.10. Checklist nghiệm thu GĐ4
 
-- [ ] Đăng ký tài khoản mới trên app (cần tắt *Confirm email*, mục 7.7)
+- [x] Đăng ký tài khoản mới trên app (đã thử trên emulator; CSDL lưu `consent_terms_at`)
 - [x] Nhập hồ sơ, con số BMR / TDEE / mục tiêu khớp tính tay (mục 7.6)
 - [x] Đăng xuất rồi đăng nhập lại vẫn giữ hồ sơ
 - [x] Mất mạng không làm app đóng đột ngột
