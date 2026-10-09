@@ -1,6 +1,6 @@
 # Tài liệu NutriSnap
 
-Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05).
+Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06).
 
 ## Mục lục
 
@@ -11,6 +11,7 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 | [03_thiet_ke_csdl.md](03_thiet_ke_csdl.md) | Giải thích ERD, 17 điều chỉnh so với schema ban đầu, các quyết định thiết kế |
 | [04_wireframe.md](04_wireframe.md) | 11 màn hình, quy ước giao diện, cách xem |
 | [05_giai_doan_2.md](05_giai_doan_2.md) | GĐ2: rà soát schema, phân quyền, hướng dẫn Supabase / Render, kiểm thử RLS, checklist |
+| [06_giai_doan_3.md](06_giai_doan_3.md) | GĐ3: dữ liệu thực phẩm, nguồn số liệu, tìm kiếm không dấu, ánh xạ nhãn dataset, checklist |
 | [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
 
 ## Sơ đồ (PlantUML, thư mục `diagrams/`)

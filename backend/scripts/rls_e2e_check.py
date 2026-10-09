@@ -145,6 +145,22 @@ def main() -> int:
                   lambda: a.storage.from_("meal-images").upload(f"{a_id}/{folder}/x.html", b"<html>",
                                                                 {"content-type": "text/html"}))
 
+        # ---------- Món riêng (GĐ3): chỉ chủ sở hữu tìm thấy ----------
+        secret_name = f"Món bí mật {tag}"
+        b_food = b.table("foods").insert({
+            "name_vi": secret_name, "kcal_100g": 100, "source": "custom", "status": "approved",
+            "owner_id": b_id, "created_by": b_id,
+        }).execute().data[0]
+        check("B tìm thấy món riêng của mình",
+              any(r["id"] == b_food["id"] for r in b.rpc("search_foods", {"q": secret_name}).execute().data))
+        check("A KHÔNG tìm thấy món riêng của B (search_foods)",
+              not any(r["id"] == b_food["id"] for r in a.rpc("search_foods", {"q": secret_name}).execute().data))
+        check("A vẫn tìm thấy món chung 'pho bo'",
+              any(r["code"] == "pho-bo" for r in a.rpc("search_foods", {"q": "pho bo"}).execute().data))
+        must_fail("A không tự gắn code / food_kind cho món riêng (cột dành cho món chung)",
+                  lambda: a.table("foods").insert({"name_vi": f"x {tag}", "kcal_100g": 1, "source": "custom",
+                                                   "owner_id": a_id, "created_by": a_id, "code": f"x-{tag}"}).execute())
+
         # ---------- (tùy chọn) Backend đã deploy ----------
         if args.backend_url:
             base = args.backend_url.rstrip("/")
@@ -156,6 +172,15 @@ def main() -> int:
                       me.status_code == 200 and me.json()["id"] == a_id, me.text[:80])
                 adm = http.get(f"{base}/admin/ping", headers={"Authorization": f"Bearer {a_token}"})
                 check("Backend /admin/ping từ chối người dùng thường (403)", adm.status_code == 403, adm.text[:80])
+                auth_a = {"Authorization": f"Bearer {a_token}"}
+                s = http.get(f"{base}/foods", params={"q": "bun bo hue"}, headers=auth_a)
+                check("Backend /foods?q=bun bo hue: Bún bò Huế đứng đầu",
+                      s.status_code == 200 and s.json()["items"][0]["code"] == "bun-bo-hue", s.text[:80])
+                s = http.get(f"{base}/foods", params={"q": secret_name}, headers=auth_a)
+                check("Backend /foods không trả món riêng của B cho A",
+                      s.status_code == 200 and all(i["id"] != b_food["id"] for i in s.json()["items"]), s.text[:80])
+                d = http.get(f"{base}/foods/{b_food['id']}", headers=auth_a)
+                check("Backend /foods/{id} món riêng của B trả 404 cho A", d.status_code == 404, d.text[:80])
                 anon = http.get(f"{base}/me")
                 check("Backend /me không có token trả 401", anon.status_code == 401, anon.text[:80])
     finally:

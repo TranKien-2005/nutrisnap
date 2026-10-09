@@ -38,3 +38,6 @@ app/build/
 .vscode/
 *.log
 Thumbs.db
+
+# Báo cáo của script nhập món
+import_report.csv

@@ -1,0 +1,3 @@
+code,name_vi,name_en,category,food_kind,kcal_100g,protein_100g,carb_100g,fat_100g,fiber_100g,sodium_mg_100g,default_serving_g,serving_label,serving_note,source,source_ref,needs_verification,aliases,note
+vi-du-mon-da-co-so-lieu,Tên món tiếng Việt,English name,Bún/Phở/Mì,dish,,,,,,,500,1 tô,1 tô ≈ 500 g (đã cân thực tế),VN_FCT,"Bảng TPTP VN 2007, tr. ..., mã ...",false,tên gọi khác 1|tên gọi khác 2,
+vi-du-mon-chua-co-so-lieu,Tên món chưa có số liệu,,Bánh,dish,,,,,,,200,1 cái,1 cái ≈ 200 g (ước lượng),VN_FCT,CẦN XÁC MINH: Bảng thành phần thực phẩm Việt Nam (Viện Dinh dưỡng Quốc gia),true,,

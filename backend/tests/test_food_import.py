@@ -1,0 +1,132 @@
+"""Kiểm thử phần kiểm tra dữ liệu CSV món ăn và hàm bỏ dấu."""
+import csv
+from pathlib import Path
+
+import pytest
+
+from app.core.text import normalize_text, slugify
+from app.services.food_import import COLUMNS, missing_columns, validate_rows
+
+DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "foods" / "foods_vn.csv"
+LABELS_FILE = DATA_FILE.with_name("dataset_labels.csv")
+
+
+def row(**over):
+    base = {c: "" for c in COLUMNS}
+    base.update(code="com-trang", name_vi="Cơm trắng", category="Cơm", food_kind="ingredient",
+                kcal_100g="130", protein_100g="2.69", carb_100g="28.17", fat_100g="0.28",
+                source="USDA", source_ref="USDA FDC 168878", needs_verification="false")
+    base.update(over)
+    return base
+
+
+def messages(result):
+    return " | ".join(i.message for i in result.issues)
+
+
+# ---------- Bỏ dấu ----------
+@pytest.mark.parametrize("text, expected", [
+    ("Phở bò", "pho bo"),
+    ("  Bún   BÒ Huế ", "bun bo hue"),
+    ("Bánh đúc", "banh duc"),
+    ("ĐẬU HŨ", "dau hu"),          # chữ Đ không tách được bằng NFD, phải xử lý riêng
+    ("Cơm tấm sườn bì chả", "com tam suon bi cha"),
+    ("", ""),
+])
+def test_normalize_text(text, expected):
+    assert normalize_text(text) == expected
+
+
+def test_slugify():
+    assert slugify("Bún đậu mắm tôm") == "bun-dau-mam-tom"
+
+
+# ---------- Kiểm tra dòng ----------
+def test_valid_row():
+    r = validate_rows([row()])
+    assert not r.issues and len(r.valid_rows) == 1
+    assert r.valid_rows[0]["food"]["kcal_100g"] == 130.0
+    assert r.valid_rows[0]["food"]["status"] == "approved"
+
+
+def test_missing_columns():
+    assert "source_ref" in missing_columns(["code", "name_vi"])
+    assert missing_columns(COLUMNS) == []
+
+
+def test_negative_number():
+    r = validate_rows([row(protein_100g="-1")])
+    assert r.errors and "bị âm" in messages(r)
+
+
+def test_not_a_number_and_comma_decimal():
+    assert "không phải số" in messages(validate_rows([row(fat_100g="abc")]))
+    ok = validate_rows([row(protein_100g="2,69")])            # dấu phẩy kiểu Excel tiếng Việt
+    assert not ok.errors and ok.valid_rows[0]["food"]["protein_100g"] == 2.69
+
+
+def test_duplicate_code_and_name_without_accents():
+    r = validate_rows([row(), row(code="com-trang"), row(code="com-trang-2", name_vi="COM TRANG")])
+    text = messages(r)
+    assert "trùng code" in text and "trùng tên" in text
+    assert len(r.valid_rows) == 1
+
+
+def test_kcal_mismatch_is_error_unless_confirmed():
+    bad = validate_rows([row(kcal_100g="300")])               # 4P+4C+9F ≈ 126
+    assert bad.errors and "lệch" in messages(bad)
+    ok = validate_rows([row(kcal_100g="300", note="[kcal-ok] đã đối chiếu")])
+    assert not ok.errors and ok.issues[0].level == "WARN"
+
+
+def test_small_absolute_difference_allowed_for_low_kcal_food():
+    # Rau 12 kcal, ước tính 15: lệch 25% nhưng chỉ 3 kcal -> chấp nhận
+    r = validate_rows([row(kcal_100g="12", protein_100g="1.5", carb_100g="2", fat_100g="0.2")])
+    assert not r.errors
+
+
+def test_unverified_row_may_have_no_numbers_but_needs_source():
+    r = validate_rows([row(code="pho-bo", name_vi="Phở bò", kcal_100g="", protein_100g="", carb_100g="",
+                           fat_100g="", source="VN_FCT", source_ref="CẦN XÁC MINH: Bảng TPTP VN",
+                           needs_verification="true")])
+    assert not r.errors
+    assert r.valid_rows[0]["food"]["kcal_100g"] is None
+    assert validate_rows([row(source_ref="")]).errors           # thiếu nguồn luôn là lỗi
+
+
+def test_verified_row_must_have_numbers_and_real_source():
+    assert "thiếu số liệu" in messages(validate_rows([row(kcal_100g="")]))
+    assert "CẦN XÁC MINH" in messages(validate_rows([row(source_ref="CẦN XÁC MINH: ...")]))
+
+
+def test_invalid_enums_and_code():
+    text = messages(validate_rows([row(food_kind="monan", source="google", code="Phở Bò",
+                                       needs_verification="yes")]))
+    assert "food_kind" in text and "source" in text and "code chỉ gồm" in text and "needs_verification" in text
+
+
+def test_aliases_split():
+    r = validate_rows([row(aliases="cơm | cơm tẻ||")])
+    assert r.valid_rows[0]["aliases"] == ["cơm", "cơm tẻ"]
+
+
+# ---------- Kiểm tra chính file dữ liệu của dự án ----------
+def test_project_food_file_is_valid():
+    with open(DATA_FILE, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        assert missing_columns(reader.fieldnames) == []
+        rows = list(reader)
+    result = validate_rows(rows)
+    assert not result.errors, messages(result)
+    assert len(rows) >= 100
+    assert all(r["source_ref"].strip() for r in rows), "có dòng thiếu nguồn"
+
+
+def test_every_dataset_label_maps_to_a_food_in_file():
+    with open(DATA_FILE, encoding="utf-8-sig", newline="") as f:
+        codes = {r["code"] for r in csv.DictReader(f)}
+    with open(LABELS_FILE, encoding="utf-8-sig", newline="") as f:
+        labels = list(csv.DictReader(f))
+    missing = [l["label"] for l in labels if l["food_code"] not in codes]
+    assert not missing, f"nhãn chưa có món: {missing}"
+    assert sum(l["dataset"] == "30VNFoods" for l in labels) == 30

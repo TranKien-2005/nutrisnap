@@ -6,7 +6,7 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin, health, me
+from app.api.routes import admin, foods, health, me
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import request_id_ctx, setup_logging
@@ -60,6 +60,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(me.router)
+    app.include_router(foods.router)
     app.include_router(admin.router)
 
     logger.info("Khởi động %s v%s (env=%s)", settings.app_name, settings.app_version, settings.app_env)

@@ -42,8 +42,9 @@ select pg_temp.ok('Trigger lưu consent_terms_at khi accepted_terms = true',
   and (select consent_terms_at is null from public.profiles where id = 'bbbbbbbb-0000-0000-0000-00000000000b'));
 
 -- Món chung + món riêng của B
-insert into public.foods (name_vi, name_en, kcal_100g, protein_100g, carb_100g, fat_100g, source)
-values ('Phở bò (rls-test)', 'Beef pho test', 110, 6, 15, 3, 'VN_FCT');
+insert into public.foods (name_vi, name_en, kcal_100g, protein_100g, carb_100g, fat_100g, source,
+                          code, source_ref)   -- code, source_ref: thêm ở GĐ3 (05_foods_gd3.sql)
+values ('Phở bò (rls-test)', 'Beef pho test', 110, 6, 15, 3, 'VN_FCT', 'rls-test-pho-bo', 'rls-test');
 insert into public.foods (name_vi, kcal_100g, source, owner_id, created_by, status)
 values ('Món riêng của B (rls-test)', 200, 'custom',
         'bbbbbbbb-0000-0000-0000-00000000000b', 'bbbbbbbb-0000-0000-0000-00000000000b', 'approved');
