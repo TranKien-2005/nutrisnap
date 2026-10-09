@@ -215,6 +215,7 @@ def test_match_statuses_matched_no_data_not_found():
     assert [o["status"] for o in out] == ["matched", "no_data", "not_found"]
     assert out[0]["kcal"] == 390.0 and out[0]["protein"] == 25.0      # 78 / 100 × 500
     assert out[1].get("kcal") is None and out[2].get("kcal") is None    # KHÔNG tự điền số
+    assert out[0]["kcal_100g"] == 78.0 and out[1].get("kcal_100g") is None   # app tính lại khi sửa số gam
     assert out[2]["low_confidence"] is True and out[0]["low_confidence"] is False
 
 
@@ -300,6 +301,7 @@ def test_recognize_valid_image(client, env):
     assert [i["status"] for i in body["items"]] == ["matched", "no_data"]
     assert body["total_kcal"] == 429.0 and body["has_unresolved"] is True   # chỉ cộng món matched
     assert body["items"][1]["low_confidence"] is True and body["items"][1]["kcal"] is None
+    assert body["items"][0]["kcal_100g"] == 78.0 and body["items"][1]["kcal_100g"] is None
     assert env["logged"][0][3] == "success" and body["scans_left_today"] == 19
 
 

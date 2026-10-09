@@ -127,6 +127,10 @@ def match_items(user_db, ai_items, low_threshold: float) -> list[dict]:
             if n is None:
                 row["status"] = "no_data"
             else:
-                row.update(status="matched", **n)
+                row.update(status="matched", **n,
+                           kcal_100g=float(food["kcal_100g"]),
+                           protein_100g=float(food.get("protein_100g") or 0),
+                           carb_100g=float(food.get("carb_100g") or 0),
+                           fat_100g=float(food.get("fat_100g") or 0))
         out.append(row)
     return out

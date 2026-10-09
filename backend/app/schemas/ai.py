@@ -21,6 +21,12 @@ class RecognizedItem(BaseModel):
     matched_by: str | None = Field(None, description="dataset_label | name_vi | alias_in_name | name_en")
     default_serving_g: float | None = None
     serving_label: str | None = None
+    # Số liệu / 100 g của món đã khớp (null khi no_data / not_found): app dùng để tính lại ngay khi người dùng
+    # sửa số gam (chỉ để xem trước; khi lưu, POST /meals vẫn tự tính lại từ CSDL)
+    kcal_100g: float | None = None
+    protein_100g: float | None = None
+    carb_100g: float | None = None
+    fat_100g: float | None = None
     # Chỉ có khi status = matched; no_data / not_found để trống, app yêu cầu người dùng nhập
     kcal: float | None = None
     protein: float | None = None
