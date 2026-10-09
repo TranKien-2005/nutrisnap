@@ -37,7 +37,7 @@ không thể tự gắn `code` hay giả làm món "đã xác minh".
 ## 6.3. Template CSV và quy ước
 
 File mẫu: [data/foods/foods_template.csv](../data/foods/foods_template.csv). Dữ liệu thật:
-[data/foods/foods_vn.csv](../data/foods/foods_vn.csv) (181 món). Mở được bằng Excel (UTF-8 có BOM).
+[data/foods/foods_vn.csv](../data/foods/foods_vn.csv) (192 món). Mở được bằng Excel (UTF-8 có BOM).
 
 | Cột | Bắt buộc | Quy ước |
 |---|---|---|
@@ -59,7 +59,9 @@ File mẫu: [data/foods/foods_template.csv](../data/foods/foods_template.csv). D
 1 đĩa cơm ≈ 350–450 g; 1 chén cơm ≈ 150 g; 1 ổ bánh mì kẹp ≈ 200 g; 1 chén canh ≈ 250 g;
 1 ly nước ≈ 250 ml ≈ 250 g. App tính `kcal = kcal_100g / 100 × số gam`.
 
-## 6.4. Danh sách món (181 món)
+## 6.4. Danh sách món (192 món)
+
+Bảng dưới là 181 món ban đầu; sau đó thêm 11 món cho nhãn VinaFood21 (mục 6.6), tổng **192 món: 87 có số liệu, 105 cần xác minh**.
 
 | Nhóm | Số món | Có số liệu (USDA) | Cần xác minh |
 |---|---|---|---|
@@ -75,9 +77,9 @@ File mẫu: [data/foods/foods_template.csv](../data/foods/foods_template.csv). D
 | Nguyên liệu (thịt, cá, trứng, sữa đặc, gia vị) | 28 | 27 | 1 (nước mắm) |
 | **Tổng** | **181** | **87** | **94** |
 
-Tổng 567 tên gọi (tên Việt, tên Anh tự sinh + 213 tên gọi khác vùng miền / cách viết).
+Tên gọi: tên Việt, tên Anh tự sinh + 233 tên gọi khác (vùng miền, cách viết).
 
-**Việc của bạn:** mở Bảng thành phần thực phẩm Việt Nam, với mỗi dòng `needs_verification = true`
+**Việc của nhóm:** mở Bảng thành phần thực phẩm Việt Nam, với mỗi dòng `needs_verification = true`
 điền số liệu, sửa `source_ref` thành trang / mã món trong bảng, đổi `needs_verification` thành `false`,
 rồi chạy lại script nhập. Món nào bảng không có (đa số món chế biến), có thể tính từ công thức
 chuẩn (tổng nguyên liệu) và ghi rõ trong `source_ref` là "tính từ công thức".
@@ -133,11 +135,27 @@ Nhãn lấy từ mã nguồn chính thức của 30VNFoods ([ds4v/30VNFoods](htt
 
 ¹ Nhãn chung (mô hình không phân biệt phở bò / phở gà...), ánh xạ về loại phổ biến nhất; người dùng chỉnh ở U07.
 
-**Kết quả: 30/30 nhãn có món. Lưu ý: cả 30 món này hiện đều "cần xác minh" số liệu.**
+**Kết quả 30VNFoods: 30/30 nhãn có món. Lưu ý: cả 30 món này hiện đều "cần xác minh" số liệu.**
 
-**VinaFood21: chưa ánh xạ.** Không xác minh được danh sách 21 nhãn (bài báo arXiv 2108.02929;
-repo dataset ghi trong bài báo hiện không truy cập được). Khi có danh sách: thêm các dòng
-`VinaFood21,<nhãn>,<code>` vào `dataset_labels.csv`, thêm món còn thiếu vào `foods_vn.csv`, chạy lại script nhập.
+**VinaFood21: 21/21 nhãn có món.** Nhãn lấy từ Hình 6 của bài báo (Nguyen và cộng sự, RIVF 2021,
+arXiv 2108.02929, trang 4); viết đúng như tên thư mục trong dataset (chữ thường, gạch dưới).
+
+| Nhãn VinaFood21 | Món | Nhãn VinaFood21 | Món |
+|---|---|---|---|
+| bo_la_lot | bo-la-lot ² | tau_hu | tau-hu-nuoc-duong |
+| ha_cao | ha-cao ² | bot_chien | bot-chien ² |
+| banh_uot | banh-uot | bo_kho | bo-kho |
+| banh_hoi | banh-hoi ² | ga_nuong | ga-nuong ² |
+| thit_kho_trung | thit-kho-trung | banh_u | banh-u ² |
+| banh_can | banh-can | banh_tet | banh-tet |
+| ca_ri | ca-ri-ga ¹ | goi_ga | goi-ga |
+| bap_nuong | bap-nuong ² | canh_khoai_mo | canh-khoai-mo ² |
+| banh_trang_tron | banh-trang-tron | canh_kho_qua | canh-kho-qua-nhoi |
+| hoanh_thanh_nuoc | hoanh-thanh-nuoc ² | banh_mi_chao | banh-mi-chao ² |
+| pha_lau | pha-lau ² | | |
+
+² Món mới thêm cho VinaFood21 (11 món), cũng ở trạng thái "cần xác minh".
+Hai món có ở cả hai dataset: bánh căn, bánh tét (dùng chung một bản ghi trong `foods`).
 
 ## 6.7. Các bước chạy
 
@@ -192,18 +210,17 @@ group by f.code having count(a.id) <= 1;
 |---|---|
 | `pytest` (50 test: 17 GĐ2 + 33 GĐ3) | 50 passed |
 | `import_foods.py` chạy 3 lần | foods = 181, aliases = 567, labels = 30 không đổi sau lần 2, 3 |
-| `food_data_report.py` | Đạt tất cả tiêu chí (10/10 câu tìm kiếm, 30/30 nhãn, 0 món thiếu nguồn) |
+| `food_data_report.py` | Đạt tất cả tiêu chí (10/10 câu tìm kiếm, 51/51 nhãn, 0 món thiếu nguồn) |
 | `rls_e2e_check.py --backend-url ...` | 32/32 PASS (gồm 7 phép thử mới về món riêng và /foods) |
 
 ## 6.10. Checklist nghiệm thu GĐ3
 
 - [x] Gõ "pho bo", "com tam", "bun bo hue" ra đúng món đứng đầu (cả khi gõ có dấu, viết hoa, sai nhẹ)
-- [x] Mọi nhãn 30VNFoods (30/30) có món tương ứng trong `foods`
-- [ ] VinaFood21: chờ danh sách nhãn
-- [x] Không có dòng thiếu nguồn (0/181)
+- [x] Mọi nhãn 30VNFoods (30/30) và VinaFood21 (21/21) có món tương ứng trong `foods`
+- [x] Không có dòng thiếu nguồn (0/192)
 - [x] Script nhập chạy nhiều lần không tạo trùng
 - [x] `/foods` chỉ trả món chung + món riêng của người gọi
-- [ ] Điền số liệu cho 94 món "cần xác minh" từ Bảng TPTP Việt Nam (việc của nhóm)
+- [ ] Điền số liệu cho 105 món "cần xác minh" từ Bảng TPTP Việt Nam (việc của nhóm)
 
 ## 6.11. Điểm quan trọng khi bảo vệ
 

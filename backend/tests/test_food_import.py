@@ -130,3 +130,4 @@ def test_every_dataset_label_maps_to_a_food_in_file():
     missing = [l["label"] for l in labels if l["food_code"] not in codes]
     assert not missing, f"nhãn chưa có món: {missing}"
     assert sum(l["dataset"] == "30VNFoods" for l in labels) == 30
+    assert sum(l["dataset"] == "VinaFood21" for l in labels) == 21

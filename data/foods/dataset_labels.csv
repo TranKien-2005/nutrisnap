@@ -29,3 +29,24 @@ dataset,label,food_code,note
 30VNFoods,Nem chua,nem-chua,
 30VNFoods,Phở,pho-bo,Nhãn chung; mô hình không phân biệt phở bò / phở gà - ánh xạ về phở bò (phổ biến nhất)
 30VNFoods,Xôi xéo,xoi-xeo,
+VinaFood21,bo_la_lot,bo-la-lot,
+VinaFood21,ha_cao,ha-cao,
+VinaFood21,banh_uot,banh-uot,
+VinaFood21,banh_hoi,banh-hoi,
+VinaFood21,thit_kho_trung,thit-kho-trung,
+VinaFood21,banh_can,banh-can,
+VinaFood21,ca_ri,ca-ri-ga,Nhãn chung 'cà ri'; ánh xạ về cà ri gà (phổ biến nhất)
+VinaFood21,bap_nuong,bap-nuong,
+VinaFood21,banh_trang_tron,banh-trang-tron,
+VinaFood21,hoanh_thanh_nuoc,hoanh-thanh-nuoc,
+VinaFood21,pha_lau,pha-lau,
+VinaFood21,tau_hu,tau-hu-nuoc-duong,Ảnh mẫu trong bài báo là tàu hũ (món tráng miệng)
+VinaFood21,bot_chien,bot-chien,
+VinaFood21,bo_kho,bo-kho,
+VinaFood21,ga_nuong,ga-nuong,
+VinaFood21,banh_u,banh-u,
+VinaFood21,banh_tet,banh-tet,
+VinaFood21,goi_ga,goi-ga,
+VinaFood21,canh_khoai_mo,canh-khoai-mo,
+VinaFood21,canh_kho_qua,canh-kho-qua-nhoi,Ảnh mẫu trong bài báo là canh khổ qua nhồi thịt
+VinaFood21,banh_mi_chao,banh-mi-chao,
