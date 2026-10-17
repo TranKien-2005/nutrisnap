@@ -41,6 +41,7 @@ public class CaptureActivity extends BaseActivity {
     private static final int[] CHIP_IDS = {R.id.chipBreakfast, R.id.chipLunch, R.id.chipDinner, R.id.chipSnack};
 
     private CaptureViewModel vm;
+    private com.example.nutrisnap.viewmodel.AiConsentViewModel aiConsent;
 
     // Phải đăng ký trước onStart (khai báo ở trường), KHÔNG đăng ký trong onClick
     private final ActivityResultLauncher<Uri> takePicture =
@@ -53,6 +54,15 @@ public class CaptureActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_capture);
         vm = new ViewModelProvider(this).get(CaptureViewModel.class);
+        aiConsent = new ViewModelProvider(this).get(com.example.nutrisnap.viewmodel.AiConsentViewModel.class);
+        findViewById(R.id.btnCaptureConsent).setOnClickListener(v -> startActivity(new Intent(this,
+                com.example.nutrisnap.ui.assistant.AssistantActivity.class).putExtra(
+                com.example.nutrisnap.ui.assistant.AssistantActivity.EXTRA_SETTINGS,true)));
+        aiConsent.state().observe(this,r -> {
+            findViewById(R.id.btnCaptureConsent).setVisibility(aiConsent.accepted()?View.GONE:View.VISIBLE);
+            updateRecognizeButton(findViewById(R.id.btnRecognize));
+            findViewById(R.id.btnRetry).setEnabled(aiConsent.accepted());
+        });
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationIcon(R.drawable.ic_chevron_left);
@@ -76,8 +86,8 @@ public class CaptureActivity extends BaseActivity {
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build()));
         findViewById(R.id.btnCancel).setOnClickListener(v -> vm.cancel());
-        btnRetry.setOnClickListener(v -> vm.recognize());
-        btnRecognize.setOnClickListener(v -> vm.recognize());
+        btnRetry.setOnClickListener(v -> { if (aiConsent.accepted()) vm.recognize(); });
+        btnRecognize.setOnClickListener(v -> { if (aiConsent.accepted()) vm.recognize(); });
         findViewById(R.id.btnManual).setOnClickListener(v -> {
             startActivity(RecognizeResultActivity.manualIntent(this, vm.mealType().getValue()));
         });
@@ -155,7 +165,13 @@ public class CaptureActivity extends BaseActivity {
         }
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        if (aiConsent != null) aiConsent.load();
+    }
+
     private void updateRecognizeButton(View btn) {
+        btn.setEnabled(aiConsent != null && aiConsent.accepted());
         boolean show = vm.sourceUri().getValue() != null
                 && !Boolean.TRUE.equals(vm.loading().getValue())
                 && vm.error().getValue() == null;

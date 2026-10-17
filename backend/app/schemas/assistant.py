@@ -1,6 +1,7 @@
 """Dữ liệu vào / ra của chatbot (U15), thực đơn (U16), nhận xét (U17)."""
 from datetime import date, datetime
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -10,6 +11,7 @@ MealType = Literal["breakfast", "lunch", "dinner", "snack"]
 # ---------- Chat ----------
 
 class ChatIn(BaseModel):
+    client_message_id: UUID | None = None
     # Giới hạn cứng 4000 ký tự ở đây; giới hạn thật (mặc định 1000) đọc từ app_settings.chat_max_chars
     message: str = Field(min_length=1, max_length=4000)
 
@@ -20,7 +22,9 @@ class ChatMessageOut(BaseModel):
     content: str
     created_at: datetime
     is_reported: bool = False
-    flags: list[str] = []
+    flags: list[str] = Field(default=[], deprecated=True, description="Giữ tên trường cho client cũ, luôn rỗng; cờ nội bộ không xuất ra API")
+    safety_mode: str = "normal"
+    support: "CrisisSupport | None" = None
 
 
 class SupportLine(BaseModel):
@@ -32,6 +36,7 @@ class SupportLine(BaseModel):
 class CrisisSupport(BaseModel):
     group: Literal["minor", "adult", "unknown"] = Field(description="Nhóm tuổi dùng để chọn số hỗ trợ")
     lines: list[SupportLine]
+    context_lines: list[SupportLine] = Field(default=[], description="Số nhắc trong hướng dẫn phụ; backend cung cấp, app không suy đoán")
 
 
 class ChatReply(BaseModel):
@@ -45,6 +50,7 @@ class ChatReply(BaseModel):
 
 
 class ChatHistory(BaseModel):
+    max_chars: int = 1000
     messages: list[ChatMessageOut] = Field(description="Mới nhất trước")
     has_more: bool
     next_before_id: int | None = Field(None, description="Gửi lại làm before_id để lấy trang cũ hơn")
@@ -60,6 +66,7 @@ class ReportIn(BaseModel):
 # ---------- Thực đơn ----------
 
 class MenuSuggestIn(BaseModel):
+    client_message_id: UUID | None = None
     days: Literal[1, 7] = 1
     meal_types: list[MealType] = Field(default=["breakfast", "lunch", "dinner"], min_length=1, max_length=4)
     preferences: str | None = Field(None, max_length=200, description="Sở thích, ví dụ: thích món nước, ít dầu mỡ")
@@ -155,6 +162,7 @@ class AddToDiaryIn(BaseModel):
 # ---------- Nhận xét ----------
 
 class InsightOut(BaseModel):
+    can_refresh: bool = False
     period: Literal["day", "week"]
     period_start: date
     period_end: date

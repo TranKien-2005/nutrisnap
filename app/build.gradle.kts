@@ -26,6 +26,16 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Chỉ dùng khi thử backend trên máy qua adb reverse; bản release luôn dùng Render.
+            val testBackend = providers.gradleProperty("nutrisnapDebugBaseUrl").orNull
+            if (testBackend != null) {
+                require(testBackend == "http://127.0.0.1:8000/") {
+                    "Backend thử chỉ được dùng địa chỉ loopback đã quy định"
+                }
+                buildConfigField("String", "BASE_URL", "\"$testBackend\"")
+            }
+        }
         release {
             optimization {
                 enable = false

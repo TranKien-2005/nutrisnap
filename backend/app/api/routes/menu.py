@@ -12,12 +12,12 @@ from typing import Annotated
 from fastapi import APIRouter, Path, Query, Response, status
 
 from app.api.deps import CurrentUserDep
-from app.api.routes.assistant_deps import EXEMPT_ROLES, LlmDep, RepoDep, SettingsDep
+from app.api.routes.assistant_deps import ConsentDep, EXEMPT_ROLES, LlmDep, RepoDep, SettingsDep
 from app.core.errors import AppError
 from app.schemas.ai import MealItemIn, MealOut
 from app.schemas.assistant import AddToDiaryIn, MenuPlanOut, MenuSuggestIn, MenuSummary, SwapIn
 from app.services import meal_service as ms
-from app.services import menu_service
+from app.services import menu_service, idempotency
 from app.services.daytime import today_local
 
 router = APIRouter(prefix="/menu", tags=["Thực đơn gợi ý"])
@@ -32,14 +32,18 @@ def _load(repo, menu_id: int) -> dict:
 
 
 @router.post("/suggest", response_model=MenuPlanOut, summary="Tạo thực đơn 1 hoặc 7 ngày (U16)")
-def suggest(body: MenuSuggestIn, user: CurrentUserDep, repo: RepoDep, llm: LlmDep, settings: SettingsDep):
-    today = today_local(settings.app_timezone)
-    start = body.start_date or today
-    if not 0 <= (start - today).days <= 14:
-        raise AppError(422, "VALIDATION_ERROR", "Ngày bắt đầu phải từ hôm nay đến 14 ngày tới")
-    req = {**body.model_dump(mode="json"), "start_date": start.isoformat(),
-           "avoid_food_ids": sorted(set(body.avoid_food_ids)), "exempt": user.role in EXEMPT_ROLES}
-    return menu_service.generate(repo, llm, settings, req)
+def suggest(body: MenuSuggestIn, user: CurrentUserDep, repo: RepoDep, llm: LlmDep, settings: SettingsDep, consent: ConsentDep):
+    def work():
+        today = today_local(settings.app_timezone)
+        start = body.start_date or today
+        if not 0 <= (start - today).days <= 14:
+            raise AppError(422, "VALIDATION_ERROR", "Ngày bắt đầu phải từ hôm nay đến 14 ngày tới")
+        req = {**body.model_dump(mode="json", exclude={"client_message_id"}), "start_date": start.isoformat(),
+               "avoid_food_ids": sorted(set(body.avoid_food_ids)), "exempt": user.role in EXEMPT_ROLES}
+        return menu_service.generate(repo, llm, settings, req)
+    return idempotency.execute(repo, "menu", body.client_message_id,
+                               body.model_dump(mode="json", exclude={"client_message_id"}), work)
+
 
 
 @router.get("", response_model=list[MenuSummary], summary="Các thực đơn đã tạo gần đây")

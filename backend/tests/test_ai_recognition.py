@@ -419,3 +419,12 @@ def test_meal_no_feedback_when_sharing_off(client, meal_env):
     r = client.post("/meals", headers=meal_env.headers, json={"meal_type": "lunch",
                     "items": [{"food_id": 1, "grams": 500, "ai_label": "Bún bò Huế"}]})
     assert r.json()["feedback_created"] == 0 and meal_env.feedback == []
+
+
+@pytest.fixture(autouse=True)
+def accepted_ai_consent(client):
+    # Bộ test nhận diện cũ tập trung ảnh/hạn mức. Test đồng ý riêng ở test_gd8a1.py.
+    from app.api.routes.assistant_deps import require_ai_consent
+    client.app.dependency_overrides[require_ai_consent] = lambda: None
+    yield
+    client.app.dependency_overrides.pop(require_ai_consent, None)

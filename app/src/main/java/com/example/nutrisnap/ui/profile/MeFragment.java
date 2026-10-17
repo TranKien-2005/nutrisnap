@@ -38,6 +38,9 @@ public class MeFragment extends Fragment {
                 startActivity(new Intent(requireContext(), WeightActivity.class)));
         v.findViewById(R.id.btnMeWater).setOnClickListener(b ->
                 startActivity(new Intent(requireContext(), WaterActivity.class)));
+        v.findViewById(R.id.btnMeAi).setOnClickListener(b -> startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.assistant.AssistantActivity.class)));
+        v.findViewById(R.id.btnMeAiSettings).setOnClickListener(b -> startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.assistant.AssistantActivity.class)
+                .putExtra(com.example.nutrisnap.ui.assistant.AssistantActivity.EXTRA_SETTINGS,true)));
         vm.me().observe(getViewLifecycleOwner(), r -> {
             if (r == null || r.data == null) return;
             String name = r.data.profile != null ? r.data.profile.displayName : null;

@@ -192,4 +192,28 @@ public interface ApiService {
     /** Chỉ gọi khi người dùng ĐỒNG Ý với gợi ý tính lại mục tiêu. */
     @POST("me/goal/recalculate")
     Call<MeResponse> recalculateGoal();
+
+    // GĐ8B: luôn gửi client_message_id ở hai POST sinh nội dung.
+    @Headers(SLOW_CALL) @POST("chat")
+    Call<com.example.nutrisnap.data.model.AssistantModels.ChatReply> sendChat(@Body com.example.nutrisnap.data.model.AssistantModels.ChatIn body);
+    @GET("chat/history")
+    Call<com.example.nutrisnap.data.model.AssistantModels.History> chatHistory(@Query("before_id") Long before, @Query("limit") int limit);
+    @DELETE("chat/history") Call<Void> clearChat();
+    @POST("chat/{id}/report")
+    Call<com.example.nutrisnap.data.model.AssistantModels.Message> reportChat(@Path("id") long id, @Body com.example.nutrisnap.data.model.AssistantModels.ReportIn body);
+    @GET("ai/consent") Call<com.example.nutrisnap.data.model.AssistantModels.Consent> aiConsent();
+    @POST("ai/consent") Call<com.example.nutrisnap.data.model.AssistantModels.Consent> acceptAi(@Body com.example.nutrisnap.data.model.AssistantModels.ConsentIn body);
+    @DELETE("ai/consent") Call<com.example.nutrisnap.data.model.AssistantModels.Consent> revokeAi();
+    @GET("menu") Call<java.util.List<com.example.nutrisnap.data.model.AssistantModels.MenuSummary>> menus();
+    @GET("menu/{id}") Call<com.example.nutrisnap.data.model.AssistantModels.MenuPlan> menu(@Path("id") long id);
+    @Headers(SLOW_CALL) @POST("menu/suggest")
+    Call<com.example.nutrisnap.data.model.AssistantModels.MenuPlan> suggestMenu(@Body com.example.nutrisnap.data.model.AssistantModels.MenuIn body);
+    @POST("menu/{id}/swap")
+    Call<com.example.nutrisnap.data.model.AssistantModels.MenuPlan> swapMenu(@Path("id") long id, @Body com.example.nutrisnap.data.model.AssistantModels.SwapIn body);
+    @POST("menu/{id}/add-to-diary")
+    Call<com.example.nutrisnap.data.model.MealModels.MealOut> addMenu(@Path("id") long id, @Body com.example.nutrisnap.data.model.AssistantModels.DiaryIn body);
+    @Headers(SLOW_CALL) @GET("insights/daily")
+    Call<com.example.nutrisnap.data.model.AssistantModels.Insight> dailyInsight(@Query("refresh") boolean refresh, @Query("auto_refresh") boolean autoRefresh);
+    @Headers(SLOW_CALL) @GET("insights/weekly")
+    Call<com.example.nutrisnap.data.model.AssistantModels.Insight> weeklyInsight(@Query("refresh") boolean refresh, @Query("auto_refresh") boolean autoRefresh);
 }

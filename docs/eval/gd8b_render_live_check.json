@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-10-14T01:49:35.532008+00:00",
+  "api": "https://nutrisnap-api-7oc3.onrender.com",
+  "checks": [
+    {
+      "name": "temporary_account_login",
+      "status": 200
+    },
+    {
+      "name": "consent_read",
+      "status": 404
+    },
+    {
+      "name": "chat_before_consent",
+      "status": 200
+    },
+    {
+      "name": "crisis_reply",
+      "status": 200,
+      "safety_mode": "crisis",
+      "used_ai": false
+    },
+    {
+      "name": "same_client_message_id_replay",
+      "status": 200,
+      "same_reply_id": false
+    },
+    {
+      "name": "history_contract",
+      "status": 200,
+      "message_count": 4,
+      "max_chars_present": false,
+      "message_safety_mode_present": false,
+      "message_support_present": false
+    },
+    {
+      "name": "saved_menu_list",
+      "status": 200
+    },
+    {
+      "name": "delete_temporary_history",
+      "status": 204
+    }
+  ],
+  "health_status": 200,
+  "contract": {
+    "ai_consent": false,
+    "chat_client_message_id": false,
+    "history_max_chars": false,
+    "insight_can_refresh": false
+  },
+  "temporary_account_deleted": true,
+  "compatible_with_gd8b": false
+}

@@ -23,3 +23,15 @@ LlmDep = Annotated[LlmClient, Depends(get_llm)]
 RepoDep = Annotated[AiRepo, Depends(get_ai_repo)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 EXEMPT_ROLES = {"support", "content_admin", "super_admin"}     # admin chạy bộ đánh giá không bị giới hạn lượt
+
+
+def require_ai_consent(repo: RepoDep):
+    from app.services import ai_policy
+    from app.core.errors import AppError
+    row = repo.get_consent() or {}
+    if row.get("version") != ai_policy.VERSION or not row.get("accepted_at") or row.get("revoked_at"):
+        raise AppError(403, "AI_CONSENT_REQUIRED", "Vui lòng đọc và đồng ý chính sách AI trước khi sử dụng.",
+                       {"required_version": ai_policy.VERSION})
+
+
+ConsentDep = Annotated[None, Depends(require_ai_consent)]

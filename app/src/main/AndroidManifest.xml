@@ -19,7 +19,7 @@
 
     <application
         android:name=".NutriSnapApp"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -49,6 +49,7 @@
         <activity android:name=".ui.meal.RecognizeResultActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.food.MyFoodsActivity" />
         <activity android:name=".ui.food.CustomFoodActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.assistant.AssistantActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.stats.WaterActivity" />
         <activity android:name=".ui.stats.WeightActivity" android:windowSoftInputMode="adjustResize" />
 

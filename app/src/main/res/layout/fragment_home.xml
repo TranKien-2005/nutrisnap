@@ -382,6 +382,9 @@
                     android:text="@string/empty_meals_today"
                     android:visibility="gone" />
 
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnHomeAi"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/ai_hub_title" app:icon="@drawable/ic_chat" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

@@ -81,6 +81,8 @@ class FakeStore:
         self.meal_rows = {}                 # (user, date) -> [bữa ăn {id, meal_type, total_*}] (tính bằng build_daily_stats THẬT)
         self.water = {}                     # (user, date) -> ml
         self.week = {}                      # user -> summary
+        self.operations = {}
+        self.consents = {}
         self.seq = 0
 
     def next_id(self):
@@ -94,6 +96,24 @@ class FakeAiRepo:
         self.uid = user_id
         self.db = None
         self.user = SimpleNamespace(id=user_id)
+
+    def get_consent(self):
+        from app.services.ai_policy import VERSION
+        return self.s.consents.get(self.uid, {"version": VERSION, "accepted_at": "2026-10-13T00:00:00Z", "revoked_at": None})
+
+    def set_consent(self, version, accepted):
+        self.s.consents[self.uid] = {"version": version, "accepted_at": "2026-10-13T00:00:00Z",
+                                   "revoked_at": None if accepted else "2026-10-13T01:00:00Z"}
+
+    def claim_operation(self, client_id, kind, digest):
+        key = (self.uid, client_id)
+        claimed = key not in self.s.operations
+        if claimed:
+            self.s.operations[key] = {"kind": kind, "request_hash": digest, "status": "processing", "response": None}
+        return {"claimed": claimed, "operation": self.s.operations[key]}
+
+    def finish_operation(self, client_id, status, response):
+        self.s.operations[(self.uid, client_id)].update(status=status, response=response)
 
     def profile(self):
         return dict(self.s.profiles.get(self.uid, {}))
@@ -145,6 +165,12 @@ class FakeAiRepo:
         return mine[:limit]
 
     def delete_history(self):
+        from app.core.errors import AppError
+        ops = [op for (uid, _), op in self.s.operations.items() if uid == self.uid and op["kind"] == "chat"]
+        if any(op["status"] == "processing" for op in ops):
+            raise AppError(409, "REQUEST_IN_PROGRESS", "Có yêu cầu đang xử lý.")
+        for op in ops:
+            op.update(status="failed", response={"status": 410, "code": "CHAT_HISTORY_DELETED", "message": "Lịch sử đã xóa."})
         before = len(self.s.messages)
         self.s.messages = [m for m in self.s.messages if m["user_id"] != self.uid]
         return before - len(self.s.messages)

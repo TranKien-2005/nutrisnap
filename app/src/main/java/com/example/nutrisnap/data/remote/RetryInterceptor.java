@@ -12,8 +12,7 @@ import okhttp3.Response;
 /**
  * Tự thử lại khi máy chủ Render gói free đang "thức dậy".
  *
- * - Phản hồi 502 / 503 / 504 từ proxy của Render: request CHƯA tới được ứng dụng -> an toàn để
- *   thử lại với mọi phương thức (kể cả POST đăng ký).
+ * - Proxy 502 / 503 / 504: chỉ tự thử lại GET. POST có thể đã tới backend trước khi proxy lỗi.
  * - Lỗi kết nối (ConnectException): request chưa được gửi đi -> thử lại.
  * - Quá thời gian chờ đọc: chỉ thử lại với GET (POST có thể đã được xử lý, thử lại sẽ thành 2 lần).
  * Tối đa 2 lần thử lại, chờ 3 giây rồi 6 giây.
@@ -27,6 +26,10 @@ public class RetryInterceptor implements Interceptor {
     @Override
     public Response intercept(@NonNull Chain chain) throws IOException {
         Request request = chain.request();
+        // GET nhận xét có thể tạo AI lần đầu; cũng không được tự lặp khi timeout/proxy lỗi.
+        if (!"GET".equals(request.method()) || request.url().encodedPath().startsWith("/insights/")) {
+            return chain.proceed(request);
+        }
         IOException lastError = null;
 
         for (int attempt = 0; attempt <= MAX_RETRIES; attempt++) {

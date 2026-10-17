@@ -46,6 +46,29 @@ class AiRepo:
             self._db = get_user_client(self.user.access_token)
         return self._db
 
+    # Đồng ý và chống trùng: chỉ backend ghi, user_id lấy từ token đã xác thực.
+    def get_consent(self):
+        rows = (self.db.table("ai_consents").select("version,accepted_at,revoked_at")
+                .eq("user_id", self.user.id).limit(1).execute().data)
+        return rows[0] if rows else None
+
+    def set_consent(self, version, accepted):
+        admin = get_admin_client()
+        now = datetime.now(timezone.utc).isoformat()
+        if accepted:
+            admin.table("ai_consents").upsert({"user_id": self.user.id, "version": version,
+                "accepted_at": now, "revoked_at": None}).execute()
+        else:
+            admin.table("ai_consents").update({"revoked_at": now}).eq("user_id", self.user.id).execute()
+
+    def claim_operation(self, client_id, kind, digest):
+        return get_admin_client().rpc("claim_ai_operation", {"p_user_id": self.user.id,
+            "p_client_id": client_id, "p_kind": kind, "p_hash": digest}).execute().data
+
+    def finish_operation(self, client_id, status, response):
+        get_admin_client().table("ai_operations").update({"status": status, "response": response}).eq(
+            "user_id", self.user.id).eq("client_message_id", client_id).eq("status", "processing").execute()
+
     # ----- Hồ sơ, mục tiêu, số liệu (USER client) -----
     def profile(self) -> dict:
         rows = self.db.table("profiles").select(PROFILE_COLUMNS).eq("id", self.user.id).limit(1).execute().data
@@ -136,8 +159,11 @@ class AiRepo:
         return q.execute().data or []
 
     def delete_history(self) -> int:
-        rows = self.db.table("chat_messages").delete().eq("user_id", self.user.id).execute().data or []
-        return len(rows)
+        from app.core.errors import AppError
+        result = get_admin_client().rpc("clear_ai_chat", {"p_user_id": self.user.id}).execute().data
+        if result["processing"]:
+            raise AppError(409, "REQUEST_IN_PROGRESS", "Có yêu cầu chat đang xử lý; hãy kiểm tra kết quả rồi xóa lịch sử.")
+        return result["deleted"]
 
     def report_message(self, message_id: int, reason: str | None) -> dict | None:
         rows = (self.db.table("chat_messages").update({"is_reported": True, "report_reason": reason})

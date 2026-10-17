@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+        <TextView android:id="@+id/tvConsentStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_gate" android:accessibilityLiveRegion="polite"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPolicy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_privacy"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConsentAccept" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_accept"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConsentRevoke" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_revoke"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSettingsClear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_clear_history"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConsentReload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_reload"/>
+    </LinearLayout>
+</ScrollView>

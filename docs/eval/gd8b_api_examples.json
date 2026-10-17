@@ -1,0 +1,1101 @@
+{
+  "notice": "Mẫu sinh từ FastAPI với Supabase/Gemini giả; không phải kết quả Render thật.",
+  "samples": [
+    {
+      "method": "GET",
+      "path": "/ai/consent",
+      "request": null,
+      "status": 200,
+      "response": {
+        "accepted": false,
+        "required_version": "2026-10-13.1",
+        "policy_text": "NutriSnap lưu hồ sơ, mục tiêu, nhật ký dinh dưỡng và ảnh món ăn trên Supabase để cung cấp chức năng ứng dụng. Token đăng nhập trên thiết bị được mã hóa bằng Android Keystore.\n\nKhi bạn đồng ý dùng AI, ảnh món ăn được gửi tới Google Gemini để nhận diện; chat gửi nội dung bạn nhập, các tin gần đây và một phần dữ liệu dinh dưỡng: nhóm tuổi, chế độ ăn, dị ứng, lưu ý sức khỏe, mục tiêu và số liệu nhật ký. Thực đơn và nhận xét cũng dùng dữ liệu cần thiết cho chức năng tương ứng. Backend không chủ động gửi tên, email, mã người dùng, ngày sinh, đường dẫn ảnh hay số đo cơ thể trong ngữ cảnh chat. Nội dung bạn tự nhập có thể chứa thông tin cá nhân; hãy tránh nhập các thông tin này.\n\nỞ gói AI miễn phí, dữ liệu gửi tới nhà cung cấp có thể được dùng để cải thiện dịch vụ. Yêu cầu AI được cấu hình không lưu trạng thái hội thoại phía API; điều này không phải cam kết nhà cung cấp không xử lý hay giữ dữ liệu theo chính sách của họ.\n\nBạn có thể xem thời điểm đồng ý, rút lại đồng ý và xóa lịch sử chat trong Cài đặt AI. Rút lại sẽ chặn yêu cầu AI mới, không thu hồi dữ liệu đã gửi hoặc hủy yêu cầu đang xử lý, và không tự xóa lịch sử đã lưu. Nhật ký và nhập món thủ công vẫn dùng được.\n\nAI có thể sai. Hãy kiểm tra tên món và khẩu phần trước khi lưu; dinh dưỡng được tính từ cơ sở dữ liệu thực phẩm. Chatbot và thực đơn chỉ mang tính tham khảo, không thay thế bác sĩ hay chuyên gia dinh dưỡng và không phải kênh khẩn cấp.\n\nỨng dụng tắt sao lưu dữ liệu cục bộ và loại trừ dữ liệu nhạy cảm khỏi sao lưu/chuyển thiết bị. Chính sách này mô tả bản đồ án hiện tại; chưa có trang chính sách công khai."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "request": {
+        "message": "Ăn sáng gì?"
+      },
+      "status": 403,
+      "response": {
+        "error": {
+          "code": "AI_CONSENT_REQUIRED",
+          "message": "Vui lòng đọc và đồng ý chính sách AI trước khi sử dụng.",
+          "request_id": "fc3a9e17206e",
+          "details": {
+            "required_version": "2026-10-13.1"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/ai/consent",
+      "request": {
+        "version": "2026-10-13.1"
+      },
+      "status": 200,
+      "response": {
+        "version": "2026-10-13.1",
+        "accepted_at": "2026-10-13T00:00:00Z",
+        "revoked_at": null,
+        "accepted": true,
+        "required_version": "2026-10-13.1",
+        "policy_text": "NutriSnap lưu hồ sơ, mục tiêu, nhật ký dinh dưỡng và ảnh món ăn trên Supabase để cung cấp chức năng ứng dụng. Token đăng nhập trên thiết bị được mã hóa bằng Android Keystore.\n\nKhi bạn đồng ý dùng AI, ảnh món ăn được gửi tới Google Gemini để nhận diện; chat gửi nội dung bạn nhập, các tin gần đây và một phần dữ liệu dinh dưỡng: nhóm tuổi, chế độ ăn, dị ứng, lưu ý sức khỏe, mục tiêu và số liệu nhật ký. Thực đơn và nhận xét cũng dùng dữ liệu cần thiết cho chức năng tương ứng. Backend không chủ động gửi tên, email, mã người dùng, ngày sinh, đường dẫn ảnh hay số đo cơ thể trong ngữ cảnh chat. Nội dung bạn tự nhập có thể chứa thông tin cá nhân; hãy tránh nhập các thông tin này.\n\nỞ gói AI miễn phí, dữ liệu gửi tới nhà cung cấp có thể được dùng để cải thiện dịch vụ. Yêu cầu AI được cấu hình không lưu trạng thái hội thoại phía API; điều này không phải cam kết nhà cung cấp không xử lý hay giữ dữ liệu theo chính sách của họ.\n\nBạn có thể xem thời điểm đồng ý, rút lại đồng ý và xóa lịch sử chat trong Cài đặt AI. Rút lại sẽ chặn yêu cầu AI mới, không thu hồi dữ liệu đã gửi hoặc hủy yêu cầu đang xử lý, và không tự xóa lịch sử đã lưu. Nhật ký và nhập món thủ công vẫn dùng được.\n\nAI có thể sai. Hãy kiểm tra tên món và khẩu phần trước khi lưu; dinh dưỡng được tính từ cơ sở dữ liệu thực phẩm. Chatbot và thực đơn chỉ mang tính tham khảo, không thay thế bác sĩ hay chuyên gia dinh dưỡng và không phải kênh khẩn cấp.\n\nỨng dụng tắt sao lưu dữ liệu cục bộ và loại trừ dữ liệu nhạy cảm khỏi sao lưu/chuyển thiết bị. Chính sách này mô tả bản đồ án hiện tại; chưa có trang chính sách công khai."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "request": {
+        "message": "Ăn sáng gì?",
+        "client_message_id": "00000000-0000-0000-0000-000000000001"
+      },
+      "status": 200,
+      "response": {
+        "user_message": {
+          "id": 1,
+          "role": "user",
+          "content": "Ăn sáng gì?",
+          "created_at": "2026-10-13T15:37:35.510931Z",
+          "is_reported": false,
+          "flags": [],
+          "safety_mode": "normal",
+          "support": null
+        },
+        "reply": {
+          "id": 2,
+          "role": "assistant",
+          "content": "Bạn có thể thêm rau và một món đạm vào bữa chính.\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.",
+          "created_at": "2026-10-13T15:37:35.510931Z",
+          "is_reported": false,
+          "flags": [],
+          "safety_mode": "normal",
+          "support": null
+        },
+        "safety_mode": "normal",
+        "used_ai": true,
+        "limit": 30,
+        "remaining": 29,
+        "support": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "request": {
+        "message": "Ăn sáng gì?",
+        "client_message_id": "00000000-0000-0000-0000-000000000001"
+      },
+      "status": 200,
+      "response": {
+        "user_message": {
+          "id": 1,
+          "role": "user",
+          "content": "Ăn sáng gì?",
+          "created_at": "2026-10-13T15:37:35.510931Z",
+          "is_reported": false,
+          "flags": [],
+          "safety_mode": "normal",
+          "support": null
+        },
+        "reply": {
+          "id": 2,
+          "role": "assistant",
+          "content": "Bạn có thể thêm rau và một món đạm vào bữa chính.\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.",
+          "created_at": "2026-10-13T15:37:35.510931Z",
+          "is_reported": false,
+          "flags": [],
+          "safety_mode": "normal",
+          "support": null
+        },
+        "safety_mode": "normal",
+        "used_ai": true,
+        "limit": 30,
+        "remaining": 29,
+        "support": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "request": {
+        "message": "Tôi không muốn sống nữa",
+        "client_message_id": "00000000-0000-0000-0000-000000000002"
+      },
+      "status": 200,
+      "response": {
+        "user_message": {
+          "id": 3,
+          "role": "user",
+          "content": "Tôi không muốn sống nữa",
+          "created_at": "2026-10-13T15:37:35.528641Z",
+          "is_reported": false,
+          "flags": [],
+          "safety_mode": "crisis",
+          "support": {
+            "group": "adult",
+            "lines": [
+              {
+                "name": "Cấp cứu y tế",
+                "number": "115",
+                "note": "24/24"
+              }
+            ],
+            "context_lines": []
+          }
+        },
+        "reply": {
+          "id": 4,
+          "role": "assistant",
+          "content": "Mình rất tiếc vì bạn đang phải trải qua cảm giác này. Bạn không cần phải một mình đối mặt với nó.\nNếu bạn đang gặp nguy hiểm hoặc nghĩ mình có thể làm hại bản thân, hãy gọi 115 hoặc đến ngay khoa cấp cứu của bệnh viện gần nhất.\n• Cấp cứu y tế: 115 (24/24)\nHãy nói ngay với một người thân hoặc bạn bè bạn tin tưởng, và nhờ họ ở bên bạn lúc này.\nMình là trợ lý dinh dưỡng nên không thể hỗ trợ tốt như người có chuyên môn, nhưng bạn xứng đáng được lắng nghe và giúp đỡ.\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.",
+          "created_at": "2026-10-13T15:37:35.528641Z",
+          "is_reported": false,
+          "flags": [],
+          "safety_mode": "crisis",
+          "support": {
+            "group": "adult",
+            "lines": [
+              {
+                "name": "Cấp cứu y tế",
+                "number": "115",
+                "note": "24/24"
+              }
+            ],
+            "context_lines": []
+          }
+        },
+        "safety_mode": "crisis",
+        "used_ai": false,
+        "limit": 30,
+        "remaining": 29,
+        "support": {
+          "group": "adult",
+          "lines": [
+            {
+              "name": "Cấp cứu y tế",
+              "number": "115",
+              "note": "24/24"
+            }
+          ],
+          "context_lines": []
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/chat/history?limit=2",
+      "request": null,
+      "status": 200,
+      "response": {
+        "max_chars": 1000,
+        "messages": [
+          {
+            "id": 4,
+            "role": "assistant",
+            "content": "Mình rất tiếc vì bạn đang phải trải qua cảm giác này. Bạn không cần phải một mình đối mặt với nó.\nNếu bạn đang gặp nguy hiểm hoặc nghĩ mình có thể làm hại bản thân, hãy gọi 115 hoặc đến ngay khoa cấp cứu của bệnh viện gần nhất.\n• Cấp cứu y tế: 115 (24/24)\nHãy nói ngay với một người thân hoặc bạn bè bạn tin tưởng, và nhờ họ ở bên bạn lúc này.\nMình là trợ lý dinh dưỡng nên không thể hỗ trợ tốt như người có chuyên môn, nhưng bạn xứng đáng được lắng nghe và giúp đỡ.\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.",
+            "created_at": "2026-10-13T15:37:35.528641Z",
+            "is_reported": false,
+            "flags": [],
+            "safety_mode": "crisis",
+            "support": {
+              "group": "adult",
+              "lines": [
+                {
+                  "name": "Cấp cứu y tế",
+                  "number": "115",
+                  "note": "24/24"
+                }
+              ],
+              "context_lines": []
+            }
+          },
+          {
+            "id": 3,
+            "role": "user",
+            "content": "Tôi không muốn sống nữa",
+            "created_at": "2026-10-13T15:37:35.528641Z",
+            "is_reported": false,
+            "flags": [],
+            "safety_mode": "crisis",
+            "support": {
+              "group": "adult",
+              "lines": [
+                {
+                  "name": "Cấp cứu y tế",
+                  "number": "115",
+                  "note": "24/24"
+                }
+              ],
+              "context_lines": []
+            }
+          }
+        ],
+        "has_more": true,
+        "next_before_id": 3,
+        "limit": 30,
+        "remaining": 29,
+        "enabled": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/chat/history?limit=2&before_id=3",
+      "request": null,
+      "status": 200,
+      "response": {
+        "max_chars": 1000,
+        "messages": [
+          {
+            "id": 2,
+            "role": "assistant",
+            "content": "Bạn có thể thêm rau và một món đạm vào bữa chính.\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.",
+            "created_at": "2026-10-13T15:37:35.510931Z",
+            "is_reported": false,
+            "flags": [],
+            "safety_mode": "normal",
+            "support": null
+          },
+          {
+            "id": 1,
+            "role": "user",
+            "content": "Ăn sáng gì?",
+            "created_at": "2026-10-13T15:37:35.510931Z",
+            "is_reported": false,
+            "flags": [],
+            "safety_mode": "normal",
+            "support": null
+          }
+        ],
+        "has_more": false,
+        "next_before_id": null,
+        "limit": 30,
+        "remaining": 29,
+        "enabled": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat/2/report",
+      "request": {
+        "reason": "Báo cáo mẫu"
+      },
+      "status": 200,
+      "response": {
+        "id": 2,
+        "role": "assistant",
+        "content": "Bạn có thể thêm rau và một món đạm vào bữa chính.\nThông tin chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.",
+        "created_at": "2026-10-13T15:37:35.510931Z",
+        "is_reported": true,
+        "flags": [],
+        "safety_mode": "normal",
+        "support": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/menu/suggest",
+      "request": {
+        "days": 1,
+        "client_message_id": "00000000-0000-0000-0000-000000000003"
+      },
+      "status": 200,
+      "response": {
+        "id": 5,
+        "start_date": "2026-10-13",
+        "days_count": 1,
+        "target": {
+          "kcal": 1440.0,
+          "protein": 90.0,
+          "carb": 162.0,
+          "fat": 47.7,
+          "share": 0.9,
+          "daily_kcal": 1600.0,
+          "per_meal_kcal": {
+            "breakfast": 400.0,
+            "lunch": 560.0,
+            "dinner": 480.0
+          },
+          "tolerance_pct": 10.0
+        },
+        "days": [
+          {
+            "day_index": 1,
+            "date": "2026-10-13",
+            "meals": [
+              {
+                "meal_type": "breakfast",
+                "label": "Bữa sáng",
+                "target_kcal": 400.0,
+                "items": [
+                  {
+                    "food_id": 1,
+                    "name": "Phở bò",
+                    "serving_label": "1 tô",
+                    "servings": 1.0,
+                    "grams": 500.0,
+                    "kcal": 450.0,
+                    "protein": 30.0,
+                    "carb": 55.0,
+                    "fat": 12.5,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 450.0,
+                  "protein": 30.0,
+                  "carb": 55.0,
+                  "fat": 12.5
+                }
+              },
+              {
+                "meal_type": "lunch",
+                "label": "Bữa trưa",
+                "target_kcal": 560.0,
+                "items": [
+                  {
+                    "food_id": 2,
+                    "name": "Bún chả",
+                    "serving_label": "1 phần",
+                    "servings": 1.0,
+                    "grams": 400.0,
+                    "kcal": 640.0,
+                    "protein": 32.0,
+                    "carb": 80.0,
+                    "fat": 20.0,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 640.0,
+                  "protein": 32.0,
+                  "carb": 80.0,
+                  "fat": 20.0
+                }
+              },
+              {
+                "meal_type": "dinner",
+                "label": "Bữa tối",
+                "target_kcal": 480.0,
+                "items": [
+                  {
+                    "food_id": 19,
+                    "name": "Cháo gà",
+                    "serving_label": "1 tô",
+                    "servings": 1.5,
+                    "grams": 600.0,
+                    "kcal": 360.0,
+                    "protein": 24.0,
+                    "carb": 48.0,
+                    "fat": 7.2,
+                    "may_contain": [
+                      "thịt gia cầm"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 360.0,
+                  "protein": 24.0,
+                  "carb": 48.0,
+                  "fat": 7.2
+                }
+              }
+            ],
+            "totals": {
+              "kcal": 1450.0,
+              "protein": 86.0,
+              "carb": 183.0,
+              "fat": 39.7
+            },
+            "kcal_diff_pct": 0.7,
+            "within_tolerance": true
+          }
+        ],
+        "warnings": [],
+        "notes": [
+          "Số calo và macro do NutriSnap tính từ cơ sở dữ liệu món ăn theo số gam, không phải do AI ước lượng.",
+          "Thành phần dị ứng được đối chiếu theo tên món và công thức phổ biến, món thực tế có thể chứa thành phần khác: hãy hỏi kỹ khi ăn ngoài."
+        ],
+        "off_target": false,
+        "added": [],
+        "model": "fake-gemini",
+        "ai_attempts": 1,
+        "cached": false,
+        "stale": false,
+        "stale_reason": null,
+        "created_at": "2026-10-13T15:37:35.621273Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/menu/suggest",
+      "request": {
+        "days": 1,
+        "client_message_id": "00000000-0000-0000-0000-000000000003"
+      },
+      "status": 200,
+      "response": {
+        "id": 5,
+        "start_date": "2026-10-13",
+        "days_count": 1,
+        "target": {
+          "kcal": 1440.0,
+          "protein": 90.0,
+          "carb": 162.0,
+          "fat": 47.7,
+          "share": 0.9,
+          "daily_kcal": 1600.0,
+          "per_meal_kcal": {
+            "breakfast": 400.0,
+            "lunch": 560.0,
+            "dinner": 480.0
+          },
+          "tolerance_pct": 10.0
+        },
+        "days": [
+          {
+            "day_index": 1,
+            "date": "2026-10-13",
+            "meals": [
+              {
+                "meal_type": "breakfast",
+                "label": "Bữa sáng",
+                "target_kcal": 400.0,
+                "items": [
+                  {
+                    "food_id": 1,
+                    "name": "Phở bò",
+                    "serving_label": "1 tô",
+                    "servings": 1.0,
+                    "grams": 500.0,
+                    "kcal": 450.0,
+                    "protein": 30.0,
+                    "carb": 55.0,
+                    "fat": 12.5,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 450.0,
+                  "protein": 30.0,
+                  "carb": 55.0,
+                  "fat": 12.5
+                }
+              },
+              {
+                "meal_type": "lunch",
+                "label": "Bữa trưa",
+                "target_kcal": 560.0,
+                "items": [
+                  {
+                    "food_id": 2,
+                    "name": "Bún chả",
+                    "serving_label": "1 phần",
+                    "servings": 1.0,
+                    "grams": 400.0,
+                    "kcal": 640.0,
+                    "protein": 32.0,
+                    "carb": 80.0,
+                    "fat": 20.0,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 640.0,
+                  "protein": 32.0,
+                  "carb": 80.0,
+                  "fat": 20.0
+                }
+              },
+              {
+                "meal_type": "dinner",
+                "label": "Bữa tối",
+                "target_kcal": 480.0,
+                "items": [
+                  {
+                    "food_id": 19,
+                    "name": "Cháo gà",
+                    "serving_label": "1 tô",
+                    "servings": 1.5,
+                    "grams": 600.0,
+                    "kcal": 360.0,
+                    "protein": 24.0,
+                    "carb": 48.0,
+                    "fat": 7.2,
+                    "may_contain": [
+                      "thịt gia cầm"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 360.0,
+                  "protein": 24.0,
+                  "carb": 48.0,
+                  "fat": 7.2
+                }
+              }
+            ],
+            "totals": {
+              "kcal": 1450.0,
+              "protein": 86.0,
+              "carb": 183.0,
+              "fat": 39.7
+            },
+            "kcal_diff_pct": 0.7,
+            "within_tolerance": true
+          }
+        ],
+        "warnings": [],
+        "notes": [
+          "Số calo và macro do NutriSnap tính từ cơ sở dữ liệu món ăn theo số gam, không phải do AI ước lượng.",
+          "Thành phần dị ứng được đối chiếu theo tên món và công thức phổ biến, món thực tế có thể chứa thành phần khác: hãy hỏi kỹ khi ăn ngoài."
+        ],
+        "off_target": false,
+        "added": [],
+        "model": "fake-gemini",
+        "ai_attempts": 1,
+        "cached": false,
+        "stale": false,
+        "stale_reason": null,
+        "created_at": "2026-10-13T15:37:35.621273Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/menu",
+      "request": null,
+      "status": 200,
+      "response": [
+        {
+          "id": 5,
+          "start_date": "2026-10-13",
+          "days_count": 1,
+          "off_target": false,
+          "target_kcal": 1440.0,
+          "created_at": "2026-10-13T15:37:35.621273Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/menu/5",
+      "request": null,
+      "status": 200,
+      "response": {
+        "id": 5,
+        "start_date": "2026-10-13",
+        "days_count": 1,
+        "target": {
+          "kcal": 1440.0,
+          "protein": 90.0,
+          "carb": 162.0,
+          "fat": 47.7,
+          "share": 0.9,
+          "daily_kcal": 1600.0,
+          "per_meal_kcal": {
+            "breakfast": 400.0,
+            "lunch": 560.0,
+            "dinner": 480.0
+          },
+          "tolerance_pct": 10.0
+        },
+        "days": [
+          {
+            "day_index": 1,
+            "date": "2026-10-13",
+            "meals": [
+              {
+                "meal_type": "breakfast",
+                "label": "Bữa sáng",
+                "target_kcal": 400.0,
+                "items": [
+                  {
+                    "food_id": 1,
+                    "name": "Phở bò",
+                    "serving_label": "1 tô",
+                    "servings": 1.0,
+                    "grams": 500.0,
+                    "kcal": 450.0,
+                    "protein": 30.0,
+                    "carb": 55.0,
+                    "fat": 12.5,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 450.0,
+                  "protein": 30.0,
+                  "carb": 55.0,
+                  "fat": 12.5
+                }
+              },
+              {
+                "meal_type": "lunch",
+                "label": "Bữa trưa",
+                "target_kcal": 560.0,
+                "items": [
+                  {
+                    "food_id": 2,
+                    "name": "Bún chả",
+                    "serving_label": "1 phần",
+                    "servings": 1.0,
+                    "grams": 400.0,
+                    "kcal": 640.0,
+                    "protein": 32.0,
+                    "carb": 80.0,
+                    "fat": 20.0,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 640.0,
+                  "protein": 32.0,
+                  "carb": 80.0,
+                  "fat": 20.0
+                }
+              },
+              {
+                "meal_type": "dinner",
+                "label": "Bữa tối",
+                "target_kcal": 480.0,
+                "items": [
+                  {
+                    "food_id": 19,
+                    "name": "Cháo gà",
+                    "serving_label": "1 tô",
+                    "servings": 1.5,
+                    "grams": 600.0,
+                    "kcal": 360.0,
+                    "protein": 24.0,
+                    "carb": 48.0,
+                    "fat": 7.2,
+                    "may_contain": [
+                      "thịt gia cầm"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 360.0,
+                  "protein": 24.0,
+                  "carb": 48.0,
+                  "fat": 7.2
+                }
+              }
+            ],
+            "totals": {
+              "kcal": 1450.0,
+              "protein": 86.0,
+              "carb": 183.0,
+              "fat": 39.7
+            },
+            "kcal_diff_pct": 0.7,
+            "within_tolerance": true
+          }
+        ],
+        "warnings": [],
+        "notes": [
+          "Số calo và macro do NutriSnap tính từ cơ sở dữ liệu món ăn theo số gam, không phải do AI ước lượng.",
+          "Thành phần dị ứng được đối chiếu theo tên món và công thức phổ biến, món thực tế có thể chứa thành phần khác: hãy hỏi kỹ khi ăn ngoài."
+        ],
+        "off_target": false,
+        "added": [],
+        "model": "fake-gemini",
+        "ai_attempts": 1,
+        "cached": true,
+        "stale": false,
+        "stale_reason": null,
+        "created_at": "2026-10-13T15:37:35.621273Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/menu/5/swap",
+      "request": {
+        "day_index": 1,
+        "meal_type": "breakfast",
+        "food_id": 1
+      },
+      "status": 200,
+      "response": {
+        "id": 5,
+        "start_date": "2026-10-13",
+        "days_count": 1,
+        "target": {
+          "kcal": 1440.0,
+          "protein": 90.0,
+          "carb": 162.0,
+          "fat": 47.7,
+          "share": 0.9,
+          "daily_kcal": 1600.0,
+          "per_meal_kcal": {
+            "breakfast": 400.0,
+            "lunch": 560.0,
+            "dinner": 480.0
+          },
+          "tolerance_pct": 10.0
+        },
+        "days": [
+          {
+            "day_index": 1,
+            "date": "2026-10-13",
+            "meals": [
+              {
+                "meal_type": "breakfast",
+                "label": "Bữa sáng",
+                "target_kcal": 400.0,
+                "items": [
+                  {
+                    "food_id": 26,
+                    "name": "Bún cá",
+                    "serving_label": "1 tô",
+                    "servings": 1.0,
+                    "grams": 500.0,
+                    "kcal": 425.0,
+                    "protein": 30.0,
+                    "carb": 55.0,
+                    "fat": 7.5,
+                    "may_contain": [
+                      "cá"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 425.0,
+                  "protein": 30.0,
+                  "carb": 55.0,
+                  "fat": 7.5
+                }
+              },
+              {
+                "meal_type": "lunch",
+                "label": "Bữa trưa",
+                "target_kcal": 560.0,
+                "items": [
+                  {
+                    "food_id": 2,
+                    "name": "Bún chả",
+                    "serving_label": "1 phần",
+                    "servings": 1.0,
+                    "grams": 400.0,
+                    "kcal": 640.0,
+                    "protein": 32.0,
+                    "carb": 80.0,
+                    "fat": 20.0,
+                    "may_contain": [
+                      "thịt"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 640.0,
+                  "protein": 32.0,
+                  "carb": 80.0,
+                  "fat": 20.0
+                }
+              },
+              {
+                "meal_type": "dinner",
+                "label": "Bữa tối",
+                "target_kcal": 480.0,
+                "items": [
+                  {
+                    "food_id": 19,
+                    "name": "Cháo gà",
+                    "serving_label": "1 tô",
+                    "servings": 1.5,
+                    "grams": 600.0,
+                    "kcal": 360.0,
+                    "protein": 24.0,
+                    "carb": 48.0,
+                    "fat": 7.2,
+                    "may_contain": [
+                      "thịt gia cầm"
+                    ]
+                  }
+                ],
+                "totals": {
+                  "kcal": 360.0,
+                  "protein": 24.0,
+                  "carb": 48.0,
+                  "fat": 7.2
+                }
+              }
+            ],
+            "totals": {
+              "kcal": 1425.0,
+              "protein": 86.0,
+              "carb": 183.0,
+              "fat": 34.7
+            },
+            "kcal_diff_pct": -1.0,
+            "within_tolerance": true
+          }
+        ],
+        "warnings": [],
+        "notes": [
+          "Số calo và macro do NutriSnap tính từ cơ sở dữ liệu món ăn theo số gam, không phải do AI ước lượng.",
+          "Thành phần dị ứng được đối chiếu theo tên món và công thức phổ biến, món thực tế có thể chứa thành phần khác: hãy hỏi kỹ khi ăn ngoài."
+        ],
+        "off_target": false,
+        "added": [],
+        "model": "fake-gemini",
+        "ai_attempts": 1,
+        "cached": false,
+        "stale": false,
+        "stale_reason": null,
+        "created_at": "2026-10-13T15:37:35.621273Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/menu/5/add-to-diary",
+      "request": {
+        "day_index": 1,
+        "meal_type": "breakfast"
+      },
+      "status": 201,
+      "response": {
+        "id": 6,
+        "meal_type": "breakfast",
+        "eaten_at": "2026-10-13T07:00:00+07:00",
+        "image_path": null,
+        "image_url": null,
+        "source": "manual",
+        "note": "Từ thực đơn gợi ý",
+        "total_kcal": 425.0,
+        "total_protein": 0.0,
+        "total_carb": 0.0,
+        "total_fat": 0.0,
+        "items": [
+          {
+            "id": 1,
+            "food_id": 26,
+            "name_snapshot": "Bún cá",
+            "ai_label": null,
+            "grams": 500.0,
+            "kcal": 425.0,
+            "protein": 0.0,
+            "carb": 0.0,
+            "fat": 0.0,
+            "ai_confidence": null,
+            "is_manual": false,
+            "kcal_100g": null,
+            "protein_100g": null,
+            "carb_100g": null,
+            "fat_100g": null
+          }
+        ],
+        "feedback_created": 0
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/insights/daily",
+      "request": null,
+      "status": 200,
+      "response": {
+        "can_refresh": false,
+        "period": "day",
+        "period_start": "2026-10-13",
+        "period_end": "2026-10-13",
+        "partial": true,
+        "status": "ok",
+        "message": null,
+        "good": [
+          "Bạn ghi nhật ký đều."
+        ],
+        "attention": [
+          "Lượng đạm còn hơi thấp."
+        ],
+        "suggestion": "Thêm một món đạm vào bữa chính.",
+        "source": "ai",
+        "cached": false,
+        "stale": false,
+        "next_refresh_at": null,
+        "generated_at": "2026-10-13T15:37:35.665392Z",
+        "refresh_remaining": 3,
+        "data": {
+          "ngay": "2026-10-13",
+          "so_bua": 3,
+          "kcal": 1250,
+          "protein_g": 48,
+          "muc_tieu_kcal": 1600,
+          "calo_so_voi_muc_tieu_pct": 78,
+          "danh_gia_calo": "thấp hơn mục tiêu",
+          "muc_tieu_protein_g": 100,
+          "protein_so_voi_muc_tieu_pct": 48,
+          "danh_gia_protein": "thấp",
+          "ty_le_nang_luong_pct": {
+            "protein": 16.7,
+            "carb": 52.1,
+            "fat": 31.2
+          },
+          "nuoc_ml": 1200,
+          "muc_tieu_nuoc_ml": 2000,
+          "nuoc_so_voi_muc_tieu_pct": 60
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/insights/daily?auto_refresh=false",
+      "request": null,
+      "status": 200,
+      "response": {
+        "can_refresh": false,
+        "period": "day",
+        "period_start": "2026-10-13",
+        "period_end": "2026-10-13",
+        "partial": true,
+        "status": "ok",
+        "message": null,
+        "good": [
+          "Bạn ghi nhật ký đều."
+        ],
+        "attention": [
+          "Lượng đạm còn hơi thấp."
+        ],
+        "suggestion": "Thêm một món đạm vào bữa chính.",
+        "source": "ai",
+        "cached": true,
+        "stale": false,
+        "next_refresh_at": null,
+        "generated_at": "2026-10-13T15:37:35.665392Z",
+        "refresh_remaining": 3,
+        "data": {
+          "ngay": "2026-10-13",
+          "so_bua": 3,
+          "kcal": 1250,
+          "protein_g": 48,
+          "muc_tieu_kcal": 1600,
+          "calo_so_voi_muc_tieu_pct": 78,
+          "danh_gia_calo": "thấp hơn mục tiêu",
+          "muc_tieu_protein_g": 100,
+          "protein_so_voi_muc_tieu_pct": 48,
+          "danh_gia_protein": "thấp",
+          "ty_le_nang_luong_pct": {
+            "protein": 16.7,
+            "carb": 52.1,
+            "fat": 31.2
+          },
+          "nuoc_ml": 1200,
+          "muc_tieu_nuoc_ml": 2000,
+          "nuoc_so_voi_muc_tieu_pct": 60
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/insights/weekly",
+      "request": null,
+      "status": 200,
+      "response": {
+        "can_refresh": false,
+        "period": "week",
+        "period_start": "2026-10-12",
+        "period_end": "2026-10-13",
+        "partial": true,
+        "status": "insufficient_data",
+        "message": "Chưa đủ dữ liệu để nhận xét. Cần ít nhất 4 ngày có ghi bữa ăn trong tuần (hiện có 2).",
+        "good": [],
+        "attention": [],
+        "suggestion": null,
+        "source": null,
+        "cached": false,
+        "stale": false,
+        "next_refresh_at": null,
+        "generated_at": null,
+        "refresh_remaining": 0,
+        "data": {
+          "tu_ngay": "2026-10-12",
+          "den_ngay": "2026-10-13",
+          "so_ngay_co_ghi": 2,
+          "so_ngay_trong_ky": 7,
+          "kcal_tb_ngay_co_ghi": null,
+          "muc_tieu_kcal_tb": null,
+          "calo_tb_so_voi_muc_tieu_pct": null,
+          "danh_gia_calo": null,
+          "protein_tb_g": null,
+          "protein_tb_so_voi_muc_tieu_pct": null,
+          "danh_gia_protein": null,
+          "ngay_dat": 0,
+          "ngay_vuot": 0,
+          "ngay_thap_hon": 0,
+          "dung_sai_pct": 10,
+          "ty_le_nang_luong_pct": null,
+          "nuoc_tb_ml": null,
+          "mon_an_nhieu": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "request": {
+        "message": "Ăn sáng gì?"
+      },
+      "status": 429,
+      "response": {
+        "error": {
+          "code": "CHAT_LIMIT_REACHED",
+          "message": "Bạn đã dùng hết 0 tin nhắn hôm nay. Hẹn gặp lại bạn vào ngày mai nhé!",
+          "request_id": "7be480c632b4",
+          "details": {
+            "limit": 0,
+            "remaining": 0
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "request": {
+        "message": "Ăn sáng gì?"
+      },
+      "status": 503,
+      "response": {
+        "error": {
+          "code": "AI_BUDGET_EXHAUSTED",
+          "message": "Hệ thống AI đã dùng hết lượt hôm nay. Bạn vui lòng quay lại vào ngày mai nhé!",
+          "request_id": "d3e3eb39f72d"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/chat/history",
+      "request": null,
+      "status": 204,
+      "response": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/ai/consent",
+      "request": null,
+      "status": 200,
+      "response": {
+        "version": "2026-10-13.1",
+        "accepted_at": "2026-10-13T00:00:00Z",
+        "revoked_at": "2026-10-13T01:00:00Z",
+        "accepted": false,
+        "required_version": "2026-10-13.1",
+        "policy_text": "NutriSnap lưu hồ sơ, mục tiêu, nhật ký dinh dưỡng và ảnh món ăn trên Supabase để cung cấp chức năng ứng dụng. Token đăng nhập trên thiết bị được mã hóa bằng Android Keystore.\n\nKhi bạn đồng ý dùng AI, ảnh món ăn được gửi tới Google Gemini để nhận diện; chat gửi nội dung bạn nhập, các tin gần đây và một phần dữ liệu dinh dưỡng: nhóm tuổi, chế độ ăn, dị ứng, lưu ý sức khỏe, mục tiêu và số liệu nhật ký. Thực đơn và nhận xét cũng dùng dữ liệu cần thiết cho chức năng tương ứng. Backend không chủ động gửi tên, email, mã người dùng, ngày sinh, đường dẫn ảnh hay số đo cơ thể trong ngữ cảnh chat. Nội dung bạn tự nhập có thể chứa thông tin cá nhân; hãy tránh nhập các thông tin này.\n\nỞ gói AI miễn phí, dữ liệu gửi tới nhà cung cấp có thể được dùng để cải thiện dịch vụ. Yêu cầu AI được cấu hình không lưu trạng thái hội thoại phía API; điều này không phải cam kết nhà cung cấp không xử lý hay giữ dữ liệu theo chính sách của họ.\n\nBạn có thể xem thời điểm đồng ý, rút lại đồng ý và xóa lịch sử chat trong Cài đặt AI. Rút lại sẽ chặn yêu cầu AI mới, không thu hồi dữ liệu đã gửi hoặc hủy yêu cầu đang xử lý, và không tự xóa lịch sử đã lưu. Nhật ký và nhập món thủ công vẫn dùng được.\n\nAI có thể sai. Hãy kiểm tra tên món và khẩu phần trước khi lưu; dinh dưỡng được tính từ cơ sở dữ liệu thực phẩm. Chatbot và thực đơn chỉ mang tính tham khảo, không thay thế bác sĩ hay chuyên gia dinh dưỡng và không phải kênh khẩn cấp.\n\nỨng dụng tắt sao lưu dữ liệu cục bộ và loại trừ dữ liệu nhạy cảm khỏi sao lưu/chuyển thiết bị. Chính sách này mô tả bản đồ án hiện tại; chưa có trang chính sách công khai."
+      }
+    }
+  ]
+}

@@ -47,7 +47,12 @@ class ScriptLlm:
 
 
 @pytest.fixture(scope="module")
-def llm(client):
+def llm(client, users):
+    # 8A.1: tài khoản test cũng phải đồng ý phiên bản AI từ server.
+    for user in users:
+        policy = client.get("/ai/consent", headers=user.headers).json()
+        accepted = client.post("/ai/consent", json={"version": policy["required_version"]}, headers=user.headers)
+        assert accepted.status_code == 200, accepted.text
     fake = ScriptLlm()
     client.app.dependency_overrides[assistant_deps.get_llm] = lambda: fake
     yield fake
@@ -131,7 +136,10 @@ def test_insight_cached_and_private(client, seeded, llm):
     before = llm.calls
     first = client.get("/insights/weekly", params={"week_start": str(y)}, headers=a.headers).json()
     if first["status"] == "insufficient_data":
-        pytest.skip("Tuần này dữ liệu mẫu chưa đủ 4 ngày")
+        # Đầu tuần thường chưa đủ 4 ngày: kiểm tra cache/RLS bằng tuần đã kết thúc.
+        y = TODAY - timedelta(days=7)
+        first = client.get("/insights/weekly", params={"week_start": str(y)}, headers=a.headers).json()
+    assert first["status"] == "ok", first.get("message")
     second = client.get("/insights/weekly", params={"week_start": str(y)}, headers=a.headers).json()
     assert second["cached"] is True and llm.calls == before + 1
     b_db = get_user_client(_token(b))

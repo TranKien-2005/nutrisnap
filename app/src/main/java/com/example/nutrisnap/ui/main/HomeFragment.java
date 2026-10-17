@@ -61,6 +61,7 @@ public class HomeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
+        view.findViewById(R.id.btnHomeAi).setOnClickListener(v -> startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.assistant.AssistantActivity.class)));
         vm = new ViewModelProvider(this).get(HomeViewModel.class);
         profileVm = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
 

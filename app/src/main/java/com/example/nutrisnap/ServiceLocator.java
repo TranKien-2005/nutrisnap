@@ -18,6 +18,7 @@ import com.example.nutrisnap.data.repository.StatsRepository;
  */
 public final class ServiceLocator {
 
+    private static com.example.nutrisnap.data.repository.AssistantRepository assistantRepository;
     private static SessionManager session;
     private static AuthRepository authRepository;
     private static ProfileRepository profileRepository;
@@ -36,6 +37,13 @@ public final class ServiceLocator {
         mealRepository = new MealRepository(api);
         foodRepository = new FoodRepository(api);
         statsRepository = new StatsRepository(api);
+        assistantRepository = new com.example.nutrisnap.data.repository.AssistantRepository(api);
+    }
+
+    public static com.example.nutrisnap.data.repository.AssistantRepository assistant() { return assistantRepository; }
+    /** Chỉ dùng trong kiểm thử giao diện, không gọi API thật. */
+    public static void setAssistantForTest(com.example.nutrisnap.data.repository.AssistantRepository repo, ProfileRepository profile) {
+        assistantRepository=repo;profileRepository=profile;
     }
 
     public static SessionManager session() {

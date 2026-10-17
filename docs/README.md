@@ -2,6 +2,8 @@
 
 Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08). GĐ5B: chụp ảnh, nhận diện, xác nhận bữa ăn trên Android (file 09). GĐ6A: nhật ký, thống kê ngày, món tự tạo phía backend (file 10). GĐ6B: trang chủ, nhật ký, nhập tay, món tự tạo trên Android (file 11). GĐ7A: thống kê, nước uống, cân nặng phía backend (file 12). GĐ7B: biểu đồ, nước uống, cân nặng trên Android (file 13). GĐ8A: chatbot, gợi ý thực đơn, nhận xét tự động phía backend (file 14).
 
+GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_8b.md) và mục 14.16 của tài liệu 8A. Migration 11 đã qua kiểm thử Supabase thật. Render hiện vẫn là mã cũ, cần deploy 8A.1; xem [kết quả môi trường thật](eval/gd8b_live_ket_qua.md). Điện thoại thật còn chờ kiểm tra.
+
 ## Mục lục
 
 | File | Nội dung |
@@ -20,6 +22,9 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 | [12_giai_doan_7a.md](12_giai_doan_7a.md) | GĐ7A: /stats/range, /stats/summary (mục tiêu theo ngày, ngày không ghi), /water, /weight, tính lại mục tiêu khi xác nhận, dữ liệu mẫu, kiểm thử tích hợp |
 | [13_giai_doan_7b.md](13_giai_doan_7b.md) | GĐ7B: chọn MPAndroidChart, tab Thống kê (7 / 30 / tùy chọn, ngày không ghi, mục tiêu theo ngày), nước uống lạc quan + Hoàn tác, cân nặng (hỏi lại khi lệch, không tự đổi mục tiêu) |
 | [14_giai_doan_8a.md](14_giai_doan_8a.md) | GĐ8A: /chat (ngữ cảnh tối thiểu, chống prompt injection, an toàn 3 lớp, hạn mức), /menu (AI chọn, backend tính, dị ứng), /insights (cache), bộ 20 câu hỏi |
+| [15_giai_doan_8b.md](15_giai_doan_8b.md) | Android chatbot, thực đơn, nhận xét, đồng ý AI, sao lưu, kiểm thử và checklist |
+| [gd8b_ma_nguon.md](gd8b_ma_nguon.md) | Mã đầy đủ các file GĐ8A.1/GĐ8B và dependencies |
+| [eval/gd8b_api_examples.json](eval/gd8b_api_examples.json) | Request/response API từ FastAPI với Gemini/Supabase giả |
 | [eval/chat_eval_ket_qua.md](eval/chat_eval_ket_qua.md) | Kết quả bộ 20 câu hỏi chatbot (Gemini thật) |
 | [../supabase/](../supabase/) | Script SQL chạy trên Supabase (schema, RLS, Storage, kiểm thử) |
 

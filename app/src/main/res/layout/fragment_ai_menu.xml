@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMenuDay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_menu_day"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMenuWeek" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_menu_week"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMenuCreate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_menu_create"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMenuList" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_menu_saved"/>
+        <TextView android:id="@+id/tvMenuFilters" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_filters_loading" android:accessibilityLiveRegion="polite"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMenuProfile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_edit_profile"/>
+        <TextView android:id="@+id/tvMenuStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_menu_empty" android:accessibilityLiveRegion="polite"/>
+        <TextView android:id="@+id/tvMenuSlow" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_slow" android:accessibilityLiveRegion="polite"/>
+        <LinearLayout android:id="@+id/menuCards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        <TextView android:id="@+id/tvMenuDisclaimer" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_menu_disclaimer" android:accessibilityLiveRegion="polite"/>
+    </LinearLayout>
+</ScrollView>

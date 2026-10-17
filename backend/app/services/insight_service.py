@@ -176,7 +176,7 @@ def is_risk_group(profile: dict, today: date) -> bool:
                                                                                               "chronic_condition"})
 
 
-def get_insight(repo, llm, settings, period: str, start: date, refresh: bool) -> dict:
+def get_insight(repo, llm, settings, period: str, start: date, refresh: bool, auto_refresh: bool = True) -> dict:
     tz = settings.app_timezone
     today = today_local(tz)
     if start > today:
@@ -219,6 +219,15 @@ def get_insight(repo, llm, settings, period: str, start: date, refresh: bool) ->
         stale = row.get("data_hash") != h
         was_rule = row.get("source") == "rule"           # lần trước AI lỗi / vi phạm: tạo lại không tính lượt
         count = int(row.get("refresh_count", 0))
+        if not auto_refresh and not refresh:
+            # Kiểm tra quyền làm mới mà không tự gọi AI khi đã có nhận xét.
+            allowed = (stale or was_rule) and (was_rule or count < limit) and age_min >= min_gap
+            budget = cfg.get_int("ai_daily_budget", 450, 0, 100000)
+            out = _out(base, row, cached=True, stale=stale, limit=limit)
+            out["can_refresh"] = allowed and repo.count_system_today() < budget
+            out["next_refresh_at"] = (gen_at + timedelta(minutes=min_gap)).isoformat() if (stale or was_rule) and (was_rule or count < limit) else None
+            out["message"] = "Dữ liệu đã thay đổi; bạn có thể làm mới khi backend cho phép." if stale else None
+            return out
         if not stale:
             if not (was_rule and age_min >= min_gap):
                 out = _out(base, row, cached=True, stale=False, limit=limit)
@@ -240,7 +249,7 @@ def get_insight(repo, llm, settings, period: str, start: date, refresh: bool) ->
                 out["message"] = ("Nhật ký đã thay đổi sau khi tạo nhận xét này. "
                                   + ("Nhận xét mới sẽ được tạo khi bạn mở lại sau ít phút." if limit_left
                                      else "Đã hết lượt tạo lại nhận xét cho kỳ này."))
-                return out
+                return {**out, "can_refresh": False}
 
     from app.services.profile_service import min_kcal_for
     min_kcal = min_kcal_for(profile.get("gender"))
@@ -282,4 +291,4 @@ def _out(base: dict, row: dict, *, cached: bool, stale: bool, limit: int) -> dic
     return {**base, "status": "ok", "good": p.get("good", []), "attention": p.get("attention", []),
             "suggestion": p.get("suggestion"), "source": row.get("source", "ai"), "cached": cached, "stale": stale,
             "generated_at": row.get("generated_at"), "refresh_remaining": max(0, limit - int(row.get("refresh_count", 0))),
-            "message": None, "next_refresh_at": None}
+            "message": None, "next_refresh_at": None, "can_refresh": False}

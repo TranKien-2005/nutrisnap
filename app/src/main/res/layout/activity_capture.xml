@@ -210,6 +210,9 @@
                 app:icon="@drawable/ic_camera" />
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCaptureConsent"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/ai_read_policy" />
         <!-- Lối thoát khi AI lỗi / mất mạng: nhập tay (U08) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnManual"

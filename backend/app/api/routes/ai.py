@@ -10,6 +10,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 
 from app.api.deps import CurrentUserDep
+from app.api.routes.assistant_deps import ConsentDep
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
 from app.core.supabase_client import get_user_client
@@ -50,6 +51,7 @@ def _read_limited(upload: UploadFile, max_bytes: int) -> bytes:
 @router.post("/recognize", response_model=RecognizeResponse, summary="Nhận diện món ăn từ ảnh (U06)")
 def recognize(
     user: CurrentUserDep,
+    consent: ConsentDep,
     settings: Annotated[Settings, Depends(get_settings)],
     recognizer: Annotated[GeminiRecognizer, Depends(get_recognizer)],
     image: Annotated[UploadFile, File(description="Ảnh JPEG / PNG / WebP, tối đa 8 MB")],

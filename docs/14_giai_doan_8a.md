@@ -323,3 +323,54 @@ minor: {...}}`; nhóm nào thiếu / sai định dạng / còn dạng cũ thì d
 4. **Prompt injection:** dữ liệu là dữ liệu (JSON trong vùng mốc), quy tắc cố định, canary.
 5. **Hạn mức:** cách tính 500 RPD; không trừ lượt khi lỗi hệ thống; ngân sách toàn hệ thống bảo vệ chức năng quét ảnh.
 6. **Không bịa số điện thoại:** chỉ 115, 111; số khác để admin cấu hình sau khi xác minh.
+
+
+## 14.16. Bản vá 8A.1 — hợp đồng Android (13/10/2026)
+
+Thứ tự triển khai: chạy `supabase/11_gd8a1.sql` sau file 10 → triển khai backend mới lên Render → cài APK GĐ8B. File 11 thêm `ai_consents`, `ai_operations`, RPC `claim_ai_operation`, `clear_ai_chat`; chạy lại được. Migration 11 đã được người dùng áp dụng và kiểm thử Supabase thật; Render hiện vẫn chưa có mã 8A.1 (xem 14.16.1).
+
+### Trường mới và tương thích
+
+- `POST /chat`, `POST /menu/suggest` thêm `client_message_id` kiểu UUID. Trường tùy chọn giữ request client cũ hợp lệ; Android GĐ8B luôn gửi UUID. Chống trùng chỉ được bảo đảm khi có mã này.
+- Tin nhắn trong POST, lịch sử và báo cáo thêm `safety_mode` và `support`. Lịch sử dựng support lúc đọc từ `app_settings.crisis_support` theo `crisis_group` nội bộ đã lưu, không suy lại tuổi hiện tại. Văn bản lịch sử giữ nguyên; số cấu hình có thể đã thay đổi.
+- `support` gồm `group`, `lines` (số chính của nhóm) và `context_lines` (số đã nhắc trong hướng dẫn phụ). Dưới 18: lines 111, context_lines 115 theo hướng dẫn nhờ người lớn; tuổi chưa rõ: lines người lớn và context_lines 111. Không thay văn bản an toàn hay lựa chọn số chính 8A.
+- Theo yêu cầu mọi thay đổi chỉ thêm trường, giữ tên `flags` cũ nhưng **luôn trả []**, đánh dấu deprecated. Mảng cờ nội bộ không xuất qua API; Android chỉ đọc safety_mode/support.
+- `GET /chat/history` thêm `max_chars`, lấy từ `app_settings.chat_max_chars`, mặc định 1000 và miền 50–4000. Hạn mức chat mặc định 30 lượt thành công/người/ngày; menu 6 lượt AI/người/ngày; ngân sách hệ thống 450/ngày.
+- Insight giữ `refresh_remaining` đã có, không thêm trường cùng nghĩa `refreshes_left`. Thêm `can_refresh`. GET giữ cơ chế tự cập nhật cũ mặc định; **thêm query `auto_refresh=false`** để kiểm tra dữ liệu/quyền làm mới trên bản đã lưu mà không gọi lại AI. Có thể làm mới khi số liệu đổi/nhận xét theo quy tắc, đủ lượt, đã qua khoảng chờ và hệ thống còn ngân sách. `refresh=true` vẫn kiểm tra lại điều kiện trên server. Không có nhận xét đã lưu thì GET cần tạo lần đầu.
+
+### Chống xử lý trùng trên nhiều worker
+
+RPC claim dùng unique `(user_id, client_message_id)`, user_id từ token đã xác thực, chỉ service_role được gọi. Hash request bao gồm loại và nội dung (loại được so riêng); dùng lại mã cho nội dung/loại khác trả `409 CLIENT_MESSAGE_ID_CONFLICT`.
+
+- Processing → `409 REQUEST_IN_PROGRESS`, details.retry_after_seconds=5. App giữ mã để thử lại có chủ đích.
+- Completed → trả đúng JSON đã lưu, không gọi AI, không trừ lượt. Kết quả replay giữ snapshot remaining; lấy quota mới qua GET history khi cần.
+- Failed đã biết → trả lại cùng lỗi, không gọi lại AI. Người dùng thực hiện yêu cầu mới với UUID mới sau lỗi đã xác định.
+- Worker chết/lỗi bất ngờ sau khi AI có thể đã chạy → giữ processing, **không tự hết hạn**. Quản trị viên phải đối chiếu `chat_messages`, `menu_plans`, `ai_requests` trước khi khôi phục; không xóa khóa rồi tự gọi lại. Đây là giới hạn phục hồi được ghi rõ.
+- `clear_ai_chat` dùng cùng advisory lock theo user với claim: không xóa khi chat đang processing. Khi xóa, xóa tin và ghi tombstone lỗi 410 `CHAT_HISTORY_DELETED` cho các mã cũ, không giữ nội dung trong response replay. Vì vậy retry mã chat sau xóa không phục hồi dữ liệu người dùng đã xóa.
+
+### Đồng ý AI lưu server
+
+| Endpoint | Hợp đồng |
+|---|---|
+| GET `/ai/consent` | accepted, version, accepted_at, revoked_at, required_version, policy_text |
+| POST `/ai/consent` | `{version: required_version}`; server tự ghi thời điểm; phiên bản sai trả 409 AI_POLICY_CHANGED |
+| DELETE `/ai/consent` | Ghi revoked_at; giữ thời điểm/phiên bản đồng ý trước đó |
+
+Bảng chỉ cho authenticated đọc chính mình, không cho ghi từ PostgREST. Version hiện tại `2026-10-13.1`. Backend không tự dùng checkbox đăng ký GĐ4 làm đồng ý phiên bản mới.
+
+Dependency dùng cho POST chat/menu, GET insights ngày/tuần và POST nhận diện ảnh: chưa đồng ý, đã rút hoặc version cũ → **403 AI_CONSENT_REQUIRED** trước khi gọi Gemini. Lịch sử/xóa/báo cáo, xem thực đơn đã lưu/đổi món, nhật ký thủ công không gửi Gemini và vẫn dùng được. Rút lại không hủy yêu cầu đã bắt đầu và không thu hồi dữ liệu đã gửi.
+
+Chính sách trong `services/ai_policy.py` dùng lại nội dung GĐ4 và mở rộng cho chat/thực đơn/nhận xét, khả năng dùng dữ liệu ở gói miễn phí, phạm vi xóa/rút lại thực tế. `terms_body` và checkbox đăng ký được cập nhật để không hứa xuất/xóa toàn bộ dữ liệu khi tính năng đó chưa có. Backend không tự đưa tên/email/id vào context; văn bản tự nhập vẫn có thể chứa thông tin định danh, app nhắc người dùng tránh nhập.
+
+### Kiểm thử và bàn giao
+
+Trước khi bắt đầu Android: 225 test đạt. Sau bổ sung kiểm tra làm mới/xóa replay/hỗ trợ phụ: **230 test backend đạt**, Gemini giả, không đọc Supabase thật. `tests_live/test_gd8a1_live.py` kiểm tra RPC/RLS và hai request đồng thời với Supabase thật/Gemini giả, đã chạy sau khi người dùng áp dụng migration 11; xem kết quả cập nhật tại 14.16.1.
+
+Android: **95 unit test** (23 mới) và **9 test UI trên Pixel_8 Android 17** đạt; build debug/Lint thành công. Xem [15_giai_doan_8b.md](15_giai_doan_8b.md) cho thứ tự file, cách chạy, trạng thái nghiệm thu và cách kiểm tra sao lưu; [eval/gd8b_api_examples.json](eval/gd8b_api_examples.json) cho mẫu JSON sinh từ API giả; [gd8b_ma_nguon.md](gd8b_ma_nguon.md) cho mã đầy đủ.
+
+
+### 14.16.1. Xác minh migration và Render sau khi người dùng chạy file 11
+
+Ngày 13/10/2026: bộ tích hợp Supabase thật chạy 22 passed/1 skipped; đã bổ sung kiểm tra tuần đã kết thúc và rút đồng ý thật, chạy riêng 2 passed. Tổng **24 case khác nhau đã đạt qua hai lượt**. Các RPC/RLS migration 11 đã được xác minh; tài khoản test được xóa.
+
+Probe trực tiếp Render: /health 200, đăng nhập 200, nhưng /ai/consent 404; cùng client_message_id tạo hai cặp tin khác nhau; lịch sử thiếu safety_mode/support/max_chars và OpenAPI thiếu can_refresh. **Render vẫn phục vụ mã trước 8A.1**. Xem [báo cáo môi trường thật](eval/gd8b_live_ket_qua.md). Cần cập nhật mã backend và redeploy trước khi nghiệm thu Android với Render.

@@ -44,6 +44,7 @@ public final class ApiClient {
 
     private static OkHttpClient.Builder baseClient() {
         OkHttpClient.Builder b = new OkHttpClient.Builder()
+                .retryOnConnectionFailure(false) // POST chỉ gửi lại có chủ đích với client_message_id.
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(60, TimeUnit.SECONDS)
                 .writeTimeout(60, TimeUnit.SECONDS)

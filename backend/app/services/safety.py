@@ -209,7 +209,10 @@ def crisis_support_for(setting, group: str) -> dict:
         s = DEFAULT_CRISIS[key]
     lines = [{"name": str(x.get("name") or ""), "number": str(x["number"]), "note": x.get("note")}
              for x in s["lines"] if isinstance(x, dict) and x.get("number")]
-    return {"group": group, "lines": lines, "steps": s.get("steps") or DEFAULT_CRISIS[key]["steps"],
+    # Giữ nguyên số/giọng văn mẫu 8A; cấu trúc bổ sung cho số đã nhắc ở hướng dẫn phụ.
+    contextual = ([{"name": "Nhờ người lớn gọi cấp cứu khi nguy hiểm", "number": "115", "note": None}] if group == "minor"
+                  else [{"name": "Nếu bạn dưới 18 tuổi", "number": "111", "note": "miễn phí, 24/24"}] if group == "unknown" else [])
+    return {"group": group, "lines": lines, "context_lines": contextual, "steps": s.get("steps") or DEFAULT_CRISIS[key]["steps"],
             "extra": s.get("extra") or ""}
 
 

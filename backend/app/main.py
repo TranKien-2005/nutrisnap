@@ -6,7 +6,7 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import (admin, ai, auth, chat, custom_foods, foods, health, insights, me, meals, menu, stats,
+from app.api.routes import (admin, ai, ai_consent, auth, chat, custom_foods, foods, health, insights, me, meals, menu, stats,
                             water, weight)
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
@@ -65,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(custom_foods.router)   # /foods/mine phải khớp trước /foods/{food_id}
     app.include_router(foods.router)
     app.include_router(ai.router)
+    app.include_router(ai_consent.router)
     app.include_router(meals.router)
     app.include_router(stats.router)
     app.include_router(water.router)

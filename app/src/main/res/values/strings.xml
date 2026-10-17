@@ -13,7 +13,7 @@
     <string name="login_no_account">Chưa có tài khoản?</string>
     <string name="register_title">Tạo tài khoản</string>
     <string name="register_subtitle">Chỉ mất chưa tới một phút</string>
-    <string name="register_terms">Tôi đồng ý với Điều khoản và Chính sách bảo mật, bao gồm việc lưu dữ liệu sức khỏe và gửi ảnh món ăn tới dịch vụ AI bên thứ ba để nhận diện.</string>
+    <string name="register_terms">Tôi đồng ý với Điều khoản và Chính sách bảo mật về lưu dữ liệu sức khỏe. Tôi sẽ được hỏi riêng trước khi sử dụng dịch vụ AI.</string>
     <string name="hint_email">Email</string>
     <string name="hint_password">Mật khẩu</string>
     <string name="hint_password_confirm">Nhập lại mật khẩu</string>
@@ -154,9 +154,9 @@
     <string name="terms_title">Điều khoản và chính sách bảo mật</string>
     <string name="terms_body">• NutriSnap lưu thông tin sức khỏe bạn cung cấp (chiều cao, cân nặng, bữa ăn) để tính toán và tư vấn.
 
-• Ảnh món ăn được gửi tới dịch vụ AI bên thứ ba (Google Gemini) để nhận diện; không kèm tên hay email của bạn.
+• Trước khi gửi ảnh hoặc dữ liệu chat, thực đơn, nhận xét tới Google Gemini, ứng dụng yêu cầu đồng ý chính sách AI riêng. Ở gói miễn phí, nội dung gửi có thể được dùng để cải thiện dịch vụ. Backend không chủ động gửi tên hay email trong ngữ cảnh AI; bạn nên tránh nhập thông tin cá nhân vào tin nhắn.
 
-• Bạn có thể xuất hoặc xóa toàn bộ dữ liệu trong phần Cài đặt.
+• Trong Cài đặt AI, bạn có thể xem/rút lại đồng ý và xóa lịch sử chat. Rút lại không thu hồi dữ liệu đã gửi hoặc hủy yêu cầu đang xử lý. Xuất dữ liệu và xóa toàn bộ tài khoản thuộc giai đoạn hoàn thiện, chưa có trong bản này.
 
 • Các con số chỉ mang tính tham khảo, không thay thế bác sĩ hay chuyên gia dinh dưỡng.</string>
     <string name="register_check_email_title">Kiểm tra email</string>
@@ -406,4 +406,77 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="weight_delete_title">Xóa lần ghi cân nặng?</string>
     <string name="weight_delete_body">Xóa %1$s kg (%2$s)?</string>
     <string name="weight_edit_title">Sửa cân nặng (%1$s)</string>
+
+    <string name="ai_hub_title">Tư vấn dinh dưỡng AI</string>
+    <string name="ai_tab_menu">Thực đơn</string>
+    <string name="ai_tab_insights">Nhận xét</string>
+    <string name="ai_tab_settings">Cài đặt AI</string>
+    <string name="ai_gate">Bạn cần đọc và đồng ý chính sách AI trước khi gửi dữ liệu tới dịch vụ AI.</string>
+    <string name="ai_read_policy">Đọc chính sách và đồng ý</string>
+    <string name="ai_privacy">Chính sách bảo mật</string>
+    <string name="ai_accept">Đọc và đồng ý dùng AI</string>
+    <string name="ai_revoke">Rút lại đồng ý AI</string>
+    <string name="ai_disclaimer">Chatbot chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng và không phải kênh khẩn cấp.</string>
+    <string name="ai_older">Tin cũ hơn</string>
+    <string name="ai_reload">Tải lại</string>
+    <string name="ai_clear_history">Xóa lịch sử</string>
+    <string name="ai_clear_confirm">Xóa toàn bộ lịch sử chat trên server, gồm cả các phản hồi khủng hoảng? Thao tác này không rút lại đồng ý AI.</string>
+    <string name="ai_clear_pending">Hãy kiểm tra kết quả yêu cầu đang chờ trước khi xóa lịch sử.</string>
+    <string name="ai_report_title">Báo cáo câu trả lời</string>
+    <string name="ai_report_confirm">Gửi báo cáo câu trả lời này để quản trị viên xem xét?</string>
+    <string name="ai_crisis_title">Hỗ trợ khi khủng hoảng</string>
+    <string name="ai_no_dial">Thiết bị không có ứng dụng bàn phím gọi.</string>
+    <string name="ai_dial">%1$s: %2$s %3$s</string>
+    <string name="ai_chat_empty">Chưa có tin nhắn. Bạn có thể chọn một câu hỏi gợi ý.</string>
+    <string name="ai_chat_limit">Còn %1$d / %2$d lượt AI hôm nay · tối đa %3$d ký tự/tin</string>
+    <string name="ai_slow">Máy chủ có thể đang khởi động. Vui lòng chờ; yêu cầu đang được xử lý.</string>
+    <string name="ai_waiting_retry">Chưa xác định được kết quả. Nội dung được giữ lại; gửi lại sẽ dùng cùng mã yêu cầu để tránh tạo trùng.</string>
+    <string name="ai_system_limit">Hệ thống AI tạm hết hạn mức. Bạn có thể xem dữ liệu đã lưu hoặc quay lại sau.</string>
+    <string name="ai_personal_limit">Bạn đã dùng hết lượt hôm nay. Vui lòng quay lại vào ngày mai.</string>
+    <string name="ai_consent_required">Bạn cần đồng ý chính sách AI trong Cài đặt trước khi dùng chức năng này.</string>
+    <string name="ai_menu_day">Chọn 1 ngày</string>
+    <string name="ai_menu_week">Chọn 7 ngày</string>
+    <string name="ai_menu_create">Tạo / kiểm tra thực đơn</string>
+    <string name="ai_menu_saved">Thực đơn đã lưu</string>
+    <string name="ai_menu_empty">Chưa có thực đơn. Chọn một ngày hoặc một tuần để tạo.</string>
+    <string name="ai_filters_loading">Đang tải bộ lọc từ hồ sơ…</string>
+    <string name="ai_filters">Bộ lọc theo hồ sơ hiện tại: chế độ ăn %1$s; dị ứng %2$s.</string>
+    <string name="ai_filters_error">Không tải được hồ sơ. Mở hồ sơ để kiểm tra bộ lọc trước khi tạo thực đơn.</string>
+    <string name="ai_menu_disclaimer">Gợi ý tham khảo. Hãy kiểm tra dị ứng, chế độ ăn và khẩu phần trước khi thêm vào nhật ký.</string>
+    <string name="ai_menu_target">Mục tiêu/ngày: %1$s</string>
+    <string name="ai_menu_date">Ngày %1$s · lệch %2$+.1f%% · %3$s</string>
+    <string name="ai_menu_within">Trong dung sai backend</string>
+    <string name="ai_menu_outside">⚠ Ngoài dung sai backend</string>
+    <string name="ai_menu_nutrition">%1$.0f kcal · Đạm %2$.1f g · Carb %3$.1f g · Béo %4$.1f g</string>
+    <string name="ai_menu_item">%1$s · %2$.0f g · %3$.0f kcal</string>
+    <string name="ai_swap">Đổi món (không gọi AI)</string>
+    <string name="ai_add_diary">Thêm bữa vào nhật ký</string>
+    <string name="ai_added">Đã thêm vào nhật ký</string>
+    <string name="ai_add_confirm">Thêm %1$s ngày %2$s vào nhật ký? Backend dùng giờ thường lệ của bữa này. Chỉ bữa đã chọn được ghi.</string>
+    <string name="ai_future">Chưa đến ngày để ghi nhật ký</string>
+    <string name="ai_stale">⚠ Thực đơn cần kiểm tra lại: %1$s</string>
+    <string name="ai_menu_history">%1$s · %2$d ngày</string>
+    <string name="ai_menu_none">Chưa có thực đơn đã lưu.</string>
+    <string name="ai_insight_day">Nhận xét hôm nay</string>
+    <string name="ai_insight_week">Nhận xét tuần này</string>
+    <string name="ai_insight_check">Kiểm tra dữ liệu mới</string>
+    <string name="ai_insight_refresh">Làm mới (backend cho phép)</string>
+    <string name="ai_insight_empty">Chưa tải nhận xét.</string>
+    <string name="ai_insight_partial">Kỳ chưa kết thúc; nhận xét tạm thời.</string>
+    <string name="ai_insight_meta">%1$s đến %2$s · còn %3$d lần tạo lại</string>
+    <string name="ai_insight_stale">⚠ Nhận xét cũ: %1$s</string>
+    <string name="ai_insight_good">✓ %1$s</string>
+    <string name="ai_insight_attention">⚠ %1$s</string>
+    <string name="ai_insight_suggestion">Gợi ý: %1$s</string>
+    <string name="ai_consent_status">Phiên bản: %1$s
+Đồng ý lúc: %2$s
+Rút lại lúc: %3$s</string>
+    <string name="ai_consent_no">Chưa đồng ý phiên bản hiện tại.</string>
+    <string name="ai_revoke_confirm">Rút lại đồng ý dùng AI? Yêu cầu AI mới sẽ bị chặn. Lịch sử vẫn được giữ; dữ liệu đã gửi và yêu cầu đang xử lý không thể thu hồi.</string>
+    <string name="ai_loading">Đang tải…</string>
+    <string name="ai_retry">Thử lại</string>
+    <string name="ai_policy_loading">Đang tải chính sách từ server. Hãy thử lại khi có mạng.</string>
+    <string name="ai_no_allergies">Không khai báo</string>
+    <string name="ai_not_available">Chưa có thông tin</string>
+    <string name="ai_menu_selected">Đã chọn %1$d ngày</string>
 </resources>

@@ -83,7 +83,8 @@ public final class ApiError {
             // Render gói free trả 502/503 khi dịch vụ đang "thức dậy"; backend trả 503 khi Supabase gặp sự cố
             String msg = serverMessage != null ? serverMessage
                     : "Máy chủ đang khởi động, vui lòng chờ khoảng 1 phút rồi thử lại.";
-            return new ApiError(Kind.SERVER_WAKING, status, code, msg);
+            // Có mã lỗi của backend: request đã đến ứng dụng, không phải trang khởi động Render.
+            return new ApiError(code == null ? Kind.SERVER_WAKING : Kind.HTTP, status, code, msg, details);
         }
         if (status >= 500) {
             return new ApiError(Kind.HTTP, status, code, "Máy chủ đang gặp sự cố, vui lòng thử lại sau.");
