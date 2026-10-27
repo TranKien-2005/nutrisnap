@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-27",
+  "supabase_project": "rlxveokuxybxexhglyto",
+  "render_base_url": "https://nutrisnap-api-7oc3.onrender.com",
+  "deployed_commit": "37adc96",
+  "backup": {
+    "source": "claude",
+    "path_outside_repo": "D:\\Project\\nutrisnap_backups\\20261027_095926",
+    "full_dump_bytes": 449067,
+    "full_dump_sha256": "4BE658007521FDC749E525F4116FDCE098F2714EA89AADDC0FCF37C854C200DD",
+    "table_data_entries": 61,
+    "restore_check": "pg_restore vào postgres:17 cục bộ tạm; chỉ 3 lỗi supabase_vault (vault.secrets rỗng); 58/58 bảng public/auth/storage khớp số dòng; 54 policy, 23 bảng RLS; container đã xóa",
+    "not_included": "nội dung file Storage (chỉ metadata 12 object)"
+  },
+  "dry_run_on_restored_copy": {
+    "source": "claude",
+    "preflight": "14/14 true",
+    "migration_12_runs": 2,
+    "result": "đạt, idempotent"
+  },
+  "production_sql": {
+    "source": "sinh viên chạy SQL Editor, Claude không có DSN nên không quan sát trực tiếp",
+    "preflight": "14/14 true",
+    "migration_12_runs": 2,
+    "post_check": {"admin_imports": true, "admin_rate_windows": true, "profiles": 6, "foods": 230},
+    "super_admin_bootstrap": "1 dòng"
+  },
+  "render": {
+    "source": "claude",
+    "offline_tests_on_commit": "310 passed (worktree sạch tại 37adc96)",
+    "contract": "check_gd9a_render.py verified=true (gd9a_render_contract.json)",
+    "health": 200,
+    "health_deep": {"status": 200, "database": "ok"},
+    "no_token_401": ["/me", "/admin/me", "/admin/users", "/admin/stats/overview"],
+    "wrong_password_401": ["/auth/login", "/admin/login"],
+    "app_env": "staging (render.yaml)",
+    "supabase_url_project": "rlxveokuxybxexhglyto (sinh viên xác nhận trên Render Environment)"
+  },
+  "super_admin_login": {
+    "source": "sinh viên",
+    "admin_me": "200, role=super_admin, có permissions"
+  },
+  "not_verified": [
+    "MFA production: Render không có ADMIN_REQUIRE_MFA nên mặc định false; super_admin chưa đăng ký TOTP",
+    "Email đặt lại mật khẩu đến hộp thư thật",
+    "Hồi quy thao tác app Android trên Render (đăng nhập user thường, nhật ký, trợ lý AI)",
+    "Thao tác admin có ghi dữ liệu trên production (khóa/đổi vai trò/import)"
+  ]
+}

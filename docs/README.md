@@ -7,7 +7,7 @@ GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_
 ## Mục lục
 
 GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghiệm thu](16_giai_doan_9a.md),
-[mã đầy đủ](gd9a_ma_nguon.md). Nghiệm thu tự động trên Supabase test ngày 27/10: offline 310/310, live API 16/16, HTTP 5 tài khoản; bộ SQL test do sinh viên chạy và xác nhận ([checklist](16_giai_doan_9a.md#9-checklist-nghiệm-thu)). Email reset chưa kiểm tra hộp thư thật. Đợt 2 và Android GĐ9B chưa đưa vào bản này.
+[mã đầy đủ](gd9a_ma_nguon.md). Nghiệm thu tự động trên Supabase test ngày 27/10: offline 310/310, live API 16/16, HTTP 5 tài khoản; bộ SQL test do sinh viên chạy và xác nhận ([checklist](16_giai_doan_9a.md#9-checklist-nghiệm-thu)). 27/10: đã chạy migration 12 trên Supabase production và deploy Render commit `37adc96` ([bằng chứng](eval/gd9a_production_deploy.json)). MFA production, email reset hộp thư thật và hồi quy app Android trên Render chưa kiểm chứng. Đợt 2 và Android GĐ9B chưa đưa vào bản này.
 
 | File | Nội dung |
 |---|---|
