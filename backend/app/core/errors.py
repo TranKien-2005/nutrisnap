@@ -10,6 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.concurrency import run_in_threadpool
 
 from app.core.logging import request_id_ctx
 
@@ -50,6 +51,14 @@ _HTTP_CODES = {400: "BAD_REQUEST", 401: "UNAUTHORIZED", 403: "FORBIDDEN", 404: "
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def handle_app_error(request: Request, exc: AppError):
+        if (request.url.path.startswith("/admin/") and exc.status_code in (401, 403)
+                and not getattr(exc, "audit_recorded", False)):
+            from app.services.admin_service import audit_event
+            try:
+                await run_in_threadpool(audit_event, getattr(request.state, "verified_user_id", None),
+                                        "permission.denied", exc.code)
+            except Exception:
+                return JSONResponse(_body("AUDIT_UNAVAILABLE", "Không ghi được nhật ký bảo mật"), 503)
         headers = {"WWW-Authenticate": "Bearer"} if exc.status_code == 401 else None
         return JSONResponse(_body(exc.code, exc.message, exc.details), exc.status_code, headers=headers)
 

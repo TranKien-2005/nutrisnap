@@ -2,9 +2,12 @@
 
 Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, use case, sơ đồ tuần tự, ERD, wireframe (file 01–04). GĐ2: hạ tầng, CSDL, backend (file 05). GĐ3: dữ liệu thực phẩm (file 06). GĐ4: tài khoản và hồ sơ trên Android (file 07). GĐ5A: nhận diện AI phía backend (file 08). GĐ5B: chụp ảnh, nhận diện, xác nhận bữa ăn trên Android (file 09). GĐ6A: nhật ký, thống kê ngày, món tự tạo phía backend (file 10). GĐ6B: trang chủ, nhật ký, nhập tay, món tự tạo trên Android (file 11). GĐ7A: thống kê, nước uống, cân nặng phía backend (file 12). GĐ7B: biểu đồ, nước uống, cân nặng trên Android (file 13). GĐ8A: chatbot, gợi ý thực đơn, nhận xét tự động phía backend (file 14).
 
-GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_8b.md) và mục 14.16 của tài liệu 8A. Migration 11 đã qua kiểm thử Supabase thật. Render hiện vẫn là mã cũ, cần deploy 8A.1; xem [kết quả môi trường thật](eval/gd8b_live_ket_qua.md). Điện thoại thật còn chờ kiểm tra.
+GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_8b.md) và mục 14.16 của tài liệu 8A. Migration 11 đã qua kiểm thử Supabase thật. Kết quả Render ngày 13/10 ở [báo cáo GĐ8B](eval/gd8b_live_ket_qua.md) là lịch sử; ngày 24/10 OpenAPI đã có `/ai/consent` nhưng chưa có các API GĐ9A, xem [kiểm tra mới](eval/gd9a_live_ket_qua.md). Điện thoại thật còn chờ kiểm tra.
 
 ## Mục lục
+
+GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghiệm thu](16_giai_doan_9a.md),
+[mã đầy đủ](gd9a_ma_nguon.md). Nghiệm thu tự động trên Supabase test ngày 27/10: offline 310/310, live API 16/16, HTTP 5 tài khoản; bộ SQL test do sinh viên chạy và xác nhận ([checklist](16_giai_doan_9a.md#9-checklist-nghiệm-thu)). Email reset chưa kiểm tra hộp thư thật. Đợt 2 và Android GĐ9B chưa đưa vào bản này.
 
 | File | Nội dung |
 |---|---|

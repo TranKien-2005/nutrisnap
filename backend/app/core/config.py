@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     app_env: Literal["local", "staging", "production"] = "local"
     log_level: str = "INFO"
+    admin_require_mfa: bool = False  # Bật sau khi super_admin đã đăng ký TOTP.
 
     # --- Supabase ---
     supabase_url: str                       # https://<project-ref>.supabase.co

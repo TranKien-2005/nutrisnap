@@ -17,7 +17,8 @@ if os.environ.get("RUN_LIVE_TESTS") != "1":
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.core.supabase_client import get_admin_client  # noqa: E402
-from app.main import app  # noqa: E402
+if os.environ.get("RUN_LIVE_TESTS") == "1":
+    from app.main import app  # noqa: E402
 
 BUCKET = "meal-images"
 

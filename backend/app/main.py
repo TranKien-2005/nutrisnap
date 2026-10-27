@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import (admin, ai, ai_consent, auth, chat, custom_foods, foods, health, insights, me, meals, menu, stats,
                             water, weight)
 from app.core.config import get_settings
+from app.core.admin_body_limit import AdminBodyLimit
 from app.core.errors import register_exception_handlers
 from app.core.logging import request_id_ctx, setup_logging
 
@@ -39,6 +40,8 @@ def create_app() -> FastAPI:
             allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
             expose_headers=["X-Request-ID"],
         )
+
+    app.add_middleware(AdminBodyLimit)
 
     @app.middleware("http")
     async def request_context(request: Request, call_next):
@@ -74,6 +77,7 @@ def create_app() -> FastAPI:
     app.include_router(menu.router)
     app.include_router(insights.router)
     app.include_router(admin.router)
+    app.include_router(admin.login_router)
 
     logger.info("Khởi động %s v%s (env=%s)", settings.app_name, settings.app_version, settings.app_env)
     return app

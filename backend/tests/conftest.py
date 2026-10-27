@@ -55,5 +55,10 @@ def profiles(monkeypatch):
 
 @pytest.fixture
 def client(monkeypatch):
+    # IO admin được thay riêng; test Supabase thật nằm trong tests_live/.
+    from app.services import admin_service
+    monkeypatch.setattr(admin_service, "audit_event", lambda *a, **kw: None)
+    monkeypatch.setattr(admin_service, "check_rate", lambda *a, **kw: None)
+    monkeypatch.setattr(admin_service, "session_allowed", lambda *a, **kw: True)
     monkeypatch.setattr(security, "_jwks_client", lambda url: FakeJWKClient())
     return TestClient(app)

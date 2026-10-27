@@ -6,7 +6,7 @@ thông báo tiếng Việt phù hợp.
 """
 import logging
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Request, status
 from supabase_auth.errors import AuthApiError, AuthError
 
 from app.api.deps import CurrentUserDep, load_profile
@@ -64,11 +64,18 @@ def _token_response(session, user) -> TokenResponse:
     )
 
 
-def _ensure_not_locked(user_id: str) -> None:
+def _ensure_not_locked(user_id: str, access_token: str | None = None) -> None:
     profile = load_profile(user_id)
     if profile and profile.get("is_locked"):
         reason = profile.get("locked_reason") or ""
         raise AppError(403, "ACCOUNT_LOCKED", f"Tài khoản đã bị khóa: {reason}".strip())
+    if profile and profile.get("sessions_revoked_before"):
+        from app.core.config import get_settings
+        from app.core.security import verify_access_token
+        from app.services.admin_service import session_allowed
+        claims = verify_access_token(access_token, get_settings()) if access_token else None
+        if not claims or not session_allowed(user_id, claims.session_id):
+            raise AppError(401, "SESSION_REVOKED", "Phiên đã bị thu hồi, vui lòng đăng nhập lại")
 
 
 @router.post("/register", response_model=RegisterResponse, status_code=status.HTTP_201_CREATED,
@@ -96,12 +103,16 @@ def register(body: RegisterRequest):
 
 
 @router.post("/login", response_model=TokenResponse, summary="Đăng nhập (U02)")
-def login(body: LoginRequest):
+def login(body: LoginRequest, request: Request):
+    # Bảo vệ cả đường đăng nhập chung, tránh đi vòng giới hạn /admin/login.
+    from app.services.admin_service import check_rate
+    check_rate("auth-login-ip:" + (request.client.host if request.client else "unknown"), 30, 300)
+    check_rate("auth-login-email:" + body.email.lower(), 10, 300)
     try:
         res = new_auth_client().auth.sign_in_with_password({"email": body.email, "password": body.password})
     except AuthApiError as exc:
         raise _to_app_error(exc, "LOGIN_FAILED")
-    _ensure_not_locked(res.user.id)
+    _ensure_not_locked(res.user.id, res.session.access_token)
     return _token_response(res.session, res.user)
 
 
@@ -116,7 +127,7 @@ def refresh(body: RefreshRequest):
         raise err
     except AuthError:
         raise AppError(401, "REFRESH_INVALID", "Phiên đăng nhập đã hết hạn")
-    _ensure_not_locked(res.user.id)
+    _ensure_not_locked(res.user.id, res.session.access_token)
     return _token_response(res.session, res.user)
 
 

@@ -1,0 +1,41 @@
+{
+  "stage": "GD9A-dot-1",
+  "checked_at": "2026-10-27T01:40:35.449785+00:00",
+  "project_ref": "xlyfwvknsbxtdkyujfdc",
+  "project_name": "nutrisnap-test",
+  "execution": "SQL Editor do sinh viên chạy; trạng thái DB kiểm chứng độc lập qua PostgREST bằng khóa secret của project test",
+  "status": "sql_checks_passed_api_pending",
+  "migration_sha256": "7234acf08a8683cec88c48d1106f8f715d1827baa38af6da64546001763e9dd4",
+  "sql_test_sha256": "fa260f542d93b3dde7692a878e2c3a04b634cf04dac5598ff07e47366a7e0a9b",
+  "rollback_sql_sha256": "bc8ad08e59fb210d9fb6cf4e3bd8e202a02eaa0ec9285afe3fa7779184d9e6a7",
+  "migration12_applied": true,
+  "migration12_repeat": true,
+  "restored": true,
+  "rollback": {
+    "admin_rpc_removed": true,
+    "session_guard_kept": true,
+    "imports_kept": true
+  },
+  "sql_security_suite": {
+    "passed": true,
+    "source": "supabase/tests/gd9a_admin_test.sql",
+    "result_marker": "sinh_vien_bao_chay_thanh_cong_tren_SQL_Editor_27_10"
+  },
+  "cleanup": {
+    "remaining_profiles": 0,
+    "remaining_foods": 0,
+    "remaining_audits": 0,
+    "scope": "Fixture UUID 09000000-* , món gd9-* và audit request_id của SQL test"
+  },
+  "provenance": {
+    "rollback": "Quan sát 27/10: admin_execute và admin_has_permission trả PGRST202; admin_session_allowed, admin_rate_limit, cột sessions_revoked_before, bảng admin_imports còn",
+    "restored_and_version": "Quan sát 27/10 sau đó: admin_execute có lại, foods.preview trả trường 'deleted' chỉ có ở bản migration hiện tại, không ghi audit",
+    "migration12_repeat": "Lần áp lại sau rollback chạy trên bảng/cột/trigger đã tồn tại và thành công",
+    "sql_security_suite": "Do sinh viên chạy và báo đạt; không có DSN nên Claude không quan sát trực tiếp",
+    "cleanup": "Đếm qua PostgREST sau khi chạy SQL test"
+  },
+  "anon_helper_execute": false,
+  "authenticated_helper_execute": true,
+  "production_changed": false,
+  "render_changed": false
+}

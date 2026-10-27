@@ -1,0 +1,30 @@
+{
+  "stage": "GD9A-dot-1",
+  "checked_at": "2026-10-27T00:55:03.652392+00:00",
+  "status": "pending_live",
+  "missing_live_requirements": [
+    "GD9_SQL_TESTS=1",
+    "GD9_SQL_TEST_DATABASE_URL",
+    "GD9_SUPER_ADMIN_ACCESS_TOKEN",
+    "GD9_TEST_PROJECT_REF (phải khớp project test trong SUPABASE_URL)",
+    "RUN_LIVE_TESTS=1",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL (cần project test thật)",
+    "driver psycopg[binary] (chỉ cần cho test SQL)"
+  ],
+  "manual_checks_pending": [
+    "MFA TOTP aal1/aal2",
+    "Upload bucket food-images",
+    "Email reset",
+    "Migration 12 chay lai va rollback tren project test"
+  ],
+  "offline": {
+    "passed": true,
+    "returncode": 0,
+    "tests": 310,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

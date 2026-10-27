@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-26T04:28:34.154821+00:00",
+  "base_url": "https://nutrisnap-api-7oc3.onrender.com",
+  "gd9a_contract_present": false,
+  "verified": false,
+  "health_status": 200,
+  "openapi_status": 200,
+  "admin_routes": [
+    "/admin/ping",
+    "/admin/super-ping"
+  ],
+  "path_count": 43,
+  "missing_routes": [
+    "/admin/audit-logs",
+    "/admin/foods",
+    "/admin/foods/import/commit",
+    "/admin/foods/import/preview",
+    "/admin/foods/{food_id}",
+    "/admin/login",
+    "/admin/me",
+    "/admin/stats/overview",
+    "/admin/users",
+    "/admin/users/{user_id}/lock",
+    "/admin/users/{user_id}/role"
+  ]
+}

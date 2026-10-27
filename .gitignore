@@ -35,6 +35,7 @@ htmlcov/
 app/build/
 
 # ===== Công cụ, file tạm =====
+.tools/
 .vscode/
 *.log
 Thumbs.db

@@ -3,7 +3,7 @@ import logging
 from dataclasses import dataclass
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.core.config import Settings, get_settings
@@ -47,15 +47,17 @@ def load_profile(user_id: str) -> dict | None:
     đổi vai trò / khóa tài khoản; đọc từ CSDL thì có hiệu lực ngay.
     """
     res = (get_admin_client().table("profiles")
-           .select("role, is_locked, locked_reason")
+           .select("role, is_locked, locked_reason, sessions_revoked_before")
            .eq("id", user_id).limit(1).execute())
     return res.data[0] if res.data else None
 
 
 def get_current_user(
     claims_and_token: Annotated[tuple[TokenClaims, str], Depends(get_token_claims)],
+    request: Request,
 ) -> CurrentUser:
     claims, token = claims_and_token
+    request.state.verified_user_id = claims.user_id
     try:
         profile = load_profile(claims.user_id)
     except Exception:
@@ -67,6 +69,11 @@ def get_current_user(
         raise unauthorized("ACCOUNT_NOT_FOUND", "Tài khoản không tồn tại")
     if profile["is_locked"]:
         raise forbidden("ACCOUNT_LOCKED", f"Tài khoản đã bị khóa: {profile.get('locked_reason') or ''}".strip())
+
+    if profile.get("sessions_revoked_before") or profile["role"] in ADMIN_ROLES:
+        from app.services.admin_service import session_allowed
+        if not session_allowed(claims.user_id, claims.session_id):
+            raise unauthorized("SESSION_REVOKED", "Phiên đã bị thu hồi, vui lòng đăng nhập lại")
 
     return CurrentUser(id=claims.user_id, email=claims.email, role=profile["role"], access_token=token)
 
