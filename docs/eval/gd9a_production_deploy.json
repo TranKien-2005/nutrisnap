@@ -22,7 +22,12 @@
     "source": "sinh viên chạy SQL Editor, Claude không có DSN nên không quan sát trực tiếp",
     "preflight": "14/14 true",
     "migration_12_runs": 2,
-    "post_check": {"admin_imports": true, "admin_rate_windows": true, "profiles": 6, "foods": 230},
+    "post_check": {
+      "admin_imports": true,
+      "admin_rate_windows": true,
+      "profiles": 6,
+      "foods": 230
+    },
     "super_admin_bootstrap": "1 dòng"
   },
   "render": {
@@ -30,9 +35,20 @@
     "offline_tests_on_commit": "310 passed (worktree sạch tại 37adc96)",
     "contract": "check_gd9a_render.py verified=true (gd9a_render_contract.json)",
     "health": 200,
-    "health_deep": {"status": 200, "database": "ok"},
-    "no_token_401": ["/me", "/admin/me", "/admin/users", "/admin/stats/overview"],
-    "wrong_password_401": ["/auth/login", "/admin/login"],
+    "health_deep": {
+      "status": 200,
+      "database": "ok"
+    },
+    "no_token_401": [
+      "/me",
+      "/admin/me",
+      "/admin/users",
+      "/admin/stats/overview"
+    ],
+    "wrong_password_401": [
+      "/auth/login",
+      "/admin/login"
+    ],
     "app_env": "staging (render.yaml)",
     "supabase_url_project": "rlxveokuxybxexhglyto (sinh viên xác nhận trên Render Environment)"
   },
@@ -41,9 +57,15 @@
     "admin_me": "200, role=super_admin, có permissions"
   },
   "not_verified": [
-    "MFA production: Render không có ADMIN_REQUIRE_MFA nên mặc định false; super_admin chưa đăng ký TOTP",
     "Email đặt lại mật khẩu đến hộp thư thật",
     "Hồi quy thao tác app Android trên Render (đăng nhập user thường, nhật ký, trợ lý AI)",
     "Thao tác admin có ghi dữ liệu trên production (khóa/đổi vai trò/import)"
-  ]
+  ],
+  "mfa_production": {
+    "source": "sinh viên chạy admin_totp.ps1 (script ngoài repo) trên Render production, Claude không quan sát trực tiếp",
+    "totp_enrolled": true,
+    "aal2_admin_me": "200, role=super_admin, 11 permissions",
+    "aal1_password_only_admin_me": "403 MFA_REQUIRED",
+    "note": "403 MFA_REQUIRED cho phiên aal1 cho thấy ADMIN_REQUIRE_MFA đang bật trên Render"
+  }
 }

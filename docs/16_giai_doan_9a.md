@@ -1,6 +1,6 @@
 # GĐ9A — Backend admin, Đợt 1
 
-Phạm vi: A01, A12, A04, A03, A02. Nghiệm thu tự động trên Supabase test đạt ngày 27/10 (mục 9); ngày 27/10 đã chạy migration 12 trên Supabase production và deploy commit `37adc96` lên Render ([bằng chứng](eval/gd9a_production_deploy.json)); MFA production, email reset thật và hồi quy app chưa kiểm chứng. Đợt 2 chưa bắt đầu.
+Phạm vi: A01, A12, A04, A03, A02. Nghiệm thu tự động trên Supabase test đạt ngày 27/10 (mục 9); ngày 27/10 đã chạy migration 12 trên Supabase production và deploy commit `37adc96` lên Render ([bằng chứng](eval/gd9a_production_deploy.json)); MFA production đã kiểm chứng; email reset thật và hồi quy app chưa kiểm chứng. Đợt 2 chưa bắt đầu.
 Tài liệu nền: `NutriSnap_TaiLieu_KeHoach.md` mục 8, 10, 11 và `14_giai_doan_8a.md`.
 
 ## 1. Ma trận quyền
@@ -351,7 +351,7 @@ Triển khai production (Supabase production + Render):
 - [x] Chạy `supabase/tests/gd9a_production_preflight.sql` (14/14 true), migration 12 hai lần trên production, bootstrap super_admin production. [SQL] do sinh viên chạy; chạy thử trước trên bản khôi phục cục bộ
 - [x] Deploy backend GĐ9A (`37adc96`) lên Render, `check_gd9a_render.py` verified; health/deep 200; thiếu token và sai mật khẩu 401; super_admin `GET /admin/me` 200.
 - [ ] Hồi quy thao tác app Android trên Render (đăng nhập user thường, nhật ký, trợ lý AI).
-- [ ] MFA production: Render chưa có `ADMIN_REQUIRE_MFA` (mặc định false); đăng ký TOTP super_admin rồi mới bật.
+- [x] MFA production: super_admin đã đăng ký TOTP; phiên aal2 gọi `/admin/me` 200 (11 quyền), phiên chỉ mật khẩu 403 `MFA_REQUIRED`. Sinh viên chạy, [bằng chứng](eval/gd9a_production_deploy.json)
 
 Đợt 2 **chưa bắt đầu, chờ nghiệm thu Đợt 1**:
 
