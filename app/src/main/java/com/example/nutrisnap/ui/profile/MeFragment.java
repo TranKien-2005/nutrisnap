@@ -29,6 +29,21 @@ public class MeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle state) {
+        com.example.nutrisnap.viewmodel.admin.AdminGateViewModel gate = new ViewModelProvider(requireActivity())
+                .get(com.example.nutrisnap.viewmodel.admin.AdminGateViewModel.class);
+        View admin = v.findViewById(R.id.btnMeAdmin);
+        // Chỉ hiện khi server xác nhận: /admin/me 200 có quyền admin, hoặc 403 MFA_REQUIRED (server báo đây là
+        // super_admin cần TOTP). Lỗi/403 khác hoặc đang tải: ẩn. Không đọc vai trò từ bộ nhớ máy.
+        final boolean[] needsMfa = {false};
+        gate.access().observe(getViewLifecycleOwner(), r -> {
+            boolean ok = r != null && r.status == com.example.nutrisnap.utils.Resource.Status.SUCCESS
+                    && r.data != null && r.data.isAdmin();
+            needsMfa[0] = r != null && r.error != null && r.error.httpStatus == 403 && r.error.is("MFA_REQUIRED");
+            admin.setVisibility(ok || needsMfa[0] ? View.VISIBLE : View.GONE);
+        });
+        admin.setOnClickListener(b -> startActivity(new Intent(requireContext(), needsMfa[0]
+                ? com.example.nutrisnap.ui.admin.AdminMfaActivity.class
+                : com.example.nutrisnap.ui.admin.AdminActivity.class)));
         ProfileViewModel vm = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         v.findViewById(R.id.btnMeProfile).setOnClickListener(b ->
                 startActivity(new Intent(requireContext(), ProfileActivity.class)));

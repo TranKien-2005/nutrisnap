@@ -43,6 +43,10 @@
             app:icon="@drawable/ic_person" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMeAdmin" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/admin_title" android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMeFoods"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"

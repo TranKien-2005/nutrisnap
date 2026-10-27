@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_title">Quản trị</string>
+    <string name="admin_loading">Đang tải. Máy chủ đang khởi động có thể cần khoảng 1 phút…</string>
+    <string name="admin_empty">Không có dữ liệu phù hợp</string>
+    <integer name="admin_idle_minutes">10</integer>
+    <string name="admin_mfa_title">Xác thực quản trị</string>
+    <string name="admin_mfa_hint">Nhập mã 6 số đang hiển thị trong ứng dụng xác thực (Google/Microsoft Authenticator) để mở khu quản trị.</string>
+    <string name="admin_mfa_code">Mã 6 số</string>
+    <string name="admin_mfa_verify">Xác minh</string>
+    <string name="admin_mfa_resend">Lấy mã mới</string>
+    <string name="admin_mfa_cancel">Về ứng dụng</string>
+</resources>

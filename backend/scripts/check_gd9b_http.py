@@ -132,7 +132,9 @@ def main():
                     "-PnutrisnapDebugBaseUrl=http://127.0.0.1:8000/",
                     "-Pandroid.testInstrumentationRunnerArguments.class=com.example.nutrisnap.AdminLiveAccountsTest",
                     "-Pandroid.testInstrumentationRunnerArguments.gd9bLive=true", "--console=plain", "--max-workers=2", "--no-parallel"],
-                    cwd=BACKEND.parent, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+                    cwd=BACKEND.parent, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900,
+                    env={**os.environ, "ORG_GRADLE_PROJECT_nutrisnapDebugSupabaseUrl": settings.supabase_url,
+                         "ORG_GRADLE_PROJECT_nutrisnapDebugSupabasePublishableKey": os.environ["SUPABASE_PUBLISHABLE_KEY"]})
                 (BACKEND / ".tools/gd9b_android_live.log").write_text(outcome.stdout + outcome.stderr, encoding="utf-8")
                 report["android_live_accounts"] = {"passed": outcome.returncode == 0, "accounts": 5,
                     "class": "com.example.nutrisnap.AdminLiveAccountsTest"}

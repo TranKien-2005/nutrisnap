@@ -1,0 +1,81 @@
+{
+  "stage": "GD9B-dot-1",
+  "check": "TOTP super_admin trong app Android",
+  "checked_at": "2026-10-27T13:40:15.923371+00:00",
+  "environment": "Emulator + FastAPI loopback (ADMIN_REQUIRE_MFA=true) + Supabase test",
+  "steps": [
+    {
+      "step": "fixture_super_admin_totp_enrolled",
+      "passed": true
+    },
+    {
+      "step": "apk_test_build_installed",
+      "passed": true
+    },
+    {
+      "step": "password_login_aal1",
+      "passed": true
+    },
+    {
+      "step": "profile_admin_opens_totp_screen_without_admin_data",
+      "passed": true
+    },
+    {
+      "step": "wrong_code_rejected_and_cleared",
+      "passed": true
+    },
+    {
+      "step": "new_challenge_created",
+      "passed": true
+    },
+    {
+      "step": "correct_code_aal2_admin_me_200",
+      "passed": true,
+      "admin_menu": [
+        "Món ăn",
+        "Người dùng",
+        "Nhật ký hệ thống",
+        "Tổng quan"
+      ]
+    }
+  ],
+  "passed": true,
+  "fixture_deleted": true,
+  "root_cause_fixed": "Sau khi nhập mã, AdminActivity gọi lại /admin/me trên kết nối keep-alive cũ (từ lần /admin/me 403 ở Hồ sơ) mà server đã đóng; client admin tắt retryOnConnectionFailure nên nhận IOException, hiện 'Kết nối bị gián đoạn' + Thử lại. Sửa: IdempotentRetryInterceptor gửi lại một lần chỉ với GET khi kết nối bị đứt (không cho timeout, call đã hủy, POST/PUT/DELETE). Tái hiện và kiểm chứng bằng AdminHttpRetryTest (thất bại trước sửa, 2/2 đạt sau sửa).",
+  "run_history": [
+    {
+      "phase": "trước sửa",
+      "result": "fail",
+      "at": "admin_menu_after_aal2",
+      "cause": "IOException kết nối cũ: màn hình 'Kết nối bị gián đoạn. Vui lòng thử lại.' (lặp lại ở nhiều lượt)"
+    },
+    {
+      "phase": "trước sửa",
+      "result": "pass",
+      "note": "lỗi phụ thuộc thời điểm, không xảy ra mọi lượt"
+    },
+    {
+      "phase": "sau sửa",
+      "result": "fail",
+      "at": "admin_menu_after_aal2",
+      "cause": "backend 503 'Không kiểm tra được giới hạn tần suất' do mạng tới Supabase test chập chờn; app hiện lỗi + Thử lại đúng thiết kế"
+    },
+    {
+      "phase": "sau sửa",
+      "result": "fail",
+      "at": "admin_item_for_mfa_required",
+      "cause": "mạng tới Supabase test chập chờn; /admin/me ở Hồ sơ lỗi nên mục Quản trị ẩn đúng thiết kế"
+    },
+    {
+      "phase": "sau sửa",
+      "result": "pass"
+    },
+    {
+      "phase": "sau sửa",
+      "result": "pass",
+      "note": "lượt ghi chi tiết trong file này"
+    }
+  ],
+  "network_note": "Đo cùng thời điểm: Supabase test 13-16/20 request thành công, google 10/10; lỗi DNS/TLS handshake tạm thời ở máy chạy test.",
+  "fixture_role_grant": "Không có token super_admin của project test (biến trong .env.gd9a-test là token production nên đã bị xóa giá trị); fixture được cấp super_admin qua admin_execute bằng secret key test với actor là super_admin sẵn có của project test, audit ghi lý do."
+}

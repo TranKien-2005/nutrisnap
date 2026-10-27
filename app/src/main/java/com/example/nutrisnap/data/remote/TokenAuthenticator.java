@@ -42,7 +42,9 @@ public class TokenAuthenticator implements Authenticator {
             return null;
         }
 
-        synchronized (this) {
+        // Client thường và client admin dùng chung một khóa, tránh refresh đồng thời.
+        synchronized (session.refreshLock()) {
+            long generation = session.generation();
             String current = session.tokens().getAccessToken();
             if (current != null && !sentAuth.equals("Bearer " + current)) {
                 return withToken(response.request(), current);   // luồng khác vừa làm mới xong
@@ -54,8 +56,9 @@ public class TokenAuthenticator implements Authenticator {
             }
 
             retrofit2.Response<TokenResponse> r = refreshApi.refresh(new RefreshRequest(refreshToken)).execute();
+            if (session.generation() != generation) return null;
             if (r.isSuccessful() && r.body() != null) {
-                session.saveSession(r.body());
+                if (!session.saveRefreshedSession(r.body(), generation)) return null;
                 return withToken(response.request(), r.body().accessToken);
             }
             if (r.code() == 401 || r.code() == 403) {

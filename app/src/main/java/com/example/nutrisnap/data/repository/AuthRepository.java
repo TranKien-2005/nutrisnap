@@ -42,6 +42,7 @@ public class AuthRepository {
         ApiCall.enqueue(api.login(new LoginRequest(email.trim(), password)), result -> {
             if (result.status == Resource.Status.SUCCESS && result.data != null) {
                 session.saveSession(result.data);
+                com.example.nutrisnap.data.remote.admin.AdminMemory.loginVerified = true;
             }
             listener.onResult(result);
         });
@@ -71,6 +72,7 @@ public class AuthRepository {
 
     /** Đăng xuất: báo server thu hồi refresh token (không bắt buộc thành công), rồi xóa token cục bộ. */
     public void logout(Runnable done) {
+        com.example.nutrisnap.data.remote.admin.AdminMemory.clear();
         ApiCall.enqueue(api.logout(), result -> {
             session.clear();
             done.run();

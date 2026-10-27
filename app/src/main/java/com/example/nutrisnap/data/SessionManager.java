@@ -14,6 +14,8 @@ import com.example.nutrisnap.utils.Event;
 public final class SessionManager {
 
     private final TokenStore tokenStore;
+    private long generation;
+    private final Object refreshLock = new Object();
     private final MutableLiveData<Event<String>> sessionExpired = new MutableLiveData<>();
 
     public SessionManager(TokenStore tokenStore) {
@@ -28,18 +30,38 @@ public final class SessionManager {
         return tokenStore.hasSession();
     }
 
-    public void saveSession(TokenResponse t) {
+    public synchronized void saveSession(TokenResponse t) {
+        generation++;
+        com.example.nutrisnap.data.remote.admin.AdminMemory.clear();
+        persistSession(t);
+    }
+
+    private void persistSession(TokenResponse t) {
         tokenStore.save(t.accessToken, t.refreshToken, t.expiresIn,
                 t.user != null ? t.user.id : null, t.user != null ? t.user.email : null);
     }
 
+    public synchronized long generation() { return generation; }
+    public Object refreshLock() { return refreshLock; }
+
+    /** Refresh trả về sau logout không được khôi phục phiên đã xóa. */
+    public synchronized boolean saveRefreshedSession(TokenResponse t, long expectedGeneration) {
+        if (generation != expectedGeneration || !isLoggedIn()) return false;
+        persistSession(t);
+        return true;
+    }
+
     /** Đăng xuất chủ động: chỉ xóa token cục bộ. */
-    public void clear() {
+    public synchronized void clear() {
+        generation++;
+        com.example.nutrisnap.data.remote.admin.AdminMemory.clear();
         tokenStore.clear();
     }
 
     /** Gọi từ luồng mạng khi refresh token cũng hết hạn / bị thu hồi. */
-    public void expire(String reason) {
+    public synchronized void expire(String reason) {
+        generation++;
+        com.example.nutrisnap.data.remote.admin.AdminMemory.clear();
         tokenStore.clear();
         sessionExpired.postValue(new Event<>(reason));
     }

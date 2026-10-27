@@ -42,6 +42,43 @@ public final class ApiClient {
         return retrofit(client).create(ApiService.class);
     }
 
+    /** Không log cả URL admin vì query có thể chứa email hoặc mã người dùng. */
+    public static com.example.nutrisnap.data.remote.admin.AdminApi createAdmin(SessionManager session) {
+        OkHttpClient base = adminHttpClient();
+        ApiService refresh = retrofit(base).create(ApiService.class);
+        return retrofit(base.newBuilder().addInterceptor(new AuthInterceptor(session.tokens()))
+                .authenticator(new TokenAuthenticator(session, refresh)).build())
+                .create(com.example.nutrisnap.data.remote.admin.AdminApi.class);
+    }
+
+    /** OkHttp của khu quản trị: timeout cho Render ngủ, không tự gửi lại thao tác ghi; GET gặp kết nối cũ đã đóng thì gửi lại một lần. */
+    public static OkHttpClient adminHttpClient() {
+        return new OkHttpClient.Builder().retryOnConnectionFailure(false)
+                .addInterceptor(new IdempotentRetryInterceptor())
+                .connectTimeout(30, TimeUnit.SECONDS).readTimeout(90, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS).callTimeout(150, TimeUnit.SECONDS).build();
+    }
+
+    /**
+     * Client gọi Supabase Auth cho bước TOTP của admin: chỉ gắn publishable key (công khai) và token của
+     * chính người dùng. Không log URL/body (có mã TOTP, token).
+     */
+    public static com.example.nutrisnap.data.remote.admin.MfaApi createMfa(SessionManager session) {
+        OkHttpClient client = new OkHttpClient.Builder().retryOnConnectionFailure(false)
+                .connectTimeout(20, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS)
+                .callTimeout(60, TimeUnit.SECONDS)
+                .addInterceptor(chain -> chain.proceed(chain.request().newBuilder()
+                        .header("apikey", BuildConfig.SUPABASE_PUBLISHABLE_KEY).build()))
+                .addInterceptor(new AuthInterceptor(session.tokens()))
+                .build();
+        return new Retrofit.Builder()
+                .baseUrl(BuildConfig.SUPABASE_URL.endsWith("/") ? BuildConfig.SUPABASE_URL : BuildConfig.SUPABASE_URL + "/")
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create(GSON))
+                .build()
+                .create(com.example.nutrisnap.data.remote.admin.MfaApi.class);
+    }
+
     private static OkHttpClient.Builder baseClient() {
         OkHttpClient.Builder b = new OkHttpClient.Builder()
                 .retryOnConnectionFailure(false) // POST chỉ gửi lại có chủ đích với client_message_id.

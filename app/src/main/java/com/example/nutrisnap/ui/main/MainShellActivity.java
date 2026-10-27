@@ -97,6 +97,11 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
         nav.setSelectedItemId(R.id.nav_home);     // vừa lưu bữa ăn xong: về tab Hôm nay
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        new ViewModelProvider(this).get(com.example.nutrisnap.viewmodel.admin.AdminGateViewModel.class).refresh();
+    }
+
     @Override
     protected void onSaveInstanceState(@NonNull Bundle out) {
         super.onSaveInstanceState(out);

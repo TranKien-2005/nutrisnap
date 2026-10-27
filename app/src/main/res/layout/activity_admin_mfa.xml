@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_mfa_title" android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/admin_mfa_hint" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/mfaCodeLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="@string/admin_mfa_code">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/mfaCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="6" android:importantForAutofill="yes" android:autofillHints="smsOTPCode" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/mfaMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/mfaProgress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:indeterminate="true" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/mfaVerify" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/admin_mfa_verify" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/mfaResend" style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_mfa_resend" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/mfaCancel" style="?attr/borderlessButtonStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_mfa_cancel" />
+    </LinearLayout>
+</ScrollView>

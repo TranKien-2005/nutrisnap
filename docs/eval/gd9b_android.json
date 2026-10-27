@@ -1,0 +1,72 @@
+{
+  "stage": "GD9B-dot-1",
+  "checked_at": "2026-10-27",
+  "base_commit": "14e744a (thay đổi 9B chưa commit)",
+  "device": "Emulator Pixel_8_NutriSnap, Android 17 (API 37)",
+  "apk": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "base_url": "https://nutrisnap-api-7oc3.onrender.com/",
+    "supabase_publishable_key_configured": true,
+    "backend_override": false,
+    "installed_on_emulator": true,
+    "rebuilt_after_fix": "2026-10-27 21:25 (Render + Supabase production), cài lại 21:35 sau khi emulator khởi động lại; không adb reverse"
+  },
+  "automated": {
+    "unit_tests": {
+      "command": "gradlew assembleDebug testDebugUnitTest lintDebug",
+      "total": 121,
+      "failed": 0,
+      "admin_suites": {
+        "AdminViewModelsTest": 10,
+        "AdminMfaViewModelTest": 12,
+        "AdminHttpRetryTest": 2,
+        "AdminJsonTest": 1
+      }
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 53
+    },
+    "instrumentation": {
+      "classes": [
+        "AdminScenariosTest",
+        "AdminScreensTest"
+      ],
+      "total": 16,
+      "failed": 0,
+      "data": "repository giả, không gọi mạng",
+      "checked": "2026-10-27 21:31",
+      "history": [
+        "21:20: 16 test, 1 lỗi (switchesEverySectionWithoutStaleData: NPE ở AdminActivity.userDetail do fixture trả dạng danh sách cho chi tiết người dùng)",
+        "21:31 sau sửa: 16/16 đạt"
+      ]
+    },
+    "backend_offline": {
+      "command": "pytest tests -q",
+      "passed": 310,
+      "failed": 0
+    }
+  },
+  "fixed_in_this_run": [
+    "AdminListViewModel.select: đổi mục (Tổng quan -> Món ăn/Người dùng) làm observer vẽ dữ liệu Tổng quan cũ, AdminActivity.render gặp NullPointerException ở trường total và app đóng. Nay trang về loading trước khi xóa chi tiết; render đọc total an toàn. Có unit test hồi quy.",
+    "Gọi lại /admin/me sau TOTP dùng kết nối keep-alive đã bị server đóng; client admin tắt retryOnConnectionFailure nên báo 'Kết nối bị gián đoạn'. Thêm IdempotentRetryInterceptor (chỉ GET, một lần, không cho timeout/call hủy) và AdminHttpRetryTest.",
+    "Build debug nối backend loopback trước đây vẫn gọi MFA tới Supabase production; nay bắt buộc nutrisnapDebugSupabaseUrl/PublishableKey của project test.",
+    "AdminActivity đọc is_locked/is_deleted bằng getAsBoolean() nên trường thiếu/null làm app đóng. Thêm AdminActivity.bool() an toàn (thiếu trạng thái thì không hiện nút khóa), AdminJsonTest; sửa fixture AdminScenariosTest trả đúng 6 trường chi tiết."
+  ],
+  "not_run": [
+    "AdminLiveAccountsTest / check_gd9b_http.py --android-tests: cần GD9_SUPER_ADMIN_ACCESS_TOKEN của project test (giá trị cũ trong .env.gd9a-test là token production, đã xóa, không dùng thay thế)",
+    "accept_gd9a.py --live (không có thay đổi backend liên quan)"
+  ],
+  "unverified_manual": [
+    "TOTP super_admin trên app với Supabase production qua Render (đã đạt trên project test; production cần sinh viên nhập mật khẩu và mã)",
+    "Bảng thao tác thủ công 5 tài khoản trên backend Render",
+    "SAF với nhiều CSV thật, before/after và audit sau từng thao tác ghi",
+    "Nền/timeout 10 phút, process death, Recents, mạng yếu, Render ngủ"
+  ],
+  "production_mfa": "ADMIN_REQUIRE_MFA giữ bật; không thay đổi cấu hình production",
+  "totp_test_project": {
+    "passed": true,
+    "report": "gd9b_mfa_android_test.json"
+  },
+  "environment_issue": "Mạng tới Supabase test/Render chập chờn ngày 27/10 (DNS/TLS timeout ~10-20% request); gây 2 lượt TOTP thất bại sau sửa, ghi trong gd9b_mfa_android_test.json"
+}

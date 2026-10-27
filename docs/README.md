@@ -7,7 +7,7 @@ GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_
 ## Mục lục
 
 GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghiệm thu](16_giai_doan_9a.md),
-[mã đầy đủ](gd9a_ma_nguon.md). Nghiệm thu tự động trên Supabase test ngày 27/10: offline 310/310, live API 16/16, HTTP 5 tài khoản; bộ SQL test do sinh viên chạy và xác nhận ([checklist](16_giai_doan_9a.md#9-checklist-nghiệm-thu)). 27/10: đã chạy migration 12 trên Supabase production và deploy Render commit `37adc96` ([bằng chứng](eval/gd9a_production_deploy.json)). MFA production, email reset hộp thư thật và hồi quy app Android trên Render chưa kiểm chứng. Đợt 2 và Android GĐ9B chưa đưa vào bản này.
+[mã đầy đủ](gd9a_ma_nguon.md). Nghiệm thu tự động trên Supabase test ngày 27/10: offline 310/310, live API 16/16, HTTP 5 tài khoản; bộ SQL test do sinh viên chạy và xác nhận ([checklist](16_giai_doan_9a.md#9-checklist-nghiệm-thu)). 27/10: đã chạy migration 12 trên Supabase production và deploy Render commit `37adc96` ([bằng chứng](eval/gd9a_production_deploy.json)). MFA production đã kiểm chứng; email reset hộp thư thật và hồi quy app Android trên Render chưa kiểm chứng. Đợt 2 và Android GĐ9B chưa đưa vào bản này.
 
 | File | Nội dung |
 |---|---|
@@ -26,6 +26,8 @@ GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghi
 | [13_giai_doan_7b.md](13_giai_doan_7b.md) | GĐ7B: chọn MPAndroidChart, tab Thống kê (7 / 30 / tùy chọn, ngày không ghi, mục tiêu theo ngày), nước uống lạc quan + Hoàn tác, cân nặng (hỏi lại khi lệch, không tự đổi mục tiêu) |
 | [14_giai_doan_8a.md](14_giai_doan_8a.md) | GĐ8A: /chat (ngữ cảnh tối thiểu, chống prompt injection, an toàn 3 lớp, hạn mức), /menu (AI chọn, backend tính, dị ứng), /insights (cache), bộ 20 câu hỏi |
 | [15_giai_doan_8b.md](15_giai_doan_8b.md) | Android chatbot, thực đơn, nhận xét, đồng ý AI, sao lưu, kiểm thử và checklist |
+| [17_giai_doan_9b.md](17_giai_doan_9b.md) | GĐ9B Đợt 1: quản trị Android, quyền server, dashboard, món/CSV, người dùng, audit và nghiệm thu 5 tài khoản |
+| [gd9b_ma_nguon.md](gd9b_ma_nguon.md) | Mã đầy đủ từng file GĐ9B, XML, manifest, dependencies và kiểm thử |
 | [gd8b_ma_nguon.md](gd8b_ma_nguon.md) | Mã đầy đủ các file GĐ8A.1/GĐ8B và dependencies |
 | [eval/gd8b_api_examples.json](eval/gd8b_api_examples.json) | Request/response API từ FastAPI với Gemini/Supabase giả |
 | [eval/chat_eval_ket_qua.md](eval/chat_eval_ket_qua.md) | Kết quả bộ 20 câu hỏi chatbot (Gemini thật) |

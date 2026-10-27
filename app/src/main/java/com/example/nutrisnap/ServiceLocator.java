@@ -25,6 +25,8 @@ public final class ServiceLocator {
     private static MealRepository mealRepository;
     private static FoodRepository foodRepository;
     private static StatsRepository statsRepository;
+    private static com.example.nutrisnap.data.remote.admin.AdminRepository adminRepository;
+    private static com.example.nutrisnap.data.remote.admin.MfaRepository mfaRepository;
 
     private ServiceLocator() { }
 
@@ -32,6 +34,9 @@ public final class ServiceLocator {
         if (session != null) return;
         session = new SessionManager(new TokenStore(context));
         ApiService api = ApiClient.create(session);
+        adminRepository = new com.example.nutrisnap.data.remote.admin.AdminRepository(ApiClient.createAdmin(session));
+        mfaRepository = new com.example.nutrisnap.data.remote.admin.MfaRepository(ApiClient.createMfa(session),
+                !com.example.nutrisnap.BuildConfig.SUPABASE_PUBLISHABLE_KEY.isEmpty());
         authRepository = new AuthRepository(api, session);
         profileRepository = new ProfileRepository(api);
         mealRepository = new MealRepository(api);
@@ -49,6 +54,11 @@ public final class ServiceLocator {
     public static SessionManager session() {
         return session;
     }
+
+    public static com.example.nutrisnap.data.remote.admin.AdminRepository admin() { return adminRepository; }
+    public static com.example.nutrisnap.data.remote.admin.MfaRepository mfa() { return mfaRepository; }
+    /** Chỉ thay nguồn dữ liệu giao diện trong instrumentation; backend vẫn kiểm quyền độc lập. */
+    public static void setAdminForTest(com.example.nutrisnap.data.remote.admin.AdminRepository repository) { adminRepository = repository; }
 
     public static AuthRepository auth() {
         return authRepository;

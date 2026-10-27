@@ -1,5 +1,13 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+// local.properties không đưa lên Git; chỉ chứa cấu hình máy và khóa CÔNG KHAI (publishable).
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -17,8 +25,17 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Địa chỉ backend (không phải khóa bí mật). App KHÔNG chứa khóa Supabase / Gemini nào.
+        // Địa chỉ backend (không phải khóa bí mật). App không chứa secret Supabase / Gemini nào; chỉ có publishable key bên dưới.
         buildConfigField("String", "BASE_URL", "\"https://nutrisnap-api-7oc3.onrender.com/\"")
+
+        // GĐ9B: xác thực TOTP của admin gọi thẳng Supabase Auth bằng publishable key (khóa CÔNG KHAI).
+        // Đặt trong local.properties (Git bỏ qua): nutrisnap.supabaseUrl, nutrisnap.supabasePublishableKey.
+        // Không bao giờ đặt secret/service_role key ở đây.
+        val supabaseUrl = localProps.getProperty("nutrisnap.supabaseUrl", "https://rlxveokuxybxexhglyto.supabase.co")
+        val publishableKey = localProps.getProperty("nutrisnap.supabasePublishableKey", "")
+        require(!publishableKey.startsWith("sb_secret_")) { "Không được đưa secret key vào app" }
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$publishableKey\"")
     }
 
     buildFeatures {
@@ -34,6 +51,19 @@ android {
                     "Backend thử chỉ được dùng địa chỉ loopback đã quy định"
                 }
                 buildConfigField("String", "BASE_URL", "\"$testBackend\"")
+                // Backend thử nối Supabase test nên TOTP cũng phải gọi đúng project đó, không trộn với production.
+                val testSupabase = providers.gradleProperty("nutrisnapDebugSupabaseUrl").orNull
+                val testKey = providers.gradleProperty("nutrisnapDebugSupabasePublishableKey").orNull
+                require(testSupabase != null && testKey != null) {
+                    "Backend thử cần nutrisnapDebugSupabaseUrl và nutrisnapDebugSupabasePublishableKey của project test"
+                }
+                require(Regex("https://[a-z0-9]+\\.supabase\\.co").matches(testSupabase)
+                        && testSupabase != "https://rlxveokuxybxexhglyto.supabase.co") {
+                    "Supabase thử phải là project test, không phải production"
+                }
+                require(testKey.startsWith("sb_publishable_")) { "Chỉ nhận publishable key" }
+                buildConfigField("String", "SUPABASE_URL", "\"$testSupabase\"")
+                buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$testKey\"")
             }
         }
         release {
