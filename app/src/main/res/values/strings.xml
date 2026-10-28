@@ -168,6 +168,7 @@
     <string name="hint_new_password">Mật khẩu mới</string>
     <string name="hint_current_password">Mật khẩu hiện tại</string>
     <string name="action_send_code">Gửi mã</string>
+    <string name="action_have_code">Đã có mã trong email?</string>
     <string name="action_resend_code">Gửi lại mã</string>
     <string name="action_reset_password">Đặt lại mật khẩu</string>
     <string name="reset_success">Đã đặt lại mật khẩu. Vui lòng đăng nhập bằng mật khẩu mới.</string>

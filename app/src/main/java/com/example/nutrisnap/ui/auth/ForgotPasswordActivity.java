@@ -25,6 +25,8 @@ import static com.example.nutrisnap.ui.auth.LoginActivity.text;
 public class ForgotPasswordActivity extends EdgeToEdgeActivity {
 
     public static final String EXTRA_EMAIL = "email";
+    private static final String STATE_STEP2 = "step2";
+    private View groupReset;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,7 +44,8 @@ public class ForgotPasswordActivity extends EdgeToEdgeActivity {
         TextInputEditText etConfirm = findViewById(R.id.etConfirm);
         MaterialButton btnSend = findViewById(R.id.btnSendCode);
         MaterialButton btnReset = findViewById(R.id.btnReset);
-        View groupReset = findViewById(R.id.groupReset);
+        groupReset = findViewById(R.id.groupReset);
+        MaterialButton btnHaveCode = findViewById(R.id.btnHaveCode);
         TextView tvHint = findViewById(R.id.tvStepHint);
         TextView tvError = findViewById(R.id.tvError);
         View progress = findViewById(R.id.progress);
@@ -52,6 +55,13 @@ public class ForgotPasswordActivity extends EdgeToEdgeActivity {
         if (savedInstanceState == null && prefill != null) etEmail.setText(prefill);
 
         btnSend.setOnClickListener(v -> vm.sendResetCode(text(etEmail)));
+        // Mã có thể đến từ email do admin gửi (A03): mở bước 2 mà không gửi thêm thư.
+        btnHaveCode.setOnClickListener(v -> {
+            groupReset.setVisibility(View.VISIBLE);
+            tvHint.setText(R.string.forgot_step2_hint);
+            btnHaveCode.setVisibility(View.GONE);
+        });
+        if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_STEP2)) btnHaveCode.performClick();
         btnReset.setOnClickListener(v ->
                 vm.resetPassword(text(etEmail), text(etCode), text(etPassword), text(etConfirm)));
 
@@ -81,6 +91,12 @@ public class ForgotPasswordActivity extends EdgeToEdgeActivity {
                 finish();   // quay về màn đăng nhập
             }
         });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean(STATE_STEP2, groupReset.getVisibility() == View.VISIBLE);
     }
 
     private static void render(Resource<?> r, MaterialButton button, View progress,
