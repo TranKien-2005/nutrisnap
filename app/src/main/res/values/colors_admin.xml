@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màu nhãn trạng thái khu quản trị (GĐ9B). Mỗi cặp nền/chữ đạt tương phản ≥ 4.5:1;
+     bản tối nằm ở values-night/colors_admin.xml. Nhãn luôn có chữ, màu chỉ để quét nhanh. -->
+<resources>
+    <color name="admin_success_bg">#FFE3F2E4</color>
+    <color name="admin_success_fg">#FF1B5E20</color>
+    <color name="admin_info_bg">#FFE3EEFB</color>
+    <color name="admin_info_fg">#FF0B4A8F</color>
+    <color name="admin_warning_bg">#FFFFF0D6</color>
+    <color name="admin_warning_fg">#FF7A4100</color>
+    <color name="admin_error_bg">#FFFCE4E2</color>
+    <color name="admin_error_fg">#FFA0221A</color>
+    <color name="admin_neutral_bg">#FFECEFF1</color>
+    <color name="admin_neutral_fg">#FF37474F</color>
+    <!-- Vai trò trung tính Material 3 tông xanh (seed #2E7D32), dùng trong Theme.NutriSnap.Admin -->
+    <color name="admin_surface">#FFF7FBF2</color>
+    <color name="admin_on_surface">#FF181D17</color>
+    <color name="admin_surface_variant">#FFDEE5D8</color>
+    <color name="admin_on_surface_variant">#FF424940</color>
+    <color name="admin_outline">#FF72796F</color>
+    <color name="admin_outline_variant">#FFC2C9BD</color>
+    <color name="admin_surface_lowest">#FFFFFFFF</color>
+    <color name="admin_surface_low">#FFF1F5EC</color>
+    <color name="admin_surface_container">#FFEBEFE6</color>
+    <color name="admin_surface_high">#FFE6E9E1</color>
+    <color name="admin_surface_highest">#FFE0E4DB</color>
+    <color name="admin_secondary_container">#FFD5E8CF</color>
+    <color name="admin_on_secondary_container">#FF111F0F</color>
+    <color name="admin_on_primary_container">#FF0A3812</color>
+</resources>

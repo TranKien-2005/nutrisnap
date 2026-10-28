@@ -21,6 +21,8 @@ public interface AdminApi {
     @GET("admin/users/{id}") Call<JsonObject> user(@Path("id") String id);
     @PUT("admin/users/{id}/{operation}") Call<JsonObject> changeUser(@Path("id") String id,
             @Path("operation") String operation, @Body JsonObject body);
+    /** Supabase gửi email chứa mã; server không trả liên kết khôi phục. */
+    @POST("admin/users/{id}/reset-password") Call<JsonObject> resetPassword(@Path("id") String id, @Body JsonObject body);
     @Multipart @POST("admin/foods/import/preview") Call<JsonObject> preview(@Part MultipartBody.Part file);
     @POST("admin/foods/import/commit") Call<JsonObject> commit(@Body JsonObject body);
 }

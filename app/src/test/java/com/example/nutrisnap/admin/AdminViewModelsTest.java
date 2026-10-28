@@ -113,6 +113,23 @@ public class AdminViewModelsTest {
         m.put("kcal_100g","NaN"); assertThrows(IllegalArgumentException.class,() -> AdminFoodForm.body(m));
         m.put("kcal_100g","100"); m.put("fat_100g","100"); assertThrows(IllegalArgumentException.class,() -> AdminFoodForm.body(m));
     }
+    @Test public void foodFormReportsEveryFieldErrorForInlineDisplay() {
+        Map<String,String> m=AdminFoodForm.defaults();
+        Map<String,String> errors=AdminFoodForm.errors(m);
+        for(String k:new String[]{"code","name_vi","category","source_ref","kcal_100g","protein_100g","carb_100g","fat_100g"})
+            assertTrue(k,errors.containsKey(k));
+        assertFalse(errors.containsKey("fiber_100g"));
+        // body() vẫn báo lỗi đầu tiên theo thứ tự cũ.
+        IllegalArgumentException first=assertThrows(IllegalArgumentException.class,() -> AdminFoodForm.body(m));
+        assertEquals(errors.get("code"),first.getMessage());
+        m.put("code","Pho Bo"); m.put("name_vi","Phở"); m.put("category","test"); m.put("source_ref","x");
+        m.put("kcal_100g","100"); m.put("protein_100g","60"); m.put("carb_100g","30"); m.put("fat_100g","20");
+        m.put("ingredient_tags","meat|unknown");
+        errors=AdminFoodForm.errors(m);
+        assertEquals(new java.util.HashSet<>(Arrays.asList("code",AdminFoodForm.MACROS,"ingredient_tags")),errors.keySet());
+        m.put("code","pho-bo"); m.put("fat_100g","5"); m.put("ingredient_tags","meat");
+        assertTrue(AdminFoodForm.errors(m).isEmpty());
+    }
     @Test public void registrationSerializationHasNoRole() {
         JsonObject payload=ApiClient.GSON.toJsonTree(new com.example.nutrisnap.data.model.AuthModels.RegisterRequest("fixture@nutrisnap.test","fake-password",true,null)).getAsJsonObject();
         assertFalse(payload.has("role")); assertFalse(payload.has("permissions"));

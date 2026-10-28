@@ -20,9 +20,12 @@ public class AdminMfaViewModel extends ViewModel {
         public final Step step; public final String message; public final boolean fatal;
         /** true: phiên đăng nhập không còn dùng được, màn hình phải đưa về đăng nhập. */
         public final boolean relogin;
+        /** true: message là thông báo bình thường (vd. đã tạo phiên mới), không phải lỗi. */
+        public final boolean notice;
         State(Step step, String message, boolean fatal) { this(step, message, fatal, false); }
-        State(Step step, String message, boolean fatal, boolean relogin) {
-            this.step = step; this.message = message; this.fatal = fatal; this.relogin = relogin;
+        State(Step step, String message, boolean fatal, boolean relogin) { this(step, message, fatal, relogin, false); }
+        State(Step step, String message, boolean fatal, boolean relogin, boolean notice) {
+            this.step = step; this.message = message; this.fatal = fatal; this.relogin = relogin; this.notice = notice;
         }
     }
 
@@ -106,7 +109,7 @@ public class AdminMfaViewModel extends ViewModel {
         repo.challenge(factorId, r -> {
             if (r.error != null) { fail(r.error); return; }
             challenge = r.data;
-            state.setValue(new State(Step.READY, okMessage, false));
+            state.setValue(new State(Step.READY, okMessage, false, false, okMessage != null));
         });
     }
 

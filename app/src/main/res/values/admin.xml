@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="admin_title">Quản trị</string>
+    <string name="admin_subtitle">Khu quản trị NutriSnap</string>
+    <string name="admin_back_to_app">Về phần người dùng</string>
+    <string name="admin_back_to_list">Quay lại danh sách</string>
     <string name="admin_loading">Đang tải. Máy chủ đang khởi động có thể cần khoảng 1 phút…</string>
     <string name="admin_empty">Không có dữ liệu phù hợp</string>
     <integer name="admin_idle_minutes">10</integer>
@@ -8,6 +11,24 @@
     <string name="admin_mfa_hint">Nhập mã 6 số đang hiển thị trong ứng dụng xác thực (Google/Microsoft Authenticator) để mở khu quản trị.</string>
     <string name="admin_mfa_code">Mã 6 số</string>
     <string name="admin_mfa_verify">Xác minh</string>
+    <string name="admin_mfa_verifying">Đang xác minh mã…</string>
+    <string name="admin_mfa_preparing">Đang chuẩn bị phiên xác thực…</string>
     <string name="admin_mfa_resend">Lấy mã mới</string>
     <string name="admin_mfa_cancel">Về ứng dụng</string>
+    <string name="admin_nav_dashboard">Tổng quan</string>
+    <string name="admin_nav_foods">Món ăn</string>
+    <string name="admin_nav_users">Người dùng</string>
+    <string name="admin_nav_audit">Nhật ký</string>
+    <string name="admin_filters">Bộ lọc</string>
+    <string name="admin_filters_clear">Xóa bộ lọc</string>
+    <string name="admin_filters_apply">Áp dụng</string>
+    <string name="admin_diff_before">Trước</string>
+    <string name="admin_diff_after">Sau</string>
+    <string name="admin_food_save">Lưu món</string>
+    <string name="admin_food_save_hint">Server kiểm tra lại toàn bộ dữ liệu khi lưu.</string>
+    <!-- id cố định cho từng tab để Espresso/TalkBack tìm đúng mục -->
+    <item name="admin_nav_dashboard" type="id" />
+    <item name="admin_nav_foods" type="id" />
+    <item name="admin_nav_users" type="id" />
+    <item name="admin_nav_audit" type="id" />
 </resources>

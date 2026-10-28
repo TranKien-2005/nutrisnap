@@ -3,8 +3,6 @@ package com.example.nutrisnap;
 import android.app.Instrumentation;
 import android.os.ParcelFileDescriptor;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -56,11 +54,12 @@ public class AdminLiveAccountsTest {
                     }
                     assertTrue("Phải mở được quản trị khi server cấp quyền",visible.get());
                     screen.onActivity(a -> {
-                        List<String> labels=new ArrayList<>(); LinearLayout menu=a.findViewById(R.id.adminMenu);
-                        for(int i=0;i<menu.getChildCount();i++) labels.add(((TextView)menu.getChildAt(i)).getText().toString());
+                        List<String> labels=new ArrayList<>();
+                        android.view.Menu menu=((com.google.android.material.bottomnavigation.BottomNavigationView)a.findViewById(R.id.adminNav)).getMenu();
+                        for(int i=0;i<menu.size();i++) labels.add(menu.getItem(i).getTitle().toString());
                         List<String> expected=role.equals("support") ? Arrays.asList("Tổng quan","Người dùng")
                                 : role.equals("content_admin") ? Arrays.asList("Tổng quan","Món ăn")
-                                : Arrays.asList("Tổng quan","Món ăn","Người dùng","Nhật ký hệ thống");
+                                : Arrays.asList("Tổng quan","Món ăn","Người dùng","Nhật ký");
                         assertEquals(expected,labels);
                     });
                 }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Theme khu quản trị: giữ màu thương hiệu của Theme.NutriSnap, chỉ thay các vai trò trung tính
+     (nền, thẻ, chip, thanh điều hướng) sang tông xanh thay cho bảng tím mặc định của Material 3.
+     Bản tối lấy màu từ values-night/colors_admin.xml. -->
+<resources>
+    <style name="Theme.NutriSnap.Admin" parent="Theme.NutriSnap">
+        <item name="android:windowBackground">@color/admin_surface</item>
+        <item name="colorSurface">@color/admin_surface</item>
+        <item name="colorOnSurface">@color/admin_on_surface</item>
+        <item name="colorSurfaceVariant">@color/admin_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/admin_on_surface_variant</item>
+        <item name="colorOutline">@color/admin_outline</item>
+        <item name="colorOutlineVariant">@color/admin_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/admin_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/admin_surface_low</item>
+        <item name="colorSurfaceContainer">@color/admin_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/admin_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/admin_surface_highest</item>
+        <item name="colorSecondaryContainer">@color/admin_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/admin_on_secondary_container</item>
+        <item name="colorOnPrimaryContainer">@color/admin_on_primary_container</item>
+    </style>
+</resources>

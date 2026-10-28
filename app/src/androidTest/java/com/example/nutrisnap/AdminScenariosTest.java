@@ -116,8 +116,9 @@ public class AdminScenariosTest {
         Instrumentation.ActivityMonitor m = inst.addMonitor(target.getName(), new Instrumentation.ActivityResult(0, null), true);
         monitors.add(m); return m;
     }
-    private void openSection(String label) {
-        onView(allOf(withText(label), isDescendantOfA(withId(R.id.adminMenu)))).perform(scrollTo(), click());
+    /** Chọn tab trên Bottom Navigation theo id cố định của mục. */
+    private void openSection(int tab) {
+        onView(allOf(withId(tab), isDescendantOfA(withId(R.id.adminNav)))).perform(click());
     }
     private AdminListViewModel vm() {
         AdminListViewModel[] out = new AdminListViewModel[1];
@@ -130,69 +131,82 @@ public class AdminScenariosTest {
 
     @Test public void switchesEverySectionWithoutStaleData() {
         launch();
-        onView(withText("Tỷ lệ thành công: Chưa có lượt quét")).perform(scrollTo()).check(matches(isDisplayed()));
-        openSection("Món ăn"); onView(withText("Phở bò\npho-bo • approved")).perform(scrollTo()).check(matches(isDisplayed()));
-        openSection("Người dùng"); onView(withText("Fixture User\nfixture@nutrisnap.test • user")).perform(scrollTo()).check(matches(isDisplayed()));
-        openSection("Nhật ký hệ thống"); onView(withText("status\nTrước: pending\nSau: approved")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Chưa có lượt quét")).perform(scrollTo()).check(matches(isDisplayed()));
+        openSection(R.id.admin_nav_foods); onView(withText("Phở bò")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("pho-bo")).check(matches(isDisplayed())); onView(org.hamcrest.Matchers.allOf(withText("Đã duyệt"), isDescendantOfA(withId(R.id.adminBody)))).check(matches(isDisplayed()));
+        onView(withText("Chưa có lượt quét")).check(doesNotExist());
+        openSection(R.id.admin_nav_users); onView(withText("Fixture User")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Phở bò")).check(doesNotExist());
+        openSection(R.id.admin_nav_audit); onView(withText("food.update")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Fixture User")).check(doesNotExist());
+        onView(withText("Xem thay đổi (1 trường)")).perform(scrollTo(), click());
+        onView(withText("status")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("pending")).check(matches(isDisplayed())); onView(withText("approved")).check(matches(isDisplayed()));
         onView(withText("Sửa")).check(doesNotExist()); onView(withText("Xóa")).check(doesNotExist());
-        openSection("Tổng quan"); onView(withText("Tổng người dùng: 5")).perform(scrollTo()).check(matches(isDisplayed()));
-        openSection("Người dùng"); onView(withText("Fixture User\nfixture@nutrisnap.test • user")).perform(scrollTo(), click());
-        onView(withText("email: fixture@nutrisnap.test")).perform(scrollTo()).check(matches(isDisplayed()));
-        openSection("Món ăn"); onView(withText("Chi tiết người dùng")).check(doesNotExist());
+        openSection(R.id.admin_nav_dashboard);
+        onView(withContentDescription("Tổng người dùng: 5, Toàn hệ thống")).perform(scrollTo()).check(matches(isDisplayed()));
+        openSection(R.id.admin_nav_users); onView(withText("Fixture User")).perform(scrollTo(), click());
+        onView(withText("Mã người dùng")).perform(scrollTo()).check(matches(isDisplayed())); onView(withText("u1")).check(matches(isDisplayed()));
+        openSection(R.id.admin_nav_foods); onView(withText("Mã người dùng")).check(doesNotExist());
+        onView(withText("Danh sách người dùng")).check(doesNotExist());
     }
 
     @Test public void networkErrorShowsRetryWithoutHanging() {
         repository.queue("list", error(ApiError.Kind.NETWORK, 0, "Không có kết nối mạng. Kiểm tra lại."));
         repository.queue("list", error(ApiError.Kind.SERVER_WAKING, 503, "Máy chủ đang khởi động, thử lại sau ít phút."));
-        launch(); openSection("Món ăn");
+        launch(); openSection(R.id.admin_nav_foods);
         onView(withText("Không có kết nối mạng. Kiểm tra lại.")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Thử lại")).perform(scrollTo(), click());
         onView(withText("Máy chủ đang khởi động, thử lại sau ít phút.")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Thử lại")).perform(scrollTo(), click());
-        onView(withText("Phở bò\npho-bo • approved")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Phở bò")).perform(scrollTo()).check(matches(isDisplayed()));
     }
 
     @Test public void csvCommitNeedsConfirmationAndNetworkRetryReusesKey() {
-        launch(); openSection("Món ăn");
+        launch(); openSection(R.id.admin_nav_foods);
         AdminListViewModel vm = vm();
         inst.runOnMainSync(() -> vm.csv("code,name_vi\nmon-a,A\nmon-b,B\n".getBytes()));
-        onView(withText("Xem trước CSV • chưa ghi dữ liệu")).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withText("Dòng 3 • Cập nhật • Code: mon-b\nLỗi: []\nCảnh báo: [\"Kcal lệch\"]\nGần trùng: []")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Xem trước CSV")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Chưa ghi dữ liệu")).check(matches(isDisplayed()));
+        onView(withText("Dòng 3 · mon-b")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("⚠ Cảnh báo: Kcal lệch")).perform(scrollTo()).check(matches(isDisplayed()));
         assertTrue(repository.capture.commitKeys.isEmpty());
 
         repository.queue("commit", error(ApiError.Kind.NETWORK, 0, "Mất mạng khi nhập CSV"));
-        onView(withText("Xác nhận nhập các dòng đã preview")).perform(scrollTo(), click());
+        onView(withText("Nhập 2 dòng")).perform(scrollTo(), click());
         onView(withText("Hủy")).perform(click());
         assertTrue("Hủy không được ghi", repository.capture.commitKeys.isEmpty());
 
-        onView(withText("Xác nhận nhập các dòng đã preview")).perform(scrollTo(), click());
+        onView(withText("Nhập 2 dòng")).perform(scrollTo(), click());
         onView(withText("Xác nhận nhập")).perform(click());
         assertEquals(1, repository.capture.commitKeys.size());
-        onView(withText("Xác nhận nhập các dòng đã preview")).perform(scrollTo(), click());
+        onView(withText("Nhập 2 dòng")).perform(scrollTo(), click());
         onView(withText("Xác nhận nhập")).perform(click());
         assertEquals(2, repository.capture.commitKeys.size());
         assertEquals("Thử lại sau lỗi mạng phải dùng cùng idempotency key",
                 repository.capture.commitKeys.get(0), repository.capture.commitKeys.get(1));
-        onView(withText("Xem trước CSV • chưa ghi dữ liệu")).check(doesNotExist());
+        onView(withText("Xem trước CSV")).check(doesNotExist());
     }
 
     @Test public void csvWithErrorsOrOversizeCannotCommit() {
-        launch(); openSection("Món ăn");
+        launch(); openSection(R.id.admin_nav_foods);
         AdminListViewModel vm = vm();
         repository.queue("preview", Resource.success(JsonParser.parseString(
                 "{can_commit:false,preview_token:null,rows:[{line:2,code:'',action:'error',errors:['Thiếu cột code'],warnings:[],duplicates:[]}]}").getAsJsonObject()));
         inst.runOnMainSync(() -> vm.csv("name_vi\nA\n".getBytes()));
-        onView(withText("Xác nhận nhập các dòng đã preview")).perform(scrollTo()).check(matches(isNotEnabled()));
+        onView(withText("✕ Lỗi: Thiếu cột code")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Có dòng lỗi nên chưa thể nhập. Sửa file CSV rồi chọn lại.")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Nhập 1 dòng")).perform(scrollTo()).check(matches(isNotEnabled()));
         inst.runOnMainSync(() -> vm.csv(new byte[AdminListViewModel.MAX_CSV_BYTES + 1]));
         onView(withText("CSV tối đa 2 MiB")).perform(scrollTo()).check(matches(isDisplayed()));
         assertTrue(repository.capture.commitKeys.isEmpty());
     }
 
     @Test public void backgroundHidesContentRechecksServerAndClosesDialogs() {
-        launch(); openSection("Món ăn");
+        launch(); openSection(R.id.admin_nav_foods);
         AdminListViewModel vm = vm();
         inst.runOnMainSync(() -> vm.csv("code\nmon-a\n".getBytes()));
-        onView(withText("Xác nhận nhập các dòng đã preview")).perform(scrollTo(), click());
+        onView(withText("Nhập 2 dòng")).perform(scrollTo(), click());
         onView(withText("Xác nhận nhập")).check(matches(isDisplayed()));
         int before = repository.meCalls;
         repository.holdMe = true;
@@ -243,7 +257,7 @@ public class AdminScenariosTest {
     @Test public void expiredSessionDuringListGoesToLogin() {
         Instrumentation.ActivityMonitor login = block(LoginActivity.class);
         repository.queue("list", error(ApiError.Kind.HTTP, 401, "Phiên đăng nhập đã hết hạn"));
-        launch(); openSection("Người dùng"); inst.waitForIdleSync();
+        launch(); openSection(R.id.admin_nav_users); inst.waitForIdleSync();
         assertEquals(1, login.getHits());
         assertFalse(ServiceLocator.session().isLoggedIn());
     }

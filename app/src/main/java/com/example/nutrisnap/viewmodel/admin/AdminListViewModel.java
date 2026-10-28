@@ -25,6 +25,8 @@ public class AdminListViewModel extends ViewModel {
     public final MutableLiveData<Event<Resource<JsonObject>>> mutation = new MutableLiveData<>();
     public boolean writing, readingCsv;
     public String previewQuery = "", previewFilter = "all";
+    /** Bảng bộ lọc đang mở (chỉ là trạng thái hiển thị, giữ khi xoay màn hình). */
+    public boolean filtersOpen;
     public String selectedUserId = "";
     private String commitKey;
     private long previewExpires;

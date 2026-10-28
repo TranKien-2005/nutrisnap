@@ -33,17 +33,26 @@ public class AdminMfaActivity extends BaseActivity {
         }
         code = findViewById(R.id.mfaCode);
         TextView message = findViewById(R.id.mfaMessage);
-        View progress = findViewById(R.id.mfaProgress);
+        View busyRow = findViewById(R.id.mfaBusy);
+        TextView busyText = findViewById(R.id.mfaBusyText);
         View verify = findViewById(R.id.mfaVerify), resend = findViewById(R.id.mfaResend);
         vm = new ViewModelProvider(this).get(AdminMfaViewModel.class);
         vm.state().observe(this, s -> {
             if (s == null) return;
             boolean busy = s.step == AdminMfaViewModel.Step.LOADING || s.step == AdminMfaViewModel.Step.VERIFYING;
-            progress.setVisibility(busy ? View.VISIBLE : View.GONE);
+            busyRow.setVisibility(busy ? View.VISIBLE : View.GONE);
+            busyText.setText(s.step == AdminMfaViewModel.Step.VERIFYING ? R.string.admin_mfa_verifying : R.string.admin_mfa_preparing);
+            code.setEnabled(!busy && !s.fatal);
             verify.setEnabled(s.step == AdminMfaViewModel.Step.READY);
             resend.setEnabled(!busy && !s.fatal);
             message.setVisibility(s.message != null ? View.VISIBLE : View.GONE);
             message.setText(s.message);
+            // Thông báo thường: nền xanh nhạt; lỗi: nền đỏ nhạt kèm biểu tượng (không chỉ dựa vào màu).
+            AdminViews.Tone tone = s.notice ? AdminViews.Tone.INFO : AdminViews.Tone.ERROR;
+            AdminViews.tone(message, tone);
+            message.setCompoundDrawablesRelativeWithIntrinsicBounds(s.notice ? 0 : R.drawable.ic_error_outline, 0, 0, 0);
+            androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(message,
+                    android.content.res.ColorStateList.valueOf(AdminViews.fg(this, tone)));
             if (s.step == AdminMfaViewModel.Step.VERIFIED) {
                 code.setText(null);
                 startActivity(new Intent(this, AdminActivity.class));
@@ -56,6 +65,17 @@ public class AdminMfaActivity extends BaseActivity {
             }
         });
         verify.setOnClickListener(b -> vm.verify(code.getText() != null ? code.getText().toString() : ""));
+        // Giãn chữ chỉ khi đã có số, để nhãn gợi ý "Mã 6 số" hiển thị bình thường.
+        code.setLetterSpacing(0f);
+        code.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { code.setLetterSpacing(s.length() == 0 ? 0f : 0.4f); }
+            public void afterTextChanged(android.text.Editable e) { }
+        });
+        code.setOnEditorActionListener((t, action, e) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_DONE || !verify.isEnabled()) return false;
+            verify.performClick(); return true;
+        });
         resend.setOnClickListener(b -> { code.setText(null); vm.resend(); });
         findViewById(R.id.mfaCancel).setOnClickListener(b -> backToUser());
         vm.start();

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="admin_success_bg">#FF1E3A21</color>
+    <color name="admin_success_fg">#FFA5D6A7</color>
+    <color name="admin_info_bg">#FF13304D</color>
+    <color name="admin_info_fg">#FFA8CDF5</color>
+    <color name="admin_warning_bg">#FF3D2C08</color>
+    <color name="admin_warning_fg">#FFFFCC80</color>
+    <color name="admin_error_bg">#FF4A1A17</color>
+    <color name="admin_error_fg">#FFF5B7B1</color>
+    <color name="admin_neutral_bg">#FF333B40</color>
+    <color name="admin_neutral_fg">#FFCFD8DC</color>
+    <color name="admin_surface">#FF10140F</color>
+    <color name="admin_on_surface">#FFE0E4DB</color>
+    <color name="admin_surface_variant">#FF424940</color>
+    <color name="admin_on_surface_variant">#FFC2C9BD</color>
+    <color name="admin_outline">#FF8C9388</color>
+    <color name="admin_outline_variant">#FF424940</color>
+    <color name="admin_surface_lowest">#FF0B0F0A</color>
+    <color name="admin_surface_low">#FF181D17</color>
+    <color name="admin_surface_container">#FF1C211B</color>
+    <color name="admin_surface_high">#FF272B25</color>
+    <color name="admin_surface_highest">#FF31362F</color>
+    <color name="admin_secondary_container">#FF3A4B37</color>
+    <color name="admin_on_secondary_container">#FFD5E8CF</color>
+    <color name="admin_on_primary_container">#FFC8E6C9</color>
+</resources>
