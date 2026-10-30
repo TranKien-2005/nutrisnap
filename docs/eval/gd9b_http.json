@@ -1,6 +1,6 @@
 {
   "stage": "GD9B-dot-1",
-  "checked_at": "2026-10-27T01:43:22.660411+00:00",
+  "checked_at": "2026-10-30T15:19:27.715531+00:00",
   "transport": "curl over HTTP to local FastAPI + real Supabase test",
   "accounts": [
     {
@@ -428,5 +428,6 @@
       "passed": true
     }
   ],
-  "passed": true
+  "passed": true,
+  "transient_retries": 1
 }

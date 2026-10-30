@@ -1,0 +1,437 @@
+{
+  "stage": "GD9B-dot-1",
+  "checked_at": "2026-10-30T15:12:49.102038+00:00",
+  "transport": "curl over HTTP to local FastAPI + real Supabase test",
+  "accounts": [
+    {
+      "account": "admin_1",
+      "role": "super_admin",
+      "checks": [
+        {
+          "path": "/admin/me",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/users",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/foods",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/audit-logs",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/stats/overview",
+          "status": 200,
+          "expected": 200
+        }
+      ],
+      "passed": true
+    },
+    {
+      "account": "admin_2",
+      "role": "content_admin",
+      "checks": [
+        {
+          "path": "/admin/me",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/users",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/audit-logs",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/stats/overview",
+          "status": 200,
+          "expected": 200
+        }
+      ],
+      "passed": true
+    },
+    {
+      "account": "admin_3",
+      "role": "support",
+      "checks": [
+        {
+          "path": "/admin/me",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/users",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "path": "/admin/foods",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/audit-logs",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/stats/overview",
+          "status": 200,
+          "expected": 200
+        }
+      ],
+      "passed": true
+    },
+    {
+      "account": "user_1",
+      "role": "user",
+      "checks": [
+        {
+          "path": "/admin/me",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/audit-logs",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/stats/overview",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/me",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/ping",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/super-ping",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/export",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/import/preview",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/import/commit",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}",
+          "method": "PUT",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}",
+          "method": "DELETE",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/restore",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/aliases",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/aliases/{alias_id}",
+          "method": "DELETE",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/image",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}/lock",
+          "method": "PUT",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}/role",
+          "method": "PUT",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}/reset-password",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/audit-logs",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/stats/overview",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        }
+      ],
+      "passed": true
+    },
+    {
+      "account": "user_2",
+      "role": "user",
+      "checks": [
+        {
+          "path": "/admin/me",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/audit-logs",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/stats/overview",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/me",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/ping",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/super-ping",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/export",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/import/preview",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/import/commit",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}",
+          "method": "PUT",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}",
+          "method": "DELETE",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/restore",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/aliases",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/aliases/{alias_id}",
+          "method": "DELETE",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/foods/{food_id}/image",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}/lock",
+          "method": "PUT",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}/role",
+          "method": "PUT",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/users/{user_id}/reset-password",
+          "method": "POST",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/audit-logs",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        },
+        {
+          "path": "/admin/stats/overview",
+          "method": "GET",
+          "status": 403,
+          "expected": 403
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "android_live_accounts": {
+    "passed": true,
+    "accounts": 5,
+    "class": "com.example.nutrisnap.AdminLiveAccountsTest"
+  }
+}
