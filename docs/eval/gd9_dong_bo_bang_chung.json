@@ -1,0 +1,75 @@
+{
+  "stage": "GD9-dong-bo-bang-chung",
+  "checked_at": "2026-10-30",
+  "head": "0590d59",
+  "note": "Bổ sung cho các báo cáo 27/10, không sửa thời gian/SHA của chúng. Báo cáo 27/10 không phải kết quả của mã 276e253, 6fe788c, 0590d59. Không chứa email, mật khẩu, mã, token.",
+  "source_legend": {
+    "claude_observed": "Claude quan sát trên emulator/log trong phiên 28/10 (đọc cây giao diện và logcat, không đọc ô nhập)",
+    "student_stated": "Sinh viên tự xác nhận trong hội thoại, Claude không thấy hộp thư",
+    "rerun_2026_10_30": "Chạy lại trên HEAD ngày 30/10"
+  },
+  "production_observations_2026_10_28": {
+    "apk_commit": "276e253 và sau đó 6fe788c, backend Render 37adc96 (chưa deploy mã mới)",
+    "totp_app_production": {
+      "status": "dat",
+      "source": "claude_observed",
+      "detail": "Sinh viên tự nhập mật khẩu và mã; app vào Tổng quan với đủ 4 mục super_admin; ADMIN_REQUIRE_MFA giữ bật"
+    },
+    "admin_send_reset": {
+      "status": "dat",
+      "source": "claude_observed + student_stated",
+      "detail": "Một lệnh gửi từ nút trong app tới tài khoản user thường. Nhật ký trong app có users.reset.requested và users.reset.sent lúc 11:05. Sinh viên xác nhận đã nhận thư."
+    },
+    "reset_change_password_and_login": {
+      "status": "dat_qua_thu_tu_yeu_cau",
+      "source": "claude_observed + student_stated",
+      "detail": "Logcat: POST /auth/forgot 200 lúc 11:07, 11:20, 11:36; POST /auth/reset 200 lúc 11:11, 11:21; POST /auth/login 200 lúc 11:21, 11:35. Sinh viên xác nhận mật khẩu mới vào được ở cả tài khoản thường và super_admin. Log không ghi tài khoản của từng dòng."
+    },
+    "reset_with_code_from_admin_email": {
+      "status": "chua_kiem_chung",
+      "detail": "Các lần reset đều sau một /auth/forgot do người dùng bấm, nên không chứng minh mã trong thư admin gửi dùng được. Nút 'Đã có mã trong email?' (6fe788c) chưa thử với thư thật."
+    },
+    "user_regression_render": {
+      "status": "mot_phan",
+      "source": "claude_observed",
+      "detail": "Trang chủ, Nhật ký, Hồ sơ tải được; mục Quản trị ẩn với user thường. Trợ lý AI chưa thử."
+    }
+  },
+  "rerun_2026_10_30": {
+    "backend_offline": { "command": "pytest tests -q", "passed": 310, "failed": 0 },
+    "android_unit": { "total": 122, "failed": 0 },
+    "android_lint": { "errors": 0 },
+    "instrumentation": {
+      "classes": ["AdminScreensTest", "AdminScenariosTest"],
+      "data": "repository giả, không gọi mạng; không thay thế thử Supabase thật",
+      "device": "Emulator Pixel_8, Android 17",
+      "runs": [
+        { "at_utc": "2026-10-30T14:34", "total": 17, "failed": 1, "detail": "superAdminMenuSecureFlagAndRotation: test đầu tiên ngay sau khi emulator khởi động nguội; bấm mục Người dùng nhưng màn hình vẫn ở Tổng quan. Giả thuyết: thao tác bị mất do máy quá tải, chưa chứng minh." },
+        { "at_utc": "2026-10-30T14:39", "total": 17, "failed": 0, "detail": "Chạy lại một lần, không đổi mã hay assertion" }
+      ]
+    },
+    "apk": {
+      "commit": "0590d59",
+      "base_url": "https://nutrisnap-api-7oc3.onrender.com/",
+      "backend_override": false,
+      "adb_reverse": "trống",
+      "sha256_prefix": "afaf097159d3d9f1"
+    }
+  },
+  "blockers": {
+    "test_project_token": "GD9_SUPER_ADMIN_ACCESS_TOKEN trống trong .env.gd9a-test; URL và secret key của project test đã có",
+    "sql_evidence_expired": "gd9a_supabase_sql_acceptance.json lập 2026-10-27T01:40Z, hết hạn 72 giờ lúc 2026-10-30T01:40Z. SHA-256 migration 12 và SQL test vẫn khớp mã hiện tại, nhưng phải chạy lại bộ SQL thật trước khi nghiệm thu live.",
+    "not_run_on_real_supabase": [
+      "Ma trận 5 tài khoản trong app, quyền thay đổi khi app đang chạy",
+      "Món, alias, xóa/khôi phục, người dùng, audit từ app",
+      "CSV qua SAF",
+      "Xoay, nền/hết phiên, process death, Recents, đăng xuất/đổi tài khoản, lỗi mạng trên dữ liệu thật",
+      "Trợ lý AI trên Render"
+    ],
+    "phase2": "Chưa triển khai, chờ Đợt 1 đạt theo chỉ đạo của sinh viên"
+  },
+  "decisions": {
+    "a14": "P2, phụ thuộc support_tickets do U21 (GĐ10) tạo; hoãn sang GĐ10, không chặn GĐ9",
+    "a06_withdraw_consent": "Chưa chốt: sinh viên yêu cầu không tự xóa ảnh nhật ký; còn chờ cách hiểu câu 'xóa ảnh khi người dùng rút lại đồng ý' (KeHoach dòng 461)"
+  }
+}

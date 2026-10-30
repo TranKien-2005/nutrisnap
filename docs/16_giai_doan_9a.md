@@ -1,6 +1,6 @@
 # GĐ9A — Backend admin, Đợt 1
 
-Phạm vi: A01, A12, A04, A03, A02. Nghiệm thu tự động trên Supabase test đạt ngày 27/10 (mục 9); ngày 27/10 đã chạy migration 12 trên Supabase production và deploy commit `37adc96` lên Render ([bằng chứng](eval/gd9a_production_deploy.json)); MFA production đã kiểm chứng; email reset thật và hồi quy app chưa kiểm chứng. Đợt 2 chưa bắt đầu.
+Phạm vi: A01, A12, A04, A03, A02. Nghiệm thu tự động trên Supabase test đạt ngày 27/10 (mục 9); ngày 27/10 đã chạy migration 12 trên Supabase production và deploy commit `37adc96` lên Render ([bằng chứng](eval/gd9a_production_deploy.json)); MFA production đã kiểm chứng; email reset thật đã đến hộp thư, còn thiếu thử mã từ thư admin gửi; hồi quy app mới một phần ([đồng bộ bằng chứng 30/10](eval/gd9_dong_bo_bang_chung.json)). Đợt 2 chưa bắt đầu.
 Tài liệu nền: `NutriSnap_TaiLieu_KeHoach.md` mục 8, 10, 11 và `14_giai_doan_8a.md`.
 
 ## 1. Ma trận quyền
@@ -343,14 +343,16 @@ Ký hiệu nguồn: **[SQL]** bộ SQL test do sinh viên chạy; **[live]** tes
 - [x] Dashboard chỉ aggregate, không tên món riêng, thống nhất đơn vị budget. [live] + [SQL]
 - [x] MFA TOTP Free thử aal1 bị chặn, aal2 được phép sau bật cấu hình. [live]
 - [x] Không có route admin đọc chat/ảnh bữa ăn không được phép; rate cả hai đường login. [live] + [offline]
-- [ ] Email đặt lại mật khẩu đến hộp thư thật. API gửi đã có test giả; **chưa kiểm tra thư đến hộp thư thật**.
+- [x] Email đặt lại mật khẩu đến hộp thư thật. 28/10 trên production: admin gửi một lệnh, audit `users.reset.requested/sent` lúc 11:05, sinh viên xác nhận nhận thư.
+- [ ] Đổi mật khẩu bằng **mã trong thư admin gửi**. Lần đổi 28/10 đạt nhưng dùng mã từ thư người dùng tự yêu cầu (`/auth/forgot` trước mỗi `/auth/reset`).
+- [ ] Nghiệm thu live chạy lại trên mã hiện tại. Bằng chứng SQL 27/10 đã quá 72 giờ từ 30/10, SHA vẫn khớp; phải chạy lại bộ SQL thật. Các ô trên phản ánh lượt 27/10.
 
 Triển khai production (Supabase production + Render):
 
 - [x] Xác định project Supabase production mà Render dùng (`rlxveokuxybxexhglyto`), sao lưu trước migration; khôi phục thử cục bộ khớp 58/58 bảng. [Claude] + xác nhận Render Environment
 - [x] Chạy `supabase/tests/gd9a_production_preflight.sql` (14/14 true), migration 12 hai lần trên production, bootstrap super_admin production. [SQL] do sinh viên chạy; chạy thử trước trên bản khôi phục cục bộ
 - [x] Deploy backend GĐ9A (`37adc96`) lên Render, `check_gd9a_render.py` verified; health/deep 200; thiếu token và sai mật khẩu 401; super_admin `GET /admin/me` 200.
-- [ ] Hồi quy thao tác app Android trên Render (đăng nhập user thường, nhật ký, trợ lý AI).
+- [ ] Hồi quy thao tác app Android trên Render. Đăng nhập user thường, trang chủ, nhật ký, hồ sơ đạt 28/10; **trợ lý AI chưa thử**.
 - [x] MFA production: super_admin đã đăng ký TOTP; phiên aal2 gọi `/admin/me` 200 (11 quyền), phiên chỉ mật khẩu 403 `MFA_REQUIRED`. Sinh viên chạy, [bằng chứng](eval/gd9a_production_deploy.json)
 
 Đợt 2 **chưa bắt đầu, chờ nghiệm thu Đợt 1**:

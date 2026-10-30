@@ -4,11 +4,12 @@
 
 ## Trạng thái và bằng chứng
 
-- Backend offline: 305 test đạt. Backend live: 16 test đạt, không skip; dự án `nutrisnap-test`, không phải production. Bao gồm hai người dùng thường không thể tự nâng quyền qua PostgREST hoặc `/me`, không thể gọi RPC đặc quyền, và mọi endpoint admin được bảo vệ.
+- **Mới nhất, 30/10 trên `0590d59`** ([đồng bộ bằng chứng](eval/gd9_dong_bo_bang_chung.json)): backend offline 310/310, unit 122/122, lint 0 lỗi, UI 17/17 dữ liệu giả (lượt đầu 16/17 ngay sau khởi động nguội, chạy lại đạt, nguyên nhân chưa chứng minh). Các mục dưới đây là lịch sử theo ngày ghi, không phải kết quả của mã mới.
+- 27/10: backend offline 305 test đạt. Backend live: 16 test đạt, không skip; dự án `nutrisnap-test`, không phải production. Bao gồm hai người dùng thường không thể tự nâng quyền qua PostgREST hoặc `/me`, không thể gọi RPC đặc quyền, và mọi endpoint admin được bảo vệ.
 - [Kết quả 9A](eval/gd9a_acceptance.json): test API/Auth/Storage thật, MFA aal1/aal2, kiểm tra quyền từ database trên JWT cũ, khóa/thu hồi phiên, CSV atomic/idempotent, audit bất biến. Bằng chứng SQL là lượt chạy đã xác minh ngày 25/10, không phải tuyên bố chạy lại SQL trong lượt 9B.
 - [Kiểm thử curl/HTTP](eval/gd9b_http.json): 5 tài khoản giả được tạo, đăng nhập, thử qua HTTP thật và xóa; 3 admin tương ứng 3 vai trò và 2 người dùng thường. Mỗi người dùng thường bị 403 trên mọi phương thức `/admin/*` có Bearer; `/admin/login` được thử riêng trong bộ live 9A. Token truyền cho curl qua stdin, không đặt trong dòng lệnh hay báo cáo.
 - [Hợp đồng Render](eval/gd9a_render_contract.json): ngày 27/10 Render đã chạy backend 9A commit `37adc96` trên Supabase production, `check_gd9a_render.py` verified, `ADMIN_REQUIRE_MFA` bật ([bằng chứng 9A](eval/gd9a_production_deploy.json)). Android Đợt 1 chưa nghiệm thu trên Render.
-- Email reset vẫn là bước thủ công còn lại của 9A; không nằm trong giao diện Đợt 1 này.
+- Email reset: có nút trong app từ `276e253`, nhập mã không gửi thêm thư từ `6fe788c`. Thư đã đến hộp thư thật 28/10; chưa thử đổi mật khẩu bằng mã từ thư admin gửi.
 - Kết quả Android cuối cùng ghi tại [nghiệm thu 9B](eval/gd9b_android.json). Test UI dùng dữ liệu tổng hợp, tách biệt với 5 tài khoản Supabase thật trong kiểm thử curl.
 - Lượt 27/10 (emulator Android 17): 118 unit test đạt, lint 0 lỗi, `AdminScreensTest` 7/7, backend offline 310 đạt. Đã sửa lỗi đổi mục trong `AdminActivity` (vẽ dữ liệu Tổng quan cũ khi sang Món ăn/Người dùng gây `NullPointerException`), có unit test hồi quy. APK dùng Render và publishable key đã cài lên emulator. TOTP và bảng thủ công **chưa xác minh**.
 - Lượt 27/10 tối: TOTP trong app đạt trên project test (emulator, backend loopback bật `ADMIN_REQUIRE_MFA`): aal1 → màn TOTP → mã sai bị từ chối → challenge mới → mã đúng → aal2 → `/admin/me` 200 → menu super_admin ([báo cáo kèm lịch sử mọi lượt chạy](eval/gd9b_mfa_android_test.json)). Đã sửa lỗi app: gọi lại `/admin/me` sau khi nhập mã dùng kết nối keep-alive server đã đóng, client admin không gửi lại nên hiện "Kết nối bị gián đoạn". Nay `IdempotentRetryInterceptor` gửi lại **một lần, chỉ GET** khi kết nối bị đứt (không cho timeout, call đã hủy, thao tác ghi); `AdminHttpRetryTest` tái hiện lỗi trước khi sửa. Sau sửa: unit 120/120, lint 0 lỗi, backend offline 310/310; APK Render production đã cài lại. Hai lượt thất bại sau sửa do mạng tới Supabase test chập chờn (backend 503, app hiện lỗi + Thử lại đúng thiết kế), được ghi trong báo cáo.
@@ -142,7 +143,7 @@ Tùy chọn `--android-tests` cần `adb` và emulator đã khởi động. Scri
 - [x] Code đăng ký và JSON không có vai trò; không thêm bí mật admin thật vào source.
 - [x] Test UI cổng/menu/FLAG_SECURE/xoay/403/hộp thoại khóa bằng repository giả (`AdminScreensTest` 7/7, 27/10).
 - [x] TOTP super_admin trong app trên project test: aal1 → mã sai bị từ chối → Lấy mã mới → mã đúng → aal2 → `/admin/me` 200 → nội dung admin ([báo cáo](eval/gd9b_mfa_android_test.json), 27/10).
-- [ ] Xác minh TOTP super_admin trong app với Supabase production qua Render (chỉ đọc: đăng nhập, mã TOTP, `/admin/me` 200). Cần sinh viên tự nhập mật khẩu và mã trên emulator; chưa thực hiện.
+- [x] Xác minh TOTP super_admin trong app với Supabase production qua Render: sinh viên tự nhập mật khẩu và mã, app vào Tổng quan với đủ 4 mục (28/10, Claude quan sát).
 - [ ] Hoàn tất bảng thao tác thủ công trên đủ 5 tài khoản trong app nối backend 9A đã triển khai, kèm ảnh UI phù hợp chính sách FLAG_SECURE.
 - [ ] Thử SAF với nhiều CSV thật, xác nhận toàn bộ before/after và audit sau từng thao tác ghi.
 - [ ] Thử nền/timeout 10 phút, process death, Recents, mạng yếu và Render ngủ trên thiết bị thực.
