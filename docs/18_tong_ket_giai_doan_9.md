@@ -47,8 +47,8 @@ Bốn lần lỗi 503/timeout ngày 25/10 vẫn được ghi mở; một số ng
 
 Các mục dưới đây không làm theo quyết định ngày 01/11, không được hiểu là đã đạt. Nên thử lại trước buổi bảo vệ nếu sẽ demo phần tương ứng; GĐ12 cũng có kiểm thử tổng thể.
 
-- Các màn hình Đợt 2 **chưa từng chạy với backend thật**: giao diện chỉ thử bằng dữ liệu giả, backend thử riêng trên project test. Có thể còn lỗi khi ghép nối, nhất là xuất file và xem ảnh.
-- Migration 13 trên production do sinh viên chạy; Claude chỉ xác nhận Render có route mới và trả 401 khi chưa đăng nhập, chưa gọi được khi đã đăng nhập.
+- Cập nhật 01/11: các màn hình Đợt 2 đã chạy thật trên app nối Render bằng super_admin tạm có TOTP, xem [GĐ12 phần 1](21_giai_doan_12_kiem_thu.md).
+- Migration 13 trên production do sinh viên chạy; các API Đợt 2 đã gọi đạt khi đăng nhập ngày 01/11.
 - Đổi mật khẩu bằng mã trong email do admin gửi.
 - Hồi quy app nối Render, gồm trợ lý AI; thiết bị thật khi mạng yếu và Render ngủ.
 - CSV: preview hết hạn và dữ liệu đổi sau preview trên app. Bước cấp quyền khi app đang mở chỉ được ghi nhận, không kiểm tra.

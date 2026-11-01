@@ -1,0 +1,137 @@
+{
+ "stage": "GD12-1-UI",
+ "checked_at": "2026-11-01T13:34:19.272730+00:00",
+ "backend": "https://nutrisnap-api-7oc3.onrender.com",
+ "run": "a519e87f",
+ "environment": "APK trỏ Render trên emulator Android 17",
+ "steps": [
+  {
+   "step": "user.login",
+   "passed": true
+  },
+  {
+   "step": "user.home",
+   "passed": true
+  },
+  {
+   "step": "user.diary_shows_meal",
+   "passed": true
+  },
+  {
+   "step": "user.stats",
+   "passed": true
+  },
+  {
+   "step": "user.water",
+   "passed": true
+  },
+  {
+   "step": "user.weight",
+   "passed": true
+  },
+  {
+   "step": "user.my_foods",
+   "passed": true
+  },
+  {
+   "step": "user.badges",
+   "passed": true
+  },
+  {
+   "step": "user.notifications",
+   "passed": true
+  },
+  {
+   "step": "user.settings",
+   "passed": true
+  },
+  {
+   "step": "user.profile",
+   "passed": true
+  },
+  {
+   "step": "user.ai_consent_accept_ui",
+   "passed": true
+  },
+  {
+   "step": "user.chat_real_gemini_ui",
+   "passed": true,
+   "reply_chars": 495
+  },
+  {
+   "step": "admin.totp_login",
+   "passed": true
+  },
+  {
+   "step": "admin.five_tabs",
+   "passed": true,
+   "tabs": [
+    "Tổng quan",
+    "Món ăn",
+    "Người dùng",
+    "Nhật ký",
+    "Thêm"
+   ]
+  },
+  {
+   "step": "admin.tab_Món ăn",
+   "passed": true
+  },
+  {
+   "step": "admin.tab_Người dùng",
+   "passed": true
+  },
+  {
+   "step": "admin.tab_Nhật ký",
+   "passed": true
+  },
+  {
+   "step": "admin.tab_Tổng quan",
+   "passed": true
+  },
+  {
+   "step": "dot2.suggestion_reject_ui",
+   "passed": true
+  },
+  {
+   "step": "dot2.suggestion_approve_with_allergen_ui",
+   "passed": true
+  },
+  {
+   "step": "user.notification_received",
+   "passed": true,
+   "unread": 2
+  },
+  {
+   "step": "dot2.feedback_view_image_accept_ui",
+   "passed": true
+  },
+  {
+   "step": "dot2.ai_usage_ui",
+   "passed": true
+  },
+  {
+   "step": "dot2.chat_reported_ui",
+   "passed": true
+  },
+  {
+   "step": "dot2.settings_open_cancel_ui",
+   "passed": true
+  },
+  {
+   "step": "dot2.report_export_saved_ui",
+   "passed": true,
+   "file_bytes": 378
+  }
+ ],
+ "app_crashes": [],
+ "cleanup": {
+  "foods": 1,
+  "accounts": 2,
+  "errors": [],
+  "accounts_left": 0
+ },
+ "total": 27,
+ "failed": [],
+ "passed": true
+}

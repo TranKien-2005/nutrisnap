@@ -736,6 +736,7 @@ Làm theo thứ tự ưu tiên: A01 đăng nhập và phân quyền → A04 qu�
 - Tùy chọn: quét mã vạch, ghi bằng giọng nói, huy hiệu, offline.
 
 ### Giai đoạn 11. Mô hình dự phòng và đánh giá AI (Tuần 11–13, có thể làm sớm hơn bởi một thành viên riêng)
+**Cập nhật 01/11/2026: không làm phần huấn luyện mô hình và endpoint dự phòng, xem `docs/21_giai_doan_12_kiem_thu.md`.**
 - Tinh chỉnh một mô hình phân loại (ví dụ EfficientNet-B0 hoặc ViT) trên 30VNFoods bằng Colab/Kaggle; đo độ chính xác top-1 và top-5.
 - Triển khai thành endpoint dự phòng; thử so sánh với Gemini trên cùng bộ ảnh kiểm thử.
 - **Bàn giao:** bảng so sánh Gemini, mô hình tự huấn luyện và phương án kết hợp, dùng cho chương "Đánh giá".

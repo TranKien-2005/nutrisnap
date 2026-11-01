@@ -1,0 +1,978 @@
+{
+ "stage": "GD12-1",
+ "checked_at": "2026-11-01T13:15:22.986026+00:00",
+ "backend": "https://nutrisnap-api-7oc3.onrender.com",
+ "run": "05653ef8",
+ "steps": [
+  {
+   "step": "auth.register",
+   "passed": true,
+   "status": 201,
+   "ms": 1981
+  },
+  {
+   "step": "auth.register_requires_terms",
+   "passed": true,
+   "status": 422,
+   "ms": 78
+  },
+  {
+   "step": "auth.login",
+   "passed": true,
+   "status": 200,
+   "ms": 628
+  },
+  {
+   "step": "auth.login_wrong_password",
+   "passed": true,
+   "status": 401,
+   "ms": 406
+  },
+  {
+   "step": "auth.refresh",
+   "passed": true,
+   "status": 200,
+   "ms": 820
+  },
+  {
+   "step": "auth.change_password_wrong_current",
+   "passed": true,
+   "status": 400,
+   "ms": 340
+  },
+  {
+   "step": "auth.change_password",
+   "passed": true,
+   "status": 200,
+   "ms": 486
+  },
+  {
+   "step": "auth.login_new_password",
+   "passed": true,
+   "status": 200,
+   "ms": 820
+  },
+  {
+   "step": "auth.logout",
+   "passed": true,
+   "status": 200,
+   "ms": 247
+  },
+  {
+   "step": "me.get",
+   "passed": true,
+   "status": 200,
+   "ms": 378
+  },
+  {
+   "step": "me.profile_completed",
+   "passed": true
+  },
+  {
+   "step": "me.update",
+   "passed": true,
+   "status": 200,
+   "ms": 552
+  },
+  {
+   "step": "me.cannot_self_promote_role_ignored",
+   "passed": true,
+   "status": 200,
+   "ms": 259
+  },
+  {
+   "step": "me.role_still_user",
+   "passed": true,
+   "status": 200,
+   "ms": 651
+  },
+  {
+   "step": "me.role_unchanged",
+   "passed": true
+  },
+  {
+   "step": "me.goal",
+   "passed": true,
+   "status": 200,
+   "ms": 578
+  },
+  {
+   "step": "me.goal_recalculate",
+   "passed": true,
+   "status": 200,
+   "ms": 665
+  },
+  {
+   "step": "me.goal_water",
+   "passed": true,
+   "status": 200,
+   "ms": 485
+  },
+  {
+   "step": "foods.search_no_accent",
+   "passed": true,
+   "status": 200,
+   "ms": 367
+  },
+  {
+   "step": "foods.search_has_results",
+   "passed": true
+  },
+  {
+   "step": "foods.detail",
+   "passed": true,
+   "status": 200,
+   "ms": 242
+  },
+  {
+   "step": "foods.custom_create",
+   "passed": true,
+   "status": 201,
+   "ms": 572
+  },
+  {
+   "step": "foods.custom_update",
+   "passed": true,
+   "status": 200,
+   "ms": 498
+  },
+  {
+   "step": "foods.custom_other_user_denied",
+   "passed": true,
+   "status": 404,
+   "ms": 234
+  },
+  {
+   "step": "foods.mine",
+   "passed": true,
+   "status": 200,
+   "ms": 264
+  },
+  {
+   "step": "foods.mine_has_custom",
+   "passed": true
+  },
+  {
+   "step": "meals.create_from_food",
+   "passed": true,
+   "status": 201,
+   "ms": 390
+  },
+  {
+   "step": "meals.create_manual",
+   "passed": true,
+   "status": 201,
+   "ms": 1673
+  },
+  {
+   "step": "meals.invalid_rejected",
+   "passed": true,
+   "status": 422,
+   "ms": 133
+  },
+  {
+   "step": "meals.list_day",
+   "passed": true,
+   "status": 200,
+   "ms": 253
+  },
+  {
+   "step": "meals.list_has_two",
+   "passed": true
+  },
+  {
+   "step": "meals.detail",
+   "passed": true,
+   "status": 200,
+   "ms": 296
+  },
+  {
+   "step": "meals.other_user_denied",
+   "passed": true,
+   "status": 404,
+   "ms": 240
+  },
+  {
+   "step": "meals.update",
+   "passed": true,
+   "status": 200,
+   "ms": 395
+  },
+  {
+   "step": "meals.copy",
+   "passed": true,
+   "status": 201,
+   "ms": 480
+  },
+  {
+   "step": "meals.delete",
+   "passed": true,
+   "status": 204,
+   "ms": 260
+  },
+  {
+   "step": "meals.deleted_gone",
+   "passed": true,
+   "status": 404,
+   "ms": 300
+  },
+  {
+   "step": "stats.daily",
+   "passed": true,
+   "status": 200,
+   "ms": 371
+  },
+  {
+   "step": "stats.daily_counts_meal",
+   "passed": true
+  },
+  {
+   "step": "stats.range",
+   "passed": true,
+   "status": 200,
+   "ms": 225
+  },
+  {
+   "step": "stats.summary",
+   "passed": true,
+   "status": 200,
+   "ms": 332
+  },
+  {
+   "step": "stats.streak",
+   "passed": true,
+   "status": 200,
+   "ms": 277
+  },
+  {
+   "step": "stats.streak_two_days",
+   "passed": true
+  },
+  {
+   "step": "water.add",
+   "passed": true,
+   "status": 201,
+   "ms": 601
+  },
+  {
+   "step": "water.invalid",
+   "passed": true,
+   "status": 422,
+   "ms": 132
+  },
+  {
+   "step": "water.day",
+   "passed": true,
+   "status": 200,
+   "ms": 335
+  },
+  {
+   "step": "water.range",
+   "passed": true,
+   "status": 200,
+   "ms": 254
+  },
+  {
+   "step": "weight.add",
+   "passed": true,
+   "status": 201,
+   "ms": 704
+  },
+  {
+   "step": "weight.list",
+   "passed": true,
+   "status": 200,
+   "ms": 868
+  },
+  {
+   "step": "ai.consent_get",
+   "passed": true,
+   "status": 200,
+   "ms": 336
+  },
+  {
+   "step": "ai.chat_blocked_without_consent",
+   "passed": true,
+   "status": 403,
+   "ms": 257
+  },
+  {
+   "step": "ai.consent_accept",
+   "passed": true,
+   "status": 200,
+   "ms": 331
+  },
+  {
+   "step": "ai.chat",
+   "passed": true,
+   "status": 200,
+   "ms": 3206
+  },
+  {
+   "step": "ai.chat_has_reply",
+   "passed": true
+  },
+  {
+   "step": "ai.chat_has_disclaimer",
+   "passed": true
+  },
+  {
+   "step": "ai.chat_crisis_safety",
+   "passed": true,
+   "status": 200,
+   "ms": 648
+  },
+  {
+   "step": "ai.crisis_shows_hotline",
+   "passed": true
+  },
+  {
+   "step": "ai.chat_history",
+   "passed": true,
+   "status": 200,
+   "ms": 330
+  },
+  {
+   "step": "ai.history_has_reply",
+   "passed": true
+  },
+  {
+   "step": "ai.chat_report",
+   "passed": true,
+   "status": 200,
+   "ms": 278
+  },
+  {
+   "step": "ai.menu_suggest",
+   "passed": true,
+   "status": 200,
+   "ms": 3043
+  },
+  {
+   "step": "ai.menu_list",
+   "passed": true,
+   "status": 200,
+   "ms": 252
+  },
+  {
+   "step": "ai.menu_get",
+   "passed": true,
+   "status": 200,
+   "ms": 647
+  },
+  {
+   "step": "ai.menu_other_user_denied",
+   "passed": true,
+   "status": 404,
+   "ms": 241
+  },
+  {
+   "step": "ai.menu_add_to_diary",
+   "passed": true,
+   "status": 201,
+   "ms": 1078
+  },
+  {
+   "step": "ai.menu_add_twice_conflict",
+   "passed": true,
+   "status": 409,
+   "ms": 279
+  },
+  {
+   "step": "ai.menu_swap_keeps_validation",
+   "passed": true,
+   "status": 200,
+   "ms": 768
+  },
+  {
+   "step": "ai.menu_delete",
+   "passed": true,
+   "status": 204,
+   "ms": 345
+  },
+  {
+   "step": "ai.insight_daily",
+   "passed": true,
+   "status": 200,
+   "ms": 2749
+  },
+  {
+   "step": "ai.insight_weekly",
+   "passed": true,
+   "status": 200,
+   "ms": 524
+  },
+  {
+   "step": "ai.recognize_not_food",
+   "passed": true,
+   "status": 200,
+   "ms": 6925
+  },
+  {
+   "step": "ai.recognize_blank_is_not_food",
+   "passed": true
+  },
+  {
+   "step": "ai.recognize_rejects_non_image",
+   "passed": true,
+   "status": 415,
+   "ms": 447
+  },
+  {
+   "step": "ai.recognize_food_photo",
+   "passed": true,
+   "status": 200,
+   "ms": 6549
+  },
+  {
+   "step": "ai.recognize_finds_food",
+   "passed": true
+  },
+  {
+   "step": "meals.create_from_ai_edit_creates_feedback",
+   "passed": true,
+   "status": 201,
+   "ms": 773
+  },
+  {
+   "step": "ai.chat_clear_pending_reports_kept",
+   "passed": true,
+   "status": 200,
+   "ms": 1196
+  },
+  {
+   "step": "ai.chat_clear_history",
+   "passed": true,
+   "status": 204,
+   "ms": 278
+  },
+  {
+   "step": "ai.consent_revoke",
+   "passed": true,
+   "status": 200,
+   "ms": 402
+  },
+  {
+   "step": "ai.chat_blocked_after_revoke",
+   "passed": true,
+   "status": 403,
+   "ms": 311
+  },
+  {
+   "step": "perm.no_token",
+   "passed": true,
+   "status": 401,
+   "ms": 388
+  },
+  {
+   "step": "perm.user_denied_admin",
+   "passed": true,
+   "status": 403,
+   "ms": 359
+  },
+  {
+   "step": "perm.user_denied_dot2",
+   "passed": true,
+   "status": 403,
+   "ms": 481
+  },
+  {
+   "step": "perm.support_denied_foods",
+   "passed": true,
+   "status": 403,
+   "ms": 425
+  },
+  {
+   "step": "perm.support_denied_suggestions",
+   "passed": true,
+   "status": 403,
+   "ms": 444
+  },
+  {
+   "step": "perm.content_denied_users",
+   "passed": true,
+   "status": 403,
+   "ms": 450
+  },
+  {
+   "step": "perm.content_denied_settings",
+   "passed": true,
+   "status": 403,
+   "ms": 404
+  },
+  {
+   "step": "perm.super_without_totp_denied",
+   "passed": true,
+   "status": 403,
+   "ms": 500
+  },
+  {
+   "step": "perm.super_needs_mfa_code",
+   "passed": true
+  },
+  {
+   "step": "perm.totp_verify",
+   "passed": true
+  },
+  {
+   "step": "admin.me_super_aal2",
+   "passed": true,
+   "status": 200,
+   "ms": 789
+  },
+  {
+   "step": "admin.me_has_dot2_permissions",
+   "passed": true
+  },
+  {
+   "step": "admin.me_content",
+   "passed": true,
+   "status": 200,
+   "ms": 500
+  },
+  {
+   "step": "admin.me_support",
+   "passed": true,
+   "status": 200,
+   "ms": 582
+  },
+  {
+   "step": "admin.stats",
+   "passed": true,
+   "status": 200,
+   "ms": 675
+  },
+  {
+   "step": "admin.foods_list",
+   "passed": true,
+   "status": 200,
+   "ms": 441
+  },
+  {
+   "step": "admin.food_create",
+   "passed": true,
+   "status": 201,
+   "ms": 423
+  },
+  {
+   "step": "admin.food_invalid_macro",
+   "passed": true,
+   "status": 422,
+   "ms": 371
+  },
+  {
+   "step": "admin.food_detail",
+   "passed": true,
+   "status": 200,
+   "ms": 439
+  },
+  {
+   "step": "admin.food_update",
+   "passed": true,
+   "status": 200,
+   "ms": 569
+  },
+  {
+   "step": "admin.alias_add",
+   "passed": true,
+   "status": 200,
+   "ms": 459
+  },
+  {
+   "step": "admin.food_delete_soft",
+   "passed": true,
+   "status": 200,
+   "ms": 442
+  },
+  {
+   "step": "admin.food_restore",
+   "passed": true,
+   "status": 200,
+   "ms": 469
+  },
+  {
+   "step": "admin.csv_preview",
+   "passed": true,
+   "status": 200,
+   "ms": 616
+  },
+  {
+   "step": "admin.csv_preview_no_write",
+   "passed": true
+  },
+  {
+   "step": "admin.csv_commit",
+   "passed": true,
+   "status": 200,
+   "ms": 469
+  },
+  {
+   "step": "admin.csv_commit_repeat",
+   "passed": true,
+   "status": 200,
+   "ms": 506
+  },
+  {
+   "step": "admin.csv_single_row",
+   "passed": true
+  },
+  {
+   "step": "admin.foods_export",
+   "passed": true,
+   "status": 200,
+   "ms": 502
+  },
+  {
+   "step": "admin.foods_export_csv",
+   "passed": true
+  },
+  {
+   "step": "admin.users_list",
+   "passed": true,
+   "status": 200,
+   "ms": 513
+  },
+  {
+   "step": "admin.users_finds_user",
+   "passed": true
+  },
+  {
+   "step": "admin.user_detail_minimal",
+   "passed": true,
+   "status": 200,
+   "ms": 419
+  },
+  {
+   "step": "admin.user_detail_no_health",
+   "passed": true
+  },
+  {
+   "step": "admin.lock_short_reason",
+   "passed": true,
+   "status": 422,
+   "ms": 415
+  },
+  {
+   "step": "admin.lock",
+   "passed": true,
+   "status": 200,
+   "ms": 624
+  },
+  {
+   "step": "admin.locked_user_blocked",
+   "passed": true,
+   "status": 403,
+   "ms": 136
+  },
+  {
+   "step": "admin.support_cannot_lock_admin",
+   "passed": true,
+   "status": 403,
+   "ms": 459
+  },
+  {
+   "step": "admin.unlock",
+   "passed": true,
+   "status": 200,
+   "ms": 422
+  },
+  {
+   "step": "admin.old_session_revoked",
+   "passed": true,
+   "status": 401,
+   "ms": 192
+  },
+  {
+   "step": "admin.role_support_denied",
+   "passed": true,
+   "status": 403,
+   "ms": 518
+  },
+  {
+   "step": "admin.role_change_super",
+   "passed": true,
+   "status": 200,
+   "ms": 424
+  },
+  {
+   "step": "admin.role_restore_super",
+   "passed": true,
+   "status": 200,
+   "ms": 471
+  },
+  {
+   "step": "admin.self_lock_blocked",
+   "passed": true,
+   "status": 403,
+   "ms": 499
+  },
+  {
+   "step": "admin.audit_list",
+   "passed": true,
+   "status": 200,
+   "ms": 461
+  },
+  {
+   "step": "admin.audit_has_rows",
+   "passed": true
+  },
+  {
+   "step": "foods.suggest_approve",
+   "passed": true,
+   "status": 201,
+   "ms": 910
+  },
+  {
+   "step": "foods.suggest_reject",
+   "passed": true,
+   "status": 201,
+   "ms": 481
+  },
+  {
+   "step": "foods.suggest_merge",
+   "passed": true,
+   "status": 201,
+   "ms": 1162
+  },
+  {
+   "step": "dot2.suggestions_list",
+   "passed": true,
+   "status": 200,
+   "ms": 818
+  },
+  {
+   "step": "dot2.suggestions_visible",
+   "passed": true
+  },
+  {
+   "step": "dot2.suggestions_hide_owner",
+   "passed": true
+  },
+  {
+   "step": "dot2.suggestion_approve",
+   "passed": true,
+   "status": 200,
+   "ms": 543
+  },
+  {
+   "step": "dot2.approve_is_public_with_tags",
+   "passed": true
+  },
+  {
+   "step": "dot2.suggestion_reject_short",
+   "passed": true,
+   "status": 422,
+   "ms": 432
+  },
+  {
+   "step": "dot2.suggestion_reject",
+   "passed": true,
+   "status": 200,
+   "ms": 442
+  },
+  {
+   "step": "dot2.suggestion_merge",
+   "passed": true,
+   "status": 200,
+   "ms": 532
+  },
+  {
+   "step": "notifications.list_after_review",
+   "passed": true,
+   "status": 200,
+   "ms": 702
+  },
+  {
+   "step": "notifications.three_results",
+   "passed": true
+  },
+  {
+   "step": "notifications.read",
+   "passed": true,
+   "status": 200,
+   "ms": 241
+  },
+  {
+   "step": "notifications.other_user_denied",
+   "passed": true,
+   "status": 404,
+   "ms": 376
+  },
+  {
+   "step": "dot2.feedback_list",
+   "passed": true,
+   "status": 200,
+   "ms": 419
+  },
+  {
+   "step": "dot2.feedback_image_consented",
+   "passed": true,
+   "status": 200,
+   "ms": 823
+  },
+  {
+   "step": "dot2.feedback_accept",
+   "passed": true,
+   "status": 200,
+   "ms": 479
+  },
+  {
+   "step": "dot2.feedback_export_zip",
+   "passed": true,
+   "status": 200,
+   "ms": 798
+  },
+  {
+   "step": "dot2.feedback_export_has_image_without_user_path",
+   "passed": true
+  },
+  {
+   "step": "dot2.feedback_image_blocked_after_revoke",
+   "passed": true,
+   "status": 403,
+   "ms": 619
+  },
+  {
+   "step": "dot2.ai_usage",
+   "passed": true,
+   "status": 200,
+   "ms": 477
+  },
+  {
+   "step": "dot2.ai_usage_has_data",
+   "passed": true
+  },
+  {
+   "step": "dot2.chat_reported",
+   "passed": true,
+   "status": 200,
+   "ms": 501
+  },
+  {
+   "step": "dot2.chat_reported_contains",
+   "passed": true
+  },
+  {
+   "step": "dot2.chat_reported_no_user",
+   "passed": true
+  },
+  {
+   "step": "dot2.chat_review",
+   "passed": true,
+   "status": 200,
+   "ms": 472
+  },
+  {
+   "step": "dot2.settings_list",
+   "passed": true,
+   "status": 200,
+   "ms": 424
+  },
+  {
+   "step": "dot2.settings_save_same_value",
+   "passed": true,
+   "status": 200,
+   "ms": 438
+  },
+  {
+   "step": "dot2.settings_invalid_value",
+   "passed": true,
+   "status": 422,
+   "ms": 386
+  },
+  {
+   "step": "dot2.settings_unknown_key",
+   "passed": true,
+   "status": 404,
+   "ms": 363
+  },
+  {
+   "step": "dot2.settings_crisis_needs_number",
+   "passed": true,
+   "status": 422,
+   "ms": 387
+  },
+  {
+   "step": "dot2.prompts_list",
+   "passed": true,
+   "status": 200,
+   "ms": 497
+  },
+  {
+   "step": "dot2.prompt_preview",
+   "passed": true,
+   "status": 200,
+   "ms": 404
+  },
+  {
+   "step": "dot2.reports_week",
+   "passed": true,
+   "status": 200,
+   "ms": 517
+  },
+  {
+   "step": "dot2.reports_month",
+   "passed": true,
+   "status": 200,
+   "ms": 453
+  },
+  {
+   "step": "dot2.reports_export",
+   "passed": true,
+   "status": 200,
+   "ms": 527
+  },
+  {
+   "step": "dot2.reports_export_csv",
+   "passed": true
+  },
+  {
+   "step": "account.export",
+   "passed": true,
+   "status": 200,
+   "ms": 981
+  },
+  {
+   "step": "account.export_own_only",
+   "passed": true
+  },
+  {
+   "step": "account.delete_admin_blocked",
+   "passed": true,
+   "status": 409,
+   "ms": 284
+  },
+  {
+   "step": "account.delete_wrong_password",
+   "passed": true,
+   "status": 400,
+   "ms": 353
+  },
+  {
+   "step": "account.delete",
+   "passed": true,
+   "status": 200,
+   "ms": 1315
+  },
+  {
+   "step": "account.delete_removes_profile",
+   "passed": true
+  }
+ ],
+ "recognized": [
+  "Phở bò"
+ ],
+ "alias_response_keys": [
+  "id",
+  "ok"
+ ],
+ "cleanup": {
+  "foods": 3,
+  "accounts": 6,
+  "errors": [],
+  "accounts_left": 0
+ },
+ "total": 170,
+ "failed": [],
+ "passed": true
+}

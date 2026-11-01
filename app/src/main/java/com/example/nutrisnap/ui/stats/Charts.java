@@ -161,6 +161,8 @@ public final class Charts {
                 entry(ctx.getString(R.string.status_under), statusColor(ctx, "under"), Legend.LegendForm.SQUARE),
                 entry(ctx.getString(R.string.legend_goal), color(ctx, R.color.chart_goal), Legend.LegendForm.LINE),
         });
+        // Tính lại bố cục chú thích theo danh sách mới; thiếu bước này LegendRenderer đọc vượt mảng và app crash.
+        chart.notifyDataSetChanged();
         chart.invalidate();
     }
 
@@ -216,6 +218,7 @@ public final class Charts {
         chart.getLegend().setCustom(new LegendEntry[]{
                 entry(ctx.getString(R.string.legend_water_ml), color(ctx, R.color.macro_protein), Legend.LegendForm.SQUARE),
                 entry(ctx.getString(R.string.legend_goal), color(ctx, R.color.chart_goal), Legend.LegendForm.LINE)});
+        chart.notifyDataSetChanged();
         chart.invalidate();
     }
 
