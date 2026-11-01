@@ -52,10 +52,14 @@ def read_notification(notification_id: int, user: CurrentUserDep):
 
 
 # ---------- U21 ----------
-def _all_rows(db, table: str, columns: str) -> list[dict]:
+def _all_rows(db, table: str, columns: str, user_id: str) -> list[dict]:
     rows, start = [], 0
     while True:
-        page = db.table(table).select(columns).order("user_id" if table == "ai_consents" else "id")\
+        query = db.table(table).select(columns)
+        if table == "foods":
+            # RLS cho phép đọc cả danh mục món chung; file xuất chỉ gồm món của người dùng.
+            query = query.eq("owner_id", user_id)
+        page = query.order("user_id" if table == "ai_consents" else "id")\
             .range(start, start + PAGE - 1).execute().data
         rows += page
         if len(page) < PAGE:
@@ -70,7 +74,7 @@ def export_me(user: CurrentUserDep):
     data = {"exported_at": datetime.now(timezone.utc).isoformat(), "user_id": user.id, "email": user.email,
             "note": "Ảnh bữa ăn không nằm trong file này; image_path là vị trí lưu ảnh."}
     for name, (table, columns) in EXPORT_TABLES.items():
-        data[name] = _all_rows(db, table, columns)
+        data[name] = _all_rows(db, table, columns, user.id)
     return Response(json.dumps(data, ensure_ascii=False, indent=1, default=str), media_type="application/json; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="nutrisnap_du_lieu.json"'})
 

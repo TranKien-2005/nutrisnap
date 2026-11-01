@@ -462,8 +462,8 @@ Withdrawn at: %3$s</string>
     <string name="badges_title">Achievements</string>
     <string name="badge_earned">Earned</string>
     <string name="badge_progress">Progress: %1$d / %2$d</string>
-    <string name="streak_current">Current streak: %1$d days</string>
-    <string name="streak_longest">Longest: %1$d days in a row with meals logged</string>
+    <string name="streak_current">Current streak (days): %1$d</string>
+    <string name="streak_longest">Longest run with meals logged (days): %1$d</string>
     <string name="badge_first_meal">Getting started</string>
     <string name="badge_first_meal_desc">Log your first meal</string>
     <string name="badge_streak_7">A steady week</string>

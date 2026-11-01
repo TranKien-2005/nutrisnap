@@ -45,4 +45,6 @@ Phạm vi: U19 (nhắc nhở, thông báo), U21 (cài đặt, xuất và xóa d�
 
 Lượt đầu của `SettingsScreensTest` hỏng 3/3 vì hộp thoại "System UI isn't responding" của emulator che màn hình, không phải lỗi app.
 
-Chưa kiểm thử: màn Thông báo trên thiết bị, nhắc nhở hiện thật theo giờ, đổi ngôn ngữ khi chạy, luồng xuất và xóa dữ liệu trên app với backend thật; các API trên Render khi đã đăng nhập.
+**Trên backend thật (Render + Supabase production, ngày 01/11):** `backend/scripts/check_gd10_render.py` dùng tài khoản tạm, chạy qua API và UI app trên emulator: đăng ký, ghi bữa, chuỗi ngày, xuất dữ liệu, màn Thành tích, Thông báo, đổi giao diện, xóa tài khoản sai rồi đúng mật khẩu. [Báo cáo](eval/gd10_render_live.json). Lượt này phát hiện file xuất lẫn cả danh mục món chung; đã sửa.
+
+Chưa kiểm thử: nhắc nhở hiện thật theo giờ, đổi ngôn ngữ khi chạy, nút xuất dữ liệu lưu file trên app, thông báo có nội dung thật, điện thoại thật.

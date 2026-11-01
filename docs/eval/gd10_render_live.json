@@ -1,0 +1,55 @@
+{
+  "stage": "GD10",
+  "checked_at": "2026-11-01T06:36:10.220761+00:00",
+  "backend": "https://nutrisnap-api-7oc3.onrender.com",
+  "environment": "Render + Supabase production; emulator Android",
+  "steps": [
+    {
+      "step": "register_login",
+      "passed": true
+    },
+    {
+      "step": "api_streak_after_real_meal",
+      "passed": true,
+      "current_streak": 1
+    },
+    {
+      "step": "api_notifications_empty",
+      "passed": true
+    },
+    {
+      "step": "api_export_contains_meal",
+      "passed": true,
+      "bytes": 211965
+    },
+    {
+      "step": "ui_login_render",
+      "passed": true
+    },
+    {
+      "step": "ui_badges_real_data",
+      "passed": true,
+      "shown": [
+        "Current streak: 1 days"
+      ]
+    },
+    {
+      "step": "ui_notifications_real_data",
+      "passed": true
+    },
+    {
+      "step": "ui_settings_theme_switch_no_crash",
+      "passed": true
+    },
+    {
+      "step": "ui_delete_wrong_password_keeps_account",
+      "passed": true
+    },
+    {
+      "step": "ui_delete_account_removes_login",
+      "passed": true,
+      "login_status": 401
+    }
+  ],
+  "passed": true
+}

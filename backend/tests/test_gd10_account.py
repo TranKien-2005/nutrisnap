@@ -84,7 +84,7 @@ def test_delete_removes_nested_images_then_user(client, profiles, monkeypatch):
 def test_export_uses_user_token_and_is_attachment(client, profiles, monkeypatch):
     uid, auth = headers(profiles)
     query = Mock()
-    for method in ("table", "select", "order", "range"):
+    for method in ("table", "select", "order", "range", "eq"):
         getattr(query, method).return_value = query
     query.execute.return_value = SimpleNamespace(data=[{"id": 1, "ghi_chu": "Phở"}])
     tokens = []
@@ -94,6 +94,7 @@ def test_export_uses_user_token_and_is_attachment(client, profiles, monkeypatch)
     body = res.json()
     assert body["user_id"] == uid and set(account.EXPORT_TABLES) <= set(body) and "Phở" in res.text
     assert tokens == [auth["Authorization"].split()[1]]
+    query.eq.assert_called_once_with("owner_id", uid)  # Không xuất cả danh mục món chung.
 
 
 def test_read_unknown_notification_404(client, profiles, monkeypatch):
