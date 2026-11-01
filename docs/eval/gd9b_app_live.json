@@ -1,158 +1,68 @@
 {
   "stage": "GD9B-dot-1",
   "check": "Thao tác quản trị trong app qua UI thật",
-  "checked_at": "2026-10-31T02:09:54.971945+00:00",
-  "commit": "bd4538b",
+  "checked_at": "2026-11-01T02:52:09.949659+00:00",
+  "source": {
+    "head": "8d69c5b",
+    "dirty_files": [
+      " M app/src/main/java/com/example/nutrisnap/data/remote/ApiClient.java",
+      " M app/src/main/java/com/example/nutrisnap/ui/admin/AdminActivity.java",
+      " M backend/app/api/deps.py",
+      " M backend/app/core/supabase_client.py",
+      " M backend/app/services/admin_service.py",
+      " M backend/scripts/check_gd9b_app_live.py"
+    ],
+    "sha256": "81e1b8cc8b58972952523c69fd4c79f752c81110892d9bcfef5bdef77888900e"
+  },
   "environment": "Emulator Android 17 + FastAPI loopback (ADMIN_REQUIRE_MFA=false) + Supabase test; không phải production/thiết bị thật",
   "phases": [
     {
+      "run_id": "be18f0",
       "phase": "matrix",
       "passed": true,
-      "seconds": 568
+      "seconds": 394
     },
     {
+      "run_id": "be18f0",
       "phase": "foods",
-      "passed": false,
-      "error_type": "TimeoutError",
-      "error": "field:Protein",
-      "at": "phase:140 > foods:329 > fill:116 > field:113",
-      "top_activity": ".ui.admin.FoodEditorActivity",
-      "screen_texts": [
-        "Bảng TP Việt Nam",
-        "Chọn các nguyên liệu có trong món.",
-        "Cá",
-        "Công thức",
-        "Cần xác minh lại số liệu",
-        "GD9B",
-        "Gia cầm",
-        "Gluten",
-        "Hạt cây",
-        "Hải sản có vỏ",
-        "Lưu món",
-        "Mè (vừng)",
-        "Nguồn dữ liệu",
-        "Nguồn và kiểm duyệt",
-        "Nội dung được hiển thị như văn bản thuần. Server kiểm tra lại toàn bộ khi lưu.",
-        "Server kiểm tra lại toàn bộ dữ liệu khi lưu.",
-        "Sữa",
-        "Thành phần dễ gây dị ứng / hạn chế ăn",
-        "Thêm món mới",
-        "Thịt",
-        "Trứng",
-        "Tên bảng, đường dẫn hoặc ghi chú nguồn số liệu",
-        "Tên khẩu phần (tùy chọn), Ví dụ: 1 tô, 1 đĩa",
-        "Tự nhập",
-        "USDA",
-        "Ví dụ: 1 tô, 1 đĩa",
-        "Đậu nành",
-        "Đậu phộng"
-      ],
-      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+      "passed": true,
+      "seconds": 340
     },
     {
+      "run_id": "be18f0",
       "phase": "csv",
-      "passed": false,
-      "error_type": "TimeoutError",
-      "error": "seek:gd9b_0f3b56_big.csv",
-      "at": "phase:140 > csv_flow:409 > pick:397 > seek:73",
-      "top_activity": ".ui.admin.AdminActivity",
-      "screen_texts": [
-        "Bộ lọc",
-        "CSV tối đa 2 MiB / 1.000 dòng. Dữ liệu chỉ được ghi sau khi bạn xem trước và xác nhận.",
-        "Chưa ghi dữ liệu",
-        "Chọn file khác",
-        "File không hợp lệ: CSV UTF-8 hoặc XLSX giá trị, tối đa 1000 dòng/40 cột",
-        "Khu quản trị NutriSnap",
-        "Không có dữ liệu phù hợp",
-        "Món ăn",
-        "Nhập CSV",
-        "Thêm món",
-        "Tìm tên hoặc mã món",
-        "Tổng quan",
-        "Xem trước CSV",
-        "Đóng xem trước"
-      ],
-      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+      "passed": true,
+      "seconds": 361
     },
     {
+      "run_id": "be18f0",
       "phase": "users",
-      "passed": false,
-      "error_type": "TimeoutError",
-      "error": "logged_in",
-      "at": "phase:140 > users:485 > fresh:212 > login:219",
-      "top_activity": ".ui.auth.LoginActivity",
-      "screen_texts": [
-        "Chưa có tài khoản?",
-        "Chụp bữa ăn, biết ngay dinh dưỡng",
-        "<password>",
-        "Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…",
-        "NutriSnap",
-        "Quên mật khẩu?",
-        "Đăng ký",
-        "Đăng nhập"
-      ],
-      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+      "passed": true,
+      "seconds": 260
     },
     {
+      "run_id": "be18f0",
       "phase": "audit",
-      "passed": false,
-      "error_type": "TimeoutError",
-      "error": "logged_in",
-      "at": "phase:140 > audit_ui:553 > fresh:212 > login:219",
-      "top_activity": ".ui.auth.LoginActivity",
-      "screen_texts": [
-        "Chưa có tài khoản?",
-        "Chụp bữa ăn, biết ngay dinh dưỡng",
-        "<password>",
-        "Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…",
-        "NutriSnap",
-        "Quên mật khẩu?",
-        "Đăng ký",
-        "Đăng nhập"
-      ],
-      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+      "passed": true,
+      "seconds": 98
     },
     {
+      "run_id": "be18f0",
       "phase": "permission",
-      "passed": false,
-      "error_type": "AttributeError",
-      "error": "'NoneType' object has no attribute 'get'",
-      "at": "phase:140 > permission_change:574 > fresh:212 > login:215",
-      "top_activity": ".ui.auth.LoginActivity",
-      "screen_texts": [
-        "Chưa có tài khoản?",
-        "Chụp bữa ăn, biết ngay dinh dưỡng",
-        "Mật khẩu",
-        "NutriSnap",
-        "Quên mật khẩu?",
-        "Vui lòng nhập mật khẩu",
-        "Đăng ký",
-        "Đăng nhập"
-      ],
-      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+      "passed": true,
+      "seconds": 162
     },
     {
+      "run_id": "3b0b51",
       "phase": "session",
-      "passed": false,
-      "error_type": "TimeoutError",
-      "error": "logged_in",
-      "at": "phase:140 > session:613 > fresh:212 > login:219",
-      "top_activity": "",
-      "screen_texts": [
-        "Chưa có tài khoản?",
-        "Chụp bữa ăn, biết ngay dinh dưỡng",
-        "<password>",
-        "Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…",
-        "NutriSnap",
-        "Quên mật khẩu?",
-        "Đăng ký",
-        "Đăng nhập"
-      ],
-      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+      "passed": true,
+      "seconds": 718
     }
   ],
   "steps": [
     {
+      "run_id": "be18f0",
+      "phase": "matrix",
       "step": "matrix_admin_1",
       "passed": true,
       "role": "super_admin",
@@ -166,6 +76,8 @@
       "flag_secure": true
     },
     {
+      "run_id": "be18f0",
+      "phase": "matrix",
       "step": "matrix_admin_2",
       "passed": true,
       "role": "content_admin",
@@ -177,6 +89,8 @@
       "flag_secure": true
     },
     {
+      "run_id": "be18f0",
+      "phase": "matrix",
       "step": "matrix_admin_3",
       "passed": true,
       "role": "support",
@@ -188,37 +102,255 @@
       "flag_secure": true
     },
     {
+      "run_id": "be18f0",
+      "phase": "matrix",
       "step": "matrix_user_1",
       "passed": true,
       "role": "user",
       "admin_entry": false
     },
     {
+      "run_id": "be18f0",
+      "phase": "matrix",
       "step": "matrix_user_2",
       "passed": true,
       "role": "user",
       "admin_entry": false
     },
     {
+      "run_id": "be18f0",
       "phase": "foods",
       "step": "food_search_ascii",
       "passed": true,
       "result": "rỗng"
     },
     {
+      "run_id": "be18f0",
       "phase": "foods",
       "step": "food_draft_survives_rotation",
       "passed": true
     },
     {
+      "run_id": "be18f0",
       "phase": "foods",
       "step": "food_macro_over_limit_blocked_no_write",
       "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "foods",
+      "step": "food_create_kcal_warning_literal_html",
+      "passed": true,
+      "db_name_literal": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "foods",
+      "step": "food_html_shown_as_text",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "foods",
+      "step": "alias_add_cancel_delete",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "foods",
+      "step": "food_soft_delete_filter_restore",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "foods",
+      "step": "food_audit_before_after",
+      "passed": true,
+      "actions": [
+        "foods.delete",
+        "foods.restore",
+        "foods.save"
+      ],
+      "actor_matches": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "csv",
+      "step": "csv_over_2mib_rejected_on_device",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "csv",
+      "step": "csv_over_1000_rows_rejected",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "csv",
+      "step": "csv_missing_column_and_duplicate_row_errors",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "csv",
+      "step": "csv_preview_and_cancel_do_not_write",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "csv",
+      "step": "csv_commit_all_rows_despite_filter_audited",
+      "passed": true,
+      "audit_rows": 6
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "csv",
+      "step": "csv_commit_network_cut_then_retry_single_row",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "users",
+      "step": "user_detail_minimal_fields_support_no_role_change",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "users",
+      "step": "user_lock_unlock_reason_required_login_blocked",
+      "passed": true,
+      "blocked_status": 403,
+      "audit_rows": 2
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "users",
+      "step": "support_cannot_act_on_admin_ui",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "users",
+      "step": "super_admin_role_change_with_reason_audited",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "users",
+      "step": "self_lock_blocked_by_server",
+      "passed": true,
+      "activity_after": ".ui.main.MainShellActivity",
+      "stayed_in_admin": false
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "audit",
+      "step": "audit_ui_filter_diff_read_only",
+      "passed": true
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "audit",
+      "step": "audit_ui_entity_time_filter",
+      "passed": true,
+      "result": "10 kết quả · Trang 1/1"
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "permission",
+      "step": "role_revoked_foreground_exits_admin",
+      "passed": true,
+      "activity": ".ui.main.MainShellActivity"
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "permission",
+      "step": "role_revoked_background_resume_exits_admin",
+      "passed": true,
+      "activity": ".ui.main.MainShellActivity"
+    },
+    {
+      "run_id": "be18f0",
+      "phase": "permission",
+      "step": "role_granted_while_running",
+      "passed": true,
+      "admin_entry_after_resume": false,
+      "login_required": false
+    },
+    {
+      "run_id": "3b0b51",
+      "phase": "session",
+      "step": "flag_secure_screencap_emulator",
+      "passed": true,
+      "flag_secure": true,
+      "screencap_bytes": 26663
+    },
+    {
+      "run_id": "3b0b51",
+      "phase": "session",
+      "step": "recents_captured_size_only",
+      "passed": true,
+      "screencap_bytes": 114413
+    },
+    {
+      "run_id": "3b0b51",
+      "phase": "session",
+      "step": "process_death_requires_login_for_admin",
+      "passed": true
+    },
+    {
+      "run_id": "3b0b51",
+      "phase": "session",
+      "step": "idle_10_minutes_real_wait_requires_login",
+      "passed": true
     }
   ],
-  "passed": false,
+  "passed": true,
+  "run_id": "3b0b51",
+  "apk_built_this_run": false,
+  "apk_sha256": "39e90eb45fc16eeae8def6bb540d5f0e5c437ed6c845a47972a2f535ba5e920a",
   "cleanup": {
+    "run_id": "3b0b51",
     "foods": 0,
-    "accounts": 5
-  }
+    "accounts": 5,
+    "foods_left": 0
+  },
+  "cleanup_failed": false,
+  "runs": [
+    {
+      "run_id": "be18f0",
+      "checked_at": "2026-11-01T02:23:13.084301+00:00",
+      "environment": "Emulator Android 17 + FastAPI loopback (ADMIN_REQUIRE_MFA=false) + Supabase test; không phải production/thiết bị thật",
+      "cleanup": {
+        "run_id": "be18f0",
+        "foods": 5,
+        "accounts": 5,
+        "foods_left": 0
+      },
+      "cleanup_failed": false,
+      "apk_built_this_run": true,
+      "apk_sha256": "39e90eb45fc16eeae8def6bb540d5f0e5c437ed6c845a47972a2f535ba5e920a",
+      "fatal": null
+    },
+    {
+      "run_id": "3b0b51",
+      "checked_at": "2026-11-01T02:52:09.949659+00:00",
+      "environment": "Emulator Android 17 + FastAPI loopback (ADMIN_REQUIRE_MFA=false) + Supabase test; không phải production/thiết bị thật",
+      "cleanup": {
+        "run_id": "3b0b51",
+        "foods": 0,
+        "accounts": 5,
+        "foods_left": 0
+      },
+      "cleanup_failed": false,
+      "apk_built_this_run": false,
+      "apk_sha256": "39e90eb45fc16eeae8def6bb540d5f0e5c437ed6c845a47972a2f535ba5e920a",
+      "fatal": null
+    }
+  ],
+  "selected_phases_passed": true,
+  "missing_phases": [],
+  "acceptance": "passed"
 }

@@ -136,11 +136,13 @@ class Device(BaseDevice):
                 if "EditText" in (n.get("class") or "") and (label in (n.get("hint") or "") or label in (n.get("text") or "")):
                     return n
             return None
-        for _ in range(10):
-            found = match()
-            if found is not None:
-                return found
-            self.swipe()
+        # Ô cần tìm có thể đã trôi lên trên sau khi đóng bàn phím, nên cuộn cả hai chiều.
+        for up in (True, False):
+            for _ in range(10):
+                found = match()
+                if found is not None:
+                    return found
+                self.swipe(up=up)
         raise TimeoutError("field:" + scrub(label))
 
     def fill(self, label, value):
@@ -378,18 +380,20 @@ def main():
         alias = f"alias {tag}"
         d.fill("Alias mới", alias)
         d.tap(d.seek(text="Thêm", exact=True))
-        def alias_rows():
-            return db.table("food_aliases").select("id,alias").eq("food_id", food_id).execute().data
-        d.wait(lambda: any(a["alias"] == alias for a in alias_rows()), 60, "alias_added")
+        def alias_exists():
+            # Trigger luôn thêm alias theo tên món, nên chỉ xét đúng alias vừa tạo.
+            rows = db.table("food_aliases").select("alias").eq("food_id", food_id).execute().data
+            return any(a["alias"] == alias for a in rows)
+        d.wait(alias_exists, 60, "alias_added")
         d.seek(desc="Xóa alias: " + alias)
         d.press(desc="Xóa alias: " + alias)
         d.wait_for(30, raw_id="android:id/button1")
         d.press(raw_id="android:id/button2")
         time.sleep(1)
-        assert alias_rows(), "Hủy vẫn xóa alias"
+        assert alias_exists(), "Hủy vẫn xóa alias"
         d.press(desc="Xóa alias: " + alias)
         d.press(raw_id="android:id/button1")
-        d.wait(lambda: not alias_rows(), 60, "alias_deleted")
+        d.wait(lambda: not alias_exists(), 60, "alias_deleted")
         run.ok("alias_add_cancel_delete")
         # Xóa mềm / khôi phục
         d.tap(d.seek(text="Xóa mềm món"))
@@ -398,13 +402,16 @@ def main():
         time.sleep(2)
         d.sh("input", "keyevent", "4")
         d.wait(lambda: d.find_any(text="Thêm món"), 60, "list_after_delete")
-        search(food_code)
-        assert not any(food_code in t for t in d.texts()), "món đã xóa vẫn ở danh sách đang dùng"
+        search(f"mon thu {tag}")  # Backend tìm theo tên/alias, không tìm theo mã món.
+        # Ô tìm kiếm cũng chứa mã món, nên chỉ xét các dòng kết quả.
+        row_id = f"{PKG}:id/adminRowSubtitle"
+        assert d.find_any(raw_id=row_id) is None, "món đã xóa vẫn ở danh sách đang dùng"
         d.press(raw_id=f"{PKG}:id/adminFilterToggle")
         d.tap(d.seek(text="Món đã xóa mềm"))
         d.tap(d.seek(raw_id=f"{PKG}:id/adminFilterApply"))
-        d.wait(lambda: d.find_any(text=food_code), 60, "found_in_deleted_filter")
-        d.press(text=food_code)
+        row = d.wait(lambda: d.find_any(raw_id=row_id), 60, "found_in_deleted_filter")
+        assert food_code in row.get("text"), "dòng lọc đã xóa không phải món đang thử"
+        d.tap(row)
         d.tap(d.wait(lambda: d.seek(text="Khôi phục món"), 60, "restore_button"))
         d.press(raw_id="android:id/button1")
         d.wait(lambda: food_row()["is_deleted"] is False, 60, "restored")
@@ -425,9 +432,16 @@ def main():
         d.wait(lambda: "documentsui" in d.top_activity().lower() or "picker" in d.top_activity().lower(), 30, "saf_opened")
         time.sleep(2)
         if d.find_any(text=name) is None:
-            d.press(desc="Show roots")
-            d.press(text="Downloads")
-            time.sleep(2)
+            # Ngăn kéo còn trượt thì tọa độ đọc được đã lệch, cú bấm chỉ đóng ngăn kéo: chờ lâu hơn và thử lại.
+            for attempt in range(3):
+                d.press(desc="Show roots")
+                time.sleep(3)
+                d.press(text="Downloads")
+                time.sleep(3)
+                if d.find_any(text="Files in Downloads") is not None:
+                    break
+            else:
+                raise TimeoutError("saf_downloads")
         d.tap(d.seek(text=name, turns=6))
         d.wait(lambda: PKG in d.top_activity(), 30, "saf_returned")
 
@@ -436,6 +450,9 @@ def main():
         for name in files:
             subprocess.run([adb, "push", str(csv_dir / name), f"{DEVICE_DIR}/{name}"], capture_output=True, check=True)
             pushed.append(name)
+        # adb push không báo MediaStore, trình chọn file sẽ không thấy file nếu chưa quét lại.
+        d.sh("content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary", check=False)
+        time.sleep(3)
         fresh("admin_2")
         open_admin()
         nav("Món ăn")
@@ -509,7 +526,8 @@ def main():
     def open_user(label):
         d.wait(lambda: d.find("adminSearch"), 60, "users_list")
         search(people[label]["email"])
-        d.tap(d.wait(lambda: d.find_any(text=people[label]["email"]), 60, "user_row"))
+        # Bấm theo tên hiển thị: ô tìm kiếm cũng đang chứa email nên tìm theo email sẽ trúng ô đó.
+        d.tap(d.wait(lambda: d.find_any(text="GD9B " + label, exact=True), 60, "user_row"))
         d.wait(lambda: d.find_any(text="Mã người dùng"), 60, "user_detail")
 
     def profile_of(label):
@@ -543,6 +561,8 @@ def main():
                 probe = client.get("/me", headers={"Authorization": "Bearer " + denied.json()["access_token"]})
                 status = probe.status_code
         assert status in (401, 403), f"tài khoản khóa vẫn dùng được: {status}"
+        # Thao tác ghi thành công thì app đóng chi tiết, về danh sách.
+        open_user("user_1")
         d.tap(d.wait(lambda: d.seek(text="Mở khóa tài khoản", turns=3), 30, "unlock_btn"))
         d.enter(d.wait(lambda: d.field("Lý do bắt buộc"), 30, "unlock_reason"), "mo khoa kiem thu GD9B")
         d.press(raw_id="android:id/button1")
@@ -551,8 +571,6 @@ def main():
         assert len(locks) >= 2
         run.ok("user_lock_unlock_reason_required_login_blocked", blocked_status=status, audit_rows=len(locks))
         # Support không xử lý admin
-        d.sh("input", "keyevent", "4")
-        d.wait(lambda: d.find("adminSearch"), 30, "back_to_users")
         open_user("admin_1")
         assert d.seek(text="chỉ được xem", turns=3) is not None
         assert d.find_any(text="Khóa tài khoản") is None
@@ -571,8 +589,6 @@ def main():
         roles = [r for r in audit_rows(entity_id=people["user_2"]["id"]) if r["action"] == "users.role"]
         assert roles and roles[-1]["before"]["role"] != roles[-1]["after"]["role"]
         run.ok("super_admin_role_change_with_reason_audited")
-        d.sh("input", "keyevent", "4")
-        time.sleep(2)
         open_user("admin_1")
         d.tap(d.seek(text="Khóa tài khoản", turns=3))
         d.enter(d.wait(lambda: d.field("Lý do bắt buộc"), 30, "self_reason"), "thu tu khoa GD9B")

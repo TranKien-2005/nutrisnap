@@ -53,7 +53,9 @@ public final class ApiClient {
 
     /** OkHttp của khu quản trị: timeout cho Render ngủ, không tự gửi lại thao tác ghi; GET gặp kết nối cũ đã đóng thì gửi lại một lần. */
     public static OkHttpClient adminHttpClient() {
+        // Bỏ kết nối rảnh trước mốc keep-alive 5 giây của uvicorn: pool có nhiều kết nối cũ thì một lần gửi lại vẫn có thể trúng kết nối chết.
         return new OkHttpClient.Builder().retryOnConnectionFailure(false)
+                .connectionPool(new okhttp3.ConnectionPool(5, 4, TimeUnit.SECONDS))
                 .addInterceptor(new IdempotentRetryInterceptor())
                 .connectTimeout(30, TimeUnit.SECONDS).readTimeout(90, TimeUnit.SECONDS)
                 .writeTimeout(60, TimeUnit.SECONDS).callTimeout(150, TimeUnit.SECONDS).build();

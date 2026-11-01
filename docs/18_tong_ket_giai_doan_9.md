@@ -37,7 +37,9 @@ Chi tiết: [tài liệu GĐ9B](17_giai_doan_9b.md).
 | GĐ9A test ngày 31/10 | Offline 310/310, live API 16/16, không skip; bằng chứng SQL do sinh viên chạy, có đối chiếu PostgREST. Xem [báo cáo nghiệm thu](eval/gd9a_acceptance.json) và [bằng chứng SQL](eval/gd9a_supabase_sql_acceptance.json). |
 | Android theo báo cáo 30/10 | Unit 122/122, lint 0 lỗi, UI dữ liệu giả 17/17; đây là lịch sử, không phải lượt chạy lại ngày 01/11. Xem [đồng bộ bằng chứng](eval/gd9_dong_bo_bang_chung.json). |
 | TOTP trên emulator + Supabase test | Có lượt thành công aal1 → mã sai → mã đúng → aal2 → menu admin; có lịch sử lỗi mạng. Xem [báo cáo MFA](eval/gd9b_mfa_android_test.json). |
-| Thao tác UI thật ngày 31/10 | Ma trận quyền 5 tài khoản đạt; lượt tổng thể **không đạt**: foods, CSV, users, audit, permission, session còn lỗi/timeout. Xem [báo cáo UI thật](eval/gd9b_app_live.json). Không được đánh dấu Đợt 1 hoàn tất từ báo cáo này. |
+| Thao tác UI thật ngày 01/11 | **7/7 phần đạt** (matrix, foods, CSV, users, audit, permission, session), gồm chờ thật 10 phút không thao tác; dọn hết fixture. Môi trường: emulator Android 17, backend loopback `ADMIN_REQUIRE_MFA=false`, Supabase test; mã chưa commit trên nền `8d69c5b`. Không thay thế nghiệm thu trên Render/thiết bị thật. Bước `role_granted_while_running` chỉ ghi nhận, không kiểm tra: lượt đạt ghi nút Quản trị chưa hiện sau 6 giây quay lại app, lượt trước ghi có hiện. Xem [báo cáo UI thật](eval/gd9b_app_live.json). |
+| Android kiểm tra ngày 01/11, sau bản sửa | UI dữ liệu giả 33 ca: 27 đạt, 6 bỏ qua (cần tài khoản thật), 0 lỗi; lint 0 lỗi. Lượt đầu cùng ngày hỏng 16 ca vì emulator bị offline, chạy lại trên emulator ổn định thì hết. |
+| Lỗi phát hiện và sửa ngày 01/11 | (1) Backend trả 503 khi Supabase đóng kết nối dùng chung lúc rảnh, làm ẩn nút Quản trị: nay đọc lại một lần (`retry_stale_connection`). Có thể liên quan các lần 503 ngày 25/10 nhưng chưa chứng minh. (2) App báo "Kết nối bị gián đoạn" sau khi chọn file: nay bỏ kết nối rảnh sau 4 giây; nguyên nhân là suy luận, lỗi không tái hiện ở lượt sau. (3) Ô tìm món ghi "tên hoặc mã" nhưng backend chỉ tìm theo tên/alias: đã sửa dòng gợi ý, chưa thêm tìm theo mã. |
 
 Bốn lần lỗi 503/timeout ngày 25/10 vẫn được ghi mở; một số nguyên nhân chưa xác định. Các lượt chạy sau đạt chỉ chứng minh không tái hiện trong lượt đó, không chứng minh đã sửa nguyên nhân. Xem [phân tích live](eval/gd9a_live_ket_qua.md).
 
@@ -45,7 +47,8 @@ Bốn lần lỗi 503/timeout ngày 25/10 vẫn được ghi mở; một số ng
 
 - [ ] Thử đổi mật khẩu bằng **mã của đúng email admin đã gửi**. Việc thư đã đến hộp thư thật chưa đủ; lần đổi bằng thư do người dùng tự yêu cầu không thay thế bước này.
 - [ ] Hoàn tất bảng thao tác app với đủ 5 tài khoản: 3 vai trò admin, 2 user; kiểm tra menu/quyền và mọi thao tác ghi với backend đã triển khai.
-- [ ] Xử lý và chạy lại các phần UI thật đang thất bại; phân biệt lỗi công cụ tìm ô/chọn file với lỗi app/backend, giữ nguyên bằng chứng lượt cũ.
+- [x] Xử lý và chạy lại các phần UI thật đang thất bại; phân biệt lỗi công cụ tìm ô/chọn file với lỗi app/backend (01/11, trên project test).
+- [ ] Deploy bản sửa backend 01/11 lên Render và cài APK mới; các bản sửa này chưa có trên production.
 - [ ] Thử nhiều CSV thật qua bộ chọn file Android: hợp lệ, sai định dạng, quá cỡ, trùng, preview hết hạn và dữ liệu đổi sau preview; đối chiếu database trước/sau và audit, kiểm tra không ghi lặp khi thử lại.
 - [ ] Thử thay đổi quyền/khóa/thu hồi phiên khi app đang mở; đăng xuất, hết phiên, nền và quay lại, idle 10 phút, process death, Recents.
 - [ ] Kiểm tra trên thiết bị thật khi mạng yếu/mất mạng và Render ngủ; xác nhận trạng thái lỗi/thử lại, không làm lộ dữ liệu quản trị.

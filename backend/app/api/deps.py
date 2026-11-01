@@ -9,7 +9,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError, forbidden, unauthorized
 from app.core.security import TokenClaims, verify_access_token
-from app.core.supabase_client import get_admin_client
+from app.core.supabase_client import get_admin_client, retry_stale_connection
 
 logger = logging.getLogger(__name__)
 
@@ -46,9 +46,9 @@ def load_profile(user_id: str) -> dict | None:
     Vai trò KHÔNG lấy từ JWT vì JWT có thể còn hạn tới 1 giờ sau khi admin
     đổi vai trò / khóa tài khoản; đọc từ CSDL thì có hiệu lực ngay.
     """
-    res = (get_admin_client().table("profiles")
-           .select("role, is_locked, locked_reason, sessions_revoked_before")
-           .eq("id", user_id).limit(1).execute())
+    res = retry_stale_connection(lambda: get_admin_client().table("profiles")
+                                 .select("role, is_locked, locked_reason, sessions_revoked_before")
+                                 .eq("id", user_id).limit(1).execute())
     return res.data[0] if res.data else None
 
 

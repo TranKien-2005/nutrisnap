@@ -161,7 +161,7 @@ public class AdminActivity extends BaseAdminActivity {
         switch (vm.section) {
             case "dashboard": dashboardHeader(); break;
             case "foods":
-                search("Tìm tên hoặc mã món");
+                search("Tìm theo tên món");
                 if (access.allows("foods.write")) {
                     space(header, 12);
                     LinearLayout actions = hrow(header);

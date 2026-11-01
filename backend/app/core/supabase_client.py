@@ -7,10 +7,25 @@
    quên lọc user_id, CSDL vẫn không trả dữ liệu của người khác (phòng thủ nhiều lớp).
 """
 from functools import lru_cache
+from typing import Callable, TypeVar
 
+import httpx
 from supabase import Client, ClientOptions, create_client
 
 from app.core.config import get_settings
+
+T = TypeVar("T")
+
+
+def retry_stale_connection(call: Callable[[], T]) -> T:
+    """Gọi lại MỘT lần khi Supabase đã đóng kết nối dùng chung lúc rảnh (Server disconnected).
+
+    Chỉ dùng cho lệnh đọc hoặc bộ đếm tần suất: lệnh ghi dữ liệu có thể đã được xử lý nên không tự gửi lại.
+    """
+    try:
+        return call()
+    except httpx.RemoteProtocolError:
+        return call()
 
 
 @lru_cache

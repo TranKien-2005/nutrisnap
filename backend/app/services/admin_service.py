@@ -12,7 +12,7 @@ from postgrest.exceptions import APIError
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.logging import request_id_ctx
-from app.core.supabase_client import get_admin_client
+from app.core.supabase_client import get_admin_client, retry_stale_connection
 
 logger = logging.getLogger(__name__)
 
@@ -58,9 +58,9 @@ def rpc(actor_id: str, operation: str, payload: dict | None = None):
 
 def session_allowed(user_id: str, session_id: str | None) -> bool:
     try:
-        return bool(get_admin_client().rpc("admin_session_allowed", {
+        return bool(retry_stale_connection(lambda: get_admin_client().rpc("admin_session_allowed", {
             "p_user": user_id, "p_session": session_id,
-        }).execute().data)
+        }).execute()).data)
     except (APIError, httpx.HTTPError) as exc:
         logger.warning("Kiểm tra phiên admin thất bại: type=%s sqlstate=%s",
                        type(exc).__name__, getattr(exc, "code", "-"))
@@ -83,9 +83,9 @@ def audit_event(actor_id: str | None, action: str, entity: str = "admin", entity
 def check_rate(key: str, limit: int, seconds: int):
     digest = hashlib.sha256(key.encode()).hexdigest()
     try:
-        allowed = get_admin_client().rpc("admin_rate_limit", {
+        allowed = retry_stale_connection(lambda: get_admin_client().rpc("admin_rate_limit", {
             "p_key": digest, "p_limit": limit, "p_seconds": seconds,
-        }).execute().data
+        }).execute()).data
     except (APIError, httpx.HTTPError) as exc:
         logger.warning("Kiểm tra tần suất admin thất bại: type=%s sqlstate=%s",
                        type(exc).__name__, getattr(exc, "code", "-"))
