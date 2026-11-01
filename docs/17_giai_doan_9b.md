@@ -1,6 +1,6 @@
 # GĐ9B — Đợt 1: quản trị trong cùng ứng dụng Android
 
-Đợt này triển khai A01, A02, A03, A04 và A12. Đợt 2 (duyệt đề xuất, phản hồi ảnh, giám sát AI, chatbot, cài đặt, báo cáo) chờ nghiệm thu Đợt 1. Mã Java 11/XML, ViewModel + LiveData, Retrofit + Gson và MPAndroidChart có sẵn; không cần thêm thư viện.
+Đợt này triển khai A01, A02, A03, A04 và A12. Đợt 2 (duyệt đề xuất, phản hồi ảnh, giám sát AI, chatbot, cài đặt, báo cáo) ở [tài liệu riêng](19_giai_doan_9_dot2.md). Mã Java 11/XML, ViewModel + LiveData, Retrofit + Gson và MPAndroidChart có sẵn; không cần thêm thư viện.
 
 ## Trạng thái và bằng chứng
 

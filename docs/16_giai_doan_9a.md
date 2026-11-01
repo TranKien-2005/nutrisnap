@@ -1,6 +1,6 @@
 # GĐ9A — Backend admin, Đợt 1
 
-Phạm vi: A01, A12, A04, A03, A02. Nghiệm thu tự động trên Supabase test đạt ngày 27/10 (mục 9); ngày 27/10 đã chạy migration 12 trên Supabase production và deploy commit `37adc96` lên Render ([bằng chứng](eval/gd9a_production_deploy.json)); MFA production đã kiểm chứng; email reset thật đã đến hộp thư, còn thiếu thử mã từ thư admin gửi; hồi quy app mới một phần ([đồng bộ bằng chứng 30/10](eval/gd9_dong_bo_bang_chung.json)). Đợt 2 chưa bắt đầu.
+Phạm vi: A01, A12, A04, A03, A02. Nghiệm thu tự động trên Supabase test đạt ngày 27/10 (mục 9); ngày 27/10 đã chạy migration 12 trên Supabase production và deploy commit `37adc96` lên Render ([bằng chứng](eval/gd9a_production_deploy.json)); MFA production đã kiểm chứng; email reset thật đã đến hộp thư, còn thiếu thử mã từ thư admin gửi; hồi quy app mới một phần ([đồng bộ bằng chứng 30/10](eval/gd9_dong_bo_bang_chung.json)). Đợt 2 đã làm sau đó, xem [tài liệu Đợt 2](19_giai_doan_9_dot2.md).
 Tài liệu nền: `NutriSnap_TaiLieu_KeHoach.md` mục 8, 10, 11 và `14_giai_doan_8a.md`.
 
 ## 1. Ma trận quyền
@@ -355,7 +355,7 @@ Triển khai production (Supabase production + Render):
 - [ ] Hồi quy thao tác app Android trên Render. Đăng nhập user thường, trang chủ, nhật ký, hồ sơ đạt 28/10; **trợ lý AI chưa thử**.
 - [x] MFA production: super_admin đã đăng ký TOTP; phiên aal2 gọi `/admin/me` 200 (11 quyền), phiên chỉ mật khẩu 403 `MFA_REQUIRED`. Sinh viên chạy, [bằng chứng](eval/gd9a_production_deploy.json)
 
-Đợt 2 **chưa bắt đầu, chờ nghiệm thu Đợt 1**:
+Đợt 2 đã triển khai ngày 01/11, không chờ nghiệm thu Đợt 1 theo quyết định của sinh viên; [tài liệu Đợt 2](19_giai_doan_9_dot2.md) và [tổng kết](18_tong_ket_giai_doan_9.md) là nguồn trạng thái mới. Danh sách yêu cầu ban đầu:
 
 - [ ] A05 duyệt/từ chối/gộp đề xuất, trạng thái đúng trên app.
 - [ ] A06 signed URL theo consent/lý do hỗ trợ có audit; export training bỏ EXIF/GPS. Rút consent huấn luyện: loại ảnh khỏi tập huấn luyện, chặn xem/xuất cho mục đích này, giữ nguyên ảnh nhật ký (sinh viên chốt 31/10).

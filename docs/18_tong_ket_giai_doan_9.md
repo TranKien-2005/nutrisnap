@@ -2,7 +2,7 @@
 
 Cập nhật: **01/11/2026**. Phạm vi: quản trị backend (GĐ9A) và quản trị trong ứng dụng Android (GĐ9B).
 
-**Trạng thái chung:** đã triển khai chức năng Đợt 1 (A01, A02, A03, A04, A12), có kiểm thử tự động và bằng chứng trên môi trường test. **Chưa hoàn tất GĐ9:** nghiệm thu thao tác thực tế Đợt 1 còn thiếu; Đợt 2 chưa bắt đầu. Có mã nguồn hoặc test đạt không đồng nghĩa đã nghiệm thu toàn bộ trên production.
+**Trạng thái chung: GĐ9 chốt ngày 01/11/2026 theo phạm vi đồ án.** Đã triển khai A01–A08 (trừ phần ghi ở mục 5), A11, A12, A13 và deploy lên production (`bac7058`). Sinh viên quyết định bỏ nghiệm thu thủ công trên production và A14 vì đây là đồ án môn học, không có người dùng thật. Vì vậy GĐ9 **đã hoàn thành về chức năng và kiểm thử trên môi trường test, nhưng chưa nghiệm thu trên production**.
 
 ## 1. GĐ9A — Backend đã làm được gì?
 
@@ -43,40 +43,18 @@ Chi tiết: [tài liệu GĐ9B](17_giai_doan_9b.md).
 
 Bốn lần lỗi 503/timeout ngày 25/10 vẫn được ghi mở; một số nguyên nhân chưa xác định. Các lượt chạy sau đạt chỉ chứng minh không tái hiện trong lượt đó, không chứng minh đã sửa nguyên nhân. Xem [phân tích live](eval/gd9a_live_ket_qua.md).
 
-## 4. Cần làm để chốt Đợt 1
+## 4. Chưa kiểm chứng khi chốt GĐ9
 
-- [ ] Thử đổi mật khẩu bằng **mã của đúng email admin đã gửi**. Việc thư đã đến hộp thư thật chưa đủ; lần đổi bằng thư do người dùng tự yêu cầu không thay thế bước này.
-- [ ] Hoàn tất bảng thao tác app với đủ 5 tài khoản: 3 vai trò admin, 2 user; kiểm tra menu/quyền và mọi thao tác ghi với backend đã triển khai.
-- [x] Xử lý và chạy lại các phần UI thật đang thất bại; phân biệt lỗi công cụ tìm ô/chọn file với lỗi app/backend (01/11, trên project test).
-- [ ] Deploy bản sửa backend 01/11 lên Render và cài APK mới; các bản sửa này chưa có trên production.
-- [ ] Thử nhiều CSV thật qua bộ chọn file Android: hợp lệ, sai định dạng, quá cỡ, trùng, preview hết hạn và dữ liệu đổi sau preview; đối chiếu database trước/sau và audit, kiểm tra không ghi lặp khi thử lại.
-- [ ] Thử thay đổi quyền/khóa/thu hồi phiên khi app đang mở; đăng xuất, hết phiên, nền và quay lại, idle 10 phút, process death, Recents.
-- [ ] Kiểm tra trên thiết bị thật khi mạng yếu/mất mạng và Render ngủ; xác nhận trạng thái lỗi/thử lại, không làm lộ dữ liệu quản trị.
-- [ ] Hoàn tất hồi quy app nối Render, gồm trợ lý AI còn thiếu, và xác nhận lại hợp đồng API/MFA của bản triển khai sử dụng để nghiệm thu.
-- [ ] Lưu bằng chứng theo ngày, commit, môi trường và kết quả thật. Khi cần nghiệm thu live mới, chạy lại SQL/live suite đúng project; bằng chứng SQL phải còn trong 72 giờ và khớp hash migration/test, không sửa thời gian để hợp thức hóa.
-- [ ] Chốt nghiệm thu Đợt 1 trước khi triển khai Đợt 2 theo kế hoạch hiện tại.
+Các mục dưới đây không làm theo quyết định ngày 01/11, không được hiểu là đã đạt. Nên thử lại trước buổi bảo vệ nếu sẽ demo phần tương ứng; GĐ12 cũng có kiểm thử tổng thể.
 
-## 5. Đợt 2 — Phần còn lại để hoàn thành GĐ9
+- Các màn hình Đợt 2 **chưa từng chạy với backend thật**: giao diện chỉ thử bằng dữ liệu giả, backend thử riêng trên project test. Có thể còn lỗi khi ghép nối, nhất là xuất file và xem ảnh.
+- Migration 13 trên production do sinh viên chạy; Claude chỉ xác nhận Render có route mới và trả 401 khi chưa đăng nhập, chưa gọi được khi đã đăng nhập.
+- Đổi mật khẩu bằng mã trong email do admin gửi.
+- Hồi quy app nối Render, gồm trợ lý AI; thiết bị thật khi mạng yếu và Render ngủ.
+- CSV: preview hết hạn và dữ liệu đổi sau preview trên app. Bước cấp quyền khi app đang mở chỉ được ghi nhận, không kiểm tra.
+- UI test có lúc lỗi rồi tự hết khi chạy lại (`resetEmailNeedsReasonAndUsesResetEndpoint`, `superAdminMenuSecureFlagAndRotation`), chưa rõ nguyên nhân.
+- Bốn lần 503/timeout ngày 25/10 chưa chứng minh được nguyên nhân.
 
-Các mục dưới đây **chưa triển khai trong phạm vi Đợt 1**; cần hoàn thiện backend, giao diện Android tương ứng và kiểm thử quyền/dữ liệu thật.
+## 5. Đợt 2
 
-| Mục | Công việc cần làm |
-|---|---|
-| A05 — Đề xuất món | Duyệt, từ chối, gộp đề xuất và phản ánh trạng thái đúng trên app. |
-| A06 — Phản hồi nhận diện/ảnh huấn luyện | Xem ảnh bằng signed URL theo consent hoặc lý do hỗ trợ có audit; duyệt nhãn, xuất dữ liệu bỏ EXIF/GPS. Khi rút consent huấn luyện: loại ảnh khỏi tập huấn luyện, chặn xem/xuất cho mục đích này, giữ ảnh trong nhật ký người dùng. |
-| A07 — Giám sát AI | Usage theo loại/ngày, mã lỗi, độ trễ p95, fallback và định nghĩa/tính tỷ lệ chỉnh sửa. |
-| A08 — Chatbot/prompt | Chỉ xem chat bị báo cáo theo quyền; version, preview, restore prompt; giữ cố định `SECURITY_FRAME`. |
-| A13 — Cấu hình hệ thống | Allowlist khóa, kiểm tra kiểu/khoảng giá trị; `crisis_support` chỉ super_admin và bắt buộc số cấp cứu. |
-| A11 — Báo cáo | Báo cáo ẩn danh và bảo vệ xuất CSV trước công thức độc hại. |
-| A14 — Tùy chọn theo kế hoạch | Nếu đưa vào phạm vi, chỉ giữ thời điểm yêu cầu/hoàn tất; xác nhận phạm vi trước khi chốt GĐ9. |
-
-- [ ] Có kiểm thử thực tế cho consent và export training, chặn chat không bị báo cáo, quyền cài đặt; không chỉ dùng mock.
-- [ ] Nghiệm thu backend và Android Đợt 2, chạy hồi quy các chức năng cũ, cập nhật tài liệu/cấu hình/thứ tự migration và bằng chứng triển khai.
-- [ ] Chốt phạm vi tính năng bắt buộc/tùy chọn theo tài liệu kế hoạch; chỉ tuyên bố **GĐ9 hoàn tất** khi Đợt 1 và các mục Đợt 2 đã chốt đều đạt.
-
-## 6. Thứ tự tiếp tục đề xuất
-
-1. Chốt luồng email reset và sửa/hoàn tất kiểm thử UI thật Đợt 1.
-2. Nghiệm thu 5 tài khoản trên bản triển khai, thiết bị thật và hồi quy app.
-3. Triển khai từng nhóm Đợt 2 theo quyền và quy tắc riêng tư đã thống nhất.
-4. Nghiệm thu toàn GĐ9, hoàn thiện tài liệu bàn giao và bằng chứng theo đúng phiên bản.
+Chi tiết và giới hạn: [tài liệu Đợt 2](19_giai_doan_9_dot2.md). Đã làm A05, A06, A07, A08, A11, A13. Chưa làm: A14, A09, A10, chọn mô hình AI, chế độ bảo trì, phiên bản app tối thiểu, xuất PDF.
