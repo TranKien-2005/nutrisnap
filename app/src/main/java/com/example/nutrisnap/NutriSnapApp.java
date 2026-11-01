@@ -9,5 +9,7 @@ public class NutriSnapApp extends Application {
     public void onCreate() {
         super.onCreate();
         ServiceLocator.init(this);
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(com.example.nutrisnap.utils.AppSettings.nightMode(this));
+        com.example.nutrisnap.reminder.ReminderScheduler.createChannel(this);
     }
 }

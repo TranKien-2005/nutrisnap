@@ -55,7 +55,7 @@ public class ProfileActivity extends BaseActivity {
         });
         findViewById(R.id.btnChangePassword).setOnClickListener(v -> showChangePasswordDialog());
         findViewById(R.id.btnSettings).setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon_settings, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, com.example.nutrisnap.ui.settings.SettingsActivity.class)));
         findViewById(R.id.btnLogout).setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.logout_confirm_title)
                 .setMessage(R.string.logout_confirm_body)

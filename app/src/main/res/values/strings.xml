@@ -156,7 +156,7 @@
 
 • Trước khi gửi ảnh hoặc dữ liệu chat, thực đơn, nhận xét tới Google Gemini, ứng dụng yêu cầu đồng ý chính sách AI riêng. Ở gói miễn phí, nội dung gửi có thể được dùng để cải thiện dịch vụ. Backend không chủ động gửi tên hay email trong ngữ cảnh AI; bạn nên tránh nhập thông tin cá nhân vào tin nhắn.
 
-• Trong Cài đặt AI, bạn có thể xem/rút lại đồng ý và xóa lịch sử chat. Rút lại không thu hồi dữ liệu đã gửi hoặc hủy yêu cầu đang xử lý. Xuất dữ liệu và xóa toàn bộ tài khoản thuộc giai đoạn hoàn thiện, chưa có trong bản này.
+• Trong Cài đặt AI, bạn có thể xem/rút lại đồng ý và xóa lịch sử chat. Rút lại không thu hồi dữ liệu đã gửi hoặc hủy yêu cầu đang xử lý. Trong Cài đặt, bạn có thể xuất dữ liệu hoặc xóa tài khoản cùng toàn bộ dữ liệu và ảnh.
 
 • Các con số chỉ mang tính tham khảo, không thay thế bác sĩ hay chuyên gia dinh dưỡng.</string>
     <string name="register_check_email_title">Kiểm tra email</string>
@@ -188,7 +188,6 @@
     <string name="password_changed">Đã đổi mật khẩu</string>
     <string name="logout_confirm_title">Đăng xuất?</string>
     <string name="logout_confirm_body">Bạn sẽ cần đăng nhập lại để tiếp tục dùng NutriSnap.</string>
-    <string name="coming_soon_settings">Cài đặt sẽ có ở giai đoạn 10</string>
 
     <!-- ===== GĐ4: trang chủ ===== -->
     <string name="home_greeting">Chào %1$s 👋</string>
@@ -480,4 +479,36 @@ Rút lại lúc: %3$s</string>
     <string name="ai_no_allergies">Không khai báo</string>
     <string name="ai_not_available">Chưa có thông tin</string>
     <string name="ai_menu_selected">Đã chọn %1$d ngày</string>
+
+    <!-- GĐ10: cài đặt, thông báo, nhắc nhở -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_follow_system">Theo hệ thống</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_lang_vi" translatable="false">Tiếng Việt</string>
+    <string name="settings_lang_en" translatable="false">English</string>
+    <string name="settings_reminders">Nhắc nhở</string>
+    <string name="settings_reminder_meal">Ghi bữa ăn (mỗi ngày)</string>
+    <string name="settings_reminder_water">Uống nước (mỗi ngày)</string>
+    <string name="settings_reminder_weight">Cập nhật cân nặng (mỗi tuần)</string>
+    <string name="settings_privacy">Quyền riêng tư và dữ liệu</string>
+    <string name="settings_share">Chia sẻ ảnh để cải thiện AI (trong Hồ sơ)</string>
+    <string name="settings_export">Xuất dữ liệu cá nhân</string>
+    <string name="settings_export_done">Đã lưu file dữ liệu</string>
+    <string name="settings_export_failed">Không xuất được dữ liệu</string>
+    <string name="settings_delete">Xóa tài khoản</string>
+    <string name="settings_delete_title">Xóa tài khoản và toàn bộ dữ liệu?</string>
+    <string name="settings_delete_body">Hồ sơ, bữa ăn, ảnh và lịch sử trò chuyện sẽ bị xóa vĩnh viễn, không khôi phục được. Hãy xuất dữ liệu trước nếu cần giữ lại.</string>
+    <string name="settings_delete_password">Nhập mật khẩu để xác nhận</string>
+    <string name="settings_deleted">Đã xóa tài khoản</string>
+    <string name="settings_version">Phiên bản %1$s</string>
+    <string name="notifications_title">Thông báo</string>
+    <string name="notifications_empty">Chưa có thông báo</string>
+    <string name="notifications_unread">Chưa đọc</string>
+    <string name="reminder_channel">Nhắc nhở</string>
+    <string name="reminder_meal_text">Đừng quên ghi lại bữa ăn của bạn</string>
+    <string name="reminder_water_text">Đã đến lúc uống thêm nước</string>
+    <string name="reminder_weight_text">Hãy cập nhật cân nặng tuần này</string>
 </resources>

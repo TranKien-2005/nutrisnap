@@ -94,6 +94,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.gson)
+    implementation(libs.work.runtime)     // nhắc nhở cục bộ (U19)
     implementation(libs.glide)            // hiển thị ảnh bữa ăn (signed URL)
     implementation(libs.exifinterface)    // đọc hướng xoay EXIF của ảnh
     implementation(libs.swiperefreshlayout)   // kéo để làm mới (trang chủ, nhật ký)

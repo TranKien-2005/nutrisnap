@@ -80,6 +80,13 @@
             android:id="@+id/btnMeAiSettings" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/ai_tab_settings" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMeNotifications" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/notifications_title" app:icon="@drawable/ic_notifications" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMeSettings" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/settings_title" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

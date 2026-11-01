@@ -6,6 +6,8 @@ GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_
 
 Tổng kết cập nhật 01/11/2026: [GĐ9 — phần đã làm và công việc còn lại](18_tong_ket_giai_doan_9.md). Tài liệu tổng kết phân biệt chức năng đã triển khai, bằng chứng kiểm thử và các bước chưa nghiệm thu. GĐ9 chốt ngày 01/11 theo phạm vi đồ án, chưa nghiệm thu trên production.
 
+GĐ10: [tiện ích và hoàn thiện](20_giai_doan_10.md).
+
 ## Mục lục
 
 GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghiệm thu](16_giai_doan_9a.md),

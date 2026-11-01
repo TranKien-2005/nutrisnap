@@ -93,6 +93,19 @@ public interface ApiService {
     @POST("auth/change-password")
     Call<MessageResponse> changePassword(@Body ChangePasswordRequest body);
 
+    // ---------- Thông báo, xuất và xóa dữ liệu (U19, U21) ----------
+    @GET("notifications")
+    Call<com.google.gson.JsonObject> notifications();
+
+    @POST("notifications/{id}/read")
+    Call<com.google.gson.JsonObject> markNotificationRead(@Path("id") long id);
+
+    @GET("me/export")
+    Call<ResponseBody> exportMe();
+
+    @retrofit2.http.HTTP(method = "DELETE", path = "me", hasBody = true)
+    Call<com.google.gson.JsonObject> deleteMe(@Body com.google.gson.JsonObject body);
+
     // ---------- Hồ sơ (U03, U04, U05) ----------
     @GET("me")
     Call<MeResponse> getMe();

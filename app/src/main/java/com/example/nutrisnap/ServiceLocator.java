@@ -25,6 +25,7 @@ public final class ServiceLocator {
     private static MealRepository mealRepository;
     private static FoodRepository foodRepository;
     private static StatsRepository statsRepository;
+    private static com.example.nutrisnap.data.repository.AccountRepository accountRepository;
     private static com.example.nutrisnap.data.remote.admin.AdminRepository adminRepository;
     private static com.example.nutrisnap.data.remote.admin.MfaRepository mfaRepository;
 
@@ -42,6 +43,7 @@ public final class ServiceLocator {
         mealRepository = new MealRepository(api);
         foodRepository = new FoodRepository(api);
         statsRepository = new StatsRepository(api);
+        accountRepository = new com.example.nutrisnap.data.repository.AccountRepository(api);
         assistantRepository = new com.example.nutrisnap.data.repository.AssistantRepository(api);
     }
 
@@ -50,6 +52,8 @@ public final class ServiceLocator {
     public static void setAssistantForTest(com.example.nutrisnap.data.repository.AssistantRepository repo, ProfileRepository profile) {
         assistantRepository=repo;profileRepository=profile;
     }
+
+    public static com.example.nutrisnap.data.repository.AccountRepository account() { return accountRepository; }
 
     public static SessionManager session() {
         return session;

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_title">Admin</string>
+    <string name="admin_subtitle">NutriSnap admin area</string>
+    <string name="admin_back_to_app">Back to user area</string>
+    <string name="admin_back_to_list">Back to list</string>
+    <string name="admin_loading">Loading. A starting server can take about 1 minute…</string>
+    <string name="admin_empty">No matching data</string>
+    <string name="admin_mfa_title">Admin verification</string>
+    <string name="admin_mfa_hint">Enter the 6-digit code shown in your authenticator app (Google/Microsoft Authenticator) to open the admin area.</string>
+    <string name="admin_mfa_code">6-digit code</string>
+    <string name="admin_mfa_verify">Verify</string>
+    <string name="admin_mfa_verifying">Verifying code…</string>
+    <string name="admin_mfa_preparing">Preparing verification…</string>
+    <string name="admin_mfa_resend">Get a new code</string>
+    <string name="admin_mfa_cancel">Back to app</string>
+    <string name="admin_nav_dashboard">Overview</string>
+    <string name="admin_nav_foods">Foods</string>
+    <string name="admin_nav_users">Users</string>
+    <string name="admin_nav_audit">Audit log</string>
+    <string name="admin_filters">Filters</string>
+    <string name="admin_filters_clear">Clear filters</string>
+    <string name="admin_filters_apply">Apply</string>
+    <string name="admin_diff_before">Before</string>
+    <string name="admin_diff_after">After</string>
+    <string name="admin_food_save">Save food</string>
+    <string name="admin_food_save_hint">The server rechecks all data on save.</string>
+</resources>
