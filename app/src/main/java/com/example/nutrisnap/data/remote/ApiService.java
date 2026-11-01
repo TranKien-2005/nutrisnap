@@ -100,6 +100,9 @@ public interface ApiService {
     @POST("notifications/{id}/read")
     Call<com.google.gson.JsonObject> markNotificationRead(@Path("id") long id);
 
+    @GET("stats/streak")
+    Call<com.google.gson.JsonObject> streak();
+
     @GET("me/export")
     Call<ResponseBody> exportMe();
 

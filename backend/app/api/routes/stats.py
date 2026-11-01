@@ -105,6 +105,14 @@ FromQ = Annotated[date | None, Query(alias="from", description="YYYY-MM-DD, mặ
 ToQ = Annotated[date | None, Query(alias="to", description="YYYY-MM-DD, mặc định hôm nay (giờ Việt Nam)")]
 
 
+@router.get("/streak", summary="Chuỗi ngày ghi bữa ăn và huy hiệu (U22)")
+def stats_streak(user: CurrentUserDep, settings: Annotated[Settings, Depends(get_settings)]):
+    today = today_local(settings.app_timezone)
+    rows = ss.fetch_days(get_user_client(user.access_token), today - timedelta(days=ss.STREAK_WINDOW_DAYS - 1), today,
+                         settings.app_timezone)
+    return ss.streak_summary(rows, today)
+
+
 @router.get("/range", response_model=RangeResponse, summary="Từng ngày trong khoảng: đã ăn, mục tiêu của ngày đó (U12)")
 def stats_range(user: CurrentUserDep, settings: Annotated[Settings, Depends(get_settings)],
                 first: FromQ = None, last: ToQ = None):

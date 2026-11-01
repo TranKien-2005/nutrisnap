@@ -54,6 +54,8 @@ public final class ServiceLocator {
     }
 
     public static com.example.nutrisnap.data.repository.AccountRepository account() { return accountRepository; }
+    /** Chỉ dùng trong kiểm thử giao diện, không gọi API thật. */
+    public static void setAccountForTest(com.example.nutrisnap.data.repository.AccountRepository repository) { accountRepository = repository; }
 
     public static SessionManager session() {
         return session;

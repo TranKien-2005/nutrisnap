@@ -56,6 +56,7 @@
         <activity android:name=".ui.stats.WaterActivity" />
         <activity android:name=".ui.settings.SettingsActivity" />
         <activity android:name=".ui.settings.NotificationsActivity" />
+        <activity android:name=".ui.settings.BadgesActivity" />
         <!-- Lưu ngôn ngữ đã chọn trên Android dưới 13 -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

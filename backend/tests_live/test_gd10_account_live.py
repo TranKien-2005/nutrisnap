@@ -1,5 +1,7 @@
 """Supabase thật cho GĐ10: RLS thông báo, xuất dữ liệu, xóa tài khoản kèm ảnh. Chỉ chạy trên project test."""
 import os
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from app.core.config import get_settings
 from app.core.supabase_client import get_admin_client
@@ -71,3 +73,22 @@ def test_delete_needs_password_and_removes_images_and_data(client):
     finally:
         if not deleted:
             person.cleanup()
+
+
+def test_streak_counts_only_own_meals_in_vietnam_time(client):
+    require_test_project()
+    db = get_admin_client()
+    owner, other = LiveUser(client, "gd10-f"), LiveUser(client, "gd10-g")
+    try:
+        # 17:30 UTC hôm qua đã là 00:30 hôm nay theo giờ Việt Nam.
+        now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
+        today_start = now.replace(hour=0, minute=30, second=0, microsecond=0)
+        rows = [today_start.astimezone(timezone.utc), (today_start - timedelta(days=1)).astimezone(timezone.utc)]
+        for eaten in rows:
+            db.table("meals").insert({"user_id": owner.id, "meal_type": "lunch", "eaten_at": eaten.isoformat(), "source": "manual"}).execute()
+        mine = client.get("/stats/streak", headers=owner.headers).json()
+        assert mine["current_streak"] == 2 and mine["logged_days"] == 2
+        assert next(b for b in mine["badges"] if b["id"] == "first_meal")["earned"]
+        assert client.get("/stats/streak", headers=other.headers).json()["logged_days"] == 0
+    finally:
+        owner.cleanup(); other.cleanup()

@@ -50,6 +50,36 @@ def fetch_top_foods(db, first: date, last: date, tz: str, limit: int = 5) -> lis
 
 # ---------- Tính toán thuần ----------
 
+STREAK_WINDOW_DAYS = 366  # Giới hạn của hàm SQL stats_days.
+
+
+def streak_summary(rows: list[dict], today: date) -> dict:
+    """Chuỗi ngày và huy hiệu (U22) từ các dòng stats_days.
+
+    Hôm nay chưa ghi không làm mất chuỗi vì ngày chưa kết thúc. Chỉ thưởng việc ghi đều và đạt protein, nước;
+    không có huy hiệu cho ăn ít calo để tránh khuyến khích ăn kiêng quá mức.
+    """
+    logged = {date.fromisoformat(str(r["day"])) for r in rows if int(r["meal_count"]) > 0}
+    current, day = 0, today if today in logged else today - timedelta(days=1)
+    while day in logged:
+        current += 1
+        day -= timedelta(days=1)
+    longest = run = 0
+    previous = None
+    for day in sorted(logged):
+        run = run + 1 if previous and day - previous == timedelta(days=1) else 1
+        longest = max(longest, run)
+        previous = day
+    protein = sum(1 for r in rows if int(r["meal_count"]) > 0 and r.get("goal_protein")
+                  and float(r.get("protein") or 0) >= float(r["goal_protein"]))
+    water = sum(1 for r in rows if r.get("goal_water_ml") and int(r.get("water_ml") or 0) >= int(r["goal_water_ml"]))
+    badges = [("first_meal", len(logged), 1), ("streak_7", longest, 7), ("streak_30", longest, 30),
+              ("protein_7", protein, 7), ("water_7", water, 7)]
+    return {"current_streak": current, "longest_streak": longest, "logged_days": len(logged),
+            "badges": [{"id": badge, "progress": min(value, target), "target": target, "earned": value >= target}
+                       for badge, value, target in badges]}
+
+
 def _f(v) -> float | None:
     return float(v) if v is not None else None
 

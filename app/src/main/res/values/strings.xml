@@ -511,4 +511,21 @@ Rút lại lúc: %3$s</string>
     <string name="reminder_meal_text">Đừng quên ghi lại bữa ăn của bạn</string>
     <string name="reminder_water_text">Đã đến lúc uống thêm nước</string>
     <string name="reminder_weight_text">Hãy cập nhật cân nặng tuần này</string>
+
+    <!-- U22: chuỗi ngày, huy hiệu -->
+    <string name="badges_title">Thành tích</string>
+    <string name="badge_earned">Đã đạt</string>
+    <string name="badge_progress">Tiến độ: %1$d / %2$d</string>
+    <string name="streak_current">Chuỗi hiện tại: %1$d ngày</string>
+    <string name="streak_longest">Dài nhất: %1$d ngày liên tiếp có ghi bữa ăn</string>
+    <string name="badge_first_meal">Bắt đầu</string>
+    <string name="badge_first_meal_desc">Ghi bữa ăn đầu tiên</string>
+    <string name="badge_streak_7">Một tuần đều đặn</string>
+    <string name="badge_streak_7_desc">Ghi bữa ăn 7 ngày liên tiếp</string>
+    <string name="badge_streak_30">Một tháng đều đặn</string>
+    <string name="badge_streak_30_desc">Ghi bữa ăn 30 ngày liên tiếp</string>
+    <string name="badge_protein_7">Đủ đạm</string>
+    <string name="badge_protein_7_desc">Đạt mục tiêu protein trong 7 ngày</string>
+    <string name="badge_water_7">Đủ nước</string>
+    <string name="badge_water_7_desc">Đạt mục tiêu nước trong 7 ngày</string>
 </resources>

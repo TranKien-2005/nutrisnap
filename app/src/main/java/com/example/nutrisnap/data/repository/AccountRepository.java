@@ -23,6 +23,10 @@ public class AccountRepository {
         ApiCall.enqueue(api.markNotificationRead(id), listener);
     }
 
+    public void streak(ApiCall.Listener<JsonObject> listener) {
+        ApiCall.enqueue(api.streak(), listener);
+    }
+
     public void export(ApiCall.Listener<ResponseBody> listener) {
         ApiCall.enqueue(api.exportMe(), listener);
     }

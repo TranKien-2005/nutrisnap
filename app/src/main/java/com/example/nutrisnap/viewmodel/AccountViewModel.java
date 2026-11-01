@@ -16,6 +16,7 @@ import okhttp3.ResponseBody;
 public class AccountViewModel extends ViewModel {
     private final AccountRepository repository;
     private final MutableLiveData<Resource<JsonObject>> notifications = new MutableLiveData<>();
+    private final MutableLiveData<Resource<JsonObject>> streak = new MutableLiveData<>();
     private final MutableLiveData<Event<Resource<ResponseBody>>> exported = new MutableLiveData<>();
     private final MutableLiveData<Event<Resource<JsonObject>>> deleted = new MutableLiveData<>();
     private boolean deleting;
@@ -34,6 +35,13 @@ public class AccountViewModel extends ViewModel {
 
     public void markRead(long id) {
         repository.markRead(id, r -> { if (r.status == Resource.Status.SUCCESS) loadNotifications(); });
+    }
+
+    public LiveData<Resource<JsonObject>> streak() { return streak; }
+
+    public void loadStreak() {
+        streak.setValue(Resource.loading(streak.getValue() == null ? null : streak.getValue().data));
+        repository.streak(streak::setValue);
     }
 
     public void export() {
