@@ -23,7 +23,7 @@ import static com.example.nutrisnap.ui.admin.AdminViews.*;
 import static com.example.nutrisnap.data.remote.admin.AdminModels.*;
 
 public class FoodEditorActivity extends BaseAdminActivity {
-    private static final String[] TAG_LABELS = {"Thịt","Gia cầm","Cá","Hải sản có vỏ","Trứng","Sữa","Đậu phộng","Hạt cây","Đậu nành","Gluten","Mè (vừng)"};
+    static final String[] TAG_LABELS = {"Thịt","Gia cầm","Cá","Hải sản có vỏ","Trứng","Sữa","Đậu phộng","Hạt cây","Đậu nành","Gluten","Mè (vừng)"};
     private AdminFoodViewModel vm;
     private LinearLayout body;
     private NestedScrollView scroll;

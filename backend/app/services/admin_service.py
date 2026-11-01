@@ -19,22 +19,28 @@ logger = logging.getLogger(__name__)
 PERMISSIONS = {
     "user": (),
     "support": ("admin.me", "stats.read", "users.read", "users.lock", "users.reset_password"),
-    "content_admin": ("admin.me", "stats.read", "foods.read", "foods.write", "foods.import", "foods.export"),
+    "content_admin": ("admin.me", "stats.read", "foods.read", "foods.write", "foods.import", "foods.export",
+                      "suggestions.review", "feedback.review", "feedback.export"),
     "super_admin": ("admin.me", "stats.read", "users.read", "users.lock", "users.reset_password",
-                    "users.role", "foods.read", "foods.write", "foods.import", "foods.export", "audit.read"),
+                    "users.role", "foods.read", "foods.write", "foods.import", "foods.export", "audit.read",
+                    "suggestions.review", "feedback.review", "feedback.export", "ai.read", "chat.reported",
+                    "settings.write", "reports.read"),
 }
+# Thao tác Đợt 2 đi qua hàm SQL riêng (13_gd9_dot2.sql), không sửa admin_execute của Đợt 1.
+DOT2_GROUPS = {"suggestions", "feedback", "ai", "chat", "settings", "prompts", "reports"}
 
 
 def rpc(actor_id: str, operation: str, payload: dict | None = None):
     try:
-        result = get_admin_client().rpc("admin_execute", {
+        function = "admin_execute_dot2" if operation.split(".")[0] in DOT2_GROUPS else "admin_execute"
+        result = get_admin_client().rpc(function, {
             "p_actor": actor_id, "p_operation": operation, "p_payload": payload or {},
             "p_request_id": request_id_ctx.get()[:128],
         }).execute().data
     except APIError as exc:
         logger.warning("Admin RPC thất bại: operation=%s sqlstate=%s", operation, exc.code)
         if exc.code == "P0002":
-            raise AppError(404, "NOT_FOUND", "Không tìm thấy món chung") from exc
+            raise AppError(404, "NOT_FOUND", "Không tìm thấy dữ liệu yêu cầu") from exc
         # 23514 chỉ là từ chối bảo mật khi đụng last super_admin/tự khóa; với món ăn đó là dữ liệu sai.
         if exc.code == "42501" or (exc.code == "23514" and operation in ("users.lock", "users.role")):
             audit_event(actor_id, "admin.operation.denied", operation)

@@ -51,6 +51,7 @@ public class AdminListViewModel extends ViewModel {
     }
     public void load() {
         int id = ++request;
+        if (section.equals("more")) { page.setValue(null); return; }  // Chỉ là danh sách lối vào, không gọi mạng.
         page.setValue(Resource.loading());
         ApiCall.Listener<JsonObject> listener = r -> { if (id == request) page.setValue(r); };
         if (section.equals("dashboard")) {

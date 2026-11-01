@@ -31,4 +31,5 @@
     <item name="admin_nav_foods" type="id" />
     <item name="admin_nav_users" type="id" />
     <item name="admin_nav_audit" type="id" />
+    <item name="admin_nav_more" type="id" />
 </resources>

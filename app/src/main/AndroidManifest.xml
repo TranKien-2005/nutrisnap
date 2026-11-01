@@ -53,6 +53,7 @@
         <activity android:name=".ui.stats.WaterActivity" />
         <activity android:name=".ui.stats.WeightActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.admin.AdminActivity" android:exported="false" android:theme="@style/Theme.NutriSnap.Admin" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminSectionActivity" android:exported="false" android:theme="@style/Theme.NutriSnap.Admin" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.admin.FoodEditorActivity" android:exported="false" android:theme="@style/Theme.NutriSnap.Admin" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.admin.AdminMfaActivity" android:exported="false" android:theme="@style/Theme.NutriSnap.Admin" android:windowSoftInputMode="adjustResize" />
 

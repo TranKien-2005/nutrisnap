@@ -75,6 +75,10 @@ def get_list(key: str, default: list) -> list:
     return v if isinstance(v, list) and v else default
 
 
+def invalidate_cache() -> None:
+    _cache.clear()
+
+
 # ----- Dùng trong test -----
 def override(key: str, value: Any) -> None:
     _overrides[key] = value

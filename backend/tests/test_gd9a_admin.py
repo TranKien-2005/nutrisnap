@@ -279,7 +279,11 @@ def test_commit_requires_untampered_preview_and_keeps_key(client, profiles, monk
 
 def test_no_admin_route_to_read_chat_or_private_images():
     paths = [p for p in app.openapi()["paths"] if p.startswith("/admin/")]
-    assert not any("chat" in p or "meal" in p or "feedback" in p for p in paths)
+    # Đợt 2 chỉ mở tin đã bị báo cáo và ảnh phản hồi có đồng ý; vẫn không có route đọc bữa ăn hay hội thoại thường.
+    assert not any("meal" in p for p in paths)
+    assert {p for p in paths if "chat" in p} == {"/admin/chat/reported", "/admin/chat/reported/{message_id}/review"}
+    assert {p for p in paths if "feedback" in p} == {"/admin/feedback", "/admin/feedback/{feedback_id}",
+                                                     "/admin/feedback/{feedback_id}/image", "/admin/feedback/export"}
 
 
 def test_admin_stats_date_boundaries(client, profiles, monkeypatch):

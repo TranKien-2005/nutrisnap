@@ -67,7 +67,11 @@ public class AdminViewModelsTest {
         a.role="support"; a.permissions=Arrays.asList("admin.me","stats.read","users.read"); assertEquals(Arrays.asList("dashboard","users"),a.menu());
         a.role="content_admin"; a.permissions=Arrays.asList("admin.me","stats.read","foods.read"); assertEquals(Arrays.asList("dashboard","foods"),a.menu());
         a.role="super_admin"; a.permissions=Arrays.asList("admin.me","stats.read","foods.read","users.read","audit.read"); assertEquals(4,a.menu().size());
-        a.role="user"; assertTrue(a.menu().isEmpty());
+        a.role="content_admin"; a.permissions=Arrays.asList("admin.me","stats.read","foods.read","suggestions.review","feedback.review");
+        assertEquals(Arrays.asList("dashboard","foods","more"),a.menu()); assertEquals(Arrays.asList("suggestions","feedback"),a.moreSections());
+        a.role="super_admin"; a.permissions=Arrays.asList("admin.me","ai.read","chat.reported","settings.write","reports.read");
+        assertEquals(Arrays.asList("ai","chat","settings","reports"),a.moreSections());
+        a.role="user"; assertTrue(a.moreSections().isEmpty()); assertTrue(a.menu().isEmpty());
     }
     @Test public void foodsAndUsersLoadingEmptyErrorSuccess() {
         for(String section:new String[]{"foods","users"}) {

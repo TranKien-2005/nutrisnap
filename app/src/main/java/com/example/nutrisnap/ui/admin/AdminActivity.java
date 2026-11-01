@@ -95,6 +95,7 @@ public class AdminActivity extends BaseAdminActivity {
             case "foods": return "Món ăn";
             case "users": return "Người dùng";
             case "audit-logs": return "Nhật ký";
+            case "more": return "Thêm";
             default: return "Tổng quan";
         }
     }
@@ -103,6 +104,7 @@ public class AdminActivity extends BaseAdminActivity {
             case "foods": return R.id.admin_nav_foods;
             case "users": return R.id.admin_nav_users;
             case "audit-logs": return R.id.admin_nav_audit;
+            case "more": return R.id.admin_nav_more;
             default: return R.id.admin_nav_dashboard;
         }
     }
@@ -111,6 +113,7 @@ public class AdminActivity extends BaseAdminActivity {
             case "foods": return R.drawable.ic_admin_food;
             case "users": return R.drawable.ic_admin_users;
             case "audit-logs": return R.drawable.ic_admin_history;
+            case "more": return R.drawable.ic_admin_more;
             default: return R.drawable.ic_admin_dashboard;
         }
     }
@@ -118,6 +121,7 @@ public class AdminActivity extends BaseAdminActivity {
         if (id == R.id.admin_nav_foods) return "foods";
         if (id == R.id.admin_nav_users) return "users";
         if (id == R.id.admin_nav_audit) return "audit-logs";
+        if (id == R.id.admin_nav_more) return "more";
         return "dashboard";
     }
     /** Chỉ tạo tab cho mục server cho phép, nên mục bị ẩn không để lại chỗ trống. */
@@ -160,6 +164,7 @@ public class AdminActivity extends BaseAdminActivity {
         header.removeAllViews(); filterToggle = null;
         switch (vm.section) {
             case "dashboard": dashboardHeader(); break;
+            case "more": return;
             case "foods":
                 search("Tìm theo tên món");
                 if (access.allows("foods.write")) {
@@ -296,6 +301,11 @@ public class AdminActivity extends BaseAdminActivity {
         header.setVisibility(detailOpen ? View.GONE : View.VISIBLE);
         closeDetail.setEnabled(detailOpen);
         if (vm.section.equals("dashboard")) { dashboard(); return; }
+        if (vm.section.equals("more")) {
+            for (String s : access.moreSections()) row(body, Access.sectionLabel(s), null,
+                    () -> startActivity(new Intent(this, AdminSectionActivity.class).putExtra(AdminSectionActivity.EXTRA_SECTION, s)));
+            return;
+        }
         if (detailOpen) { userDetail(); return; }
         if (vm.section.equals("foods") && access.allows("foods.write") && access.allows("foods.import")) preview();
         Resource<JsonObject> r = vm.page.getValue();

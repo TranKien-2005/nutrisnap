@@ -63,6 +63,10 @@ def upload_image(path: str, data: bytes) -> None:
     get_admin_client().storage.from_(BUCKET).upload(path, data, {"content-type": "image/jpeg", "upsert": "false"})
 
 
+def download_image(path: str) -> bytes:
+    return get_admin_client().storage.from_(BUCKET).download(path)
+
+
 def remove_image(path: str) -> None:
     try:
         get_admin_client().storage.from_(BUCKET).remove([path])

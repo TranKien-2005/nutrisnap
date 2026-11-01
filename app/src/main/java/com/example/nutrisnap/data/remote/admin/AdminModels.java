@@ -19,7 +19,31 @@ public final class AdminModels {
             if (allows("foods.read")) items.add("foods");
             if (allows("users.read")) items.add("users");
             if (allows("audit.read")) items.add("audit-logs");
+            if (!moreSections().isEmpty()) items.add("more");
             return items;
+        }
+        /** Các mục Đợt 2 nằm trong tab Thêm vì Bottom Navigation tối đa 5 mục. */
+        public List<String> moreSections() {
+            List<String> items = new ArrayList<>();
+            if (!isAdmin()) return items;
+            if (allows("suggestions.review")) items.add("suggestions");
+            if (allows("feedback.review")) items.add("feedback");
+            if (allows("ai.read")) items.add("ai");
+            if (allows("chat.reported")) items.add("chat");
+            if (allows("settings.write")) items.add("settings");
+            if (allows("reports.read")) items.add("reports");
+            return items;
+        }
+        public static String sectionLabel(String key) {
+            switch (key) {
+                case "suggestions": return "Duyệt món đề xuất";
+                case "feedback": return "Phản hồi nhận diện";
+                case "ai": return "Giám sát AI";
+                case "chat": return "Tin nhắn bị báo cáo";
+                case "settings": return "Cấu hình và chatbot";
+                case "reports": return "Báo cáo";
+                default: return key;
+            }
         }
     }
     public static String text(JsonObject o, String key) {
