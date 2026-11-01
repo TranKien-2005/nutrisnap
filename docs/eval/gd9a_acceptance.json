@@ -1,6 +1,6 @@
 {
   "stage": "GD9A-dot-1",
-  "checked_at": "2026-10-27T01:40:41.844373+00:00",
+  "checked_at": "2026-10-31T00:37:57.927804+00:00",
   "status": "automated_checks_passed",
   "missing_live_requirements": [],
   "manual_checks_pending": [
@@ -9,15 +9,15 @@
   "sql_evidence": {
     "verified": true,
     "project_ref": "xlyfwvknsbxtdkyujfdc",
-    "checked_at": "2026-10-27T01:40:35.449785+00:00",
+    "checked_at": "2026-10-31T00:30:54+00:00",
     "migration_sha256": "7234acf08a8683cec88c48d1106f8f715d1827baa38af6da64546001763e9dd4",
     "sql_test_sha256": "fa260f542d93b3dde7692a878e2c3a04b634cf04dac5598ff07e47366a7e0a9b",
     "execution": "SQL Editor do sinh viên chạy; trạng thái DB kiểm chứng độc lập qua PostgREST bằng khóa secret của project test"
   },
   "clock": {
     "passed": true,
-    "server_minus_local_seconds": 1.51,
-    "round_trip_seconds": 0.91
+    "server_minus_local_seconds": 3.44,
+    "round_trip_seconds": 1.1
   },
   "offline": {
     "passed": true,

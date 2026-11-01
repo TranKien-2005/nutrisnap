@@ -458,7 +458,7 @@ Trang quản trị là một web riêng. Mọi API admin đều kiểm tra `role
 
 **A06. Xử lý phản hồi nhận diện sai và quản lý dữ liệu huấn luyện (P2)**
 - *Chức năng:* hàng chờ phản hồi gồm ảnh, kết quả AI, nhãn người dùng đề xuất; admin chọn nhãn đúng; đánh dấu "đưa vào tập huấn luyện" (chỉ với ảnh người dùng đã đồng ý chia sẻ); xuất tập ảnh kèm nhãn theo thư mục để tinh chỉnh mô hình.
-- *Quy tắc:* ẩn thông tin định danh; xóa ảnh khi người dùng rút lại đồng ý.
+- *Quy tắc:* ẩn thông tin định danh; khi người dùng rút lại đồng ý huấn luyện: loại ảnh khỏi tập huấn luyện, chặn xem/xuất cho mục đích huấn luyện, giữ nguyên ảnh trong nhật ký của người dùng.
 
 **A07. Giám sát AI (P2)**
 - *Chức năng:* xem số lần gọi Gemini, số lần lỗi và hết hạn mức, độ trễ trung bình, tỷ lệ phải chỉnh sửa (đo chất lượng thực tế), tỷ lệ dùng mô hình dự phòng; chọn mô hình đang dùng và mô hình dự phòng; giới hạn số lần quét mỗi người mỗi ngày.

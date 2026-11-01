@@ -345,7 +345,7 @@ Ký hiệu nguồn: **[SQL]** bộ SQL test do sinh viên chạy; **[live]** tes
 - [x] Không có route admin đọc chat/ảnh bữa ăn không được phép; rate cả hai đường login. [live] + [offline]
 - [x] Email đặt lại mật khẩu đến hộp thư thật. 28/10 trên production: admin gửi một lệnh, audit `users.reset.requested/sent` lúc 11:05, sinh viên xác nhận nhận thư.
 - [ ] Đổi mật khẩu bằng **mã trong thư admin gửi**. Lần đổi 28/10 đạt nhưng dùng mã từ thư người dùng tự yêu cầu (`/auth/forgot` trước mỗi `/auth/reset`).
-- [ ] Nghiệm thu live chạy lại trên mã hiện tại. Bằng chứng SQL 27/10 đã quá 72 giờ từ 30/10, SHA vẫn khớp; phải chạy lại bộ SQL thật. Các ô trên phản ánh lượt 27/10.
+- [x] Nghiệm thu live chạy lại trên mã hiện tại, 31/10 trên `nutrisnap-test`: offline 310/310, live API 16/16, không skip. Migration chạy hai lần, rollback/bật lại và bộ SQL do sinh viên chạy; Claude kiểm chứng trạng thái qua PostgREST. [Bằng chứng SQL](eval/gd9a_supabase_sql_acceptance.json), [báo cáo](eval/gd9a_acceptance.json). Bốn lần 503/timeout ngày 25/10 vẫn mở, xem [báo cáo live](eval/gd9a_live_ket_qua.md).
 
 Triển khai production (Supabase production + Render):
 
@@ -358,7 +358,7 @@ Triển khai production (Supabase production + Render):
 Đợt 2 **chưa bắt đầu, chờ nghiệm thu Đợt 1**:
 
 - [ ] A05 duyệt/từ chối/gộp đề xuất, trạng thái đúng trên app.
-- [ ] A06 signed URL theo consent/lý do hỗ trợ có audit; export training bỏ EXIF/GPS, loại ảnh rút consent.
+- [ ] A06 signed URL theo consent/lý do hỗ trợ có audit; export training bỏ EXIF/GPS. Rút consent huấn luyện: loại ảnh khỏi tập huấn luyện, chặn xem/xuất cho mục đích này, giữ nguyên ảnh nhật ký (sinh viên chốt 31/10).
 - [ ] A07 usage theo loại/ngày, mã lỗi, p95/fallback và định nghĩa tỷ lệ chỉnh sửa.
 - [ ] A08 chỉ chat bị báo cáo; version/preview/restore prompt, giữ SECURITY_FRAME cố định.
 - [ ] A13 allowlist/type/range settings, crisis_support chỉ super_admin và bắt buộc số cấp cứu.

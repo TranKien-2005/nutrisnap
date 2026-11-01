@@ -1,6 +1,6 @@
 {
   "stage": "GD9A-dot-1",
-  "checked_at": "2026-10-27T01:40:35.449785+00:00",
+  "checked_at": "2026-10-31T00:30:54+00:00",
   "project_ref": "xlyfwvknsbxtdkyujfdc",
   "project_name": "nutrisnap-test",
   "execution": "SQL Editor do sinh viên chạy; trạng thái DB kiểm chứng độc lập qua PostgREST bằng khóa secret của project test",
@@ -19,20 +19,23 @@
   "sql_security_suite": {
     "passed": true,
     "source": "supabase/tests/gd9a_admin_test.sql",
-    "result_marker": "sinh_vien_bao_chay_thanh_cong_tren_SQL_Editor_27_10"
+    "result_marker": "sinh_vien_bao_chay_thanh_cong_tren_SQL_Editor_31_10"
   },
   "cleanup": {
     "remaining_profiles": 0,
     "remaining_foods": 0,
     "remaining_audits": 0,
-    "scope": "Fixture UUID 09000000-* , món gd9-* và audit request_id của SQL test"
+    "scope": "Fixture UUID 09000000-* , món gd9-* và audit request_id gd9-* của SQL test"
   },
   "provenance": {
-    "rollback": "Quan sát 27/10: admin_execute và admin_has_permission trả PGRST202; admin_session_allowed, admin_rate_limit, cột sessions_revoked_before, bảng admin_imports còn",
-    "restored_and_version": "Quan sát 27/10 sau đó: admin_execute có lại, foods.preview trả trường 'deleted' chỉ có ở bản migration hiện tại, không ghi audit",
-    "migration12_repeat": "Lần áp lại sau rollback chạy trên bảng/cột/trigger đã tồn tại và thành công",
+    "migration12_repeat": "Sinh viên báo chạy migration 12 hai lần thành công trên SQL Editor; PostgREST không quan sát được số lần chạy",
+    "rollback": "Quan sát 31/10: admin_execute vắng trong OpenAPI, admin_has_permission trả PGRST202; admin_session_allowed, admin_rate_limit, admin_record_event, is_active_user, cột sessions_revoked_before và request_id, bảng admin_imports và admin_rate_windows còn",
+    "restored_and_version": "Quan sát 31/10 sau đó: admin_execute và admin_has_permission có lại; foods.preview trả trường 'deleted', không đổi số audit (739) và không tạo food",
     "sql_security_suite": "Do sinh viên chạy và báo đạt; không có DSN nên Claude không quan sát trực tiếp",
-    "cleanup": "Đếm qua PostgREST sau khi chạy SQL test"
+    "cleanup": "Đếm qua PostgREST sau khi chạy SQL test: profile 09000000-* = 0, food gd9-* = 0, audit request_id gd9-* = 0, audit entity_id 09000000-* = 0, audit_logs giữ nguyên 739",
+    "audit_gd9_live_retained": "62 audit có after.code dạng gd9-live-<hex> (25/10-30/10) là của live suite, được giữ có chủ đích; 0 dòng mang mã fixture SQL",
+    "helper_execute": "anon_helper_execute và authenticated_helper_execute dựa trên assertion đầu của SQL test do sinh viên báo đạt; Claude không truy vấn trực tiếp",
+    "not_observed": "Trigger, policy RLS, GRANT và nội dung SQL thực tế đã dán vào SQL Editor; hash là của file trong repo"
   },
   "anon_helper_execute": false,
   "authenticated_helper_execute": true,

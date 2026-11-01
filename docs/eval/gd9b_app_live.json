@@ -1,0 +1,224 @@
+{
+  "stage": "GD9B-dot-1",
+  "check": "Thao tác quản trị trong app qua UI thật",
+  "checked_at": "2026-10-31T02:09:54.971945+00:00",
+  "commit": "bd4538b",
+  "environment": "Emulator Android 17 + FastAPI loopback (ADMIN_REQUIRE_MFA=false) + Supabase test; không phải production/thiết bị thật",
+  "phases": [
+    {
+      "phase": "matrix",
+      "passed": true,
+      "seconds": 568
+    },
+    {
+      "phase": "foods",
+      "passed": false,
+      "error_type": "TimeoutError",
+      "error": "field:Protein",
+      "at": "phase:140 > foods:329 > fill:116 > field:113",
+      "top_activity": ".ui.admin.FoodEditorActivity",
+      "screen_texts": [
+        "Bảng TP Việt Nam",
+        "Chọn các nguyên liệu có trong món.",
+        "Cá",
+        "Công thức",
+        "Cần xác minh lại số liệu",
+        "GD9B",
+        "Gia cầm",
+        "Gluten",
+        "Hạt cây",
+        "Hải sản có vỏ",
+        "Lưu món",
+        "Mè (vừng)",
+        "Nguồn dữ liệu",
+        "Nguồn và kiểm duyệt",
+        "Nội dung được hiển thị như văn bản thuần. Server kiểm tra lại toàn bộ khi lưu.",
+        "Server kiểm tra lại toàn bộ dữ liệu khi lưu.",
+        "Sữa",
+        "Thành phần dễ gây dị ứng / hạn chế ăn",
+        "Thêm món mới",
+        "Thịt",
+        "Trứng",
+        "Tên bảng, đường dẫn hoặc ghi chú nguồn số liệu",
+        "Tên khẩu phần (tùy chọn), Ví dụ: 1 tô, 1 đĩa",
+        "Tự nhập",
+        "USDA",
+        "Ví dụ: 1 tô, 1 đĩa",
+        "Đậu nành",
+        "Đậu phộng"
+      ],
+      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+    },
+    {
+      "phase": "csv",
+      "passed": false,
+      "error_type": "TimeoutError",
+      "error": "seek:gd9b_0f3b56_big.csv",
+      "at": "phase:140 > csv_flow:409 > pick:397 > seek:73",
+      "top_activity": ".ui.admin.AdminActivity",
+      "screen_texts": [
+        "Bộ lọc",
+        "CSV tối đa 2 MiB / 1.000 dòng. Dữ liệu chỉ được ghi sau khi bạn xem trước và xác nhận.",
+        "Chưa ghi dữ liệu",
+        "Chọn file khác",
+        "File không hợp lệ: CSV UTF-8 hoặc XLSX giá trị, tối đa 1000 dòng/40 cột",
+        "Khu quản trị NutriSnap",
+        "Không có dữ liệu phù hợp",
+        "Món ăn",
+        "Nhập CSV",
+        "Thêm món",
+        "Tìm tên hoặc mã món",
+        "Tổng quan",
+        "Xem trước CSV",
+        "Đóng xem trước"
+      ],
+      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+    },
+    {
+      "phase": "users",
+      "passed": false,
+      "error_type": "TimeoutError",
+      "error": "logged_in",
+      "at": "phase:140 > users:485 > fresh:212 > login:219",
+      "top_activity": ".ui.auth.LoginActivity",
+      "screen_texts": [
+        "Chưa có tài khoản?",
+        "Chụp bữa ăn, biết ngay dinh dưỡng",
+        "<password>",
+        "Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…",
+        "NutriSnap",
+        "Quên mật khẩu?",
+        "Đăng ký",
+        "Đăng nhập"
+      ],
+      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+    },
+    {
+      "phase": "audit",
+      "passed": false,
+      "error_type": "TimeoutError",
+      "error": "logged_in",
+      "at": "phase:140 > audit_ui:553 > fresh:212 > login:219",
+      "top_activity": ".ui.auth.LoginActivity",
+      "screen_texts": [
+        "Chưa có tài khoản?",
+        "Chụp bữa ăn, biết ngay dinh dưỡng",
+        "<password>",
+        "Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…",
+        "NutriSnap",
+        "Quên mật khẩu?",
+        "Đăng ký",
+        "Đăng nhập"
+      ],
+      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+    },
+    {
+      "phase": "permission",
+      "passed": false,
+      "error_type": "AttributeError",
+      "error": "'NoneType' object has no attribute 'get'",
+      "at": "phase:140 > permission_change:574 > fresh:212 > login:215",
+      "top_activity": ".ui.auth.LoginActivity",
+      "screen_texts": [
+        "Chưa có tài khoản?",
+        "Chụp bữa ăn, biết ngay dinh dưỡng",
+        "Mật khẩu",
+        "NutriSnap",
+        "Quên mật khẩu?",
+        "Vui lòng nhập mật khẩu",
+        "Đăng ký",
+        "Đăng nhập"
+      ],
+      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+    },
+    {
+      "phase": "session",
+      "passed": false,
+      "error_type": "TimeoutError",
+      "error": "logged_in",
+      "at": "phase:140 > session:613 > fresh:212 > login:219",
+      "top_activity": "",
+      "screen_texts": [
+        "Chưa có tài khoản?",
+        "Chụp bữa ăn, biết ngay dinh dưỡng",
+        "<password>",
+        "Máy chủ đang khởi động, vui lòng chờ (lần đầu có thể mất tới 1 phút)…",
+        "NutriSnap",
+        "Quên mật khẩu?",
+        "Đăng ký",
+        "Đăng nhập"
+      ],
+      "checked_at": "2026-10-31T02:09:54.971945+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "step": "matrix_admin_1",
+      "passed": true,
+      "role": "super_admin",
+      "admin_entry": true,
+      "menu": [
+        "Tổng quan",
+        "Món ăn",
+        "Người dùng",
+        "Nhật ký"
+      ],
+      "flag_secure": true
+    },
+    {
+      "step": "matrix_admin_2",
+      "passed": true,
+      "role": "content_admin",
+      "admin_entry": true,
+      "menu": [
+        "Tổng quan",
+        "Món ăn"
+      ],
+      "flag_secure": true
+    },
+    {
+      "step": "matrix_admin_3",
+      "passed": true,
+      "role": "support",
+      "admin_entry": true,
+      "menu": [
+        "Tổng quan",
+        "Người dùng"
+      ],
+      "flag_secure": true
+    },
+    {
+      "step": "matrix_user_1",
+      "passed": true,
+      "role": "user",
+      "admin_entry": false
+    },
+    {
+      "step": "matrix_user_2",
+      "passed": true,
+      "role": "user",
+      "admin_entry": false
+    },
+    {
+      "phase": "foods",
+      "step": "food_search_ascii",
+      "passed": true,
+      "result": "rỗng"
+    },
+    {
+      "phase": "foods",
+      "step": "food_draft_survives_rotation",
+      "passed": true
+    },
+    {
+      "phase": "foods",
+      "step": "food_macro_over_limit_blocked_no_write",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "cleanup": {
+    "foods": 0,
+    "accounts": 5
+  }
+}

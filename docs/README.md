@@ -4,6 +4,8 @@ Bàn giao theo mục 12 của `NutriSnap_TaiLieu_KeHoach.md`. GĐ1: yêu cầu, 
 
 GĐ8A.1 và Android GĐ8B đã bổ sung; xem [15_giai_doan_8b.md](15_giai_doan_8b.md) và mục 14.16 của tài liệu 8A. Migration 11 đã qua kiểm thử Supabase thật. Kết quả Render ngày 13/10 ở [báo cáo GĐ8B](eval/gd8b_live_ket_qua.md) là lịch sử; ngày 24/10 OpenAPI đã có `/ai/consent` nhưng chưa có các API GĐ9A, xem [kiểm tra mới](eval/gd9a_live_ket_qua.md). Điện thoại thật còn chờ kiểm tra.
 
+Tổng kết cập nhật 01/11/2026: [GĐ9 — phần đã làm và công việc còn lại](18_tong_ket_giai_doan_9.md). Tài liệu tổng kết phân biệt chức năng đã triển khai, bằng chứng kiểm thử và các bước chưa nghiệm thu.
+
 ## Mục lục
 
 GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghiệm thu](16_giai_doan_9a.md),

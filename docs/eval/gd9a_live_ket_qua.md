@@ -125,3 +125,36 @@ Production chưa có tài khoản quản trị. Việc chọn tài khoản thậ
 - Đã áp dụng migration mới trên **nutrisnap-test**, chạy lại, rollback/bật lại và chạy bộ SQL security có assertion dashboard thành công. Trước/sau suite đều 1 profile root test, 0 food, 36 audit; fixture SQL còn 0. Audit cũ được giữ nguyên. Bằng chứng SQL đã cập nhật hash đúng mã hiện tại.
 
 Sau khi đồng bộ giờ: làm mới phiên root bằng công cụ cục bộ, chạy lại lệnh `--live` mục 7 của tài liệu GĐ9A. Chỉ sau khi API/Auth/PostgREST/Storage/TOTP thật đạt mới chốt Đợt 1. Email reset tới hộp thư thật và rollout production/Render vẫn phải có bằng chứng riêng. Chưa bắt đầu Android GĐ9B theo yêu cầu hoàn tất 9A trước.
+
+## Nghiệm thu live 31/10 và đối chiếu các lượt thất bại
+
+Lệnh `accept_gd9a.py --live --test-project --sql-evidence` trên `nutrisnap-test`: offline 310/310, live API 16/16, không skip; lệch giờ 3,44 giây. Email reset vẫn chờ thủ công; production/Render không thay đổi. Không sửa assertion hay thêm retry vào test.
+Chạy lặp riêng 5 lượt `stale_preview`, `role_change_rechecks`, `food_image_upload` (ngoài báo cáo nghiệm thu): 15/15 đạt, stale preview khoảng 6 giây. **Đây chỉ là không tái hiện, không phải bằng chứng đã sửa.**
+
+Các lượt thất bại theo JUnit trong `backend/.tools/gd9a_acceptance/` (giờ UTC, thư mục này không vào Git):
+
+| Lượt 25/10 | Test | Tín hiệu | Phân loại |
+|---|---|---|---|
+| 00:29 | 10/12 test | `INVALID_TOKEN`, 401 | Môi trường chạy test, suy ra: cùng mẫu với lượt 10:48 |
+| 10:46:00 | 12/12, lỗi ở setup | `RATE_LIMIT_UNAVAILABLE` | Chưa xác định: nhánh này gom cả `APIError` và lỗi HTTP, JUnit không còn loại lỗi |
+| 10:46:44 | 12/12, lỗi ở setup | `TOKEN_EXPIRED` | Công cụ kiểm thử: token root hết hạn |
+| 10:48 | 10/12 test | `INVALID_TOKEN`, 401 | Môi trường: đồng hồ máy lệch khoảng 61 giây (`ImmatureSignatureError`) theo chẩn đoán đã ghi |
+| 11:08 | `stale_preview` (140,8 giây) | 503 `ADMIN_DATABASE_UNAVAILABLE`, nhánh `httpx.HTTPError` | Mạng/kết nối backend tới Supabase; không rõ loại lỗi HTTP cụ thể |
+| 11:18 | `role_change_rechecks` (19,3 giây), `food_image_upload` (34,9 giây) | `503 == 200`, không còn mã lỗi | Chưa xác định: JUnit chỉ có status |
+| 11:27 | `stale_preview` (138,4 giây) | 503, `httpx.ReadTimeout` khi `app.api.deps` đọc `profiles` | Mạng/độ trễ tới Supabase |
+
+Không có lượt nào chứng minh được lỗi logic backend. Chưa loại trừ phía Supabase chậm, vì log chỉ thấy phía client.
+`stale_preview` thất bại 2/6 lần có trong JUnit (kể cả lượt chẩn đoán nếu có chứa test này), chưa tính 5 lượt chạy lặp; các lượt lặp đạt nhưng không phủ điều kiện mạng xấu. Lượt 10:46:00 và 11:18 chưa có nguyên nhân gốc do log không giữ loại lỗi.
+
+### Tổng hợp 4 lần thất bại 503/timeout (25/10, giờ UTC)
+
+Số dòng trong JUnit thuộc phiên bản test lúc đó, không còn khớp hoàn toàn file hiện tại vì mã chỉ được commit từ 27/10.
+
+| Lượt | Test | Bước thất bại | Mã lỗi | Nguyên nhân có bằng chứng |
+|---|---|---|---|---|
+| 11:08 | `test_real_stale_preview_rejected_without_overwriting_new_data` | Commit import cũ, dòng 233, kỳ vọng 409 | 503 `ADMIN_DATABASE_UNAVAILABLE`, "Không kết nối được", request `cf0858237da5` | Backend gặp `httpx.HTTPError` khi gọi admin RPC. Loại lỗi cụ thể: chưa xác định |
+| 11:18 | `test_real_role_change_rechecks_existing_jwt` | Dòng 87, kỳ vọng 200; traceback có thêm dòng 93. Bước chính xác: chưa xác định | 503, mã lỗi không được ghi | Chưa xác định |
+| 11:18 | `test_real_food_image_upload_strips_exif_and_invalid_image_leaves_no_object` | Dòng 365, kỳ vọng 200. Bước chính xác: chưa xác định | 503, mã lỗi không được ghi | Chưa xác định |
+| 11:27 | `test_real_stale_preview_rejected_without_overwriting_new_data` | Đọc lại món sau commit, dòng 236, kỳ vọng 200 | 503, request `5914e7ced76c` | `httpx.ReadTimeout` khi `app.api.deps` đọc `profiles`, sau khoảng 125 giây. Commit trước đó trả `PT409` đúng kỳ vọng |
+
+Đánh giá: không chặn nghiệm thu tự động vì không có bằng chứng sai logic, nhưng vẫn mở vì 2/4 chưa có nguyên nhân. Log hiện có không đủ phân loại thêm; không chạy lại thêm để tìm nguyên nhân. Nếu tái diễn, lưu loại lỗi và request_id của lượt đó.
