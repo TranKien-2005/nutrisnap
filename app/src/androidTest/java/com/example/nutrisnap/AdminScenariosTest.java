@@ -119,7 +119,7 @@ public class AdminScenariosTest {
     }
     /** Chọn tab trên Bottom Navigation theo id cố định của mục. */
     private void openSection(int tab) {
-        onView(allOf(withId(tab), isDescendantOfA(withId(R.id.adminNav)))).perform(click());
+        onView(allOf(withId(tab), isDescendantOfA(withId(R.id.adminNav)))).perform(TapActions.tap());
     }
     private AdminListViewModel vm() {
         AdminListViewModel[] out = new AdminListViewModel[1];

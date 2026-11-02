@@ -175,14 +175,14 @@ Chỉ làm: (1) hoàn tất kiểm thử và sửa lỗi quản trị, (2) đồ
 
 | Việc | Kết quả | Bằng chứng |
 |---|---|---|
-| Test quản trị (dữ liệu giả) | Lượt 9: 26/26 đạt; lượt 10: 25/26 — 1 ca lúc lỗi lúc đạt, chưa rõ nguyên nhân (còn mở) | [admin_final.md](eval/admin_final.md) |
+| Test quản trị (dữ liệu giả) | Lượt 11 (03/11): 26/26 đạt. Ca lúc lỗi lúc đạt đã tìm ra nguyên nhân (emulator biến tap thành nhấn giữ, có logcat) và sửa bằng `TapActions`; lượt 11 không có sự kiện nhấn giữ nên nhánh bấm lại chưa được kiểm chứng thật | [admin_final.md](eval/admin_final.md) |
 | Unit test, lint, build | 145/145; lint 0 lỗi; build sạch thành công | Như trên |
 | Backend offline | 449/449 | Như trên |
 | Lỗi đã sửa | NPE 403 (crash), `NewApi` Android 7 (crash), test để lộ `MainShellActivity`, chip không viền, nút xuống dòng | Như trên |
 | Render | Không có backend mới cần deploy: không đổi `backend/`, `supabase/`; OpenAPI Render đủ 37/37 endpoint admin app gọi | Mục C trong báo cáo cuối |
-| 14_support.sql trên production | **Chưa xác minh** — không có quyền đọc database trên máy này | Cần sinh viên chạy truy vấn chỉ đọc |
-| Ảnh giao diện | 126 ảnh: người dùng 10 (chạy thật, chưa đăng nhập), admin 116 preview (3 vai trò + dùng chung, sáng + tối) | [docs/images/README.md](images/README.md) |
-| Ảnh người dùng sau đăng nhập | **Chưa chụp** — thiếu tài khoản demo | Như trên |
+| 14_support.sql trên production | **Chưa xác minh đầy đủ.** Bằng chứng phụ 03/11: tạo yêu cầu và đọc chi tiết (có `support_messages`) thành công trên app nối production → bảng và quyền phía người dùng hoạt động; hàm và quyền admin chưa kiểm | Sinh viên chạy `supabase/tests/support_migration_check.sql` (chỉ đọc, 19 hạng mục) |
+| Ảnh giao diện | 190 ảnh: người dùng 74 chạy thật (tên, email, chỉ số sức khỏe đã che), admin 116 preview (3 vai trò + dùng chung, sáng + tối); đã soát từng ảnh | [docs/images/README.md](images/README.md) |
+| Ảnh người dùng còn thiếu | Kết quả nhận diện ảnh, cắt ảnh đại diện (máy ảo không có ảnh, camera ảo không có hình); đồng ý AI lần đầu, cân nặng có dữ liệu, thông báo có nội dung, admin trả lời, thiết lập hồ sơ ban đầu (không đổi dữ liệu thật để lấy ảnh) | Mục "Chưa chụp được" trong mục lục ảnh |
 
 Bảng 4b: các màn quản trị đã có test dữ liệu giả và ảnh preview; chế độ tối đã soát qua ảnh preview. Cỡ chữ lớn chưa soát.
 

@@ -100,7 +100,7 @@ public class AdminScreensTest {
         launch(); onView(withId(R.id.adminNav)).check(matches(isDisplayed()));
         assertEquals(Arrays.asList("Tổng quan","Món ăn","Người dùng","Nhật ký"),tabs());
         screen.onActivity(a -> assertTrue((a.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE)!=0));
-        onView(withId(R.id.admin_nav_users)).perform(click());
+        onView(withId(R.id.admin_nav_users)).perform(TapActions.tap());
         onView(withText("Fixture User")).check(matches(isDisplayed()));
         screen.recreate();
         // Xoay/tạo lại: vẫn đúng tab đang chọn và vẫn qua bước kiểm tra quyền mới hiện nội dung.
@@ -113,7 +113,7 @@ public class AdminScreensTest {
         repository.role="content_admin"; launch();
         assertEquals(Arrays.asList("Tổng quan","Món ăn"),tabs());
         onView(withId(R.id.admin_nav_users)).check(doesNotExist()); onView(withId(R.id.admin_nav_audit)).check(doesNotExist());
-        onView(withId(R.id.admin_nav_foods)).perform(click());
+        onView(withId(R.id.admin_nav_foods)).perform(TapActions.tap());
         onView(withText("<b>Món thử</b>")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("mon-thu")).check(matches(isDisplayed())); onView(org.hamcrest.Matchers.allOf(withText("Đã duyệt"), isDescendantOfA(withId(R.id.adminBody)))).check(matches(isDisplayed()));
         onView(withText("Thêm món")).check(matches(isDisplayed())); onView(withText("Nhập CSV")).check(matches(isDisplayed()));
@@ -122,7 +122,7 @@ public class AdminScreensTest {
         repository.role="support"; launch(); onView(withId(R.id.adminNav)).check(matches(isDisplayed()));
         assertEquals(Arrays.asList("Tổng quan","Người dùng"),tabs());
         onView(withId(R.id.admin_nav_foods)).check(doesNotExist()); onView(withId(R.id.admin_nav_audit)).check(doesNotExist());
-        onView(withId(R.id.admin_nav_users)).perform(click());
+        onView(withId(R.id.admin_nav_users)).perform(TapActions.tap());
         onView(withText("Fixture User")).perform(click());
         // support khóa được tài khoản user thường nhưng không có quyền đổi vai trò.
         onView(withText("Khóa tài khoản")).perform(scrollTo()).check(matches(isDisplayed()));
@@ -139,7 +139,7 @@ public class AdminScreensTest {
         launch(); inst.waitForIdleSync(); assertEquals(1,monitor.getHits()); assertFalse(AdminMemory.loginVerified);
     }
     @Test public void lockDialogRequiresReasonBeforeWriting() {
-        launch(); onView(withId(R.id.admin_nav_users)).perform(click());
+        launch(); onView(withId(R.id.admin_nav_users)).perform(TapActions.tap());
         onView(withText("Fixture User")).perform(scrollTo(),click());
         onView(withText("Khóa tài khoản")).perform(scrollTo(),click());
         onView(withText("Xác nhận")).perform(click()); assertEquals(0,repository.capture.writes);
@@ -148,7 +148,7 @@ public class AdminScreensTest {
         onView(withText("Xác nhận")).perform(click()); assertEquals(1,repository.capture.writes);
     }
     @Test public void resetEmailNeedsReasonAndUsesResetEndpoint() {
-        repository.role="support"; launch(); onView(withId(R.id.admin_nav_users)).perform(click());
+        repository.role="support"; launch(); onView(withId(R.id.admin_nav_users)).perform(TapActions.tap());
         onView(withText("Fixture User")).perform(scrollTo(),click());
         onView(withText("Gửi email đặt lại mật khẩu")).perform(scrollTo(),click());
         onView(withText("Xác nhận")).perform(click()); assertEquals(0,repository.capture.resets);

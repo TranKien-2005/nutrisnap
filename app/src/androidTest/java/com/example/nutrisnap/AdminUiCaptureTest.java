@@ -155,14 +155,14 @@ public class AdminUiCaptureTest {
                 .putExtra(AdminSectionActivity.EXTRA_SECTION, key));
     }
     private static void moreTab(String name) {
-        onView(withId(R.id.admin_nav_more)).perform(click()); shot(name);
+        onView(withId(R.id.admin_nav_more)).perform(TapActions.tap()); shot(name);
     }
     /** support: tổng quan (chỉ việc chờ hỗ trợ), người dùng (khóa, gửi email đặt lại), không có món/nhật ký; hỗ trợ A14. */
     @Test public void support() {
         String s = suffix();
         try (ActivityScenario<AdminActivity> sc = launch("support")) {
             shot("support_01_dashboard" + s);
-            onView(withId(R.id.admin_nav_users)).perform(click()); shot("support_02_users" + s);
+            onView(withId(R.id.admin_nav_users)).perform(TapActions.tap()); shot("support_02_users" + s);
             onView(withId(R.id.adminFilterToggle)).perform(click()); shot("support_03_users_filters" + s);
             onView(withId(R.id.adminFilterToggle)).perform(click());
             onView(withText("Nguyễn Thị Lan")).perform(click()); shot("support_04_user_detail" + s);
@@ -190,7 +190,7 @@ public class AdminUiCaptureTest {
         String s = suffix();
         try (ActivityScenario<AdminActivity> sc = launch("content_admin")) {
             shot("content_admin_01_dashboard" + s);
-            onView(withId(R.id.admin_nav_foods)).perform(click()); shot("content_admin_02_foods" + s);
+            onView(withId(R.id.admin_nav_foods)).perform(TapActions.tap()); shot("content_admin_02_foods" + s);
             onView(withId(R.id.adminFilterToggle)).perform(click()); shot("content_admin_03_foods_filters" + s);
             onView(withId(R.id.adminFilterToggle)).perform(click());
             AdminListViewModel[] vm = new AdminListViewModel[1];
@@ -243,13 +243,13 @@ public class AdminUiCaptureTest {
             shot("super_admin_03_dashboard_1" + s);
             onView(withId(R.id.adminScroll)).perform(swipeUp()); shot("super_admin_04_dashboard_2" + s);
             onView(withId(R.id.adminScroll)).perform(swipeUp(), swipeUp()); shot("super_admin_05_dashboard_3" + s);
-            onView(withId(R.id.admin_nav_users)).perform(click()); shot("super_admin_06_users" + s);
+            onView(withId(R.id.admin_nav_users)).perform(TapActions.tap()); shot("super_admin_06_users" + s);
             onView(withText("Nguyễn Thị Lan")).perform(click()); shot("super_admin_07_user_detail" + s);
             onView(withText("Đổi vai trò")).perform(scrollTo(), click()); dialogShot("super_admin_08_role_pick" + s); Espresso.pressBack();
             onView(withText("Khóa tài khoản")).perform(scrollTo(), click()); dialogShot("super_admin_09_lock_dialog" + s);
             onView(withText("Xác nhận")).perform(click()); dialogShot("super_admin_10_lock_reason_error" + s); Espresso.pressBack();
             onView(withText("Danh sách người dùng")).perform(click());
-            onView(withId(R.id.admin_nav_audit)).perform(click()); shot("super_admin_11_audit" + s);
+            onView(withId(R.id.admin_nav_audit)).perform(TapActions.tap()); shot("super_admin_11_audit" + s);
             onView(withText("Xem thay đổi (2 trường)")).perform(click()); shot("super_admin_12_audit_diff" + s);
             onView(withId(R.id.adminFilterToggle)).perform(click()); shot("super_admin_13_audit_filters" + s);
             onView(withId(R.id.adminFilterToggle)).perform(click());
@@ -276,7 +276,7 @@ public class AdminUiCaptureTest {
             mode = m;
             try (ActivityScenario<AdminActivity> sc = launch("super_admin")) {
                 if (!m.equals("loading")) shot("shared_dashboard_pending_" + m + s);
-                onView(withId(R.id.admin_nav_foods)).perform(click()); shot("shared_foods_" + m + s);
+                onView(withId(R.id.admin_nav_foods)).perform(TapActions.tap()); shot("shared_foods_" + m + s);
             }
             try (ActivityScenario<AdminSectionActivity> sc = openSection("super_admin", "tickets")) { shot("shared_tickets_" + m + s); }
         }

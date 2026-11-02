@@ -2,19 +2,22 @@
 
 Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, sơ đồ PlantUML) giữ nguyên. Mục dưới đây là bộ ảnh bản cuối.
 
-## Bộ ảnh bản cuối (02/11/2026)
+## Bộ ảnh bản cuối (02–03/11/2026)
 
 | Mục | Giá trị |
 |---|---|
-| Ngày chụp | 02/11/2026 |
-| Phiên bản code | Nền `f48c50a` + nâng cấp giao diện quản trị (commit kèm mục lục này) |
+| Ngày chụp | 02/11/2026 (đăng xuất, admin preview) và 03/11/2026 00:00–00:25 (người dùng đăng nhập) |
+| Phiên bản code | APK debug build từ mã app của commit `1115740` (nâng cấp quản trị); sau commit này chỉ đổi mã kiểm thử và tài liệu |
 | Thiết bị | Emulator `Pixel_8`, Android 17, 1080×2400, hướng dọc |
 | Ngôn ngữ / theme | Tiếng Việt; bộ chính chế độ sáng, bổ sung chế độ tối |
 | Nén | PNG 256 màu để giảm dung lượng repo (không đổi bố cục) |
 
 **Hai loại ảnh:**
 
-- **Chạy thật** (không có hậu tố `_preview`): `adb exec-out screencap` trên app thật trỏ Render. Chỉ có ở phía người dùng.
+- **Chạy thật** (không có hậu tố `_preview`): `adb exec-out screencap` trên app thật trỏ Render, tài khoản demo do sinh viên đăng nhập. Chỉ có ở phía người dùng.
+- **Dữ liệu cá nhân đã che** (khối xám): tên hiển thị, email, tuổi, ngày sinh, chiều cao, cân nặng, BMI, cân nặng mục tiêu của tài khoản demo. Vùng che lấy theo cây giao diện lúc chụp; ảnh hộp thoại phủ lên màn có dữ liệu được che thủ công và đã soát lại.
+- **Dữ liệu demo tạo ra khi chụp** (trên production, tài khoản demo): 1 bữa nhập tay "Phở bò" ngày 02/11, 1 yêu cầu hỗ trợ "Demo chup anh…", 1 thực đơn 1 ngày (1 lượt gọi AI). Không xóa tài khoản, không gửi email, không rút đồng ý AI, không ghi cân nặng, không đổi hồ sơ hay mật khẩu.
+- Tài khoản demo có vai trò quản trị nên tab Hồ sơ hiện mục "Quản trị"; tài khoản `user` thường không có mục này.
 - **Preview** (hậu tố `_preview`): màn quản trị đặt `FLAG_SECURE` nên ảnh chụp hệ thống bị loại. Ảnh được vẽ từ chính cây view của app trong `AdminUiCaptureTest` với **dữ liệu giả** (`-e adminCapture true`). Đây là ảnh minh họa bố cục, **không phải bằng chứng chạy nghiệp vụ thật**. `FLAG_SECURE` không bị tắt.
 
 **Quyền trong preview** lấy đúng `ROLE_PERMISSIONS` của `backend/app/services/admin_service.py`:
@@ -27,15 +30,20 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 
 Ảnh menu không chứng minh phân quyền. Bằng chứng kiểm thử: [docs/eval/admin_final.md](../eval/admin_final.md).
 
-**Tổng:** 126 ảnh — người dùng 10 (chạy thật), support 26, content_admin 30, super_admin 44, dùng chung 16 (preview; mỗi màn có bản sáng và tối).
+**Tổng:** 190 ảnh — người dùng 74 (chạy thật; 64 sáng, 10 tối), support 26, content_admin 30, super_admin 44, dùng chung 16 (116 preview; mỗi màn có bản sáng và tối).
 
 ### Chưa chụp được
 
 | Phần | Lý do | Bước tiếp |
 |---|---|---|
-| Toàn bộ màn người dùng sau đăng nhập (hồ sơ/mục tiêu, cắt ảnh đại diện, trang chủ, nhật ký, chụp/nhận diện, tìm món, nhập tay, món riêng, thống kê, nước, cân nặng, trợ lý AI, thực đơn, nhận xét, thành tích, thông báo, cài đặt, nhắc nhở, hỗ trợ phía người dùng) | Máy này không có tài khoản demo; không tự tạo tài khoản trên production | Sinh viên đăng nhập tài khoản demo `@nutrisnap.test` trên emulator rồi chụp theo cùng quy cách vào `ui_user/*` |
-| Admin chạy thật trên Render | `FLAG_SECURE`; chỉ có preview | Không cần cho bàn giao giao diện; nghiệp vụ xem bằng chứng kiểm thử |
-| Hộp thoại chọn file CSV của hệ thống | Thuộc trình chọn file Android, không phải app | — |
+| Kết quả nhận diện ảnh (món khớp, độ tin cậy thấp, không phải món ăn), đang nhận diện | Máy ảo không có ảnh món ăn; camera ảo không có hình (chỉ biểu tượng xám) | Đưa ảnh món ăn vào máy ảo (`adb push` vào `Pictures`) hoặc chụp trên điện thoại thật |
+| Màn cắt ảnh đại diện, hồ sơ sau khi đổi ảnh | Trình chọn ảnh hệ thống không có ảnh | Như trên |
+| Màn đồng ý AI lần đầu | Tài khoản đã đồng ý; không rút đồng ý thật để lấy ảnh | Dùng tài khoản mới chưa đồng ý |
+| Cân nặng có dữ liệu, hỏi tính lại mục tiêu | Không ghi dữ liệu sức khỏe thật để lấy ảnh | Tài khoản demo có sẵn cân nặng |
+| Thông báo có nội dung, trao đổi có trả lời của admin | Chưa có thông báo; admin chưa trả lời yêu cầu demo | Admin trả lời yêu cầu #2 rồi chụp lại |
+| Thiết lập hồ sơ ban đầu (tài khoản mới) | Tài khoản đã có hồ sơ; không tạo tài khoản mới trên production | Tài khoản mới |
+| Lưu file xuất dữ liệu, hộp thoại chọn file CSV, camera | Màn của hệ thống Android, không phải app | — |
+| Admin chạy thật trên Render | `FLAG_SECURE`; chỉ có preview | Nghiệp vụ xem bằng chứng kiểm thử |
 
 ### Người dùng — tài khoản (10 ảnh)
 
@@ -51,6 +59,100 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 | Đăng ký — lỗi nhập liệu | sáng | chạy thật | [<img src="ui_user/auth/user_register_validation_light.png" width="120">](ui_user/auth/user_register_validation_light.png) |
 | Quên mật khẩu — nhập mã, mật khẩu mới | sáng | chạy thật | [<img src="ui_user/auth/user_reset_code_light.png" width="120">](ui_user/auth/user_reset_code_light.png) |
 | Khởi động | sáng | chạy thật | [<img src="ui_user/auth/user_splash_light.png" width="120">](ui_user/auth/user_splash_light.png) |
+
+### Người dùng — hồ sơ, mục tiêu (8 ảnh)
+
+| Màn / trạng thái | Theme | Loại | Ảnh |
+|---|---|---|---|
+| Đổi mật khẩu | sáng | chạy thật | [<img src="ui_user/profile/user_change_password_dialog_light.png" width="120">](ui_user/profile/user_change_password_dialog_light.png) |
+| Hồ sơ (tên, email, chỉ số đã che) | tối | chạy thật | [<img src="ui_user/profile/user_profile_detail_dark.png" width="120">](ui_user/profile/user_profile_detail_dark.png) |
+| Hồ sơ (tên, email, chỉ số đã che) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_detail_light.png" width="120">](ui_user/profile/user_profile_detail_light.png) |
+| Sửa hồ sơ và mục tiêu (1/3, đã che) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_edit_1_light.png" width="120">](ui_user/profile/user_profile_edit_1_light.png) |
+| Sửa hồ sơ và mục tiêu (2/3) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_edit_2_light.png" width="120">](ui_user/profile/user_profile_edit_2_light.png) |
+| Sửa hồ sơ và mục tiêu (3/3): kết quả tính | sáng | chạy thật | [<img src="ui_user/profile/user_profile_edit_3_light.png" width="120">](ui_user/profile/user_profile_edit_3_light.png) |
+| Tab Hồ sơ (tên, email đã che) | tối | chạy thật | [<img src="ui_user/profile/user_profile_tab_dark.png" width="120">](ui_user/profile/user_profile_tab_dark.png) |
+| Tab Hồ sơ (tên, email đã che) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_tab_light.png" width="120">](ui_user/profile/user_profile_tab_light.png) |
+
+### Người dùng — trang chủ, nhật ký (13 ảnh)
+
+| Màn / trạng thái | Theme | Loại | Ảnh |
+|---|---|---|---|
+| Nhật ký | tối | chạy thật | [<img src="ui_user/home_diary/user_diary_dark.png" width="120">](ui_user/home_diary/user_diary_dark.png) |
+| Nhật ký — chọn ngày trên lịch | sáng | chạy thật | [<img src="ui_user/home_diary/user_diary_pick_date_light.png" width="120">](ui_user/home_diary/user_diary_pick_date_light.png) |
+| Nhật ký — ngày trống | sáng | chạy thật | [<img src="ui_user/home_diary/user_diary_today_light.png" width="120">](ui_user/home_diary/user_diary_today_light.png) |
+| Nhật ký — có bữa ăn | sáng | chạy thật | [<img src="ui_user/home_diary/user_diary_with_meal_light.png" width="120">](ui_user/home_diary/user_diary_with_meal_light.png) |
+| Trang chủ — phần dưới (cuộn) | sáng | chạy thật | [<img src="ui_user/home_diary/user_home_today_empty_2_light.png" width="120">](ui_user/home_diary/user_home_today_empty_2_light.png) |
+| Trang chủ — chưa có bữa hôm nay | tối | chạy thật | [<img src="ui_user/home_diary/user_home_today_empty_dark.png" width="120">](ui_user/home_diary/user_home_today_empty_dark.png) |
+| Trang chủ — chưa có bữa hôm nay | sáng | chạy thật | [<img src="ui_user/home_diary/user_home_today_empty_light.png" width="120">](ui_user/home_diary/user_home_today_empty_light.png) |
+| Trang chủ — có bữa ăn (tên đã che) | sáng | chạy thật | [<img src="ui_user/home_diary/user_home_with_meal_light.png" width="120">](ui_user/home_diary/user_home_with_meal_light.png) |
+| Sao chép bữa — chọn ngày | sáng | chạy thật | [<img src="ui_user/home_diary/user_meal_copy_dialog_light.png" width="120">](ui_user/home_diary/user_meal_copy_dialog_light.png) |
+| Xóa bữa — xác nhận | sáng | chạy thật | [<img src="ui_user/home_diary/user_meal_delete_confirm_light.png" width="120">](ui_user/home_diary/user_meal_delete_confirm_light.png) |
+| Chi tiết bữa (bottom sheet) | sáng | chạy thật | [<img src="ui_user/home_diary/user_meal_detail_sheet_light.png" width="120">](ui_user/home_diary/user_meal_detail_sheet_light.png) |
+| Sửa bữa — xác nhận bỏ thay đổi | sáng | chạy thật | [<img src="ui_user/home_diary/user_meal_edit_discard_dialog_light.png" width="120">](ui_user/home_diary/user_meal_edit_discard_dialog_light.png) |
+| Sửa bữa | sáng | chạy thật | [<img src="ui_user/home_diary/user_meal_edit_light.png" width="120">](ui_user/home_diary/user_meal_edit_light.png) |
+
+### Người dùng — ghi món (10 ảnh)
+
+| Màn / trạng thái | Theme | Loại | Ảnh |
+|---|---|---|---|
+| Ghi bữa ăn (chụp / thư viện / nhập tay) | tối | chạy thật | [<img src="ui_user/food_recognition/user_capture_dark.png" width="120">](ui_user/food_recognition/user_capture_dark.png) |
+| Ghi bữa ăn (chụp / thư viện / nhập tay) | sáng | chạy thật | [<img src="ui_user/food_recognition/user_capture_light.png" width="120">](ui_user/food_recognition/user_capture_light.png) |
+| Tạo món riêng / đề xuất | sáng | chạy thật | [<img src="ui_user/food_recognition/user_custom_food_form_light.png" width="120">](ui_user/food_recognition/user_custom_food_form_light.png) |
+| Tìm món — trống | sáng | chạy thật | [<img src="ui_user/food_recognition/user_food_search_empty_light.png" width="120">](ui_user/food_recognition/user_food_search_empty_light.png) |
+| Tìm món không dấu ("pho") | sáng | chạy thật | [<img src="ui_user/food_recognition/user_food_search_results_light.png" width="120">](ui_user/food_recognition/user_food_search_results_light.png) |
+| Nhập tay món ăn | sáng | chạy thật | [<img src="ui_user/food_recognition/user_manual_item_dialog_light.png" width="120">](ui_user/food_recognition/user_manual_item_dialog_light.png) |
+| Nhập bữa — chưa có món | sáng | chạy thật | [<img src="ui_user/food_recognition/user_manual_meal_empty_light.png" width="120">](ui_user/food_recognition/user_manual_meal_empty_light.png) |
+| Nhập bữa — đã có món, chỉnh gam | sáng | chạy thật | [<img src="ui_user/food_recognition/user_meal_draft_one_item_light.png" width="120">](ui_user/food_recognition/user_meal_draft_one_item_light.png) |
+| Món của tôi — trống | sáng | chạy thật | [<img src="ui_user/food_recognition/user_my_foods_light.png" width="120">](ui_user/food_recognition/user_my_foods_light.png) |
+| Chọn khẩu phần | sáng | chạy thật | [<img src="ui_user/food_recognition/user_serving_picker_light.png" width="120">](ui_user/food_recognition/user_serving_picker_light.png) |
+
+### Người dùng — thống kê, nước, cân nặng (10 ảnh)
+
+| Màn / trạng thái | Theme | Loại | Ảnh |
+|---|---|---|---|
+| Thống kê 7 ngày (2/3) | sáng | chạy thật | [<img src="ui_user/stats/user_stats_7days_2_light.png" width="120">](ui_user/stats/user_stats_7days_2_light.png) |
+| Thống kê 7 ngày (3/3) | sáng | chạy thật | [<img src="ui_user/stats/user_stats_7days_3_light.png" width="120">](ui_user/stats/user_stats_7days_3_light.png) |
+| Thống kê 7 ngày (1/3) | sáng | chạy thật | [<img src="ui_user/stats/user_stats_7days_light.png" width="120">](ui_user/stats/user_stats_7days_light.png) |
+| Thống kê 7 ngày | tối | chạy thật | [<img src="ui_user/stats/user_stats_dark.png" width="120">](ui_user/stats/user_stats_dark.png) |
+| Thống kê — khoảng không có dữ liệu | sáng | chạy thật | [<img src="ui_user/stats/user_stats_empty_range_light.png" width="120">](ui_user/stats/user_stats_empty_range_light.png) |
+| Thống kê — chọn khoảng ngày | sáng | chạy thật | [<img src="ui_user/stats/user_stats_range_picker_light.png" width="120">](ui_user/stats/user_stats_range_picker_light.png) |
+| Nước uống — 7 ngày | sáng | chạy thật | [<img src="ui_user/stats/user_water_7days_light.png" width="120">](ui_user/stats/user_water_7days_light.png) |
+| Nước — nhập số ml | sáng | chạy thật | [<img src="ui_user/stats/user_water_custom_dialog_light.png" width="120">](ui_user/stats/user_water_custom_dialog_light.png) |
+| Nước uống | sáng | chạy thật | [<img src="ui_user/stats/user_water_light.png" width="120">](ui_user/stats/user_water_light.png) |
+| Cân nặng — chưa có dữ liệu | sáng | chạy thật | [<img src="ui_user/stats/user_weight_light.png" width="120">](ui_user/stats/user_weight_light.png) |
+
+### Người dùng — trợ lý AI (13 ảnh)
+
+| Màn / trạng thái | Theme | Loại | Ảnh |
+|---|---|---|---|
+| Chính sách bảo mật | sáng | chạy thật | [<img src="ui_user/assistant/user_ai_privacy_dialog_light.png" width="120">](ui_user/assistant/user_ai_privacy_dialog_light.png) |
+| Rút đồng ý AI — xác nhận | sáng | chạy thật | [<img src="ui_user/assistant/user_ai_revoke_confirm_light.png" width="120">](ui_user/assistant/user_ai_revoke_confirm_light.png) |
+| Cài đặt AI — trạng thái đồng ý | sáng | chạy thật | [<img src="ui_user/assistant/user_ai_settings_consent_light.png" width="120">](ui_user/assistant/user_ai_settings_consent_light.png) |
+| Trợ lý — trò chuyện có lịch sử | tối | chạy thật | [<img src="ui_user/assistant/user_chat_history_dark.png" width="120">](ui_user/assistant/user_chat_history_dark.png) |
+| Trợ lý — trò chuyện có lịch sử | sáng | chạy thật | [<img src="ui_user/assistant/user_chat_history_light.png" width="120">](ui_user/assistant/user_chat_history_light.png) |
+| Trợ lý — menu Tải lại / Xóa lịch sử | sáng | chạy thật | [<img src="ui_user/assistant/user_chat_overflow_menu_light.png" width="120">](ui_user/assistant/user_chat_overflow_menu_light.png) |
+| Báo cáo câu trả lời | sáng | chạy thật | [<img src="ui_user/assistant/user_chat_report_dialog_light.png" width="120">](ui_user/assistant/user_chat_report_dialog_light.png) |
+| Nhận xét ngày | sáng | chạy thật | [<img src="ui_user/assistant/user_insights_tab_light.png" width="120">](ui_user/assistant/user_insights_tab_light.png) |
+| Thực đơn — đang tạo | sáng | chạy thật | [<img src="ui_user/assistant/user_menu_generating_light.png" width="120">](ui_user/assistant/user_menu_generating_light.png) |
+| Thực đơn 1 ngày (2/3): đổi món, dị ứng | sáng | chạy thật | [<img src="ui_user/assistant/user_menu_result_2_light.png" width="120">](ui_user/assistant/user_menu_result_2_light.png) |
+| Thực đơn 1 ngày (3/3): thêm vào nhật ký | sáng | chạy thật | [<img src="ui_user/assistant/user_menu_result_3_light.png" width="120">](ui_user/assistant/user_menu_result_3_light.png) |
+| Thực đơn 1 ngày (1/3) | sáng | chạy thật | [<img src="ui_user/assistant/user_menu_result_light.png" width="120">](ui_user/assistant/user_menu_result_light.png) |
+| Thực đơn — chưa có | sáng | chạy thật | [<img src="ui_user/assistant/user_menu_tab_light.png" width="120">](ui_user/assistant/user_menu_tab_light.png) |
+
+### Người dùng — tiện ích, hỗ trợ (10 ảnh)
+
+| Màn / trạng thái | Theme | Loại | Ảnh |
+|---|---|---|---|
+| Thành tích, chuỗi ngày | sáng | chạy thật | [<img src="ui_user/settings_support/user_badges_light.png" width="120">](ui_user/settings_support/user_badges_light.png) |
+| Xóa tài khoản — nhập mật khẩu (đã hủy) | sáng | chạy thật | [<img src="ui_user/settings_support/user_delete_account_confirm_light.png" width="120">](ui_user/settings_support/user_delete_account_confirm_light.png) |
+| Thông báo — trống | sáng | chạy thật | [<img src="ui_user/settings_support/user_notifications_light.png" width="120">](ui_user/settings_support/user_notifications_light.png) |
+| Nhắc nhở — chọn giờ | sáng | chạy thật | [<img src="ui_user/settings_support/user_reminder_time_light.png" width="120">](ui_user/settings_support/user_reminder_time_light.png) |
+| Cài đặt (giao diện, ngôn ngữ, nhắc nhở, quyền riêng tư) | sáng | chạy thật | [<img src="ui_user/settings_support/user_settings_1_light.png" width="120">](ui_user/settings_support/user_settings_1_light.png) |
+| Hỗ trợ — chưa có yêu cầu | sáng | chạy thật | [<img src="ui_user/settings_support/user_support_list_light.png" width="120">](ui_user/settings_support/user_support_list_light.png) |
+| Hỗ trợ — danh sách có yêu cầu | sáng | chạy thật | [<img src="ui_user/settings_support/user_support_list_with_ticket_light.png" width="120">](ui_user/settings_support/user_support_list_with_ticket_light.png) |
+| Hỗ trợ — gửi yêu cầu | sáng | chạy thật | [<img src="ui_user/settings_support/user_support_new_dialog_light.png" width="120">](ui_user/settings_support/user_support_new_dialog_light.png) |
+| Hỗ trợ — đã nhập nội dung | sáng | chạy thật | [<img src="ui_user/settings_support/user_support_new_filled_light.png" width="120">](ui_user/settings_support/user_support_new_filled_light.png) |
+| Hỗ trợ — trao đổi | sáng | chạy thật | [<img src="ui_user/settings_support/user_support_thread_light.png" width="120">](ui_user/settings_support/user_support_thread_light.png) |
 
 ### support (26 ảnh)
 
