@@ -1,0 +1,44 @@
+@startuml d07_seq_vao_quan_tri
+!include _style.iuml
+title D07. Vào khu Quản trị: kiểm quyền và TOTP
+autonumber
+actor "Admin" as U
+participant "BaseAdminActivity\n(AdminActivity / AdminSectionActivity)" as UI
+participant "AdminMfaActivity\n+ MfaRepository" as MFA
+participant "FastAPI\nadmin_deps" as API
+database "Postgres\nprofiles" as DB
+participant "Supabase Auth\n(MFA API)" as AUTH
+
+U -> UI : Hồ sơ → Quản trị
+UI -> UI : ẩn nội dung (shield), FLAG_SECURE
+alt Chưa đăng nhập thật trong tiến trình này\n(AdminMemory.loginVerified = false) hoặc rảnh > 10 phút
+  UI --> U : xóa phiên → Đăng nhập lại
+end
+UI -> API : GET /admin/me (Bearer)
+API -> DB : đọc role, is_locked, sessions_revoked_before\n(không tin role trong JWT)
+alt role = user
+  API --> UI : 403 ADMIN_REQUIRED → về phía người dùng
+else Bị khóa / phiên bị thu hồi
+  API --> UI : 403 / 401 → Đăng nhập lại
+else super_admin, ADMIN_REQUIRE_MFA = true, token aal1
+  API --> UI : 403 MFA_REQUIRED
+  UI -> MFA : mở màn TOTP
+  MFA -> AUTH : danh sách factor đã xác minh, tạo challenge
+  U -> MFA : nhập mã 6 số trong ứng dụng xác thực
+  MFA -> AUTH : verify(factor, challenge, mã)
+  alt Mã sai / hết hạn
+    AUTH --> MFA : lỗi → nhập lại hoặc lấy mã mới
+  else Đúng
+    AUTH --> MFA : phiên aal2
+    MFA -> MFA : lưu token aal2
+    MFA -> UI : mở lại Quản trị
+    UI -> API : GET /admin/me (aal2)
+  end
+end
+API --> UI : 200 {role, permissions}
+UI -> UI : dựng tab theo quyền (Access.menu)\nhiện nội dung
+note over UI, API
+  Mỗi API quản trị sau đó vẫn qua require_permission(quyền)
+  và hàm SQL admin_execute* đọc lại profiles.role, ghi audit_logs.
+end note
+@enduml

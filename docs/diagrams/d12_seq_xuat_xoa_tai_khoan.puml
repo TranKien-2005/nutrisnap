@@ -1,0 +1,37 @@
+@startuml d12_seq_xuat_xoa_tai_khoan
+!include _style.iuml
+title D12. Xuất dữ liệu cá nhân và xóa tài khoản
+autonumber
+actor "Người dùng" as U
+participant "Cài đặt\n(SettingsActivity,\nAccountViewModel)" as UI
+participant "FastAPI\n/me/export, DELETE /me" as API
+database "Postgres" as DB
+participant "Storage\nmeal-images, avatars" as ST
+participant "Supabase Auth\n(admin API)" as AUTH
+
+== Xuất dữ liệu ==
+U -> UI : Xuất dữ liệu cá nhân → chọn nơi lưu file
+UI -> API : GET /me/export (≤ 5 lần/giờ)
+API -> DB : đọc bằng token người dùng (RLS):\nhồ sơ, mục tiêu, bữa, món riêng, nước,\ncân nặng, chat, thực đơn...
+API --> UI : JSON (ảnh chỉ có đường dẫn, không kèm file)
+UI --> U : lưu file JSON
+
+== Xóa tài khoản ==
+U -> UI : Xóa tài khoản → nhập mật khẩu
+UI -> API : DELETE /me {password} (≤ 5 lần/5 phút)
+alt role ≠ user
+  API --> UI : 409 ADMIN_ACCOUNT (phải hạ vai trò trước)
+end
+API -> AUTH : đăng nhập lại để xác nhận mật khẩu
+alt Sai mật khẩu
+  API --> UI : 400 WRONG_PASSWORD
+end
+API -> DB : xóa ai_feedback, support_tickets của người dùng\n(hai bảng chỉ SET NULL khi xóa hồ sơ)
+API -> ST : xóa toàn bộ ảnh <user_id>/
+alt Lỗi trước bước cuối
+  API --> UI : 503 DELETE_FAILED (tài khoản giữ nguyên để thử lại)
+end
+API -> AUTH : delete_user
+AUTH -> DB : xóa theo cascade: profiles, goals, meals,\nwater/weight, chat, menu_plans...\n(audit_logs, ai_requests giữ với khóa NULL)
+API --> UI : ok → xóa phiên, về Đăng nhập
+@enduml

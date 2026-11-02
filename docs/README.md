@@ -41,6 +41,8 @@ GĐ9A backend admin Đợt 1: [hướng dẫn, phân quyền, migration và nghi
 
 ## Sơ đồ (PlantUML, thư mục `diagrams/`)
 
+**Bản cuối (03/11/2026):** 30 sơ đồ A–E (ngữ cảnh, kiến trúc, triển khai, điều hướng, use case, ERD, tuần tự, hoạt động/trạng thái) — danh mục và ảnh ở [diagrams/README.md](diagrams/README.md). Bảng dưới là **bộ GĐ1 (lịch sử)**, còn ghi web admin và mô hình dự phòng HF đã bỏ.
+
 | File | Sơ đồ |
 |---|---|
 | `usecase_tong_quat.puml` | Use case tổng quát |

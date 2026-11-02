@@ -1,0 +1,45 @@
+@startuml b1_usecase_tong_quat
+!pragma layout smetana
+!include _style.iuml
+title B1. Use case tổng quát
+left to right direction
+
+actor "Khách" as G
+actor "Người dùng" as U
+actor "support" as SP
+actor "content_admin" as CA
+actor "super_admin" as SA
+actor "Gemini API\n<<hệ thống>>" as GM
+
+rectangle "NutriSnap (app Android + backend)" {
+  usecase "Đăng ký, đăng nhập,\nquên mật khẩu" as UC1
+  usecase "Hồ sơ, mục tiêu,\nảnh đại diện" as UC2
+  usecase "Ghi bữa ăn\n(ảnh AI / tìm món / nhập tay)" as UC3
+  usecase "Nhật ký, thống kê,\nnước, cân nặng" as UC4
+  usecase "Trợ lý AI: chat,\nthực đơn, nhận xét" as UC5
+  usecase "Hỗ trợ, thông báo,\ncài đặt, xuất/xóa dữ liệu" as UC6
+  usecase "Quản lý người dùng\nvà yêu cầu hỗ trợ" as UC7
+  usecase "Quản lý món ăn, CSV,\nduyệt đề xuất, phản hồi AI" as UC8
+  usecase "Phân quyền, audit, giám sát AI,\ncấu hình, prompt, báo cáo" as UC9
+}
+
+G --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+SP --> UC7
+CA --> UC8
+SA --> UC7
+SA --> UC8
+SA --> UC9
+UC3 --> GM
+UC5 --> GM
+
+legend bottom left
+  Admin cũng là người dùng đã đăng nhập (dùng được các chức năng U*);
+  khu Quản trị nằm trong app Android. Ngoài phạm vi: offline, mã vạch,
+  giọng nói, FCM, bài viết/FAQ (A09), gửi thông báo thủ công (A10).
+endlegend
+@enduml

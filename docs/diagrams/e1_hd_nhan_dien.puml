@@ -1,0 +1,48 @@
+@startuml e1_hd_nhan_dien
+!include _style.iuml
+title E1. Hoạt động nhận diện món và xử lý món chưa khớp
+skinparam ActivityBackgroundColor #F1F8E9
+skinparam ActivityBorderColor #2E7D32
+
+start
+:Chụp hoặc chọn ảnh, chọn loại bữa;
+:App nén ảnh (≤ 1024 px, JPEG 80%);
+if (Đã đồng ý dùng AI?) then (chưa)
+  :Mở Trợ lý AI để đồng ý;
+  stop
+endif
+if (Còn lượt quét hôm nay?) then (hết)
+  :Báo hết lượt, gợi ý nhập thủ công;
+  stop
+endif
+:Backend lưu ảnh tạm, gửi Gemini;
+if (Gemini trả kết quả?) then (lỗi / quá hạn mức)
+  :Xóa ảnh, ghi ai_requests lỗi;
+  :Báo lỗi, cho thử lại hoặc nhập tay;
+  stop
+endif
+if (Là món ăn?) then (không)
+  :Xóa ảnh;
+  :Hộp thoại "không phải món ăn";
+  stop
+endif
+:Khớp từng món với foods\n(tên/alias trùng từ đầu, đúng dấu);
+:Màn kết quả: món, gam, kcal, macro;
+repeat
+  if (Món có confidence < 0.6?) then (có)
+    :Tô vàng, nhắc kiểm tra (BR13);
+  endif
+  if (Món chưa khớp (not_found / no_data)?) then (có)
+    :Bắt buộc chọn món qua tìm kiếm\nhoặc nhập tay, hoặc xóa món;
+  endif
+  :Người dùng chỉnh gam, đổi món,\nthêm món bị sót;
+  :App tính lại tổng (BR12);
+repeat while (Còn món chưa khớp?) is (còn)
+-> hết;
+:Lưu bữa (POST /meals);
+if (Tên món khác nhãn AI và đã bật\nchia sẻ ảnh cải thiện AI?) then (có)
+  :Tạo ai_feedback (BR16);
+endif
+:Cập nhật Trang chủ, Nhật ký;
+stop
+@enduml

@@ -1,0 +1,36 @@
+@startuml d06_seq_thuc_don
+!include _style.iuml
+title D06. Gợi ý thực đơn và thêm vào nhật ký
+autonumber
+actor "Người dùng" as U
+participant "Trợ lý AI → Thực đơn\n(MenuPanel, MenuViewModel)" as UI
+participant "FastAPI /menu" as API
+participant "menu_service" as SV
+database "Postgres" as DB
+participant "Gemini API" as GM
+
+U -> UI : Chọn 1 ngày / 7 ngày → Tạo thực đơn
+UI -> API : POST /menu/suggest
+API -> DB : kiểm tra đồng ý AI, hạn mức menu_daily_limit
+API -> SV : suggest()
+SV -> DB : mục tiêu kcal/macro, hồ sơ, foods
+SV -> SV : lọc ứng viên theo chế độ ăn, dị ứng, món tránh
+SV -> GM : yêu cầu chọn món theo id ứng viên
+GM --> SV : id món + số gam
+SV -> SV : bỏ món ngoài danh sách; tính kcal/macro từ foods\n(không lấy số do AI ước lượng); cảnh báo dị ứng\ntheo ingredient_tags; kiểm dung sai mục tiêu
+SV -> DB : lưu menu_plans
+API --> UI : thực đơn theo ngày, bữa, món
+U -> UI : Đổi món (không gọi AI)
+UI -> API : POST /menu/{id}/swap
+API -> DB : chọn món cùng nhóm/loại trong ứng viên,\nchưa có trong ngày; tính lại số liệu
+U -> UI : Thêm bữa vào nhật ký
+UI -> API : POST /menu/{id}/add-to-diary
+alt Ngày thực đơn chưa tới
+  API --> UI : 422 MENU_DAY_IN_FUTURE
+else Bữa đã thêm (không gửi force)
+  API --> UI : 409 ALREADY_ADDED
+else
+  API -> DB : dùng chung đường ghi của POST /meals\n(meals, meal_items), đánh dấu added
+  API --> UI : 201
+end
+@enduml

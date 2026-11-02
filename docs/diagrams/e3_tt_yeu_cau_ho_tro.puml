@@ -1,0 +1,28 @@
+@startuml e3_tt_yeu_cau_ho_tro
+!pragma layout smetana
+!include _style.iuml
+title E3. Trạng thái yêu cầu hỗ trợ (support_tickets.status)
+skinparam StateBackgroundColor #F1F8E9
+skinparam StateBorderColor #2E7D32
+
+state "open\n(Mới)" as OPEN
+state "in_progress\n(Đang xử lý)" as PROG
+state "done\n(Hoàn tất)" as DONE
+
+[*] --> OPEN : người dùng tạo yêu cầu\n(bug / feedback)
+OPEN --> PROG : admin trả lời (reply)\n→ thông báo người dùng
+OPEN --> DONE : admin đặt done\n→ thông báo "đã hoàn tất"
+PROG --> PROG : admin trả lời thêm /\nngười dùng gửi thêm tin
+OPEN --> OPEN : người dùng gửi thêm tin
+PROG --> DONE : admin "Hoàn tất" (có xác nhận)\n→ thông báo, resolved_at
+DONE --> PROG : admin "Mở lại yêu cầu"\n(resolved_at = null)
+
+note right of DONE
+  Ở trạng thái done: admin trả lời → 409 TICKET_CLOSED;
+  người dùng gửi tin → 409 (app gợi ý tạo yêu cầu mới).
+end note
+legend bottom left
+  API PUT /admin/tickets/{id}/status nhận cả "open"
+  (đặt lại về Mới); app quản trị không có nút này.
+endlegend
+@enduml

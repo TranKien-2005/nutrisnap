@@ -1,0 +1,76 @@
+@startuml b2_usecase_nguoi_dung
+!pragma layout smetana
+!include _style.iuml
+title B2. Use case người dùng
+left to right direction
+
+actor "Người dùng" as U
+actor "Gemini API\n<<hệ thống>>" as GM
+
+rectangle "Tài khoản và hồ sơ" {
+  usecase "U01 Đăng ký\n(đồng ý điều khoản)" as U01
+  usecase "U02 Đăng nhập, đăng xuất,\nquên mật khẩu" as U02
+  usecase "U03/U04 Hồ sơ và mục tiêu\n(BMR, TDEE, macro)" as U03
+  usecase "U05 Đổi mật khẩu,\nảnh đại diện" as U05
+}
+rectangle "Ghi bữa ăn" {
+  usecase "U06 Nhận diện món từ ảnh" as U06
+  usecase "U07 Xác nhận, chỉnh,\nlưu bữa" as U07
+  usecase "U08 Tìm món không dấu,\nnhập tay" as U08
+  usecase "U09 Món riêng,\nđề xuất món" as U09
+}
+rectangle "Theo dõi" {
+  usecase "U10 Nhật ký: sửa, xóa,\nsao chép bữa" as U10
+  usecase "U11/U12 Trang chủ,\nthống kê" as U11
+  usecase "U13 Nước, U14 Cân nặng" as U13
+  usecase "U22 Thành tích, chuỗi ngày" as U22
+}
+rectangle "Trợ lý AI" {
+  usecase "Đồng ý / rút đồng ý AI" as CON
+  usecase "U15 Chatbot" as U15
+  usecase "U16 Thực đơn gợi ý" as U16
+  usecase "U17 Nhận xét ngày/tuần" as U17
+  usecase "Báo cáo câu trả lời" as REP
+}
+rectangle "Tiện ích" {
+  usecase "U19 Nhắc nhở, thông báo" as U19
+  usecase "Hỗ trợ: gửi yêu cầu,\ntrao đổi với admin" as SUP
+  usecase "U21 Cài đặt, xuất dữ liệu,\nxóa tài khoản" as U21
+}
+
+U --> U01
+U --> U02
+U --> U03
+U --> U05
+U --> U06
+U --> U08
+U --> U09
+U --> U10
+U --> U11
+U --> U13
+U --> U22
+U --> U15
+U --> U16
+U --> U17
+U --> CON
+U --> U19
+U --> SUP
+U --> U21
+
+U06 ..> U07 : <<include>>
+U06 ..> CON : <<include>>\nkiểm tra đồng ý
+U15 ..> CON : <<include>>
+U16 ..> CON : <<include>>
+U17 ..> CON : <<include>>
+U08 ..> U07 : <<extend>>\nmón chưa khớp
+REP ..> U15 : <<extend>>
+U06 --> GM
+U15 --> GM
+U16 --> GM
+U17 --> GM
+
+legend bottom left
+  U20 (báo nhận diện sai) không có màn riêng: sửa tên món khác nhãn AI khi lưu
+  tự tạo ai_feedback. U23 offline: ngoài phạm vi.
+endlegend
+@enduml

@@ -1,0 +1,75 @@
+@startuml c4_erd_ai
+!pragma layout smetana
+!include _style.iuml
+title C4. ERD nhóm AI
+hide circle
+hide empty methods
+
+entity profiles {
+  * id : uuid <<PK>>
+}
+entity "auth.users" as users {
+  * id : uuid <<PK>>
+}
+entity ai_requests {
+  * id : bigint <<PK>>
+  --
+  user_id : uuid <<FK profiles, set null>>
+  kind : recognize | chat | menu | review
+  model, is_fallback (luôn false, GĐ11 bỏ)
+  status : success | error | quota
+  latency_ms, error
+}
+entity ai_feedback {
+  * id : bigint <<PK>>
+  --
+  user_id : uuid <<FK profiles, set null>>
+  meal_id : bigint <<FK meals, set null>>
+  ai_request_id : bigint <<FK ai_requests, set null>>
+  image_path, ai_label, correct_label, note
+  can_use_for_training, in_training
+  status : pending | accepted | rejected
+  reviewed_by : uuid <<FK profiles, set null>>
+}
+entity chat_messages {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  role : user | assistant
+  content, flags[]
+  is_reported, report_reason, report_reviewed_at
+}
+entity ai_reviews {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  period, period_start, content, payload
+  data_hash, refresh_count
+  <<unique (user_id, period, period_start)>>
+}
+entity menu_plans {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  request, request_hash, start_date, days_count
+  target, days, warnings, added, off_target
+}
+entity ai_operations {
+  * (user_id, client_message_id) <<PK>>
+  --
+  user_id : uuid <<FK auth.users, cascade>>
+  kind, request_hash, status, response
+}
+entity meals {
+  * id : bigint <<PK>>
+}
+
+profiles |o--o{ ai_requests
+ai_requests |o--o{ ai_feedback
+meals |o--o{ ai_feedback
+profiles |o--o{ ai_feedback
+profiles ||--o{ chat_messages
+profiles ||--o{ ai_reviews
+profiles ||--o{ menu_plans
+users ||--o{ ai_operations : chống gửi trùng\n(idempotency)
+@enduml

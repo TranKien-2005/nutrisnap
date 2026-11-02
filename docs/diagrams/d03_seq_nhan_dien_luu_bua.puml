@@ -1,0 +1,50 @@
+@startuml d03_seq_nhan_dien_luu_bua
+!include _style.iuml
+title D03. Chụp/chọn ảnh → nhận diện → khớp món → tính dinh dưỡng → lưu bữa
+autonumber
+actor "Người dùng" as U
+participant "Capture +\nRecognizeResult" as UI
+participant "CaptureViewModel /\nMealResultViewModel" as VM
+participant "FastAPI\n/ai/recognize, /meals" as API
+participant "Storage\nmeal-images" as ST
+participant "Gemini API" as GM
+database "Postgres" as DB
+
+U -> UI : chụp ảnh hoặc chọn từ thư viện, loại bữa
+UI -> VM : ImageUtils: xoay theo EXIF,\nnén cạnh dài 1024 px, JPEG 80%
+VM -> API : POST /ai/recognize (multipart)
+API -> DB : kiểm tra đồng ý AI (ai_consents)
+alt Chưa đồng ý
+  API --> VM : 403 AI_CONSENT_REQUIRED\n→ mở Trợ lý AI để đồng ý
+end
+API -> DB : đếm lượt quét hôm nay (daily_scan_limit)
+alt Hết lượt (trừ tài khoản admin)
+  API --> VM : 429 SCAN_LIMIT_REACHED → gợi ý nhập tay
+end
+API -> API : kiểm tra nội dung ảnh, bỏ EXIF
+API -> ST : lưu ảnh <user_id>/...
+API -> GM : ảnh (không gửi tên, email)
+alt Gemini lỗi / quá hạn mức
+  API -> DB : ai_requests (error / quota)
+  API -> ST : xóa ảnh
+  API --> VM : 503 / 429
+else Không phải món ăn
+  API -> DB : ai_requests (success)
+  API -> ST : xóa ảnh
+  API --> VM : is_food = false
+else Có món
+  API -> DB : ai_requests (success)
+  API -> DB : match_items: tên/alias trùng từ đầu, đúng dấu\n→ matched / no_data / not_found
+  API --> VM : items (confidence, gram, kcal, macro),\nhas_unresolved, signed URL ảnh
+end
+VM --> UI : món độ tin cậy < 0.6 tô vàng (BR13);\nmón chưa khớp buộc chọn món hoặc nhập tay
+U -> UI : sửa gam, đổi món (tìm không dấu), thêm món bị sót
+UI -> VM : tính lại calo = kcal_100g/100 × gram (BR12)
+U -> UI : Lưu bữa ăn
+VM -> API : POST /meals (items, image_path, ai_request_id)
+API -> DB : build_item_rows (lấy số liệu 100 g từ foods),\ninsert meals + meal_items
+DB -> DB : trigger cập nhật tổng bữa
+API -> DB : tên món khác ai_label và người dùng\nđã cho phép chia sẻ → ai_feedback (BR16)
+API --> VM : 201 MealOut
+UI --> U : về Trang chủ, số liệu ngày cập nhật
+@enduml

@@ -1,0 +1,82 @@
+@startuml c5_erd_quan_tri_ho_tro
+!pragma layout smetana
+!include _style.iuml
+title C5. ERD nhóm quản trị, hỗ trợ, thông báo
+hide circle
+hide empty methods
+
+entity profiles {
+  * id : uuid <<PK>>
+}
+entity support_tickets {
+  * id : bigint <<PK>>
+  --
+  user_id : uuid <<FK profiles, set null>>
+  type : bug | feedback | data_export | data_deletion
+  content
+  status : open | in_progress | done
+  admin_reply (có trong schema, code không dùng;\n  trao đổi nằm ở support_messages)
+  handled_by : uuid <<FK profiles, set null>>
+  created_at, resolved_at
+}
+entity support_messages {
+  * id : bigint <<PK>>
+  --
+  * ticket_id : bigint <<FK support_tickets, cascade>>
+  sender : user | admin
+  sender_id : uuid <<FK profiles, set null>>
+  content (1–2000 ký tự)
+}
+entity notifications {
+  * id : bigint <<PK>>
+  --
+  title, body, target, scheduled_at, sent_at
+  created_by : uuid <<FK profiles, set null>>
+}
+entity user_notifications {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  notification_id : bigint <<FK notifications, set null>>
+  title, body, read_at
+}
+entity audit_logs {
+  * id : bigint <<PK>>
+  --
+  actor_id : uuid <<FK profiles, set null>>
+  action, entity, entity_id, before, after
+  request_id, ip
+  (trigger chặn sửa/xóa)
+}
+entity app_settings {
+  * key : text <<PK>>
+  --
+  value : jsonb
+}
+entity admin_prompt_versions {
+  * id : bigint <<PK>>
+  --
+  content, created_by
+}
+entity admin_imports {
+  * (actor_id, idempotency_key) <<PK>>
+  --
+  payload_hash, result
+}
+entity admin_rate_windows {
+  * key : text <<PK>>
+}
+
+profiles |o--o{ support_tickets : user_id / handled_by
+support_tickets ||--o{ support_messages
+profiles |o--o{ support_messages : sender_id
+profiles ||--o{ user_notifications
+notifications |o--o{ user_notifications
+profiles |o--o{ audit_logs : actor_id
+
+note bottom of user_notifications
+  Thông báo thực tế đang dùng: kết quả duyệt món, admin trả lời
+  và hoàn tất yêu cầu hỗ trợ (ghi thẳng vào user_notifications).
+  Gửi thông báo thủ công (A10, bảng notifications) ngoài phạm vi.
+end note
+@enduml

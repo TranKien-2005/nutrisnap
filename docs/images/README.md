@@ -290,3 +290,39 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 | Hỗ trợ — đang tải | tối | preview | [<img src="ui_admin/shared/shared_tickets_loading_dark_preview.png" width="120">](ui_admin/shared/shared_tickets_loading_dark_preview.png) |
 | Hỗ trợ — đang tải | sáng | preview | [<img src="ui_admin/shared/shared_tickets_loading_light_preview.png" width="120">](ui_admin/shared/shared_tickets_loading_light_preview.png) |
 
+## Sơ đồ hệ thống
+
+30 sơ đồ PlantUML vẽ lại theo mã nguồn ngày 03/11/2026; nguồn và giải thích phạm vi ở [../diagrams/README.md](../diagrams/README.md). Mỗi sơ đồ có PNG và SVG trong `diagrams/`.
+
+| Mã | Sơ đồ | Ảnh |
+|---|---|---|
+| A1 | Ngữ cảnh | [<img src="diagrams/a1_ngu_canh.png" width="160">](diagrams/a1_ngu_canh.png) · [SVG](diagrams/a1_ngu_canh.svg) |
+| A2 | Kiến trúc hệ thống | [<img src="diagrams/a2_kien_truc_he_thong.png" width="160">](diagrams/a2_kien_truc_he_thong.png) · [SVG](diagrams/a2_kien_truc_he_thong.svg) |
+| A3 | Kiến trúc phần mềm | [<img src="diagrams/a3_kien_truc_phan_mem.png" width="160">](diagrams/a3_kien_truc_phan_mem.png) · [SVG](diagrams/a3_kien_truc_phan_mem.svg) |
+| A4 | Triển khai | [<img src="diagrams/a4_trien_khai.png" width="160">](diagrams/a4_trien_khai.png) · [SVG](diagrams/a4_trien_khai.svg) |
+| A5 | Điều hướng người dùng | [<img src="diagrams/a5_dieu_huong_nguoi_dung.png" width="160">](diagrams/a5_dieu_huong_nguoi_dung.png) · [SVG](diagrams/a5_dieu_huong_nguoi_dung.svg) |
+| A6 | Điều hướng quản trị | [<img src="diagrams/a6_dieu_huong_quan_tri.png" width="160">](diagrams/a6_dieu_huong_quan_tri.png) · [SVG](diagrams/a6_dieu_huong_quan_tri.svg) |
+| B1 | Use case tổng quát | [<img src="diagrams/b1_usecase_tong_quat.png" width="160">](diagrams/b1_usecase_tong_quat.png) · [SVG](diagrams/b1_usecase_tong_quat.svg) |
+| B2 | Use case người dùng | [<img src="diagrams/b2_usecase_nguoi_dung.png" width="160">](diagrams/b2_usecase_nguoi_dung.png) · [SVG](diagrams/b2_usecase_nguoi_dung.svg) |
+| B3 | Use case quản trị | [<img src="diagrams/b3_usecase_quan_tri.png" width="160">](diagrams/b3_usecase_quan_tri.png) · [SVG](diagrams/b3_usecase_quan_tri.svg) |
+| C1 | ERD tổng quan | [<img src="diagrams/c1_erd_tong_quan.png" width="160">](diagrams/c1_erd_tong_quan.png) · [SVG](diagrams/c1_erd_tong_quan.svg) |
+| C2 | ERD tài khoản | [<img src="diagrams/c2_erd_tai_khoan.png" width="160">](diagrams/c2_erd_tai_khoan.png) · [SVG](diagrams/c2_erd_tai_khoan.svg) |
+| C3 | ERD món, bữa ăn | [<img src="diagrams/c3_erd_mon_bua_an.png" width="160">](diagrams/c3_erd_mon_bua_an.png) · [SVG](diagrams/c3_erd_mon_bua_an.svg) |
+| C4 | ERD AI | [<img src="diagrams/c4_erd_ai.png" width="160">](diagrams/c4_erd_ai.png) · [SVG](diagrams/c4_erd_ai.svg) |
+| C5 | ERD quản trị, hỗ trợ | [<img src="diagrams/c5_erd_quan_tri_ho_tro.png" width="160">](diagrams/c5_erd_quan_tri_ho_tro.png) · [SVG](diagrams/c5_erd_quan_tri_ho_tro.svg) |
+| D01 | Xác thực | [<img src="diagrams/d01_seq_xac_thuc.png" width="160">](diagrams/d01_seq_xac_thuc.png) · [SVG](diagrams/d01_seq_xac_thuc.svg) |
+| D02 | Hồ sơ, mục tiêu | [<img src="diagrams/d02_seq_ho_so_muc_tieu.png" width="160">](diagrams/d02_seq_ho_so_muc_tieu.png) · [SVG](diagrams/d02_seq_ho_so_muc_tieu.svg) |
+| D03 | Nhận diện, lưu bữa | [<img src="diagrams/d03_seq_nhan_dien_luu_bua.png" width="160">](diagrams/d03_seq_nhan_dien_luu_bua.png) · [SVG](diagrams/d03_seq_nhan_dien_luu_bua.svg) |
+| D04 | Sửa/xóa bữa, thống kê | [<img src="diagrams/d04_seq_sua_xoa_bua_thong_ke.png" width="160">](diagrams/d04_seq_sua_xoa_bua_thong_ke.png) · [SVG](diagrams/d04_seq_sua_xoa_bua_thong_ke.svg) |
+| D05 | Chatbot | [<img src="diagrams/d05_seq_chatbot.png" width="160">](diagrams/d05_seq_chatbot.png) · [SVG](diagrams/d05_seq_chatbot.svg) |
+| D06 | Thực đơn | [<img src="diagrams/d06_seq_thuc_don.png" width="160">](diagrams/d06_seq_thuc_don.png) · [SVG](diagrams/d06_seq_thuc_don.svg) |
+| D07 | Vào quản trị, TOTP | [<img src="diagrams/d07_seq_vao_quan_tri.png" width="160">](diagrams/d07_seq_vao_quan_tri.png) · [SVG](diagrams/d07_seq_vao_quan_tri.svg) |
+| D08 | Nhập CSV | [<img src="diagrams/d08_seq_nhap_csv.png" width="160">](diagrams/d08_seq_nhap_csv.png) · [SVG](diagrams/d08_seq_nhap_csv.svg) |
+| D09 | Đề xuất món | [<img src="diagrams/d09_seq_duyet_de_xuat.png" width="160">](diagrams/d09_seq_duyet_de_xuat.png) · [SVG](diagrams/d09_seq_duyet_de_xuat.svg) |
+| D10 | Hỗ trợ | [<img src="diagrams/d10_seq_ho_tro.png" width="160">](diagrams/d10_seq_ho_tro.png) · [SVG](diagrams/d10_seq_ho_tro.svg) |
+| D11 | Ảnh đại diện | [<img src="diagrams/d11_seq_anh_dai_dien.png" width="160">](diagrams/d11_seq_anh_dai_dien.png) · [SVG](diagrams/d11_seq_anh_dai_dien.svg) |
+| D12 | Xuất, xóa tài khoản | [<img src="diagrams/d12_seq_xuat_xoa_tai_khoan.png" width="160">](diagrams/d12_seq_xuat_xoa_tai_khoan.png) · [SVG](diagrams/d12_seq_xuat_xoa_tai_khoan.svg) |
+| E1 | Hoạt động nhận diện | [<img src="diagrams/e1_hd_nhan_dien.png" width="160">](diagrams/e1_hd_nhan_dien.png) · [SVG](diagrams/e1_hd_nhan_dien.svg) |
+| E2 | Hoạt động duyệt đề xuất | [<img src="diagrams/e2_hd_duyet_de_xuat.png" width="160">](diagrams/e2_hd_duyet_de_xuat.png) · [SVG](diagrams/e2_hd_duyet_de_xuat.svg) |
+| E3 | Trạng thái yêu cầu hỗ trợ | [<img src="diagrams/e3_tt_yeu_cau_ho_tro.png" width="160">](diagrams/e3_tt_yeu_cau_ho_tro.png) · [SVG](diagrams/e3_tt_yeu_cau_ho_tro.svg) |
+| E4 | Hoạt động kiểm quyền admin | [<img src="diagrams/e4_hd_kiem_quyen_admin.png" width="160">](diagrams/e4_hd_kiem_quyen_admin.png) · [SVG](diagrams/e4_hd_kiem_quyen_admin.svg) |

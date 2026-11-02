@@ -1,0 +1,40 @@
+@startuml a3_kien_truc_phan_mem
+!pragma layout smetana
+!include _style.iuml
+title A3. Kiến trúc phần mềm theo lớp
+
+package "Android: com.example.nutrisnap" as A {
+  rectangle "ui.*\nActivity, Fragment, Adapter,\nAdminViews (dựng bằng mã)" as UI
+  rectangle "viewmodel.*\nLiveData, Resource, Event\n(admin: AdminListViewModel...)" as VM
+  rectangle "data.repository.*\ndata.remote.admin.AdminRepository" as REPO
+  rectangle "data.remote\nApiService, AdminApi, MfaApi\n(Retrofit)" as NET
+  rectangle "utils.*\nCalorieCalculator, NutritionCalculator,\nValidators, ImageUtils" as UT
+  UI --> VM : quan sát LiveData
+  VM --> REPO
+  REPO --> NET
+  VM ..> UT
+  UI ..> UT
+}
+
+package "Backend: backend/app" as B {
+  rectangle "api/routes\n(endpoint FastAPI)" as RT
+  rectangle "schemas\n(Pydantic: kiểm dữ liệu vào/ra)" as SC
+  rectangle "services\n(nghiệp vụ, gọi Gemini, RPC)" as SV
+  rectangle "core\n(config, errors, security,\nsupabase_client)" as CO
+  RT --> SC
+  RT --> SV
+  SV --> CO
+  RT --> CO
+}
+
+NET --> RT : JSON qua HTTPS
+
+note bottom of A
+  Trạng thái màn hình nằm trong ViewModel (giữ khi xoay);
+  truy cập API chỉ qua Repository.
+end note
+note bottom of B
+  Quyền admin kiểm 2 lớp: route (require_permission)
+  và hàm SQL admin_execute* đọc lại profiles.role.
+end note
+@enduml

@@ -1,0 +1,56 @@
+@startuml c2_erd_tai_khoan
+!pragma layout smetana
+!include _style.iuml
+title C2. ERD nhóm tài khoản, hồ sơ, mục tiêu, nước, cân nặng
+hide circle
+hide empty methods
+
+entity "auth.users\n(Supabase Auth)" as users {
+  * id : uuid <<PK>>
+  --
+  email
+}
+entity profiles {
+  * id : uuid <<PK, FK auth.users, cascade>>
+  --
+  display_name, avatar_path
+  role : user | support | content_admin | super_admin
+  gender, birth_date, height_cm, weight_kg
+  activity_level, diet_type
+  allergies[], health_flags[]
+  share_images_for_training
+  consent_terms_at, is_locked, locked_reason
+  sessions_revoked_before
+}
+entity goals {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  goal_type, target_weight_kg, pace_kg_per_week
+  bmr, daily_kcal, protein_g, carb_g, fat_g, water_ml
+  is_active
+}
+entity ai_consents {
+  * user_id : uuid <<PK, FK auth.users, cascade>>
+  --
+  version, accepted_at, revoked_at
+}
+entity water_logs {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  amount_ml, logged_at
+}
+entity weight_logs {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  weight_kg, logged_at
+}
+
+users ||--|| profiles : trigger handle_new_user\ntạo hồ sơ
+users ||--o| ai_consents
+profiles ||--o{ goals : 1 mục tiêu is_active
+profiles ||--o{ water_logs
+profiles ||--o{ weight_logs
+@enduml

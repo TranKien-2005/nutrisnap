@@ -1,0 +1,35 @@
+@startuml e2_hd_duyet_de_xuat
+!include _style.iuml
+title E2. Hoạt động duyệt món đề xuất
+skinparam ActivityBackgroundColor #F1F8E9
+skinparam ActivityBorderColor #2E7D32
+
+|Người dùng|
+start
+:Tạo món riêng, bật "Gửi đề xuất";
+:foods: owner_id = người dùng, status = pending;
+|content_admin / super_admin|
+:Mở "Duyệt món đề xuất";
+:Xem dinh dưỡng /100 g và món có thể trùng;
+switch (Quyết định)
+case (Duyệt)
+  :Nhập mã, nhóm, số liệu, nguồn, nhãn dị ứng;
+  if (Dữ liệu hợp lệ (FoodWrite)?) then (không)
+    :Báo lỗi tại ô, không gửi;
+    stop
+  endif
+  :owner_id = null, status = approved\n→ vào danh mục chung;
+case (Từ chối)
+  :Nhập lý do 5–500 ký tự;
+  :status = rejected, reject_reason;
+case (Gộp)
+  :Chọn món đích trong danh mục chung;
+  :Thêm tên làm alias của món đích;
+  :Món riêng giữ nguyên chủ,\nstatus = rejected ("Đã gộp vào ...");
+endswitch
+:Ghi audit_logs;
+:Ghi user_notifications cho người đề xuất;
+|Người dùng|
+:Thấy kết quả ở Thông báo và Món của tôi;
+stop
+@enduml

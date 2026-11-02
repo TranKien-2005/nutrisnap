@@ -1,0 +1,54 @@
+@startuml e4_hd_kiem_quyen_admin
+!include _style.iuml
+title E4. Hoạt động kiểm tra quyền cho mọi API quản trị
+skinparam ActivityBackgroundColor #F1F8E9
+skinparam ActivityBorderColor #2E7D32
+
+start
+:Yêu cầu /admin/* kèm Bearer JWT;
+if (JWT hợp lệ?) then (không)
+  :401;
+  stop
+endif
+:Đọc profiles: role, is_locked,\nsessions_revoked_before (không tin JWT);
+if (Hồ sơ tồn tại?) then (không)
+  :401 ACCOUNT_NOT_FOUND;
+  stop
+endif
+if (is_locked?) then (có)
+  :403 ACCOUNT_LOCKED;
+  stop
+endif
+if (Phiên đã bị thu hồi?) then (có)
+  :401 SESSION_REVOKED;
+  stop
+endif
+if (Vượt rate limit (120/phút/người)?) then (có)
+  :429;
+  stop
+endif
+if (role thuộc support /\ncontent_admin / super_admin?) then (không)
+  :403 ADMIN_REQUIRED;
+  stop
+endif
+if (super_admin, ADMIN_REQUIRE_MFA\nvà token chưa aal2?) then (có)
+  :403 MFA_REQUIRED → app mở màn TOTP;
+  stop
+endif
+if (Quyền của endpoint thuộc\nROLE_PERMISSIONS[role]?) then (không)
+  :403 PERMISSION_DENIED;
+  stop
+endif
+:Gọi hàm SQL admin_execute*\n(service_role);
+if (SQL đọc lại role: admin_has_permission?) then (không)
+  :Ghi permission.denied vào audit;
+  :403;
+  stop
+endif
+:Thực hiện thao tác;
+if (Thao tác ghi?) then (có)
+  :Ghi audit_logs (không sửa/xóa được);
+endif
+:Trả kết quả;
+stop
+@enduml

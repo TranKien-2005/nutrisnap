@@ -1,0 +1,31 @@
+@startuml d08_seq_nhap_csv
+!include _style.iuml
+title D08. Nhập CSV món ăn: xem trước → kiểm tra → xác nhận ghi
+autonumber
+actor "content_admin /\nsuper_admin" as U
+participant "AdminActivity (Món ăn)\n+ AdminListViewModel" as UI
+participant "FastAPI\n/admin/foods/import" as API
+participant "admin_import\n+ admin_service" as SV
+database "Postgres\nadmin_execute" as DB
+
+U -> UI : Nhập CSV → chọn file (trình chọn hệ thống)
+UI -> UI : đọc tối đa 2 MiB; quá cỡ → báo lỗi, không gửi
+UI -> API : POST /admin/foods/import/preview (multipart)
+API -> SV : read_rows, validate (cột, kiểu, macro ≤ 100,5 g,\nngưỡng lệch kcal từ app_settings)
+SV -> DB : RPC foods.preview: thêm mới hay cập nhật,\nmón trùng/gần giống, xung đột code
+API --> UI : rows (action, errors, warnings, duplicates),\ncan_commit, preview_token (ký, hết hạn 900 s)
+UI --> U : Bước 2/3: chưa ghi dữ liệu; lọc dòng lỗi/cảnh báo
+alt Có dòng lỗi hoặc hết hạn
+  UI --> U : nút Nhập bị khóa → sửa file, chọn lại
+else Hợp lệ
+  U -> UI : Nhập N dòng → hộp thoại xác nhận → Xác nhận nhập
+  UI -> API : POST /admin/foods/import/commit\n(preview_token, idempotency_key)
+  API -> SV : verify_preview (chữ ký, người gửi, hạn)
+  API -> DB : RPC foods.commit (rows, hash, idempotency_key)\n— một giao dịch, ghi audit_logs
+  alt Mạng lỗi, gửi lại cùng khóa
+    DB --> API : trả kết quả lần trước, không ghi 2 lần
+  end
+  API --> UI : kết quả
+  UI --> U : đóng xem trước, tải lại danh sách
+end
+@enduml

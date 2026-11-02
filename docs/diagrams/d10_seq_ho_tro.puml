@@ -1,0 +1,43 @@
+@startuml d10_seq_ho_tro
+!include _style.iuml
+title D10. Hỗ trợ: tạo yêu cầu → admin trả lời → thông báo → đóng / mở lại
+autonumber
+actor "Người dùng" as U
+participant "Hỗ trợ\n(SupportActivity,\nSupportThreadActivity)" as APP
+participant "FastAPI /support" as API
+database "Postgres (RLS)\nsupport_tickets,\nsupport_messages" as DB
+participant "FastAPI /admin/tickets\n→ admin_execute_support" as AAPI
+participant "AdminSectionActivity\n(Hỗ trợ người dùng)" as UI
+actor "support /\nsuper_admin" as A
+
+U -> APP : Gửi yêu cầu: Báo sự cố / Góp ý, nội dung ≥ 5 ký tự
+APP -> API : POST /support/tickets (≤ 5 lần/giờ)
+API -> DB : insert support_tickets (status = open)\nbằng token người dùng (RLS)
+API --> APP : yêu cầu mới → mở màn trao đổi
+A -> UI : Thêm → Hỗ trợ người dùng (lọc Mới / Đang xử lý / Hoàn tất)
+UI -> AAPI : GET /admin/tickets?status=open
+AAPI -> DB : kiểm tickets.manage (support, super_admin)
+AAPI --> UI : danh sách + "Cần trả lời"
+A -> UI : mở yêu cầu, nhập trả lời
+UI -> AAPI : POST /admin/tickets/{id}/reply
+alt Yêu cầu đã hoàn tất
+  AAPI --> UI : 409 TICKET_CLOSED
+else
+  AAPI -> DB : support_messages (sender = admin),\nstatus = in_progress, handled_by
+  AAPI -> DB : user_notifications "Hỗ trợ đã trả lời"
+  AAPI -> DB : audit_logs (chỉ trạng thái, không chép nội dung)
+end
+U -> APP : Thông báo → mở trao đổi, gửi thêm tin
+APP -> API : POST /support/tickets/{id}/messages
+alt status = done
+  API --> APP : 409 TICKET_CLOSED → tạo yêu cầu mới
+else
+  API -> DB : support_messages (sender = user)
+end
+A -> UI : Hoàn tất → xác nhận
+UI -> AAPI : PUT /admin/tickets/{id}/status (done)
+AAPI -> DB : status = done, resolved_at;\nuser_notifications "đã hoàn tất"; audit
+A -> UI : Mở lại yêu cầu
+UI -> AAPI : PUT /admin/tickets/{id}/status (in_progress)
+AAPI -> DB : status = in_progress, resolved_at = null; audit
+@enduml

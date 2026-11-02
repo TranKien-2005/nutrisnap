@@ -1,0 +1,36 @@
+@startuml d09_seq_duyet_de_xuat
+!include _style.iuml
+title D09. Đề xuất món: người dùng gửi → admin duyệt / từ chối / gộp
+autonumber
+actor "Người dùng" as U
+participant "Món của tôi\n(CustomFoodActivity)" as APP
+actor "content_admin /\nsuper_admin" as A
+participant "AdminSectionActivity\n(Duyệt món đề xuất)" as UI
+participant "FastAPI" as API
+database "Postgres\nadmin_execute_dot2" as DB
+
+U -> APP : tạo món riêng, bật "Gửi đề xuất"
+APP -> API : POST /foods/suggest\n(món riêng tạo kèm đề xuất)
+API -> DB : foods (owner_id = người dùng,\nstatus = pending, suggested_at)
+A -> UI : Thêm → Duyệt món đề xuất
+UI -> API : GET /admin/suggestions
+API -> DB : món pending + món có thể trùng\n(không trả owner_id)
+alt Duyệt
+  A -> UI : Duyệt → nhập mã, nhóm, dinh dưỡng,\nnhãn dị ứng
+  UI -> UI : số không hợp lệ → báo lỗi đúng ô
+  UI -> API : POST /admin/suggestions/{id}/approve
+  API -> DB : kiểm tra FoodWrite; owner_id = null,\nstatus = approved; audit
+  DB -> DB : user_notifications "đã được duyệt"
+else Từ chối
+  A -> UI : Từ chối → lý do 5–500 ký tự
+  UI -> API : POST /admin/suggestions/{id}/reject
+  API -> DB : status = rejected, reject_reason; audit
+  DB -> DB : user_notifications kèm lý do
+else Gộp vào món đã có
+  A -> UI : Gộp → chọn món trùng
+  UI -> API : POST /admin/suggestions/{id}/merge (target_id)
+  API -> DB : thêm tên làm alias của món đích;\nmón riêng giữ nguyên chủ, status = rejected\n("Đã gộp vào món ..."); audit
+  DB -> DB : user_notifications "đã được gộp"
+end
+U -> APP : Thông báo → thấy kết quả
+@enduml

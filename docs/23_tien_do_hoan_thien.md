@@ -183,6 +183,7 @@ Chỉ làm: (1) hoàn tất kiểm thử và sửa lỗi quản trị, (2) đồ
 | 14_support.sql trên production | **Chưa xác minh đầy đủ.** Bằng chứng phụ 03/11: tạo yêu cầu và đọc chi tiết (có `support_messages`) thành công trên app nối production → bảng và quyền phía người dùng hoạt động; hàm và quyền admin chưa kiểm | Sinh viên chạy `supabase/tests/support_migration_check.sql` (chỉ đọc, 19 hạng mục) |
 | Ảnh giao diện | 190 ảnh: người dùng 74 chạy thật (tên, email, chỉ số sức khỏe đã che), admin 116 preview (3 vai trò + dùng chung, sáng + tối); đã soát từng ảnh | [docs/images/README.md](images/README.md) |
 | Ảnh người dùng còn thiếu | Kết quả nhận diện ảnh, cắt ảnh đại diện (máy ảo không có ảnh, camera ảo không có hình); đồng ý AI lần đầu, cân nặng có dữ liệu, thông báo có nội dung, admin trả lời, thiết lập hồ sơ ban đầu (không đổi dữ liệu thật để lấy ảnh) | Mục "Chưa chụp được" trong mục lục ảnh |
+| Sơ đồ hệ thống (bổ sung 03/11) | 30 sơ đồ PlantUML A–E: ngữ cảnh, kiến trúc hệ thống/phần mềm, triển khai, điều hướng người dùng/quản trị, 3 use case, 5 ERD, 12 tuần tự, 3 hoạt động + 1 trạng thái; render PNG + SVG, đã mở xem từng ảnh và sửa bố cục (B3, A5, E2, E3, ghi chú). Đối chiếu mã nguồn và SQL trong repo; **chưa đối chiếu database đang chạy**. Sơ đồ GĐ1 giữ làm lịch sử | [docs/diagrams/README.md](diagrams/README.md) |
 
 Bảng 4b: các màn quản trị đã có test dữ liệu giả và ảnh preview; chế độ tối đã soát qua ảnh preview. Cỡ chữ lớn chưa soát.
 

@@ -1,0 +1,45 @@
+@startuml a1_ngu_canh
+!pragma layout smetana
+!include _style.iuml
+title A1. Sơ đồ ngữ cảnh NutriSnap (bản cuối 02/11/2026)
+left to right direction
+
+actor "Người dùng\n(role = user)" as U
+actor "support" as SP
+actor "content_admin" as CA
+actor "super_admin" as SA
+
+rectangle "Hệ thống NutriSnap" as SYS {
+  component "App Android\n(phía người dùng +\nkhu Quản trị trong app)" as APP
+  component "Backend FastAPI\n(Render)" as API
+}
+
+cloud "Supabase" as SB {
+  component "Auth (JWT, TOTP)" as AUTH
+  database "Postgres (RLS)" as DB
+  component "Storage\nmeal-images, avatars" as ST
+}
+cloud "Google Gemini API" as GM
+component "Hệ thống email\ncủa Supabase Auth" as MAIL
+
+U --> APP : dùng app
+SP --> APP : quản trị
+CA --> APP : quản trị
+SA --> APP : quản trị (+ TOTP)
+APP --> API : HTTPS + JWT
+APP --> AUTH : chỉ thử thách/xác minh TOTP\n(publishable key)
+API --> AUTH : đăng ký, đăng nhập,\nlàm mới phiên
+API --> DB : client theo người dùng (RLS)\nvà RPC quản trị
+API --> ST : tải ảnh, signed URL
+API --> GM : nhận diện, chat,\nthực đơn, nhận xét
+AUTH --> MAIL : mã xác nhận,\nđặt lại mật khẩu
+
+legend bottom left
+  Không có website quản trị: khu Quản trị nằm trong app Android.
+  Không có mô hình dự phòng (GĐ11 đã bỏ). Offline, mã vạch,
+  giọng nói, FCM nằm ngoài phạm vi.
+  Người dùng: ghi bữa, thống kê, trợ lý AI, hỗ trợ.
+  support: người dùng, hỗ trợ. content_admin: món ăn, CSV,
+  đề xuất, phản hồi AI. super_admin: toàn quyền, cần TOTP khi bật.
+endlegend
+@enduml

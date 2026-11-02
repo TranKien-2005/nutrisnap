@@ -1,0 +1,77 @@
+@startuml c3_erd_mon_bua_an
+!pragma layout smetana
+!include _style.iuml
+title C3. ERD nhóm món ăn, bữa ăn, thống kê
+hide circle
+hide empty methods
+
+entity profiles {
+  * id : uuid <<PK>>
+}
+entity foods {
+  * id : bigint <<PK>>
+  --
+  code, name_vi, name_en, category, food_kind
+  kcal_100g, protein_100g, carb_100g, fat_100g
+  fiber_100g, sodium_mg_100g
+  default_serving_g, serving_label
+  source, source_ref, ingredient_tags[]
+  owner_id : uuid <<FK profiles, cascade>> (null = danh mục chung)
+  created_by, reviewed_by : uuid <<FK profiles, set null>>
+  status : pending | approved | rejected
+  reject_reason, suggested_at, is_deleted
+}
+entity food_aliases {
+  * id : bigint <<PK>>
+  --
+  * food_id : bigint <<FK foods, cascade>>
+  alias, alias_unaccent
+  <<unique (food_id, alias_unaccent)>>
+}
+entity food_servings {
+  * id : bigint <<PK>>
+  --
+  * food_id : bigint <<FK foods, cascade>>
+  label, grams, sort_order
+}
+entity food_dataset_labels {
+  * (dataset, label) <<PK>>
+  --
+  food_id : bigint <<FK foods, restrict>>
+}
+entity meals {
+  * id : bigint <<PK>>
+  --
+  * user_id : uuid <<FK profiles, cascade>>
+  meal_type, eaten_at, image_path
+  ai_request_id : bigint <<FK ai_requests, set null>>
+  total_kcal, total_protein, total_carb, total_fat
+  source, note
+}
+entity meal_items {
+  * id : bigint <<PK>>
+  --
+  * meal_id : bigint <<FK meals, cascade>>
+  food_id : bigint <<FK foods, set null>>
+  name_snapshot, ai_label, ai_confidence
+  grams, kcal, protein, carb, fat, is_manual
+}
+entity ai_requests {
+  * id : bigint <<PK>>
+}
+
+profiles |o--o{ foods : món riêng / đề xuất
+foods ||--o{ food_aliases
+foods ||--o{ food_servings
+foods ||--o{ food_dataset_labels
+profiles ||--o{ meals
+meals ||--|{ meal_items
+foods |o--o{ meal_items
+ai_requests |o--o{ meals
+
+note bottom of meal_items
+  Trigger meal_items_recalc_totals cập nhật tổng ở meals.
+  Thống kê không có bảng riêng: RPC stats_days, stats_top_foods
+  tính khi đọc (giờ Việt Nam). name_snapshot giữ đúng tên khi món bị xóa mềm.
+end note
+@enduml

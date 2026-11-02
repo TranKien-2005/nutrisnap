@@ -1,0 +1,35 @@
+@startuml d02_seq_ho_so_muc_tieu
+!include _style.iuml
+title D02. Cập nhật hồ sơ và mục tiêu dinh dưỡng
+autonumber
+actor "Người dùng" as U
+participant "Sửa hồ sơ và mục tiêu\n(ProfileSetupActivity)" as UI
+participant "ProfileSetupViewModel\n+ CalorieCalculator" as VM
+participant "ProfileRepository" as REPO
+participant "FastAPI /me" as API
+database "Postgres (RLS)" as DB
+
+U -> UI : giới tính, ngày sinh, chiều cao, cân nặng,\nvận động, mục tiêu, chế độ ăn, dị ứng, bệnh lý
+UI -> VM : thay đổi từng ô
+VM -> VM : kiểm tra BR04 (100–250 cm, 25–300 kg, 13–100 tuổi)
+VM -> VM : BMR (BR05), TDEE (BR06), điều chỉnh (BR07),\nmức tối thiểu (BR08), macro (BR09), nước (BR11)
+VM --> UI : hiện BMI, BMR, TDEE, mục tiêu kcal và macro
+alt Dưới 18 / mang thai / có bệnh lý chọn "Giảm cân"
+  VM --> UI : chặn lựa chọn, khuyên hỏi chuyên gia (BR10)
+end
+U -> UI : Lưu và bắt đầu
+UI -> VM : save()
+VM -> REPO : updateProfile(), setGoal()
+REPO -> API : PUT /me (hồ sơ)
+API -> DB : update profiles (chỉ cột được phép)
+REPO -> API : PUT /me/goal (kcal, macro, nước)
+API -> DB : đọc profiles (tuổi, health_flags, cân nặng)
+alt Vi phạm BR08 / BR10 ở server
+  API --> REPO : 422 KCAL_TOO_LOW / GOAL_NOT_ALLOWED
+  VM --> UI : lỗi tại ô liên quan
+else Hợp lệ
+  API -> DB : tắt mục tiêu cũ (is_active=false)\nthêm mục tiêu mới (giữ lịch sử)
+  API --> REPO : 200 MeResponse
+  UI --> U : về Hồ sơ / Trang chủ
+end
+@enduml

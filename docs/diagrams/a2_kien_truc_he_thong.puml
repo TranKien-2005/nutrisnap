@@ -1,0 +1,46 @@
+@startuml a2_kien_truc_he_thong
+!pragma layout smetana
+!include _style.iuml
+title A2. Kiến trúc hệ thống
+
+package "App Android (Java/XML, minSdk 24)" as AND {
+  component "Phía người dùng\nTrang chủ, Nhật ký, Thống kê,\nHồ sơ, Trợ lý AI, Hỗ trợ" as AU
+  component "Khu Quản trị\n(FLAG_SECURE, khóa sau 10 phút)" as AA
+  component "Retrofit + OkHttp\nAuthInterceptor, TokenAuthenticator" as NET
+  component "TokenStore\n(Android Keystore)" as TS
+  component "WorkManager\n(nhắc nhở cục bộ)" as WM
+  AU --> NET
+  AA --> NET
+  NET --> TS
+}
+
+package "Backend FastAPI (Docker trên Render)" as BE {
+  component "api/routes\n/auth /me /foods /meals /stats /water /weight\n/ai /chat /menu /insights /notifications\n/support /admin/*" as R
+  component "api/deps, admin_deps\nJWT, vai trò từ profiles,\nTOTP (aal2), rate limit" as D
+  component "services\nmeal, stats, food_matching,\ngemini, chat, menu, insight,\nadmin, avatar, image" as S
+  component "core\nconfig, errors,\nsupabase_client" as C
+  R --> D
+  R --> S
+  S --> C
+}
+
+cloud "Supabase" {
+  component "Auth" as SA
+  database "Postgres\nRLS + RPC\n(stats_days, admin_execute*)" as PG
+  component "Storage\nmeal-images, avatars (private)" as ST
+}
+cloud "Google Gemini API" as GM
+
+NET --> R : HTTPS, Bearer JWT
+AA --> SA : MFA challenge/verify\n(publishable key)
+C --> SA
+C --> PG : client người dùng (RLS)\nhoặc secret key (chỉ server)
+C --> ST : upload, signed URL
+S --> GM : GEMINI_API_KEY\n(biến môi trường)
+
+legend bottom left
+  APK chỉ chứa địa chỉ backend
+  và publishable key; không có
+  secret Supabase hay khóa Gemini.
+endlegend
+@enduml

@@ -1,0 +1,36 @@
+@startuml a4_trien_khai
+!pragma layout smetana
+!include _style.iuml
+title A4. Sơ đồ triển khai (kết nối thực tế)
+
+node "Thiết bị Android\n(emulator Pixel_8 khi kiểm thử)" as DEV {
+  artifact "app-debug.apk\ncom.example.nutrisnap" as APK
+}
+node "Render (gói free, Singapore)\nnutrisnap-api-7oc3.onrender.com" as RENDER {
+  artifact "Docker image\nbackend/Dockerfile\nuvicorn app.main:app" as IMG
+}
+node "Supabase project" as SUPA {
+  component "Auth" as AUTH
+  database "Postgres" as PG
+  component "Storage" as ST
+}
+node "Google AI" as GAI {
+  component "Gemini API\n(GEMINI_MODEL)" as GM
+}
+node "GitHub\nTranKien-2005/nutrisnap" as GH
+
+APK --> IMG : HTTPS 443\nREST + JWT
+APK --> AUTH : HTTPS\n(chỉ TOTP admin)
+IMG --> AUTH : HTTPS
+IMG --> PG : HTTPS (PostgREST/RPC)
+IMG --> ST : HTTPS
+IMG --> GM : HTTPS
+GH --> RENDER : autoDeploy, rootDir: backend\n(render.yaml)
+
+note bottom of RENDER
+  Biến môi trường (không nằm trong Git): SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
+  SUPABASE_JWT_SECRET, GEMINI_API_KEY, ADMIN_REQUIRE_MFA.
+  Gói free ngủ khi rảnh: lần gọi đầu có thể mất ~1 phút.
+end note
+@enduml

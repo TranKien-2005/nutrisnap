@@ -1,0 +1,76 @@
+@startuml c1_erd_tong_quan
+!pragma layout smetana
+!include _style.iuml
+title C1. ERD tổng quan (theo supabase/01–14 trong repo; chưa đối chiếu database đang chạy)
+hide circle
+hide empty members
+skinparam linetype ortho
+
+package "Tài khoản, hồ sơ" #F1F8E9 {
+  entity "auth.users" as users
+  entity profiles
+  entity goals
+  entity ai_consents
+  entity water_logs
+  entity weight_logs
+}
+package "Món ăn, bữa ăn" #FFF8E1 {
+  entity foods
+  entity food_aliases
+  entity food_servings
+  entity food_dataset_labels
+  entity meals
+  entity meal_items
+}
+package "AI" #E3F2FD {
+  entity ai_requests
+  entity ai_feedback
+  entity chat_messages
+  entity ai_reviews
+  entity menu_plans
+  entity ai_operations
+}
+package "Quản trị, hỗ trợ, thông báo" #FCE4EC {
+  entity support_tickets
+  entity support_messages
+  entity notifications
+  entity user_notifications
+  entity audit_logs
+  entity app_settings
+  entity admin_prompt_versions
+  entity admin_imports
+  entity admin_rate_windows
+  entity articles
+}
+
+users ||--|| profiles
+users ||--o| ai_consents
+users ||--o{ ai_operations
+profiles ||--o{ goals
+profiles ||--o{ water_logs
+profiles ||--o{ weight_logs
+profiles ||--o{ meals
+profiles |o--o{ foods : owner_id\n(món riêng)
+foods ||--o{ food_aliases
+foods ||--o{ food_servings
+foods ||--o{ food_dataset_labels
+meals ||--|{ meal_items
+foods |o--o{ meal_items
+ai_requests |o--o{ meals
+profiles |o--o{ ai_requests
+meals |o--o{ ai_feedback
+ai_requests |o--o{ ai_feedback
+profiles ||--o{ chat_messages
+profiles ||--o{ ai_reviews
+profiles ||--o{ menu_plans
+profiles |o--o{ support_tickets
+support_tickets ||--o{ support_messages
+profiles ||--o{ user_notifications
+notifications |o--o{ user_notifications
+profiles |o--o{ audit_logs : actor_id
+
+legend bottom left
+  Bảng chưa dùng trong app hiện tại: articles (A09), notifications do admin soạn (A10).
+  app_settings, admin_prompt_versions, admin_imports, admin_rate_windows không có khóa ngoại.
+endlegend
+@enduml

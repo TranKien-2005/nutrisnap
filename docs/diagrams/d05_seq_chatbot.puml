@@ -1,0 +1,45 @@
+@startuml d05_seq_chatbot
+!include _style.iuml
+title D05. Chatbot: đồng ý, hạn mức, an toàn, ngữ cảnh, lưu lịch sử
+autonumber
+actor "Người dùng" as U
+participant "Trợ lý AI\n(ChatPanel, ChatViewModel)" as UI
+participant "FastAPI POST /chat" as API
+participant "chat_service\n+ safety" as SV
+database "Postgres" as DB
+participant "Gemini API" as GM
+
+U -> UI : nhập câu hỏi
+UI -> API : POST /chat (message, client_message_id)
+API -> DB : kiểm tra đồng ý AI (ConsentDep)
+alt Chưa đồng ý / đã rút
+  API --> UI : 403 → màn đồng ý
+end
+API -> DB : ai_operations: client_message_id đã xử lý?\n(gửi lại không tính 2 lần)
+API -> SV : answer()
+SV -> DB : chatbot_enabled, đếm tin hôm nay (daily_chat_limit)
+alt Chatbot tắt
+  SV --> UI : 503 CHATBOT_DISABLED
+else Hết lượt (trừ admin)
+  SV --> UI : 429 CHAT_LIMIT_REACHED
+end
+SV -> SV : safety.assess (tuổi, bệnh lý, mức kcal tối thiểu)
+alt Dấu hiệu khủng hoảng
+  SV -> DB : đọc crisis_support theo nhóm tuổi
+  SV -> SV : câu trả lời soạn sẵn kèm số hỗ trợ\n(không gọi AI, không trừ lượt)
+else Bình thường
+  SV -> DB : hồ sơ, mục tiêu, thống kê hôm nay/tuần,\nmón tham chiếu, N lượt hội thoại gần nhất
+  SV -> GM : system prompt (admin) + khung an toàn cố định\n+ ngữ cảnh tối thiểu (không tên, email)
+  alt Gemini lỗi
+    SV -> DB : ai_requests (error/quota)
+    SV --> UI : 503 (tin không bị tính lượt)
+  else
+    GM --> SV : câu trả lời
+    SV -> SV : postcheck: thêm câu miễn trừ (BR20),\nchặn con số hạn chế nguy hiểm
+    SV -> DB : ai_requests (success)
+  end
+end
+SV -> DB : lưu chat_messages (user + assistant, flags)
+API --> UI : reply, remaining
+UI --> U : hiện câu trả lời; có Sao chép, Báo cáo
+@enduml

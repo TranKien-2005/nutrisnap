@@ -1,0 +1,61 @@
+@startuml b3_usecase_quan_tri
+!pragma layout smetana
+!include _style.iuml
+title B3. Use case quản trị theo vai trò (ROLE_PERMISSIONS trong backend/app/services/admin_service.py)
+left to right direction
+
+actor "support" as SP
+rectangle "support" as R1 {
+  usecase "A01 Vào quản trị (admin.me)" as S1
+  usecase "A02 Tổng quan (stats.read)" as S2
+  usecase "A03 Xem, tìm người dùng (users.read)" as S3
+  usecase "Khóa / mở khóa (users.lock)\nchỉ tài khoản user" as S4
+  usecase "Gửi email đặt lại mật khẩu\n(users.reset_password), chỉ tài khoản user" as S5
+  usecase "A14 Hỗ trợ người dùng (tickets.manage)" as S6
+}
+SP --> S1
+SP --> S2
+SP --> S3
+SP --> S4
+SP --> S5
+SP --> S6
+
+actor "content_admin" as CA
+rectangle "content_admin" as R2 {
+  usecase "A01 Vào quản trị (admin.me)" as C1
+  usecase "A02 Tổng quan (stats.read)" as C2
+  usecase "A04 Món ăn: thêm, sửa, xóa mềm,\nkhôi phục, alias (foods.read/write)" as C3
+  usecase "Nhập CSV (foods.import)" as C4
+  usecase "A05 Duyệt / từ chối / gộp\nmón đề xuất (suggestions.review)" as C5
+  usecase "A06 Phản hồi nhận diện, xem ảnh,\nxuất tập huấn luyện (feedback.review/export)" as C6
+}
+CA --> C1
+CA --> C2
+CA --> C3
+CA --> C4
+CA --> C5
+CA --> C6
+
+actor "super_admin" as SA
+rectangle "super_admin (tất cả quyền trên, thêm:)" as R3 {
+  usecase "A01 Vào quản trị + TOTP (aal2)\nkhi ADMIN_REQUIRE_MFA" as A1
+  usecase "Đổi vai trò (users.role)" as A2
+  usecase "A12 Nhật ký audit (audit.read)" as A3
+  usecase "A07 Giám sát AI (ai.read)" as A4
+  usecase "A08 Tin bị báo cáo (chat.reported)" as A5
+  usecase "A08/A13 Cấu hình, prompt\n(settings.write)" as A6
+  usecase "A11 Báo cáo, xuất CSV ẩn danh\n(reports.read)" as A7
+}
+SA --> A1
+SA --> A2
+SA --> A3
+SA --> A4
+SA --> A5
+SA --> A6
+SA --> A7
+
+legend bottom left
+  super_admin có đủ quyền của support và content_admin (khóa/mở, gửi email đặt lại cả cho tài khoản admin khác).
+  Ngoài phạm vi: A09 bài viết/FAQ, A10 gửi thông báo thủ công, chọn mô hình AI, chế độ bảo trì, xuất PDF.
+endlegend
+@enduml

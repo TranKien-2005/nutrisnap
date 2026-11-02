@@ -1,0 +1,39 @@
+@startuml a6_dieu_huong_quan_tri
+!pragma layout smetana
+!include _style.iuml
+title A6. Điều hướng khu Quản trị theo vai trò (menu dựng từ quyền server trả về)
+
+rectangle "Hồ sơ → Quản trị" as ENTRY
+rectangle "Kiểm tra GET /admin/me\n(+ TOTP nếu super_admin và ADMIN_REQUIRE_MFA)" as GATE
+ENTRY --> GATE
+
+package "support\nTab: Tổng quan · Người dùng · Thêm" as SP {
+  rectangle "Tổng quan\n(việc chờ: yêu cầu hỗ trợ)" as SP1
+  rectangle "Người dùng\nkhóa/mở, gửi email đặt lại\n(chỉ tài khoản user)" as SP2
+  rectangle "Thêm → Hỗ trợ người dùng" as SP3
+}
+package "content_admin\nTab: Tổng quan · Món ăn · Thêm" as CA {
+  rectangle "Tổng quan\n(việc chờ: đề xuất, phản hồi)" as CA1
+  rectangle "Món ăn\nthêm/sửa/xóa mềm, alias,\nnhập CSV → Form món" as CA2
+  rectangle "Thêm → Duyệt món đề xuất\nThêm → Phản hồi nhận diện" as CA3
+}
+package "super_admin\nTab: Tổng quan · Món ăn · Người dùng · Nhật ký · Thêm" as SA {
+  rectangle "Tổng quan\n(4 loại việc chờ)" as SA1
+  rectangle "Món ăn, CSV, Form món" as SA2
+  rectangle "Người dùng\n+ đổi vai trò" as SA3
+  rectangle "Nhật ký (audit)" as SA4
+  rectangle "Thêm → Hỗ trợ, Duyệt món,\nPhản hồi, Giám sát AI,\nTin bị báo cáo, Cấu hình và\nchatbot (prompt), Báo cáo" as SA5
+}
+
+GATE --> SP : role = support
+GATE --> CA : role = content_admin
+GATE --> SA : role = super_admin
+GATE --> ENTRY : 403 → về phía người dùng\n401 → đăng nhập lại
+
+note bottom of SA
+  Quy tắc mục: stats.read → Tổng quan, foods.read → Món ăn,
+  users.read → Người dùng, audit.read → Nhật ký; mục "Thêm" có khi
+  vai trò có ít nhất một quyền tickets/suggestions/feedback/ai/chat/settings/reports.
+  Ẩn mục chỉ là giao diện: mọi API vẫn kiểm quyền ở server.
+end note
+@enduml

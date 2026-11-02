@@ -1,0 +1,42 @@
+@startuml a5_dieu_huong_nguoi_dung
+!pragma layout smetana
+!include _style.iuml
+title A5. Điều hướng màn hình phía người dùng (theo startActivity trong mã)
+
+package "Xác thực" as AUTHP {
+  rectangle "Splash" as SPL
+  rectangle "Đăng nhập" as LOG
+  rectangle "Đăng ký" as REG
+  rectangle "Quên mật khẩu\n(gửi mã → nhập mã)" as FGT
+  rectangle "Thiết lập hồ sơ\n(lần đầu)" as SET
+}
+
+package "MainShell: 4 tab + nút chụp ở giữa" as MAIN {
+  rectangle "Tab Hôm nay\n───────────\n→ Trợ lý AI\n→ Hỗ trợ → Trao đổi yêu cầu\n→ Thành tích\n→ Thông báo\n→ Nước uống" as HOME
+  rectangle "Tab Nhật ký\n───────────\n→ chọn ngày (dải tuần, lịch)\n→ bottom sheet chi tiết bữa:\n   Sửa / Sao chép / Xóa\n→ Thêm bữa nhập tay" as DIARY
+  rectangle "Tab Thống kê\n───────────\n→ 7 / 30 ngày / tùy chọn\n→ Nước uống\n→ Cân nặng" as STATS
+  rectangle "Tab Hồ sơ\n───────────\n→ Hồ sơ chi tiết → Cắt ảnh đại diện,\n   Sửa hồ sơ và mục tiêu, Đổi mật khẩu\n→ Món của tôi → Tạo/sửa món riêng\n→ Cân nặng, Nước uống, Thành tích\n→ Trợ lý AI, Cài đặt AI, Thông báo\n→ Cài đặt (nhắc nhở, xuất dữ liệu,\n   xóa tài khoản)\n→ Quản trị (chỉ tài khoản admin, xem A6)" as ME
+}
+
+package "Ghi bữa ăn" as MEAL {
+  rectangle "Capture\n(chụp ảnh / thư viện /\nnhập thủ công)" as CAP
+  rectangle "RecognizeResult\n(kết quả AI / nhập bữa /\nsửa bữa; tìm món, nhập tay,\nchọn khẩu phần)" as RES
+}
+
+SPL --> LOG : chưa có phiên
+LOG --> REG
+LOG --> FGT
+LOG --> SET : hồ sơ chưa đủ
+SET --> MAIN
+LOG --> MAIN : hồ sơ đủ
+SPL --> MAIN : còn phiên
+MAIN --> CAP : nút chụp
+CAP --> RES : nhận diện xong /\nnhập thủ công
+DIARY --> RES : nhập tay / sửa bữa
+RES --> MAIN : lưu bữa
+
+note bottom of MEAL
+  Capture → Trợ lý AI khi chưa đồng ý dùng AI.
+  Trong Trợ lý AI, nút máy ảnh mở lại Capture.
+end note
+@enduml

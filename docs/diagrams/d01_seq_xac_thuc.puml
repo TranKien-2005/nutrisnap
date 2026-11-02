@@ -1,0 +1,57 @@
+@startuml d01_seq_xac_thuc
+!include _style.iuml
+title D01. Đăng ký, đăng nhập, làm mới phiên
+autonumber
+actor "Người dùng" as U
+participant "Đăng ký / Đăng nhập\n(Activity + AuthViewModel)" as UI
+participant "AuthRepository\n+ TokenStore (Keystore)" as REPO
+participant "OkHttp\nAuthInterceptor /\nTokenAuthenticator" as NET
+participant "FastAPI /auth" as API
+participant "Supabase Auth" as AUTH
+database "Postgres" as DB
+
+== Đăng ký ==
+U -> UI : email, mật khẩu (BR01), tích đồng ý điều khoản
+UI -> UI : kiểm tra định dạng, độ mạnh, đã đồng ý
+UI -> REPO : register()
+REPO -> API : POST /auth/register
+API -> AUTH : sign_up
+AUTH -> DB : trigger handle_new_user\ntạo profiles (consent_terms_at)
+alt Supabase yêu cầu xác nhận email
+  API --> REPO : 201 requires_email_confirmation = true
+  UI --> U : hộp thoại "kiểm tra email"
+else Có phiên ngay
+  API --> REPO : 201 session (access, refresh)
+  REPO -> REPO : lưu token (mã hóa AES, khóa trong Keystore)
+  UI --> U : Thiết lập hồ sơ
+end
+
+== Đăng nhập ==
+U -> UI : email, mật khẩu
+UI -> REPO : login()
+REPO -> API : POST /auth/login
+API -> AUTH : sign_in_with_password
+API -> DB : đọc profiles (is_locked, phiên bị thu hồi)
+alt Bị khóa
+  API --> REPO : 403 ACCOUNT_LOCKED + lý do
+else Sai mật khẩu / quá nhiều lần
+  API --> REPO : 400 / 429 RATE_LIMITED
+else Thành công
+  API --> REPO : 200 token + profile_completed
+  REPO -> REPO : lưu token
+  UI --> U : Trang chủ hoặc Thiết lập hồ sơ
+end
+
+== Gọi API khi access token hết hạn ==
+NET -> API : GET /stats/daily (Bearer)
+API --> NET : 401
+NET -> API : POST /auth/refresh (refresh token)
+alt Làm mới được
+  API --> NET : token mới
+  NET -> REPO : lưu token mới
+  NET -> API : gửi lại yêu cầu
+else REFRESH_INVALID
+  NET -> REPO : xóa phiên
+  NET --> UI : về màn Đăng nhập
+end
+@enduml

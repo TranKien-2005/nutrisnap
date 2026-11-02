@@ -1,0 +1,31 @@
+@startuml d11_seq_anh_dai_dien
+!include _style.iuml
+title D11. Đổi ảnh đại diện
+autonumber
+actor "Người dùng" as U
+participant "Hồ sơ → AvatarCropActivity\n(AvatarCropView, CropMath)" as UI
+participant "ProfileViewModel\n+ ProfileRepository" as VM
+participant "FastAPI /me/avatar\n+ avatar_service" as API
+participant "Storage avatars\n(private)" as ST
+database "Postgres profiles" as DB
+
+U -> UI : bấm ảnh đại diện → chọn ảnh (Photo Picker)
+U -> UI : kéo, chụm phóng to trong khung tròn
+UI -> VM : cắt vùng vuông theo khung, nén JPEG
+VM -> API : POST /me/avatar (multipart)
+API -> API : rate limit 10 lần/giờ; quá 8 MB → 413
+API -> API : prepare(): kiểm tra nội dung ảnh, bỏ EXIF,\ncắt vuông 512 px
+API -> ST : upload <user_id>/<uuid>.jpg
+alt Lỗi Storage
+  API --> VM : 503 STORAGE_UNAVAILABLE (ảnh cũ giữ nguyên)
+end
+API -> DB : profiles.avatar_path = đường dẫn mới
+alt Lỗi ghi hồ sơ
+  API -> ST : xóa tệp vừa tải (không để tệp mồ côi)
+  API --> VM : 503
+end
+API -> ST : xóa ảnh cũ (chỉ tệp trong thư mục của người đó)
+API --> VM : MeResponse kèm avatar_url (signed URL)
+VM --> UI : hiện ảnh ở tab Hồ sơ và màn Hồ sơ
+U -> UI : (tùy chọn) xóa ảnh → DELETE /me/avatar
+@enduml

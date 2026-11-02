@@ -1,0 +1,39 @@
+@startuml d04_seq_sua_xoa_bua_thong_ke
+!include _style.iuml
+title D04. Thêm tay, sửa, sao chép, xóa bữa và cập nhật thống kê
+autonumber
+actor "Người dùng" as U
+participant "Nhật ký / RecognizeResult\n(DiaryViewModel,\nMealActionsViewModel)" as UI
+participant "FastAPI\n/meals, /stats" as API
+database "Postgres (RLS)" as DB
+participant "Storage" as ST
+
+== Thêm bữa nhập tay ==
+U -> UI : Thêm bữa nhập tay → tìm món / nhập tay
+UI -> API : POST /meals (source = manual)
+API -> DB : insert meals, meal_items
+== Sửa bữa ==
+U -> UI : chi tiết bữa → Sửa (đổi món, gam, loại bữa, giờ)
+UI -> API : PUT /meals/{id}
+API -> DB : cập nhật meal_items (RLS: chỉ bữa của mình)
+alt Bữa của người khác / không tồn tại
+  API --> UI : 404 MEAL_NOT_FOUND
+end
+== Sao chép bữa ==
+U -> UI : Sao chép → chọn ngày
+UI -> API : POST /meals/{id}/copy
+API -> DB : tạo bữa mới cùng các món
+== Xóa bữa ==
+U -> UI : Xóa
+UI --> U : hộp thoại xác nhận (BR17)
+U -> UI : Xóa
+UI -> API : DELETE /meals/{id}
+API -> DB : delete meals (món xóa theo cascade)
+API -> ST : xóa ảnh của bữa
+API --> UI : 204
+== Thống kê đọc lại ==
+UI -> API : GET /stats/daily, /stats/range, /stats/summary
+API -> DB : RPC stats_days, stats_top_foods\n(theo ngày giờ Việt Nam, mục tiêu theo ngày)
+API --> UI : tổng ngày, chuỗi ngày, ngày không ghi
+UI --> U : Trang chủ, Nhật ký, Thống kê làm mới
+@enduml
