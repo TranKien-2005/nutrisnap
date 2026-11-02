@@ -17,6 +17,8 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 - **Chạy thật** (không có hậu tố `_preview`): `adb exec-out screencap` trên app thật trỏ Render, tài khoản demo do sinh viên đăng nhập. Chỉ có ở phía người dùng.
 - **Dữ liệu cá nhân đã che** (khối xám): tên hiển thị, email, tuổi, ngày sinh, chiều cao, cân nặng, BMI, cân nặng mục tiêu của tài khoản demo. Vùng che lấy theo cây giao diện lúc chụp; ảnh hộp thoại phủ lên màn có dữ liệu được che thủ công và đã soát lại.
 - **Dữ liệu demo tạo ra khi chụp** (trên production, tài khoản demo): 1 bữa nhập tay "Phở bò" ngày 02/11, 1 yêu cầu hỗ trợ "Demo chup anh…", 1 thực đơn 1 ngày (1 lượt gọi AI). Không xóa tài khoản, không gửi email, không rút đồng ý AI, không ghi cân nặng, không đổi hồ sơ hay mật khẩu.
+- Ảnh món ăn đưa vào máy ảo để thử: "Pho-Beef-Noodles-2008.jpg" của Kham Tran, Wikimedia Commons, giấy phép CC BY 3.0 (đã bỏ metadata); không nằm trong repo.
+- Ảnh thiết lập hồ sơ ban đầu (03/11) chụp trên một tài khoản khác chưa hoàn tất hồ sơ, chỉ xem, không nhập và không lưu; tên hiển thị đã che.
 - Tài khoản demo có vai trò quản trị nên tab Hồ sơ hiện mục "Quản trị"; tài khoản `user` thường không có mục này.
 - **Preview** (hậu tố `_preview`): màn quản trị đặt `FLAG_SECURE` nên ảnh chụp hệ thống bị loại. Ảnh được vẽ từ chính cây view của app trong `AdminUiCaptureTest` với **dữ liệu giả** (`-e adminCapture true`). Đây là ảnh minh họa bố cục, **không phải bằng chứng chạy nghiệp vụ thật**. `FLAG_SECURE` không bị tắt.
 
@@ -30,18 +32,17 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 
 Ảnh menu không chứng minh phân quyền. Bằng chứng kiểm thử: [docs/eval/admin_final.md](../eval/admin_final.md).
 
-**Tổng:** 190 ảnh — người dùng 74 (chạy thật; 64 sáng, 10 tối), support 26, content_admin 30, super_admin 44, dùng chung 16 (116 preview; mỗi màn có bản sáng và tối).
+**Tổng:** 193 ảnh — người dùng 77 (chạy thật; 68 sáng, 9 tối), support 26, content_admin 30, super_admin 44, dùng chung 16 (116 preview; mỗi màn có bản sáng và tối).
 
 ### Chưa chụp được
 
 | Phần | Lý do | Bước tiếp |
 |---|---|---|
-| Kết quả nhận diện ảnh (món khớp, độ tin cậy thấp, không phải món ăn), đang nhận diện | Máy ảo không có ảnh món ăn; camera ảo không có hình (chỉ biểu tượng xám) | Đưa ảnh món ăn vào máy ảo (`adb push` vào `Pictures`) hoặc chụp trên điện thoại thật |
-| Màn cắt ảnh đại diện, hồ sơ sau khi đổi ảnh | Trình chọn ảnh hệ thống không có ảnh | Như trên |
+| Kết quả nhận diện ảnh (món khớp, độ tin cậy thấp, không phải món ăn), đang nhận diện | 03/11: đã có ảnh món ăn trong `Pictures` của máy ảo và MediaStore đã nhận; nhưng phiên trên máy ảo đã chuyển sang một tài khoản **chưa hoàn tất hồ sơ**, nên không vào được nút chụp nếu không lưu hồ sơ (ghi dữ liệu). Camera ảo không có hình | Đăng nhập lại tài khoản demo đã có hồ sơ rồi chọn ảnh `pho_bo_demo.jpg` (sẽ gọi Gemini 1 lần) |
+| Màn cắt ảnh đại diện, hồ sơ sau khi đổi ảnh | Màn Hồ sơ nằm sau bước thiết lập hồ sơ của tài khoản đang đăng nhập | Như trên (hủy trước khi lưu ảnh) |
 | Màn đồng ý AI lần đầu | Tài khoản đã đồng ý; không rút đồng ý thật để lấy ảnh | Dùng tài khoản mới chưa đồng ý |
 | Cân nặng có dữ liệu, hỏi tính lại mục tiêu | Không ghi dữ liệu sức khỏe thật để lấy ảnh | Tài khoản demo có sẵn cân nặng |
 | Thông báo có nội dung, trao đổi có trả lời của admin | Chưa có thông báo; admin chưa trả lời yêu cầu demo | Admin trả lời yêu cầu #2 rồi chụp lại |
-| Thiết lập hồ sơ ban đầu (tài khoản mới) | Tài khoản đã có hồ sơ; không tạo tài khoản mới trên production | Tài khoản mới |
 | Lưu file xuất dữ liệu, hộp thoại chọn file CSV, camera | Màn của hệ thống Android, không phải app | — |
 | Admin chạy thật trên Render | `FLAG_SECURE`; chỉ có preview | Nghiệp vụ xem bằng chứng kiểm thử |
 
@@ -60,7 +61,7 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 | Quên mật khẩu — nhập mã, mật khẩu mới | sáng | chạy thật | [<img src="ui_user/auth/user_reset_code_light.png" width="120">](ui_user/auth/user_reset_code_light.png) |
 | Khởi động | sáng | chạy thật | [<img src="ui_user/auth/user_splash_light.png" width="120">](ui_user/auth/user_splash_light.png) |
 
-### Người dùng — hồ sơ, mục tiêu (8 ảnh)
+### Người dùng — hồ sơ, mục tiêu (11 ảnh)
 
 | Màn / trạng thái | Theme | Loại | Ảnh |
 |---|---|---|---|
@@ -70,6 +71,9 @@ Các ảnh và sơ đồ cũ trong thư mục này (`ui_2026_*.png`, `gd8b_*`, s
 | Sửa hồ sơ và mục tiêu (1/3, đã che) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_edit_1_light.png" width="120">](ui_user/profile/user_profile_edit_1_light.png) |
 | Sửa hồ sơ và mục tiêu (2/3) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_edit_2_light.png" width="120">](ui_user/profile/user_profile_edit_2_light.png) |
 | Sửa hồ sơ và mục tiêu (3/3): kết quả tính | sáng | chạy thật | [<img src="ui_user/profile/user_profile_edit_3_light.png" width="120">](ui_user/profile/user_profile_edit_3_light.png) |
+| Thiết lập hồ sơ ban đầu (1/3, tên đã che) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_setup_1_light.png" width="120">](ui_user/profile/user_profile_setup_1_light.png) |
+| Thiết lập hồ sơ ban đầu (2/3) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_setup_2_light.png" width="120">](ui_user/profile/user_profile_setup_2_light.png) |
+| Thiết lập hồ sơ ban đầu (3/3) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_setup_3_light.png" width="120">](ui_user/profile/user_profile_setup_3_light.png) |
 | Tab Hồ sơ (tên, email đã che) | tối | chạy thật | [<img src="ui_user/profile/user_profile_tab_dark.png" width="120">](ui_user/profile/user_profile_tab_dark.png) |
 | Tab Hồ sơ (tên, email đã che) | sáng | chạy thật | [<img src="ui_user/profile/user_profile_tab_light.png" width="120">](ui_user/profile/user_profile_tab_light.png) |
 
