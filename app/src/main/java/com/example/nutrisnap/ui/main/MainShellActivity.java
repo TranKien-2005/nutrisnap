@@ -21,6 +21,7 @@ import com.example.nutrisnap.ui.meal.RecognizeResultActivity;
 import com.example.nutrisnap.ui.profile.MeFragment;
 import com.example.nutrisnap.ui.stats.StatsFragment;
 import com.example.nutrisnap.utils.DateUtils;
+import com.example.nutrisnap.utils.HomeNotice;
 import com.example.nutrisnap.viewmodel.MealActionsViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.datepicker.CalendarConstraints;
@@ -57,6 +58,7 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     private MealActionsViewModel actions;
     private BottomNavigationView nav;
     private int currentTab = R.id.nav_home;
+    private boolean leftApp;
     @Nullable private String copyMealJson;      // bữa đang sao chép (giữ qua xoay màn hình)
     @Nullable private LocalDate copyDate;
 
@@ -64,6 +66,7 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_shell);
+        if (savedInstanceState == null) HomeNotice.countOpen(this);
         actions = new ViewModelProvider(this).get(MealActionsViewModel.class);
 
         if (savedInstanceState != null) {
@@ -95,6 +98,20 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         nav.setSelectedItemId(R.id.nav_home);     // vừa lưu bữa ăn xong: về tab Hôm nay
+    }
+
+    /** Người dùng rời app (nút Home, đa nhiệm), không tính khi mở màn con trong app. */
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        leftApp = true;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (leftApp) HomeNotice.countOpen(this);   // quay lại app cũng tính là một lần mở
+        leftApp = false;
     }
 
     @Override protected void onResume() {

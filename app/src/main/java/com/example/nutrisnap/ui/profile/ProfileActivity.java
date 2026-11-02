@@ -84,8 +84,9 @@ public class ProfileActivity extends BaseActivity {
     private void render(MeResponse me) {
         Profile p = me.profile;
         Goal g = me.goal;
-        ((TextView) findViewById(R.id.tvName)).setText(
-                p != null && p.displayName != null && !p.displayName.isEmpty() ? p.displayName : getString(R.string.no_name));
+        String name = p != null && p.displayName != null && !p.displayName.isEmpty() ? p.displayName : getString(R.string.no_name);
+        ((TextView) findViewById(R.id.tvName)).setText(name);
+        ((TextView) findViewById(R.id.tvProfileInitial)).setText(name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase());
         ((TextView) findViewById(R.id.tvEmail)).setText(me.email);
 
         StringBuilder body = new StringBuilder();
@@ -94,8 +95,11 @@ public class ProfileActivity extends BaseActivity {
             Integer age = age(p.birthDate);
             if (age != null) body.append(" · ").append(age).append(" tuổi");
             double bmi = CalorieCalculator.bmi(p.weightKg, p.heightCm);
-            body.append(String.format(VI, " · %.0f cm · %.1f kg · BMI %.1f", p.heightCm, p.weightKg, bmi));
+            ((TextView) findViewById(R.id.tvStatHeight)).setText(String.format(VI, "%.0f cm", p.heightCm));
+            ((TextView) findViewById(R.id.tvStatWeight)).setText(String.format(VI, "%.1f kg", p.weightKg));
+            ((TextView) findViewById(R.id.tvStatBmi)).setText(String.format(VI, "%.1f", bmi));
         }
+        findViewById(R.id.layoutBodyStats).setVisibility(body.length() > 0 ? View.VISIBLE : View.GONE);
         ((TextView) findViewById(R.id.tvBodyInfo)).setText(body.length() > 0 ? body : getString(R.string.profile_incomplete));
         ((TextView) findViewById(R.id.tvGoalInfo)).setText(g == null ? getString(R.string.no_goal)
                 : getString(R.string.goal_summary, goalName(g.goalType), String.format(VI, "%,.0f", g.dailyKcal)));

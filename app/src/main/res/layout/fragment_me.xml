@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tab Hồ sơ: lối vào hồ sơ / mục tiêu (U05) và "Món của tôi" (U09) -->
+<!-- Tab Hồ sơ: lối vào hồ sơ / mục tiêu (U05), "Món của tôi" (U09), theo dõi, trợ lý AI, cài đặt -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,91 +10,158 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/screen_padding">
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_s"
+        android:paddingBottom="@dimen/nav_clearance">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Bấm mở hồ sơ / mục tiêu -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnMeProfile"
+            style="@style/Widget.NutriSnap.Card.Clickable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/space_m"
+                android:paddingStart="@dimen/space_m"
+                android:paddingEnd="14dp">
+
+                <TextView
+                    android:id="@+id/tvMeInitial"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_monogram"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="@color/hero_on"
+                    tools:text="M" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvMeName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        tools:text="Minh Anh" />
+
+                    <TextView
+                        android:id="@+id/tvMeEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="ban@gmail.com" />
+                </LinearLayout>
+
+                <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NutriSnap.Card"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/title_profile"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout android:id="@+id/btnMeFoods" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_admin_food" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/my_foods_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeWeight" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_stats" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/weight_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeWater" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_water" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/water_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeBadges" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_medal" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/badges_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NutriSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout android:id="@+id/btnMeAi" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_chat" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/ai_hub_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeAiSettings" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_tune" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/ai_tab_settings" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NutriSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout android:id="@+id/btnMeNotifications" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_notifications" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/notifications_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeSettings" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_gear" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeAdmin" style="@style/Widget.NutriSnap.MenuRow" android:visibility="gone">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_shield" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/admin_title" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
-            android:id="@+id/tvMeName"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:textAppearance="?attr/textAppearanceTitleLarge"
-            tools:text="Test GD6" />
-
-        <TextView
-            android:id="@+id/tvMeEmail"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            tools:text="ban@gmail.com" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeProfile"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
-            android:text="@string/action_edit_profile"
-            app:icon="@drawable/ic_person" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeAdmin" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/admin_title" android:visibility="gone" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeFoods"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:text="@string/my_foods_title"
-            app:icon="@drawable/ic_diary" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeWeight"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:text="@string/weight_title"
-            app:icon="@drawable/ic_stats" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeWater"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:text="@string/water_title"
-            app:icon="@drawable/ic_water" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeAi" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/ai_hub_title" app:icon="@drawable/ic_chat" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeAiSettings" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/ai_tab_settings" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeBadges" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/badges_title" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeNotifications" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/notifications_title" app:icon="@drawable/ic_notifications" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnMeSettings" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/settings_title" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
+            android:gravity="center"
             android:text="@string/disclaimer_app"
-            android:textAppearance="?attr/textAppearanceBodySmall" />
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

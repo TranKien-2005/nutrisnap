@@ -12,19 +12,19 @@
     <color name="admin_error_fg">#FFA0221A</color>
     <color name="admin_neutral_bg">#FFECEFF1</color>
     <color name="admin_neutral_fg">#FF37474F</color>
-    <!-- Vai trò trung tính Material 3 tông xanh (seed #2E7D32), dùng trong Theme.NutriSnap.Admin -->
-    <color name="admin_surface">#FFF7FBF2</color>
-    <color name="admin_on_surface">#FF181D17</color>
-    <color name="admin_surface_variant">#FFDEE5D8</color>
-    <color name="admin_on_surface_variant">#FF424940</color>
-    <color name="admin_outline">#FF72796F</color>
-    <color name="admin_outline_variant">#FFC2C9BD</color>
+    <!-- Vai trò trung tính Material 3 tông xanh (cùng bảng màu với colors.xml), dùng trong Theme.NutriSnap.Admin -->
+    <color name="admin_surface">#FFEBF0E7</color>
+    <color name="admin_on_surface">#FF15171A</color>
+    <color name="admin_surface_variant">#FFE1E8DC</color>
+    <color name="admin_on_surface_variant">#FF5A655C</color>
+    <color name="admin_outline">#FF8A958A</color>
+    <color name="admin_outline_variant">#FFCFD7C9</color>
     <color name="admin_surface_lowest">#FFFFFFFF</color>
-    <color name="admin_surface_low">#FFF1F5EC</color>
-    <color name="admin_surface_container">#FFEBEFE6</color>
-    <color name="admin_surface_high">#FFE6E9E1</color>
-    <color name="admin_surface_highest">#FFE0E4DB</color>
-    <color name="admin_secondary_container">#FFD5E8CF</color>
-    <color name="admin_on_secondary_container">#FF111F0F</color>
-    <color name="admin_on_primary_container">#FF0A3812</color>
+    <color name="admin_surface_low">#FFF4F7F1</color>
+    <color name="admin_surface_container">#FFE1E8DC</color>
+    <color name="admin_surface_high">#FFFFFFFF</color>
+    <color name="admin_surface_highest">#FFD4DDCD</color>
+    <color name="admin_secondary_container">#FFD6DFCF</color>
+    <color name="admin_on_secondary_container">#FF15171A</color>
+    <color name="admin_on_primary_container">#FF7A2A08</color>
 </resources>

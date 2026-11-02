@@ -1,16 +1,93 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Base application theme. Màu sáng / tối nằm ở values(-night)/colors.xml -->
     <style name="Base.Theme.NutriSnap" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/brand_on_primary</item>
         <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
         <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/brand_on_secondary_container</item>
+        <item name="colorTertiary">@color/accent</item>
+        <item name="colorError">@color/ns_error</item>
+        <item name="colorErrorContainer">@color/ns_error_container</item>
+        <item name="colorOnErrorContainer">@color/ns_on_error_container</item>
+
+        <item name="android:colorBackground">@color/ns_surface</item>
+        <item name="android:windowBackground">@color/ns_surface</item>
+        <item name="colorSurface">@color/ns_surface</item>
+        <item name="colorOnSurface">@color/ns_on_surface</item>
+        <item name="colorSurfaceVariant">@color/ns_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ns_on_surface_variant</item>
+        <item name="colorOutline">@color/ns_outline</item>
+        <item name="colorOutlineVariant">@color/ns_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/ns_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/ns_surface_low</item>
+        <item name="colorSurfaceContainer">@color/ns_card</item>
+        <item name="colorSurfaceContainerHigh">@color/ns_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ns_surface_highest</item>
+        <item name="colorControlNormal">@color/ns_on_surface_variant</item>
+        <item name="android:textColorPrimary">@color/ns_on_surface</item>
+        <item name="android:textColorSecondary">@color/ns_on_surface_variant</item>
+        <item name="android:textColorHint">@color/ns_on_surface_variant</item>
+
+        <item name="android:statusBarColor">@color/ns_surface</item>
+        <item name="android:navigationBarColor">@color/ns_surface</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/turmeric</item>
+
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.NutriSnap.Corner14</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.NutriSnap.Corner14</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.NutriSnap.Corner20</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.NutriSnap.Corner28</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.NutriSnap.Corner32</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.NutriSnap.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.NutriSnap.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.NutriSnap.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.NutriSnap.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.NutriSnap.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.NutriSnap.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.NutriSnap.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.NutriSnap.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.NutriSnap.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.NutriSnap.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.NutriSnap.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.NutriSnap.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.NutriSnap.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.NutriSnap.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.NutriSnap.LabelSmall</item>
+
+        <item name="android:textViewStyle">@style/Widget.NutriSnap.TextView</item>
+        <item name="materialButtonStyle">@style/Widget.NutriSnap.Button</item>
+        <item name="appBarLayoutStyle">@style/Widget.NutriSnap.AppBar</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.NutriSnap.LinearProgress</item>
+        <item name="homeAsUpIndicator">@drawable/ic_chevron_left</item>
     </style>
 
     <style name="Theme.NutriSnap" parent="Base.Theme.NutriSnap" />
 
-    <!-- Kiểu chữ dùng chung cho tiêu đề mục trong các màn hình -->
-    <style name="TextAppearance.NutriSnap.Section" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textStyle">bold</item>
+    <!-- Khởi động, đăng nhập, đăng ký, quên mật khẩu: bàn ăn trên nền giấy -->
+    <style name="Theme.NutriSnap.Auth" parent="Theme.NutriSnap">
+        <item name="android:colorBackground">@color/auth_paper</item>
+        <item name="android:windowBackground">@color/auth_paper</item>
+        <item name="colorSurface">@color/auth_paper</item>
+        <item name="colorPrimary">@color/auth_ink</item>
+        <item name="colorOnPrimary">@color/auth_on_ink</item>
+        <item name="colorOnSurface">@color/auth_ink</item>
+        <item name="colorOnSurfaceVariant">@color/auth_ink_soft</item>
+        <item name="colorOutline">@color/auth_outline</item>
+        <item name="colorOutlineVariant">@color/auth_line</item>
+        <item name="colorControlNormal">@color/auth_ink_soft</item>
+        <item name="android:textColorPrimary">@color/auth_ink</item>
+        <item name="android:textColorSecondary">@color/auth_ink_soft</item>
+        <item name="android:textColorHint">@color/auth_ink_soft</item>
+        <item name="android:navigationBarColor">@color/auth_paper</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.NutriSnap.Auth.Display</item>
+        <item name="materialButtonStyle">@style/Widget.NutriSnap.Auth.Button</item>
     </style>
+
+    <!-- Kiểu chữ dùng chung cho tiêu đề mục trong các màn hình -->
+    <style name="TextAppearance.NutriSnap.Section" parent="TextAppearance.NutriSnap.TitleMedium" />
 </resources>

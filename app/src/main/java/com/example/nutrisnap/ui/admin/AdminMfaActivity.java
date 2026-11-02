@@ -32,6 +32,13 @@ public class AdminMfaActivity extends BaseActivity {
             goToLogin("Vui lòng đăng nhập lại để mở phiên quản trị."); return;
         }
         code = findViewById(R.id.mfaCode);
+        // Giãn cách chỉ áp dụng cho các chữ số; chữ gợi ý "Mã 6 số" giữ khoảng cách thường
+        code.setLetterSpacing(0f);
+        code.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(android.text.Editable s) { code.setLetterSpacing(s.length() > 0 ? 0.4f : 0f); }
+        });
         TextView message = findViewById(R.id.mfaMessage);
         View busyRow = findViewById(R.id.mfaBusy);
         TextView busyText = findViewById(R.id.mfaBusyText);

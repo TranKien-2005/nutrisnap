@@ -10,16 +10,21 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/screen_padding">
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="@dimen/space_m">
 
-        <ImageView
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivSheetImage"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:layout_marginBottom="@dimen/space_s"
-            android:background="@drawable/bg_placeholder"
+            android:layout_marginBottom="12dp"
             android:contentDescription="@string/cd_meal_image"
-            android:scaleType="centerCrop" />
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.NutriSnap.Thumb" />
 
         <TextView
             android:id="@+id/tvSheetTitle"
@@ -29,11 +34,18 @@
             tools:text="Bữa trưa · 12:15" />
 
         <TextView
+            android:id="@+id/tvSheetDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Hôm nay, 02/11/2026" />
+
+        <TextView
             android:id="@+id/tvSheetTotal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorPrimary"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
             tools:text="492 kcal · P 26.4 g · C 83.4 g · F 5.2 g" />
 
         <!-- Từng món: tên, số gam, calo đã ghi -->
@@ -41,37 +53,38 @@
             android:id="@+id/containerSheetItems"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginTop="@dimen/space_xs"
             android:orientation="vertical" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_m"
+            android:layout_marginTop="@dimen/space_s"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSheetDelete"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="0dp"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/action_delete"
-                android:textColor="?attr/colorError"
+                android:layout_marginEnd="@dimen/space_xs"
+                android:contentDescription="@string/action_delete"
                 app:icon="@drawable/ic_delete"
                 app:iconTint="?attr/colorError" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSheetCopy"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.NutriSnap.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/space_xs"
+                android:layout_marginEnd="@dimen/space_s"
                 android:layout_weight="1"
                 android:text="@string/action_copy" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSheetEdit"
+                style="@style/Widget.NutriSnap.Button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

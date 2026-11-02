@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hệ thống thiết kế NutriSnap: kiểu chữ Be Vietnam Pro, bo góc, thẻ, nút, ô nhập, thanh điều hướng -->
+<resources>
+    <!-- ===== Bo góc ===== -->
+    <style name="ShapeAppearance.NutriSnap.Corner14" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">12dp</item></style>
+    <style name="ShapeAppearance.NutriSnap.Corner20" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">20dp</item></style>
+    <style name="ShapeAppearance.NutriSnap.Corner28" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">24dp</item></style>
+    <style name="ShapeAppearance.NutriSnap.Corner32" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">24dp</item></style>
+    <style name="ShapeAppearance.NutriSnap.Thumb" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">14dp</item></style>
+    <style name="ShapeAppearance.NutriSnap.Round" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">50%</item></style>
+    <style name="ShapeAppearance.NutriSnap.Fab" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">24dp</item></style>
+
+    <!-- ===== Chữ: tiêu đề đậm, giãn chữ âm nhẹ; font gắn sẵn độ đậm nên không cần textStyle="bold" ===== -->
+    <style name="TextAppearance.NutriSnap.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item><item name="fontFamily">@font/be_vietnam_pro_extrabold</item><item name="android:letterSpacing">-0.02</item></style>
+    <style name="TextAppearance.NutriSnap.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item><item name="fontFamily">@font/be_vietnam_pro_extrabold</item><item name="android:letterSpacing">-0.02</item></style>
+    <style name="TextAppearance.NutriSnap.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item><item name="fontFamily">@font/be_vietnam_pro_extrabold</item><item name="android:letterSpacing">-0.02</item></style>
+    <style name="TextAppearance.NutriSnap.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item><item name="fontFamily">@font/be_vietnam_pro_extrabold</item><item name="android:letterSpacing">-0.02</item></style>
+    <style name="TextAppearance.NutriSnap.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item><item name="fontFamily">@font/be_vietnam_pro_extrabold</item><item name="android:letterSpacing">-0.02</item></style>
+    <style name="TextAppearance.NutriSnap.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_bold</item><item name="fontFamily">@font/be_vietnam_pro_bold</item><item name="android:letterSpacing">-0.015</item></style>
+    <style name="TextAppearance.NutriSnap.TitleLarge" parent="TextAppearance.Material3.TitleLarge"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_bold</item><item name="fontFamily">@font/be_vietnam_pro_bold</item><item name="android:letterSpacing">-0.01</item></style>
+    <style name="TextAppearance.NutriSnap.TitleMedium" parent="TextAppearance.Material3.TitleMedium"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_semibold</item><item name="fontFamily">@font/be_vietnam_pro_semibold</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.TitleSmall" parent="TextAppearance.Material3.TitleSmall"><item name="android:textColor">?attr/colorOnSurface</item><item name="android:fontFamily">@font/be_vietnam_pro_semibold</item><item name="fontFamily">@font/be_vietnam_pro_semibold</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.BodyLarge" parent="TextAppearance.Material3.BodyLarge"><item name="android:fontFamily">@font/be_vietnam_pro</item><item name="fontFamily">@font/be_vietnam_pro</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.BodyMedium" parent="TextAppearance.Material3.BodyMedium"><item name="android:fontFamily">@font/be_vietnam_pro</item><item name="fontFamily">@font/be_vietnam_pro</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.BodySmall" parent="TextAppearance.Material3.BodySmall"><item name="android:fontFamily">@font/be_vietnam_pro</item><item name="fontFamily">@font/be_vietnam_pro</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.LabelLarge" parent="TextAppearance.Material3.LabelLarge"><item name="android:fontFamily">@font/be_vietnam_pro_semibold</item><item name="fontFamily">@font/be_vietnam_pro_semibold</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.LabelMedium" parent="TextAppearance.Material3.LabelMedium"><item name="android:fontFamily">@font/be_vietnam_pro_medium</item><item name="fontFamily">@font/be_vietnam_pro_medium</item><item name="android:letterSpacing">0</item></style>
+    <style name="TextAppearance.NutriSnap.LabelSmall" parent="TextAppearance.Material3.LabelSmall"><item name="android:fontFamily">@font/be_vietnam_pro_medium</item><item name="fontFamily">@font/be_vietnam_pro_medium</item><item name="android:letterSpacing">0</item></style>
+
+    <!-- TextView không khai báo kiểu chữ: mặc định BodyMedium -->
+    <style name="Widget.NutriSnap.TextView" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+    </style>
+
+    <!-- ===== Thẻ trắng trên nền xám: không viền, không bóng ===== -->
+    <style name="Widget.NutriSnap.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/ns_card</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardCornerRadius">20dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Card.Tinted">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+    </style>
+    <!-- Thẻ bấm được: hơi lún xuống khi chạm -->
+    <style name="Widget.NutriSnap.Card.Clickable">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <!-- ===== Chip chọn: mục đang chọn nền đậm, không cần dấu tích ===== -->
+    <style name="Widget.NutriSnap.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">100dp</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
+    <!-- ===== Thanh tiêu đề: cùng màu nền, không đổi màu khi cuộn ===== -->
+    <style name="Widget.NutriSnap.AppBar" parent="Widget.Material3.AppBarLayout">
+        <item name="liftOnScroll">false</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- ===== Nút: viên tròn, dễ bấm ===== -->
+    <style name="Widget.NutriSnap.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+    <style name="Widget.NutriSnap.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+    <style name="Widget.NutriSnap.Button.Small" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="cornerRadius">100dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/ns_card</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Widget.NutriSnap.Button.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/segment_bg</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Nút nhỏ nền đậm: thêm nước -->
+    <style name="Widget.NutriSnap.Button.Compact" parent="Widget.Material3.Button">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="cornerRadius">100dp</item>
+    </style>
+    <!-- Nút tròn nền trắng ở đầu trang chủ -->
+    <style name="Widget.NutriSnap.Button.Round" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="backgroundTint">@color/ns_card</item>
+    </style>
+
+    <!-- ===== Thanh tiến độ: bo tròn, không có chấm ở cuối ===== -->
+    <style name="Widget.NutriSnap.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackStopIndicatorSize">0dp</item>
+        <item name="indicatorTrackGapSize">0dp</item>
+    </style>
+
+    <!-- ===== Ô nhập ===== -->
+    <style name="Widget.NutriSnap.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/ns_card</item>
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+    <style name="Widget.NutriSnap.TextInput.Dense" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxBackgroundColor">@color/ns_card</item>
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+    <style name="Widget.NutriSnap.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/ns_card</item>
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+
+    <!-- ===== Riêng màn đăng nhập / đăng ký: chữ có chân, ô nhập một đường kẻ, nút khối ===== -->
+    <style name="TextAppearance.NutriSnap.Auth.Display" parent="TextAppearance.Material3.DisplaySmall"><item name="android:fontFamily">@font/fraunces_semibold</item><item name="fontFamily">@font/fraunces_semibold</item><item name="android:letterSpacing">-0.02</item></style>
+    <style name="Widget.NutriSnap.Auth.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">54dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Auth.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+    </style>
+
+    <!-- ===== Thanh điều hướng: tab chọn là icon đặc + chữ đậm màu ===== -->
+    <style name="Widget.NutriSnap.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <!-- ===== Dòng menu trong tab Hồ sơ ===== -->
+    <style name="Widget.NutriSnap.MenuRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Widget.NutriSnap.MenuRow.Icon" parent="">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorOnSurface</item>
+    </style>
+    <style name="Widget.NutriSnap.MenuRow.Text" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+    </style>
+    <style name="Widget.NutriSnap.MenuRow.Chevron" parent="">
+        <item name="android:layout_width">16dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="tint">?attr/colorOutline</item>
+    </style>
+</resources>

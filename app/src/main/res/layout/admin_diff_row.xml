@@ -10,8 +10,7 @@
         android:id="@+id/adminDiffKey"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.NutriSnap.Admin.Mono"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.NutriSnap.Admin.Mono" />
 
     <LinearLayout
         android:id="@+id/adminDiffBefore"

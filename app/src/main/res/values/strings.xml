@@ -75,7 +75,8 @@
     <string name="label_kcal_target">Mục tiêu</string>
     <string name="action_water_200">+200 ml</string>
     <string name="section_today_meals">Bữa ăn hôm nay</string>
-    <string name="empty_meals_today">Chưa ghi bữa nào. Bấm \"Chụp món\" để bắt đầu.</string>
+    <string name="empty_meals_today">Hôm nay chưa có bữa nào.
+Chụp bữa đầu tiên nhé!</string>
 
     <!-- ===== Chụp ảnh, kết quả (U06, U07, U20) ===== -->
     <string name="action_snap">Chụp món</string>
@@ -112,7 +113,7 @@
     <!-- ===== Nhật ký (U10) ===== -->
     <string name="cd_prev_day">Ngày trước</string>
     <string name="cd_next_day">Ngày sau</string>
-    <string name="empty_meals_day">Không có bữa ăn nào trong ngày này</string>
+    <string name="empty_meals_day">Ngày này chưa có bữa nào.</string>
 
     <!-- ===== Thống kê (U12, U14) ===== -->
     <string name="range_7_days">7 ngày</string>
@@ -190,12 +191,11 @@
     <string name="logout_confirm_body">Bạn sẽ cần đăng nhập lại để tiếp tục dùng NutriSnap.</string>
 
     <!-- ===== GĐ4: trang chủ ===== -->
-    <string name="home_greeting">Chào %1$s 👋</string>
     <string name="kcal_value">%1$s kcal</string>
     <string name="macro_protein">Protein</string>
     <string name="macro_carb">Carb</string>
     <string name="macro_fat">Fat</string>
-    <string name="macro_progress">%1$s  %2$d / %3$d g</string>
+    <string name="macro_value">%1$d / %2$d g</string>
     <string name="water_progress">%1$s / %2$s ml</string>
 
     <!-- ===== GĐ5B: chụp ảnh, nhận diện (U06) ===== -->
@@ -262,7 +262,7 @@
     <string name="label_kcal_eaten_short">kcal đã ăn</string>
     <string name="over_badge">⚠ Vượt %1$s kcal</string>
     <string name="macro_over">(vượt %1$d g)</string>
-    <string name="macro_eaten_only">%1$s  %2$d g</string>
+    <string name="macro_value_eaten">%1$d g</string>
     <string name="water_only">%1$s ml</string>
     <string name="action_open_diary">Xem nhật ký</string>
 
@@ -436,7 +436,7 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="ai_consent_required">Bạn cần đồng ý chính sách AI trong Cài đặt trước khi dùng chức năng này.</string>
     <string name="ai_menu_day">Chọn 1 ngày</string>
     <string name="ai_menu_week">Chọn 7 ngày</string>
-    <string name="ai_menu_create">Tạo / kiểm tra thực đơn</string>
+    <string name="ai_menu_create">Tạo thực đơn</string>
     <string name="ai_menu_saved">Thực đơn đã lưu</string>
     <string name="ai_menu_empty">Chưa có thực đơn. Chọn một ngày hoặc một tuần để tạo.</string>
     <string name="ai_filters_loading">Đang tải bộ lọc từ hồ sơ…</string>
@@ -460,7 +460,7 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="ai_insight_day">Nhận xét hôm nay</string>
     <string name="ai_insight_week">Nhận xét tuần này</string>
     <string name="ai_insight_check">Kiểm tra dữ liệu mới</string>
-    <string name="ai_insight_refresh">Làm mới (backend cho phép)</string>
+    <string name="ai_insight_refresh">Làm mới nhận xét</string>
     <string name="ai_insight_empty">Chưa tải nhận xét.</string>
     <string name="ai_insight_partial">Kỳ chưa kết thúc; nhận xét tạm thời.</string>
     <string name="ai_insight_meta">%1$s đến %2$s · còn %3$d lần tạo lại</string>
@@ -468,9 +468,7 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="ai_insight_good">✓ %1$s</string>
     <string name="ai_insight_attention">⚠ %1$s</string>
     <string name="ai_insight_suggestion">Gợi ý: %1$s</string>
-    <string name="ai_consent_status">Phiên bản: %1$s
-Đồng ý lúc: %2$s
-Rút lại lúc: %3$s</string>
+    <string name="ai_consent_status">Phiên bản: %1$s\nĐồng ý lúc: %2$s\nRút lại lúc: %3$s</string>
     <string name="ai_consent_no">Chưa đồng ý phiên bản hiện tại.</string>
     <string name="ai_revoke_confirm">Rút lại đồng ý dùng AI? Yêu cầu AI mới sẽ bị chặn. Lịch sử vẫn được giữ; dữ liệu đã gửi và yêu cầu đang xử lý không thể thu hồi.</string>
     <string name="ai_loading">Đang tải…</string>
@@ -516,7 +514,7 @@ Rút lại lúc: %3$s</string>
     <string name="badges_title">Thành tích</string>
     <string name="badge_earned">Đã đạt</string>
     <string name="badge_progress">Tiến độ: %1$d / %2$d</string>
-    <string name="streak_current">Chuỗi hiện tại: %1$d ngày</string>
+    <string name="streak_current">Ghi nhật ký liên tiếp: %1$d ngày</string>
     <string name="streak_longest">Dài nhất: %1$d ngày liên tiếp có ghi bữa ăn</string>
     <string name="badge_first_meal">Bắt đầu</string>
     <string name="badge_first_meal_desc">Ghi bữa ăn đầu tiên</string>
@@ -528,4 +526,72 @@ Rút lại lúc: %3$s</string>
     <string name="badge_protein_7_desc">Đạt mục tiêu protein trong 7 ngày</string>
     <string name="badge_water_7">Đủ nước</string>
     <string name="badge_water_7_desc">Đạt mục tiêu nước trong 7 ngày</string>
+    <string name="auth_login_headline">Ăn gì,\nchụp đó.</string>
+    <string name="auth_register_headline">Mở sổ ăn\ncủa bạn.</string>
+    <string name="auth_forgot_headline">Nhấp ngụm trà,\nlấy lại mật khẩu.</string>
+    <string name="auth_tag_pho">Phở bò, 1 tô</string>
+    <string name="auth_tag_comtam">Cơm tấm sườn, 1 phần</string>
+    <string-array name="week_days">
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+        <item>CN</item>
+    </string-array>
+    <string name="cd_day_pick">Chọn ngày %1$s</string>
+    <string name="cd_pick_date">Chọn ngày trên lịch</string>
+    <string name="ai_tab_chat">Trò chuyện</string>
+    <string name="ai_welcome_title">Hôm nay bạn muốn hỏi gì?</string>
+    <string name="ai_welcome_sub">Mình biết mục tiêu và các bữa bạn đã ghi, cứ hỏi nhé.</string>
+    <string name="ai_disclaimer_short">AI có thể sai. Không thay bác sĩ hay kênh khẩn cấp.</string>
+    <string name="ai_copied">Đã sao chép</string>
+    <string name="cd_copy">Sao chép câu trả lời</string>
+    <string name="profile_stat_height">Chiều cao</string>
+    <string name="profile_stat_weight">Cân nặng</string>
+    <string name="profile_stat_bmi">BMI</string>
+    <string name="prompt_morning">Sáng nay bạn ăn gì?</string>
+    <string name="prompt_noon">Trưa nay bạn ăn gì?</string>
+    <string name="prompt_afternoon">Chiều nay có ăn nhẹ gì không?</string>
+    <string name="prompt_evening">Tối nay bạn ăn gì?</string>
+    <string name="prompt_sub">Chụp một tấm, NutriSnap ước lượng giúp bạn.</string>
+    <string name="home_kcal_left">Calo còn lại</string>
+    <string name="home_kcal_over">Calo vượt mục tiêu</string>
+    <string name="home_bowl_over">Tràn tô rồi!</string>
+    <string name="home_bowl_cd">Tô đồ ăn: đã ăn %1$s, mục tiêu %2$s</string>
+    <string name="macro_goal">/ %1$d g</string>
+    <string name="macro_over_short">+%1$d g vượt</string>
+    <string name="water_hint_left">Còn %1$s ml nữa là đủ</string>
+    <string name="water_hint_done">Đủ nước hôm nay rồi!</string>
+    <string name="water_hint_over">Vượt %1$s ml, tốt lắm!</string>
+    <string name="meal_macros">P %1$d · C %2$d · F %3$d g</string>
+    <string name="ai_bot_name">NutriSnap AI</string>
+    <string name="ai_status_ready">Đã nắm mục tiêu và nhật ký hôm nay</string>
+    <string name="ai_status_reading">Đang đọc nhật ký hôm nay…</string>
+    <string name="ai_status_gate">Cần đồng ý chính sách AI</string>
+    <string name="ai_today_title">Hôm nay của bạn</string>
+    <string name="ai_today_kcal">Calo</string>
+    <string name="ai_today_value">%1$s / %2$s · %3$d%%</string>
+    <string name="ai_log_meal">Ghi bữa vào nhật ký</string>
+    <string name="home_streak_zero">Bắt đầu chuỗi mới</string>
+    <string name="notice_water_left">Còn %1$s ml nước nữa là đủ hôm nay.</string>
+    <string name="notice_water_done">Đủ nước hôm nay rồi, tốt lắm!</string>
+    <string name="notice_badge_near">Còn %1$d ngày nữa là đạt thành tích “%2$s”.</string>
+    <string name="streak_hint_start" formatted="false">Ăn 70–105% calo để bắt đầu</string>
+    <string name="home_streak_count">Chuỗi %1$d ngày</string>
+    <string name="streak_hint_next">Còn %1$d ngày đến mốc %2$d ngày</string>
+    <string name="streak_hint_over">Hôm nay vượt mục tiêu calo</string>
+    <string name="streak_hint_nogoal">Đặt mục tiêu calo để bắt đầu chuỗi</string>
+    <string name="notice_streak_need">Ăn thêm %1$s kcal nữa là nối được chuỗi hôm nay.</string>
+    <string name="notice_streak_ok">Hôm nay đã đạt, chuỗi %1$d ngày được nối tiếp!</string>
+    <string name="notice_progress">Bạn đã nạp %1$d%% mục tiêu, còn %2$s kcal cho %3$s.</string>
+    <string name="notice_meal_rest">phần còn lại của ngày</string>
+    <string name="notice_meal_dinner">bữa tối</string>
+    <string name="notice_meal_today">hôm nay</string>
+    <string name="notice_time">Vừa xong</string>
+    <string name="greeting_morning">Chào buổi sáng!</string>
+    <string name="greeting_noon">Chào buổi trưa!</string>
+    <string name="greeting_afternoon">Chào buổi chiều!</string>
+    <string name="greeting_evening">Chào buổi tối!</string>
 </resources>

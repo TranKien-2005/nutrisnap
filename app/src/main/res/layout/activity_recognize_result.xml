@@ -44,10 +44,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
-                android:background="@color/status_warning_bg"
-                android:padding="@dimen/space_s"
-                android:text="@string/result_disclaimer"
-                android:textAppearance="?attr/textAppearanceBodySmall" />
+                android:background="@drawable/bg_callout_warning"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/ic_info"
+                app:drawableTint="@color/status_warning"
+                android:text="@string/result_disclaimer" />
 
             <!-- Tổng calo + macro, cập nhật mỗi khi sửa gram / xóa / thêm món -->
             <LinearLayout
@@ -112,8 +116,8 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddItem"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/Widget.NutriSnap.Button.Tonal"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/action_add_missing_item"
                 app:icon="@drawable/ic_add" />
@@ -126,7 +130,7 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    style="@style/Widget.NutriSnap.TextInput.Dropdown"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/space_s"
@@ -143,7 +147,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -175,7 +179,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetake"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.NutriSnap.Button.Outlined"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/space_s"

@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="48dp"
-    android:paddingBottom="@dimen/space_s">
+    android:paddingStart="56dp"
+    android:paddingBottom="@dimen/space_m">
 
     <TextView
         android:id="@+id/tvContent"
@@ -13,7 +13,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:background="@drawable/bg_chat_user"
-        android:padding="@dimen/space_m"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textColor="@color/brand_on_primary"
         tools:text="Hôm nay mình ăn đủ protein chưa?" />
 </FrameLayout>

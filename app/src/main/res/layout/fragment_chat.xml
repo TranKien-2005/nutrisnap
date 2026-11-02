@@ -1,26 +1,268 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnChatOlder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_older"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnChatReload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_reload"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnChatClear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_clear_history"/>
+<!-- Khung chat: lời chào + gợi ý khi chưa có tin, câu trả lời không bong bóng, ô soạn dạng viên tròn -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMessages"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingTop="44dp"
+            android:paddingBottom="@dimen/space_s" />
+
+        <!-- Còn tin cũ hơn: chỉ hiện khi thật sự có -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChatOlder"
+            style="@style/Widget.NutriSnap.Button.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="6dp"
+            android:text="@string/ai_older"
+            android:visibility="gone" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/layoutChatWelcome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/chipSuggestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_padding"
+                android:paddingVertical="@dimen/space_m">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/bg_ai_avatar"
+                    android:importantForAccessibility="no"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_sparkle_fill"
+                    app:tint="@color/accent" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:gravity="center"
+                    android:text="@string/ai_welcome_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="@dimen/space_m"
+                    android:gravity="center"
+                    android:text="@string/ai_welcome_sub"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_suggestion"
+                    android:clickable="true"
+                    android:drawablePadding="8dp"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="13dp"
+                    android:text="@string/chat_suggest_1"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    app:drawableEndCompat="@drawable/ic_arrow_up_right"
+                    app:drawableTint="?attr/colorOutline" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_suggestion"
+                    android:clickable="true"
+                    android:drawablePadding="8dp"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="13dp"
+                    android:text="@string/chat_suggest_2"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    app:drawableEndCompat="@drawable/ic_arrow_up_right"
+                    app:drawableTint="?attr/colorOutline" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_suggestion"
+                    android:clickable="true"
+                    android:drawablePadding="8dp"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="13dp"
+                    android:text="@string/chat_suggest_3"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    app:drawableEndCompat="@drawable/ic_arrow_up_right"
+                    app:drawableTint="?attr/colorOutline" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+
+    <!-- Tin vừa gửi, hiện ngay trong lúc chờ AI -->
+    <TextView
+        android:id="@+id/tvPendingUser"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginStart="56dp"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/space_m"
+        android:background="@drawable/bg_chat_user"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="@color/brand_on_primary"
+        android:visibility="gone" />
+
+    <!-- AI đang trả lời -->
+    <LinearLayout
+        android:id="@+id/layoutTyping"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_s"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_ai_avatar"
+            android:importantForAccessibility="no"
+            android:padding="6dp"
+            android:src="@drawable/ic_sparkle_fill"
+            app:tint="@color/accent" />
+
+        <com.example.nutrisnap.ui.assistant.TypingDotsView
+            android:layout_width="34dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="10dp" />
+
+        <TextView
+            android:id="@+id/tvTyping"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/chat_typing"
+            android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
-    <TextView android:id="@+id/tvChatStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_chat_empty" android:accessibilityLiveRegion="polite"/>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMessages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="12dp" android:clipToPadding="false"/>
-    <TextView android:id="@+id/tvTyping" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/chat_typing" android:accessibilityLiveRegion="polite"/>
-    <TextView android:id="@+id/tvChatSlow" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_slow" android:accessibilityLiveRegion="polite"/>
-    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
-        <com.google.android.material.chip.ChipGroup android:id="@+id/chipSuggestions" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true">
-            <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chat_suggest_1"/>
-            <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chat_suggest_2"/>
-            <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chat_suggest_3"/>
-        </com.google.android.material.chip.ChipGroup>
-    </HorizontalScrollView>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
-        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilChatMessage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="@string/chat_hint" app:counterEnabled="true">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences" android:maxLines="3" android:saveEnabled="false"/>
+
+    <TextView
+        android:id="@+id/tvChatSlow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xs"
+        android:text="@string/ai_slow"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:visibility="gone"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <!-- Chỉ hiện khi có lỗi hoặc sắp hết lượt -->
+    <TextView
+        android:id="@+id/tvChatStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xs"
+        android:text="@string/ai_chat_empty"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:background="@drawable/bg_composer"
+        android:gravity="bottom"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <!-- Mở màn ghi bữa bằng ảnh -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChatCamera"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/action_snap"
+            app:icon="@drawable/ic_camera"
+            app:iconTint="?attr/colorOnSurfaceVariant" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilChatMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:boxBackgroundMode="none"
+            app:hintEnabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:hint="@string/chat_hint"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLines="5"
+                android:minHeight="56dp"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="14dp"
+                android:saveEnabled="false" />
         </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnSend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_send"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSend"
+            style="@style/Widget.Material3.Button.IconButton.Filled"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/action_send"
+            app:icon="@drawable/ic_arrow_up" />
     </LinearLayout>
-    <TextView android:id="@+id/tvChatDisclaimer" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_disclaimer" android:accessibilityLiveRegion="polite"/>
+
+    <TextView
+        android:id="@+id/tvChatDisclaimer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingVertical="6dp"
+        android:text="@string/ai_disclaimer_short"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 </LinearLayout>

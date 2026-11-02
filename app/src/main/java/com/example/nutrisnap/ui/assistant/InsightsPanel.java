@@ -37,6 +37,8 @@ final class InsightsPanel {
             if(i.stale)status+="\n"+host.getString(R.string.ai_insight_stale,i.next_refresh_at==null?"":i.next_refresh_at);
         }
         if(r!=null&&r.error!=null)status+="\n"+AssistantUi.error(root,r.error);
+        ((com.google.android.material.button.MaterialButtonToggleGroup)root.findViewById(R.id.toggleInsightPeriod)).check(weekly()?R.id.btnInsightWeek:R.id.btnInsightDay);
+        root.findViewById(R.id.cardInsight).setVisibility(i==null?View.GONE:View.VISIBLE);
         ((TextView)root.findViewById(R.id.tvInsightStatus)).setText(status);
         ((TextView)root.findViewById(R.id.tvInsightClass)).setText(i==null?"":"◉ "+AssistantDisplay.calorieLabel(i));
         StringBuilder content=new StringBuilder();

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khung ngắm kèm lấp lánh: mời chụp món -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M6,14V9a3,3 0 0 1 3,-3h5M34,6h5a3,3 0 0 1 3,3v5M42,34v5a3,3 0 0 1 -3,3h-5M14,42H9a3,3 0 0 1 -3,-3v-5" android:strokeColor="@color/ns_on_surface" android:strokeLineCap="round" android:strokeWidth="2.5" />
+    <group android:scaleX=".1" android:scaleY=".1" android:translateX="11.2" android:translateY="11.2">
+        <path android:fillColor="@color/accent" android:pathData="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z" />
+    </group>
+</vector>

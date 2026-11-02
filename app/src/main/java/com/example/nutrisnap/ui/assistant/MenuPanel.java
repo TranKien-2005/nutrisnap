@@ -55,13 +55,14 @@ final class MenuPanel {
         root.findViewById(R.id.btnMenuDay).setEnabled(!busy&&!pending);
         root.findViewById(R.id.btnMenuWeek).setEnabled(!busy&&!pending);
         root.findViewById(R.id.btnMenuList).setEnabled(!busy&&!pending);
+        ((com.google.android.material.button.MaterialButtonToggleGroup)root.findViewById(R.id.toggleMenuDays)).check(vm.days()==7?R.id.btnMenuWeek:R.id.btnMenuDay);
         Resource<MenuPlan> r=vm.plan().getValue();
-        String status=host.getString(R.string.ai_menu_selected,vm.days());
+        String status="";   // số ngày đã thể hiện ở ô chọn phía trên
         if(r==null)status+="\n"+host.getString(R.string.ai_menu_empty);
         else if(r.isLoading())status+="\n"+host.getString(R.string.ai_loading);
         if(r!=null&&r.error!=null)status+="\n"+AssistantUi.error(root,r.error);
         if(pending&&!busy)status+="\n"+host.getString(R.string.ai_waiting_retry);
-        ((TextView)root.findViewById(R.id.tvMenuStatus)).setText(status);
+        ((TextView)root.findViewById(R.id.tvMenuStatus)).setText(status.trim());
         LinearLayout cards=root.findViewById(R.id.menuCards); cards.removeAllViews();
         if(r==null||r.data==null)return;
         MenuPlan p=r.data;

@@ -24,6 +24,11 @@ import static com.example.nutrisnap.ui.auth.LoginActivity.text;
  */
 public class ForgotPasswordActivity extends EdgeToEdgeActivity {
 
+    @Override
+    protected boolean drawsUnderStatusBar() {
+        return true;
+    }
+
     public static final String EXTRA_EMAIL = "email";
     private static final String STATE_STEP2 = "step2";
     private View groupReset;

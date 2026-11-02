@@ -192,7 +192,9 @@ public class AdminActivity extends BaseAdminActivity {
         int[] ids = new int[2];
         for (int i = 0; i < 2; i++) {
             int days = i == 0 ? 7 : 30;
-            MaterialButton b = button(group, days + " ngày", Style.OUTLINED, 0, () -> { });
+            MaterialButton b = (MaterialButton) getLayoutInflater().inflate(R.layout.admin_button_segment, group, false);
+            b.setText(days + " ngày");
+            group.addView(b);
             b.setId(View.generateViewId()); ids[i] = b.getId();
             weight(b, 1, 0);
         }
@@ -542,7 +544,7 @@ public class AdminActivity extends BaseAdminActivity {
         LinearLayout top = hrow(c);
         TextView avatar = new TextView(this);
         avatar.setBackgroundResource(R.drawable.bg_admin_avatar); avatar.setGravity(Gravity.CENTER);
-        avatar.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium);
+        avatar.setTextAppearance(R.style.TextAppearance_NutriSnap_TitleMedium);
         avatar.setTextColor(color(this, com.google.android.material.R.attr.colorOnPrimaryContainer));
         avatar.setText(initials(name.equals("—") ? email : name)); avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         top.addView(avatar, new LinearLayout.LayoutParams(dp(this, 48), dp(this, 48)));

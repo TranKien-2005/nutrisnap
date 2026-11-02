@@ -62,7 +62,9 @@ public class MeFragment extends Fragment {
         vm.me().observe(getViewLifecycleOwner(), r -> {
             if (r == null || r.data == null) return;
             String name = r.data.profile != null ? r.data.profile.displayName : null;
-            ((TextView) v.findViewById(R.id.tvMeName)).setText(name != null && !name.isEmpty() ? name : getString(R.string.no_name));
+            String shown = name != null && !name.isEmpty() ? name : getString(R.string.no_name);
+            ((TextView) v.findViewById(R.id.tvMeName)).setText(shown);
+            ((TextView) v.findViewById(R.id.tvMeInitial)).setText(shown.substring(0, shown.offsetByCodePoints(0, 1)).toUpperCase());
             ((TextView) v.findViewById(R.id.tvMeEmail)).setText(r.data.email);
         });
         if (vm.me().getValue() == null) vm.load();

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="AuthHeroView">
+        <attr name="dish" format="reference" />
+        <attr name="tagName" format="string" />
+        <attr name="tagKcal" format="integer" />
+    </declare-styleable>
+</resources>

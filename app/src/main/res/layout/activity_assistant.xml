@@ -1,13 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:title="@string/ai_hub_title"/>
-    <com.google.android.material.tabs.TabLayout android:id="@+id/aiTabs" android:layout_width="match_parent" android:layout_height="wrap_content" app:tabMode="scrollable"/>
-    <TextView android:id="@+id/tvAiGate" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_gate" android:accessibilityLiveRegion="polite"/>
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnAiConsent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_read_policy"/>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <include android:id="@+id/panelChat" layout="@layout/fragment_chat"/>
-        <include android:id="@+id/panelMenu" layout="@layout/fragment_ai_menu" android:visibility="gone"/>
-        <include android:id="@+id/panelInsights" layout="@layout/fragment_ai_insights" android:visibility="gone"/>
-        <include android:id="@+id/panelSettings" layout="@layout/fragment_ai_settings" android:visibility="gone"/>
+<!-- Trợ lý AI: trò chuyện, thực đơn, nhận xét, cài đặt AI -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:subtitleTextAppearance="?attr/textAppearanceBodySmall"
+        app:title="@string/ai_hub_title" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/aiTabs"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:background="@drawable/bg_tab_rail"
+        app:tabGravity="fill"
+        app:tabIndicator="@drawable/bg_tab_pill"
+        app:tabIndicatorColor="@color/brand_primary"
+        app:tabIndicatorFullWidth="true"
+        app:tabIndicatorGravity="stretch"
+        app:tabMaxWidth="0dp"
+        app:tabMinWidth="0dp"
+        app:tabMode="fixed"
+        app:tabPaddingEnd="2dp"
+        app:tabPaddingStart="2dp"
+        app:tabRippleColor="@android:color/transparent"
+        app:tabSelectedTextColor="@color/brand_on_primary"
+        app:tabTextAppearance="?attr/textAppearanceLabelMedium"
+        app:tabTextColor="@color/ns_on_surface_variant" />
+
+    <!-- Chưa đồng ý chính sách AI -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardAiGate"
+        style="@style/Widget.NutriSnap.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_m">
+
+            <TextView
+                android:id="@+id/tvAiGate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:drawablePadding="10dp"
+                android:text="@string/ai_gate"
+                app:drawableStartCompat="@drawable/ic_shield"
+                app:drawableTint="@color/accent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAiConsent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/ai_read_policy" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include android:id="@+id/panelChat" layout="@layout/fragment_chat" />
+        <include android:id="@+id/panelMenu" layout="@layout/fragment_ai_menu" android:visibility="gone" />
+        <include android:id="@+id/panelInsights" layout="@layout/fragment_ai_insights" android:visibility="gone" />
+        <include android:id="@+id/panelSettings" layout="@layout/fragment_ai_settings" android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

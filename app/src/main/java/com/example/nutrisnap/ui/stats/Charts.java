@@ -3,9 +3,11 @@ package com.example.nutrisnap.ui.stats;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.DashPathEffect;
+import android.graphics.Typeface;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 
 import com.example.nutrisnap.R;
 import com.example.nutrisnap.data.model.StatsModels.MacroPct;
@@ -53,8 +55,16 @@ public final class Charts {
         return ContextCompat.getColor(c, res);
     }
 
+    /** Font chung của app cho chữ trên biểu đồ. */
+    private static Typeface font(Context c) {
+        return ResourcesCompat.getFont(c, R.font.be_vietnam_pro_regular);
+    }
+
     private static void base(Chart<?> chart, Context ctx) {
         chart.getDescription().setEnabled(false);
+        chart.setNoDataTextTypeface(font(ctx));
+        chart.getLegend().setTypeface(font(ctx));
+        chart.getLegend().setForm(Legend.LegendForm.CIRCLE);
         chart.setNoDataText(ctx.getString(R.string.chart_no_data));
         chart.setNoDataTextColor(color(ctx, R.color.placeholder_stroke));
         chart.getLegend().setTextSize(TEXT_SP);
@@ -67,6 +77,8 @@ public final class Charts {
     private static void dayAxis(XAxis x, Context ctx, List<LocalDate> dates) {
         x.setPosition(XAxis.XAxisPosition.BOTTOM);
         x.setDrawGridLines(false);
+        x.setDrawAxisLine(false);
+        x.setTypeface(font(ctx));
         x.setGranularity(1f);
         x.setTextSize(TEXT_SP);
         x.setTextColor(color(ctx, R.color.chart_text));
@@ -83,7 +95,16 @@ public final class Charts {
         });
     }
 
+    /** Trục Y gọn: bỏ đường trục, lưới nét đứt mảnh. */
+    private static void softYAxis(YAxis y, Context ctx) {
+        y.setDrawAxisLine(false);
+        y.setTypeface(font(ctx));
+        y.setGridLineWidth(1f);
+        y.enableGridDashedLine(8f, 8f, 0f);
+    }
+
     private static void leftAxis(YAxis y, Context ctx, float max) {
+        softYAxis(y, ctx);
         y.setAxisMinimum(0f);
         y.setAxisMaximum(max <= 0 ? 100f : max * 1.15f);
         y.setTextSize(TEXT_SP);
@@ -105,7 +126,7 @@ public final class Charts {
             for (ChartData.Point p : seg) e.add(new Entry(p.x, p.y));
             LineDataSet ds = new LineDataSet(e, first ? label : "");
             ds.setColor(color(ctx, R.color.chart_goal));
-            ds.setLineWidth(2f);
+            ds.setLineWidth(1.5f);
             ds.enableDashedLine(12f, 8f, 0f);
             ds.setDrawCircles(false);
             ds.setDrawValues(false);
@@ -138,7 +159,7 @@ public final class Charts {
             }
         });
         BarData barData = new BarData(bars);
-        barData.setBarWidth(0.7f);
+        barData.setBarWidth(0.55f);
 
         CombinedData data = new CombinedData();
         data.setData(barData);
@@ -156,9 +177,9 @@ public final class Charts {
         // Chú thích bằng chữ: mỗi màu có nhãn (không chỉ dựa vào màu)
         Legend legend = chart.getLegend();
         legend.setCustom(new LegendEntry[]{
-                entry(ctx.getString(R.string.status_on_target), statusColor(ctx, "on_target"), Legend.LegendForm.SQUARE),
-                entry(ctx.getString(R.string.status_over), statusColor(ctx, "over"), Legend.LegendForm.SQUARE),
-                entry(ctx.getString(R.string.status_under), statusColor(ctx, "under"), Legend.LegendForm.SQUARE),
+                entry(ctx.getString(R.string.status_on_target), statusColor(ctx, "on_target"), Legend.LegendForm.CIRCLE),
+                entry(ctx.getString(R.string.status_over), statusColor(ctx, "over"), Legend.LegendForm.CIRCLE),
+                entry(ctx.getString(R.string.status_under), statusColor(ctx, "under"), Legend.LegendForm.CIRCLE),
                 entry(ctx.getString(R.string.legend_goal), color(ctx, R.color.chart_goal), Legend.LegendForm.LINE),
         });
         // Tính lại bố cục chú thích theo danh sách mới; thiếu bước này LegendRenderer đọc vượt mảng và app crash.
@@ -167,7 +188,7 @@ public final class Charts {
     }
 
     private static int statusColor(Context ctx, String status) {
-        if ("on_target".equals(status)) return color(ctx, R.color.brand_primary);
+        if ("on_target".equals(status)) return color(ctx, R.color.good);
         if ("over".equals(status)) return color(ctx, R.color.status_over);
         if ("under".equals(status)) return color(ctx, R.color.macro_carb);
         return color(ctx, R.color.placeholder_stroke);    // chưa có mục tiêu
@@ -191,7 +212,7 @@ public final class Charts {
         List<BarEntry> entries = new ArrayList<>();
         for (ChartData.Bar b : s.bars) entries.add(new BarEntry(b.x, b.value));
         BarDataSet bars = new BarDataSet(entries, ctx.getString(R.string.legend_water));
-        bars.setColor(color(ctx, R.color.macro_protein));
+        bars.setColor(color(ctx, R.color.water));
         bars.setValueTextSize(10f);
         bars.setValueTextColor(color(ctx, R.color.chart_text));
         bars.setDrawValues(s.dates.size() <= ChartData.SHORT_RANGE_DAYS);
@@ -202,7 +223,7 @@ public final class Charts {
             }
         });
         BarData barData = new BarData(bars);
-        barData.setBarWidth(0.7f);
+        barData.setBarWidth(0.55f);
         CombinedData data = new CombinedData();
         data.setData(barData);
         LineData lines = new LineData();
@@ -216,7 +237,7 @@ public final class Charts {
         chart.setScaleEnabled(false);
         chart.setDoubleTapToZoomEnabled(false);
         chart.getLegend().setCustom(new LegendEntry[]{
-                entry(ctx.getString(R.string.legend_water_ml), color(ctx, R.color.macro_protein), Legend.LegendForm.SQUARE),
+                entry(ctx.getString(R.string.legend_water_ml), color(ctx, R.color.water), Legend.LegendForm.CIRCLE),
                 entry(ctx.getString(R.string.legend_goal), color(ctx, R.color.chart_goal), Legend.LegendForm.LINE)});
         chart.notifyDataSetChanged();
         chart.invalidate();
@@ -232,9 +253,8 @@ public final class Charts {
         entries.add(new PieEntry((float) m.fat, ctx.getString(R.string.macro_fat)));
         PieDataSet ds = new PieDataSet(entries, "");
         ds.setColors(color(ctx, R.color.macro_protein), color(ctx, R.color.macro_carb), color(ctx, R.color.macro_fat));
-        ds.setValueTextSize(TEXT_SP);
-        ds.setValueTextColor(Color.WHITE);
-        ds.setSliceSpace(2f);
+        ds.setDrawValues(false);                      // vòng mảnh: số % nằm ở dòng chữ bên dưới biểu đồ
+        ds.setSliceSpace(3f);
         ds.setValueFormatter(new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
@@ -244,11 +264,12 @@ public final class Charts {
         chart.setData(new PieData(ds));
         chart.setUsePercentValues(false);
         chart.setDrawEntryLabels(false);              // tên macro nằm ở chú thích + dòng chữ bên dưới
-        chart.setHoleRadius(45f);
-        chart.setTransparentCircleRadius(50f);
+        chart.setHoleRadius(72f);
+        chart.setTransparentCircleRadius(0f);
         chart.setHoleColor(Color.TRANSPARENT);
         chart.setCenterText(ctx.getString(R.string.chart_macro_center));
         chart.setCenterTextSize(TEXT_SP);
+        chart.setCenterTextTypeface(font(ctx));
         chart.setCenterTextColor(color(ctx, R.color.chart_text));
         chart.setRotationEnabled(false);
         chart.getLegend().setHorizontalAlignment(Legend.LegendHorizontalAlignment.CENTER);
@@ -266,10 +287,15 @@ public final class Charts {
         List<Entry> entries = new ArrayList<>();
         for (ChartData.Point p : s.points) entries.add(new Entry(p.x, p.y));
         LineDataSet ds = new LineDataSet(entries, ctx.getString(R.string.legend_weight));
-        ds.setColor(color(ctx, R.color.brand_primary));
-        ds.setCircleColor(color(ctx, R.color.brand_primary));
-        ds.setLineWidth(2f);
-        ds.setCircleRadius(3f);
+        ds.setColor(color(ctx, R.color.good));
+        ds.setCircleColor(color(ctx, R.color.good));
+        ds.setLineWidth(2.5f);
+        ds.setCircleRadius(4f);
+        ds.setCircleHoleColor(color(ctx, R.color.ns_card));
+        ds.setMode(LineDataSet.Mode.HORIZONTAL_BEZIER);
+        ds.setDrawFilled(true);
+        ds.setFillColor(color(ctx, R.color.good));
+        ds.setFillAlpha(36);
         ds.setValueTextSize(10f);
         ds.setDrawValues(s.points.size() <= ChartData.SHORT_RANGE_DAYS);
         ds.setValueTextColor(color(ctx, R.color.chart_text));
@@ -283,6 +309,7 @@ public final class Charts {
         dayAxis(chart.getXAxis(), ctx, s.dates);
         YAxis y = chart.getAxisLeft();
         y.removeAllLimitLines();
+        softYAxis(y, ctx);
         y.setAxisMinimum(s.minY);
         y.setAxisMaximum(s.maxY);
         y.setTextSize(TEXT_SP);

@@ -26,7 +26,7 @@
 
             <!-- Ghi cân nặng -->
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Material3.CardView.Elevated"
+                style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
@@ -44,7 +44,7 @@
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/tilWeight"
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.NutriSnap.TextInput"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/space_s"
@@ -62,7 +62,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWeightDate"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            style="@style/Widget.NutriSnap.Button.Outlined"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             tools:text="Hôm nay" />
@@ -96,7 +96,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnWeight30"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.NutriSnap.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -104,17 +104,30 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnWeight90"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.NutriSnap.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/range_90_days" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
-            <com.github.mikephil.charting.charts.LineChart
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
+
+                    <com.github.mikephil.charting.charts.LineChart
                 android:id="@+id/chartWeightFull"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/chart_height_large" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvWeightSummary"

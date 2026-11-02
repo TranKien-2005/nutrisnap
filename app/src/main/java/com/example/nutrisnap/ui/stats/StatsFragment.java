@@ -104,7 +104,7 @@ public class StatsFragment extends Fragment {
             syncToggle(toggle);
             boolean isEmpty = hasData && r.data.isEmpty();
             empty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
-            content.setVisibility(hasData ? View.VISIBLE : View.GONE);
+            content.setVisibility(hasData && !isEmpty ? View.VISIBLE : View.GONE);   // tránh cả màn số "–" và biểu đồ rỗng
             if (hasData) render(v, r.data);
         });
 
@@ -241,7 +241,7 @@ public class StatsFragment extends Fragment {
 
     private TextView line(String text) {
         TextView tv = new TextView(requireContext());
-        tv.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium);
+        tv.setTextAppearance(R.style.TextAppearance_NutriSnap_BodyMedium);
         tv.setPadding(0, 6, 0, 6);
         tv.setText(text);
         return tv;

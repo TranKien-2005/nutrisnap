@@ -27,21 +27,21 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAll"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/Widget.NutriSnap.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/kind_all" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCustom"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/Widget.NutriSnap.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/kind_custom" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSuggestion"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/Widget.NutriSnap.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/kind_suggestion" />
@@ -72,8 +72,11 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:gravity="center"
+                    android:drawablePadding="@dimen/space_m"
                     android:padding="@dimen/space_l"
                     android:text="@string/my_foods_empty"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    app:drawableTopCompat="@drawable/spot_foods"
                     android:visibility="gone" />
             </FrameLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

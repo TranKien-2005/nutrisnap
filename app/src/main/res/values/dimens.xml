@@ -7,8 +7,10 @@
     <dimen name="space_l">24dp</dimen>
     <dimen name="space_xl">32dp</dimen>
     <dimen name="screen_padding">16dp</dimen>
-    <dimen name="calorie_ring_size">160dp</dimen>
+    <!-- Khoảng trống cuối danh sách để nội dung không nằm dưới thanh điều hướng nổi -->
+    <dimen name="nav_clearance">24dp</dimen>
+    <dimen name="calorie_ring_size">116dp</dimen>
     <dimen name="chart_height">200dp</dimen>
     <dimen name="chart_height_large">240dp</dimen>
-    <dimen name="meal_thumb_size">56dp</dimen>
+    <dimen name="meal_thumb_size">60dp</dimen>
 </resources>

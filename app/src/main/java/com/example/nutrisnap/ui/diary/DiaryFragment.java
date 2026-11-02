@@ -20,7 +20,6 @@ import com.example.nutrisnap.ui.meal.RecognizeResultActivity;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.Resource;
 import com.example.nutrisnap.viewmodel.DiaryViewModel;
-import com.google.android.material.button.MaterialButton;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
@@ -49,8 +48,7 @@ public class DiaryFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         vm = new ViewModelProvider(this).get(DiaryViewModel.class);
 
-        MaterialButton btnDate = view.findViewById(R.id.btnPickDate);
-        MaterialButton btnNext = view.findViewById(R.id.btnNextDay);
+        WeekStripView week = view.findViewById(R.id.weekStrip);
         TextView tvTotal = view.findViewById(R.id.tvDayTotal);
         SwipeRefreshLayout swipe = view.findViewById(R.id.swipeDiary);
         View progress = view.findViewById(R.id.progressDiary);
@@ -63,18 +61,14 @@ public class DiaryFragment extends Fragment {
         rv.setAdapter(adapter);
         String[] typeLabels = getResources().getStringArray(R.array.meal_types);
 
-        view.findViewById(R.id.btnPrevDay).setOnClickListener(v -> vm.previousDay());
-        btnNext.setOnClickListener(v -> vm.nextDay());
-        btnDate.setOnClickListener(v -> openCalendar());
+        week.setOnDayPicked(vm::setDate);
+        view.findViewById(R.id.btnPickCalendar).setOnClickListener(v -> openCalendar());
         swipe.setOnRefreshListener(() -> vm.refresh());
         btnRetry.setOnClickListener(v -> vm.refresh());
         view.findViewById(R.id.btnAddManual).setOnClickListener(v ->
                 startActivity(RecognizeResultActivity.manualIntent(requireContext(), null, vm.currentDate())));
 
-        vm.date().observe(getViewLifecycleOwner(), day -> {
-            btnDate.setText(DateUtils.dayLabel(day, DateUtils.today()));
-            btnNext.setEnabled(vm.canGoNext());
-        });
+        vm.date().observe(getViewLifecycleOwner(), week::show);
 
         vm.meals().observe(getViewLifecycleOwner(), r -> {
             if (r == null) return;
@@ -87,6 +81,7 @@ public class DiaryFragment extends Fragment {
             boolean empty = hasData && (data.meals == null || data.meals.isEmpty());
             boolean errorNoData = r.status == Resource.Status.ERROR && !hasData;
             msgBox.setVisibility(empty || errorNoData ? View.VISIBLE : View.GONE);
+            tvTotal.setVisibility(empty ? View.GONE : View.VISIBLE);
             btnRetry.setVisibility(errorNoData ? View.VISIBLE : View.GONE);
             if (errorNoData && r.error != null) tvMsg.setText(r.error.message);
             else tvMsg.setText(R.string.empty_meals_day);

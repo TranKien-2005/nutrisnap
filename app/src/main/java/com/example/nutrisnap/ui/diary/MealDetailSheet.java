@@ -53,7 +53,8 @@ public class MealDetailSheet extends BottomSheetDialogFragment {
         else iv.setVisibility(View.GONE);
 
         ((TextView) v.findViewById(R.id.tvSheetTitle)).setText(labels[MealTypes.indexOf(meal.mealType)] + " · "
-                + DateUtils.timeOf(meal.eatenAt) + ", " + DateUtils.dayLabel(DateUtils.localDateOf(meal.eatenAt), DateUtils.today()));
+                + DateUtils.timeOf(meal.eatenAt));
+        ((TextView) v.findViewById(R.id.tvSheetDate)).setText(DateUtils.dayLabel(DateUtils.localDateOf(meal.eatenAt), DateUtils.today()));
         ((TextView) v.findViewById(R.id.tvSheetTotal)).setText(String.format(VI, "%,.0f kcal · ", meal.totalKcal)
                 + getString(R.string.macros_short, meal.totalProtein, meal.totalCarb, meal.totalFat));
 
@@ -61,7 +62,7 @@ public class MealDetailSheet extends BottomSheetDialogFragment {
         if (meal.items != null) {
             for (MealItemOut it : meal.items) {
                 TextView tv = new TextView(requireContext());
-                tv.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium);
+                tv.setTextAppearance(R.style.TextAppearance_NutriSnap_BodyMedium);
                 tv.setPadding(0, 8, 0, 8);
                 String line = String.format(VI, "%s · %.0f g · %.0f kcal", it.nameSnapshot, it.grams, it.kcal);
                 tv.setText(it.isManual ? line + " " + getString(R.string.manual_tag) : line);

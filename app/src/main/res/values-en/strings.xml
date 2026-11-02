@@ -66,7 +66,8 @@
     <string name="label_kcal_target">Goal</string>
     <string name="action_water_200">+200 ml</string>
     <string name="section_today_meals">Today\'s meals</string>
-    <string name="empty_meals_today">No meals logged yet. Tap \"Snap\" to start.</string>
+    <string name="empty_meals_today">No meals yet today.
+Snap your first one!</string>
     <string name="action_snap">Snap</string>
     <string name="capture_title">Log a meal</string>
     <string name="capture_hint">Shoot from above with the whole plate or bowl in view and good light</string>
@@ -99,7 +100,7 @@
     <string name="cd_meal_image">Meal photo</string>
     <string name="cd_prev_day">Previous day</string>
     <string name="cd_next_day">Next day</string>
-    <string name="empty_meals_day">No meals on this day</string>
+    <string name="empty_meals_day">No meals on this day.</string>
     <string name="range_7_days">7 days</string>
     <string name="range_30_days">30 days</string>
     <string name="label_avg_per_day">Average / day</string>
@@ -163,12 +164,11 @@
     <string name="password_changed">Password changed</string>
     <string name="logout_confirm_title">Log out?</string>
     <string name="logout_confirm_body">You will need to log in again to keep using NutriSnap.</string>
-    <string name="home_greeting">Hello %1$s 👋</string>
     <string name="kcal_value">%1$s kcal</string>
     <string name="macro_protein">Protein</string>
     <string name="macro_carb">Carb</string>
     <string name="macro_fat">Fat</string>
-    <string name="macro_progress">%1$s  %2$d / %3$d g</string>
+    <string name="macro_value">%1$d / %2$d g</string>
     <string name="water_progress">%1$s / %2$s ml</string>
     <string name="capture_slow">The server is starting or the AI is busy, please wait a little longer (the first time can take 1–2 minutes)…</string>
     <string name="action_recognize">Recognize this photo</string>
@@ -227,7 +227,7 @@
     <string name="label_kcal_eaten_short">kcal eaten</string>
     <string name="over_badge">⚠ %1$s kcal over</string>
     <string name="macro_over">(%1$d g over)</string>
-    <string name="macro_eaten_only">%1$s  %2$d g</string>
+    <string name="macro_value_eaten">%1$d g</string>
     <string name="water_only">%1$s ml</string>
     <string name="action_open_diary">View diary</string>
     <string name="day_total">Total: %1$s kcal · P %2$.1f g · C %3$.1f g · F %4$.1f g</string>
@@ -388,7 +388,7 @@ You can search for and use the existing food when adding a meal.</string>
     <string name="ai_consent_required">Accept the AI policy in Settings before using this feature.</string>
     <string name="ai_menu_day">Choose 1 day</string>
     <string name="ai_menu_week">Choose 7 days</string>
-    <string name="ai_menu_create">Create / check menu</string>
+    <string name="ai_menu_create">Create menu</string>
     <string name="ai_menu_saved">Saved menus</string>
     <string name="ai_menu_empty">No menu yet. Choose a day or a week to create one.</string>
     <string name="ai_filters_loading">Loading filters from your profile…</string>
@@ -412,7 +412,7 @@ You can search for and use the existing food when adding a meal.</string>
     <string name="ai_insight_day">Today\'s insight</string>
     <string name="ai_insight_week">This week\'s insight</string>
     <string name="ai_insight_check">Check for new data</string>
-    <string name="ai_insight_refresh">Refresh (when allowed)</string>
+    <string name="ai_insight_refresh">Refresh insights</string>
     <string name="ai_insight_empty">No insight loaded.</string>
     <string name="ai_insight_partial">The period has not ended; this insight is provisional.</string>
     <string name="ai_insight_meta">%1$s to %2$s · %3$d regenerations left</string>
@@ -420,9 +420,7 @@ You can search for and use the existing food when adding a meal.</string>
     <string name="ai_insight_good">✓ %1$s</string>
     <string name="ai_insight_attention">⚠ %1$s</string>
     <string name="ai_insight_suggestion">Suggestion: %1$s</string>
-    <string name="ai_consent_status">Version: %1$s
-Accepted at: %2$s
-Withdrawn at: %3$s</string>
+    <string name="ai_consent_status">Version: %1$s\nAccepted at: %2$s\nWithdrawn at: %3$s</string>
     <string name="ai_consent_no">You have not accepted the current version.</string>
     <string name="ai_revoke_confirm">Withdraw AI consent? New AI requests will be blocked. History is kept; data already sent and requests in progress cannot be recalled.</string>
     <string name="ai_loading">Loading…</string>
@@ -462,7 +460,7 @@ Withdrawn at: %3$s</string>
     <string name="badges_title">Achievements</string>
     <string name="badge_earned">Earned</string>
     <string name="badge_progress">Progress: %1$d / %2$d</string>
-    <string name="streak_current">Current streak (days): %1$d</string>
+    <string name="streak_current">Logging in a row: %1$d days</string>
     <string name="streak_longest">Longest run with meals logged (days): %1$d</string>
     <string name="badge_first_meal">Getting started</string>
     <string name="badge_first_meal_desc">Log your first meal</string>
@@ -474,4 +472,72 @@ Withdrawn at: %3$s</string>
     <string name="badge_protein_7_desc">Reach your protein goal on 7 days</string>
     <string name="badge_water_7">Well hydrated</string>
     <string name="badge_water_7_desc">Reach your water goal on 7 days</string>
+    <string name="auth_login_headline">Snap what\nyou eat.</string>
+    <string name="auth_register_headline">Open your\nfood book.</string>
+    <string name="auth_forgot_headline">Sip some tea,\nreset your password.</string>
+    <string name="auth_tag_pho">Beef pho, 1 bowl</string>
+    <string name="auth_tag_comtam">Broken rice, 1 plate</string>
+    <string-array name="week_days">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+    <string name="cd_day_pick">Pick day %1$s</string>
+    <string name="cd_pick_date">Pick a date on the calendar</string>
+    <string name="ai_tab_chat">Chat</string>
+    <string name="ai_welcome_title">What would you like to ask today?</string>
+    <string name="ai_welcome_sub">I know your goals and the meals you logged, just ask.</string>
+    <string name="ai_disclaimer_short">AI can be wrong. Not a doctor or an emergency channel.</string>
+    <string name="ai_copied">Copied</string>
+    <string name="cd_copy">Copy answer</string>
+    <string name="profile_stat_height">Height</string>
+    <string name="profile_stat_weight">Weight</string>
+    <string name="profile_stat_bmi">BMI</string>
+    <string name="prompt_morning">What\'s for breakfast?</string>
+    <string name="prompt_noon">What\'s for lunch?</string>
+    <string name="prompt_afternoon">Having a snack?</string>
+    <string name="prompt_evening">What\'s for dinner?</string>
+    <string name="prompt_sub">Snap a photo, NutriSnap estimates it for you.</string>
+    <string name="home_kcal_left">Calories left</string>
+    <string name="home_kcal_over">Calories over goal</string>
+    <string name="home_bowl_over">Bowl overflowing!</string>
+    <string name="home_bowl_cd">Food bowl: eaten %1$s, goal %2$s</string>
+    <string name="macro_goal">/ %1$d g</string>
+    <string name="macro_over_short">+%1$d g over</string>
+    <string name="water_hint_left">%1$s ml to go</string>
+    <string name="water_hint_done">Water goal reached!</string>
+    <string name="water_hint_over">%1$s ml over, nice!</string>
+    <string name="meal_macros">P %1$d · C %2$d · F %3$d g</string>
+    <string name="ai_bot_name">NutriSnap AI</string>
+    <string name="ai_status_ready">Knows your goals and today\'s diary</string>
+    <string name="ai_status_reading">Reading today\'s diary…</string>
+    <string name="ai_status_gate">AI policy consent needed</string>
+    <string name="ai_today_title">Your day so far</string>
+    <string name="ai_today_kcal">Calories</string>
+    <string name="ai_today_value">%1$s / %2$s · %3$d%%</string>
+    <string name="ai_log_meal">Log a meal</string>
+    <string name="home_streak_zero">Start a new streak</string>
+    <string name="notice_water_left">%1$s ml of water to go today.</string>
+    <string name="notice_water_done">Water goal reached, nice!</string>
+    <string name="notice_badge_near">%1$d more days to earn “%2$s”.</string>
+    <string name="streak_hint_start" formatted="false">Eat 70–105% of your calories to start</string>
+    <string name="home_streak_count">%1$d-day streak</string>
+    <string name="streak_hint_next">%1$d days to the %2$d-day mark</string>
+    <string name="streak_hint_over">Over your calorie goal today</string>
+    <string name="streak_hint_nogoal">Set a calorie goal to start a streak</string>
+    <string name="notice_streak_need">Eat %1$s more kcal to extend your streak today.</string>
+    <string name="notice_streak_ok">Goal met, your %1$d-day streak goes on!</string>
+    <string name="notice_progress">You have eaten %1$d%% of your goal, %2$s kcal left for %3$s.</string>
+    <string name="notice_meal_rest">the rest of the day</string>
+    <string name="notice_meal_dinner">dinner</string>
+    <string name="notice_meal_today">today</string>
+    <string name="notice_time">Just now</string>
+    <string name="greeting_morning">Good morning!</string>
+    <string name="greeting_noon">Good afternoon!</string>
+    <string name="greeting_afternoon">Good afternoon!</string>
+    <string name="greeting_evening">Good evening!</string>
 </resources>

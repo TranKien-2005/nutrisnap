@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chip lựa chọn cho bộ lọc và form món -->
 <com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/Widget.Material3.Chip.Filter"
+    style="@style/Widget.NutriSnap.Chip.Filter"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:saveEnabled="false" />

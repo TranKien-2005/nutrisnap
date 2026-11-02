@@ -20,6 +20,11 @@ import com.example.nutrisnap.viewmodel.SplashViewModel;
 public class SplashActivity extends EdgeToEdgeActivity {
 
     @Override
+    protected boolean drawsUnderStatusBar() {
+        return true;
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);

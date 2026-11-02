@@ -35,6 +35,7 @@
         <!-- Màn khởi động: quyết định vào Đăng nhập / Thiết lập hồ sơ / Trang chủ -->
         <activity
             android:name=".ui.SplashActivity"
+            android:theme="@style/Theme.NutriSnap.Auth"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -42,9 +43,9 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.auth.LoginActivity" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ui.auth.RegisterActivity" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ui.auth.ForgotPasswordActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.auth.LoginActivity" android:theme="@style/Theme.NutriSnap.Auth" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.auth.RegisterActivity" android:theme="@style/Theme.NutriSnap.Auth" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.auth.ForgotPasswordActivity" android:theme="@style/Theme.NutriSnap.Auth" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.profile.ProfileSetupActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.profile.ProfileActivity" />
         <activity android:name=".ui.main.MainShellActivity" android:launchMode="singleTop" />

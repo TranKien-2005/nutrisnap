@@ -26,7 +26,8 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_l"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="@dimen/space_xs"
                 android:text="@string/settings_theme"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
@@ -39,19 +40,19 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipThemeSystem"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_follow_system" />
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipThemeLight"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme_light" />
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipThemeDark"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme_dark" />
@@ -61,6 +62,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_l"
+                android:layout_marginBottom="@dimen/space_xs"
                 android:text="@string/settings_language"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
@@ -73,19 +75,19 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipLangSystem"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_follow_system" />
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipLangVi"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_lang_vi" />
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipLangEn"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_lang_en" />
@@ -97,6 +99,20 @@
                 android:layout_marginTop="@dimen/space_l"
                 android:text="@string/settings_reminders"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/space_xs"
+                    android:paddingStart="@dimen/space_m"
+                    android:paddingEnd="@dimen/space_xs">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -157,6 +173,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
 
             <TextView
                 android:layout_width="match_parent"
@@ -165,31 +184,37 @@
                 android:text="@string/settings_privacy"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSettingsShare"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/settings_share" />
+                android:layout_marginTop="@dimen/space_s">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSettingsTerms"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/action_view_terms" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSettingsExport"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_export" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSettingsDelete"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:backgroundTint="?attr/colorError"
-                android:textColor="?attr/colorOnError"
-                android:text="@string/settings_delete" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <LinearLayout android:id="@+id/btnSettingsShare" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_image" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_share" />
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/btnSettingsTerms" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_shield" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/action_view_terms" />
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/btnSettingsExport" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_upload" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_export" />
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/btnSettingsDelete" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_delete" app:tint="?attr/colorError" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_delete" android:textColor="?attr/colorError" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvSettingsVersion"

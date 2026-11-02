@@ -47,6 +47,7 @@ public class NotificationsActivity extends BaseActivity {
         int count = 0;
         for (JsonElement e : r.data.getAsJsonArray("items")) { addRow(e.getAsJsonObject()); count++; }
         status.setText(R.string.notifications_empty);
+        status.setCompoundDrawablesRelativeWithIntrinsicBounds(0, R.drawable.spot_bell, 0, 0);
         status.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
     }
 

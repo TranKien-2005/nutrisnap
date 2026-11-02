@@ -1,6 +1,5 @@
 package com.example.nutrisnap.ui.diary;
 
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,8 +7,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.core.widget.ImageViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -100,17 +97,20 @@ public class MealAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         MealHolder h = (MealHolder) holder;
         MealOut m = row.meal;
         String time = DateUtils.timeOf(m.eatenAt);
-        h.type.setText(grouped ? time : typeLabels[MealTypes.indexOf(m.mealType)] + " · " + time);
+        String macros = h.itemView.getContext().getString(R.string.meal_macros, Math.round(m.totalProtein), Math.round(m.totalCarb), Math.round(m.totalFat));
         h.items.setText(itemNames(m.items));
         h.kcal.setText(String.format(VI, "%,.0f kcal", m.totalKcal));
         if (m.imageUrl != null) {
-            ImageViewCompat.setImageTintList(h.thumb, null);       // ảnh thật: không phủ màu
+            h.time.setVisibility(View.GONE);
+            h.thumb.setVisibility(View.VISIBLE);
+            h.type.setText(time + " · " + macros);
             Glide.with(h.thumb).load(m.imageUrl).placeholder(R.drawable.bg_placeholder).centerCrop().into(h.thumb);
         } else {
             Glide.with(h.thumb).clear(h.thumb);
-            h.thumb.setImageResource(R.drawable.ic_image);         // bữa nhập tay: icon mặc định, tô xám
-            ImageViewCompat.setImageTintList(h.thumb, ColorStateList.valueOf(
-                    ContextCompat.getColor(h.thumb.getContext(), R.color.placeholder_stroke)));
+            h.thumb.setVisibility(View.GONE);
+            h.time.setVisibility(View.VISIBLE);
+            h.time.setText(time);
+            h.type.setText(macros);
         }
         h.itemView.setOnClickListener(v -> onClick.onClick(m));
     }
@@ -132,7 +132,7 @@ public class MealAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     static final class MealHolder extends RecyclerView.ViewHolder {
         final ImageView thumb;
-        final TextView type, items, kcal;
+        final TextView type, items, kcal, time;
 
         MealHolder(View v) {
             super(v);
@@ -140,6 +140,7 @@ public class MealAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             type = v.findViewById(R.id.tvMealType);
             items = v.findViewById(R.id.tvMealItems);
             kcal = v.findViewById(R.id.tvMealKcal);
+            time = v.findViewById(R.id.tvMealTime);
         }
     }
 }

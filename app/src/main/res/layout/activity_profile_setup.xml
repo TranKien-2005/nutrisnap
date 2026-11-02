@@ -34,11 +34,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/section_basic_info"
+                android:layout_marginBottom="@dimen/space_s"
                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDisplayName"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
@@ -62,7 +63,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMale"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.NutriSnap.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -70,7 +71,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFemale"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.NutriSnap.Button.Segment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -80,7 +81,7 @@
             <!-- Ngày sinh: bấm mở MaterialDatePicker, không cho gõ tay -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilBirthDate"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
@@ -102,7 +103,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilHeight"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/space_s"
@@ -120,7 +121,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilWeight"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -139,7 +140,7 @@
             <!-- Mức vận động: dropdown 5 mức (BR06) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilActivity"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/Widget.NutriSnap.TextInput.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
@@ -160,6 +161,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_l"
                 android:text="@string/section_goal"
+                android:layout_marginBottom="@dimen/space_s"
                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
             <com.google.android.material.chip.ChipGroup
@@ -173,28 +175,28 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipLose"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/goal_lose" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipMaintain"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/goal_maintain" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGain"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/goal_gain" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipMuscle"
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/goal_muscle" />
@@ -202,7 +204,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilTargetWeight"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
@@ -241,11 +243,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_l"
                 android:text="@string/section_diet"
+                android:layout_marginBottom="@dimen/space_s"
                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDietType"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/Widget.NutriSnap.TextInput.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
@@ -261,7 +264,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
@@ -290,7 +293,7 @@
 
             <!-- ===== Kết quả tính toán (U04) ===== -->
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.NutriSnap.Card.Tinted"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_l">
@@ -305,7 +308,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/section_result"
-                        android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
+                        android:layout_marginBottom="@dimen/space_s"
+                android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
                     <TextView
                         android:id="@+id/tvBmi"
@@ -341,8 +345,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_s"
-                        android:background="@color/status_warning_bg"
-                        android:padding="@dimen/space_s"
+                        android:background="@drawable/bg_callout_warning"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        app:drawableStartCompat="@drawable/ic_info"
+                        app:drawableTint="@color/status_warning"
                         android:visibility="gone"
                         tools:text="Mức calo đã được nâng lên tối thiểu 1.200 kcal để đảm bảo an toàn."
                         tools:visibility="visible" />

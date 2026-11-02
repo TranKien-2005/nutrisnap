@@ -26,7 +26,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilName"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_food_name">
@@ -44,6 +44,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
                 android:text="@string/section_serving"
+                android:layout_marginBottom="@dimen/space_s"
                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
             <LinearLayout
@@ -53,7 +54,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilLabel"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/space_s"
@@ -70,7 +71,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilGrams"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -91,11 +92,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
                 android:text="@string/section_nutrition_per_serving"
+                android:layout_marginBottom="@dimen/space_s"
                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilKcal"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_kcal_portion"
@@ -117,7 +119,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilProtein"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/space_xs"
@@ -135,7 +137,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilCarb"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/space_xs"
@@ -153,7 +155,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilFat"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -175,9 +177,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
-                android:background="@color/status_warning_bg"
-                android:padding="@dimen/space_s"
-                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:background="@drawable/bg_callout_warning"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                app:drawableStartCompat="@drawable/ic_info"
+                app:drawableTint="@color/status_warning"
                 android:visibility="gone" />
 
             <!-- Chỉ khi tạo mới: gửi đề xuất đưa món vào cơ sở dữ liệu chung -->
@@ -190,7 +196,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilSource"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.NutriSnap.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_source_ref"

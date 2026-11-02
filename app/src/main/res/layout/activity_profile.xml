@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Wireframe U05 + lối vào U21: xem hồ sơ, sửa mục tiêu, đổi mật khẩu, cài đặt, đăng xuất -->
+<!-- U05 + lối vào U21: xem hồ sơ, sửa mục tiêu, đổi mật khẩu, cài đặt, đăng xuất -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -28,19 +28,19 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="@dimen/screen_padding">
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_l">
 
-            <!-- Ảnh đại diện: bấm để chọn ảnh mới (nén rồi upload) -->
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/ivAvatar"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:background="@drawable/bg_placeholder"
-                android:contentDescription="@string/cd_avatar"
-                android:padding="@dimen/space_l"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-                app:srcCompat="@drawable/ic_person" />
+            <TextView
+                android:id="@+id/tvProfileInitial"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:background="@drawable/bg_monogram"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="@color/hero_on"
+                tools:text="K" />
 
             <TextView
                 android:id="@+id/tvName"
@@ -48,98 +48,216 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
-                tools:text="Minh" />
+                tools:text="Kien" />
 
             <TextView
                 android:id="@+id/tvEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="minh@example.com" />
 
-            <!-- Tóm tắt chỉ số + mục tiêu hiện tại -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Material3.CardView.Filled"
+            <TextView
+                android:id="@+id/tvBodyInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="Nam · 21 tuổi" />
+
+            <!-- Chỉ số cơ thể -->
+            <LinearLayout
+                android:id="@+id/layoutBodyStats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_m">
+                android:layout_marginTop="@dimen/space_m"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.NutriSnap.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/tvStatHeight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            tools:text="57" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/profile_stat_height"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.NutriSnap.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/tvStatWeight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            tools:text="57" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/profile_stat_weight"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.NutriSnap.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/tvStatBmi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            tools:text="57" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/profile_stat_bmi"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- Mục tiêu hiện tại -->
+            <TextView
+                android:id="@+id/tvGoalInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_tip"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:padding="14dp"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                app:drawableStartCompat="@drawable/ic_fire_fill"
+                app:drawableTint="@color/accent"
+                tools:text="Duy trì · 2.081 kcal/ngày" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/space_m">
+                    android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvBodyInfo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        tools:text="Nam · 25 tuổi · 170 cm · 65 kg · BMI 22,5" />
+                    <LinearLayout android:id="@+id/btnEditProfile" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_edit" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/action_edit_profile" />
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvGoalInfo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_xs"
-                        tools:text="Giảm cân 0,5 kg/tuần → 60 kg · 1.918 kcal/ngày" />
+                    <LinearLayout android:id="@+id/btnChangePassword" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_key" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/action_change_password" />
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/btnSettings" style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_gear" />
+                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/action_settings" />
+                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    </LinearLayout>
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Danh sách thao tác -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEditProfile"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_m"
-                android:gravity="start|center_vertical"
-                android:text="@string/action_edit_profile" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnChangePassword"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="start|center_vertical"
-                android:text="@string/action_change_password" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSettings"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="start|center_vertical"
-                android:text="@string/action_settings" />
-
             <!-- Đồng ý chia sẻ ảnh để cải thiện AI: mặc định tắt (U07, U21) -->
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/switchShareImages"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="@dimen/space_m"
-                android:paddingEnd="0dp"
-                android:text="@string/label_share_images" />
+                android:layout_marginTop="12dp">
 
-            <com.google.android.material.divider.MaterialDivider
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_m"
-                android:layout_marginBottom="@dimen/space_m" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchShareImages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:paddingHorizontal="@dimen/space_m"
+                    android:text="@string/label_share_images" />
+            </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogout"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/action_logout" />
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:id="@+id/btnLogout"
+                    style="@style/Widget.NutriSnap.MenuRow">
+
+                    <ImageView
+                        style="@style/Widget.NutriSnap.MenuRow.Icon"
+                        android:src="@drawable/ic_sign_out"
+                        app:tint="?attr/colorError" />
+
+                    <TextView
+                        style="@style/Widget.NutriSnap.MenuRow.Text"
+                        android:text="@string/action_logout"
+                        android:textColor="?attr/colorError" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_l"
-                android:text="@string/disclaimer_app"
+                android:layout_marginTop="@dimen/space_m"
                 android:gravity="center"
-                android:textAppearance="?attr/textAppearanceBodySmall" />
+                android:text="@string/disclaimer_app"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

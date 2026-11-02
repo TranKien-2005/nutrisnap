@@ -1,9 +1,0 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Chế độ tối dùng lại cùng thuộc tính; màu khác nhau nằm ở values-night/colors.xml -->
-    <style name="Base.Theme.NutriSnap" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/brand_primary</item>
-        <item name="colorOnPrimary">@color/brand_on_primary</item>
-        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
-        <item name="colorSecondary">@color/brand_secondary</item>
-    </style>
-</resources>

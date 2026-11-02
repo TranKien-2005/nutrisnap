@@ -2,7 +2,9 @@
 <!-- Kiểu dùng chung cho khu quản trị (Material 3) -->
 <resources>
     <style name="Widget.NutriSnap.Admin.Card" parent="Widget.Material3.CardView.Outlined">
-        <item name="cardCornerRadius">16dp</item>
+        <item name="cardBackgroundColor">@color/ns_card</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="strokeWidth">0dp</item>
         <item name="android:layout_marginBottom">12dp</item>
     </style>
     <style name="Widget.NutriSnap.Admin.Badge" parent="">

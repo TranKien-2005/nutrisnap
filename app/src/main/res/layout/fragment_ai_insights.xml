@@ -1,14 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnInsightDay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_insight_day"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnInsightWeek" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_insight_week"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnInsightCheck" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_insight_check"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnInsightRefresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_insight_refresh"/>
-        <TextView android:id="@+id/tvInsightStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_insight_empty" android:accessibilityLiveRegion="polite"/>
-        <TextView android:id="@+id/tvInsightSlow" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_slow" android:accessibilityLiveRegion="polite"/>
-        <TextView android:id="@+id/tvInsightClass" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_insight_empty" android:accessibilityLiveRegion="polite"/>
-        <TextView android:id="@+id/tvInsightContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_insight_empty" android:accessibilityLiveRegion="polite"/>
-        <TextView android:id="@+id/tvInsightDisclaimer" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/ai_disclaimer" android:accessibilityLiveRegion="polite"/>
+<!-- Tab Nhận xét -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleInsightPeriod"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnInsightDay"
+                style="@style/Widget.NutriSnap.Button.Segment"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/ai_insight_day" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnInsightWeek"
+                style="@style/Widget.NutriSnap.Button.Segment"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/ai_insight_week" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInsightCheck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/ai_insight_check" />
+
+        <TextView
+            android:id="@+id/tvInsightStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/ai_insight_empty"
+            android:layout_marginTop="12dp"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <TextView
+            android:id="@+id/tvInsightSlow"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/ai_slow"
+            android:layout_marginTop="12dp"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardInsight"
+            style="@style/Widget.NutriSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_m">
+
+                <TextView
+                    android:id="@+id/tvInsightClass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                <TextView
+                    android:id="@+id/tvInsightContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:accessibilityLiveRegion="polite"
+                    android:lineSpacingMultiplier="1.25"
+                    android:textAppearance="?attr/textAppearanceBodyLarge" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInsightRefresh"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/ai_insight_refresh" />
+
+        <TextView
+            android:id="@+id/tvInsightDisclaimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/ai_disclaimer"
+            android:layout_marginTop="12dp"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </ScrollView>

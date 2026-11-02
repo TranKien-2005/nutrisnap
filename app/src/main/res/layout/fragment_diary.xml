@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U10: nhật ký theo ngày - đổi ngày (trước / sau, lịch), tổng ngày (backend cộng), bữa theo loại.
+<!-- U10: nhật ký theo ngày - dải tuần (vuốt đổi tuần), lịch để nhảy xa, tổng ngày (backend cộng), bữa theo loại.
      Bấm vào bữa: xem chi tiết + Sửa / Sao chép / Xóa. Kéo xuống để làm mới. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,64 +9,64 @@
     android:orientation="vertical"
     tools:context=".ui.diary.DiaryFragment">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingStart="@dimen/screen_padding"
-        android:paddingTop="@dimen/screen_padding"
-        android:paddingEnd="@dimen/screen_padding"
-        android:text="@string/nav_diary"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
-
-    <!-- Thanh chọn ngày: lùi / tiến 1 ngày, bấm vào ngày mở MaterialDatePicker -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/space_s"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_s"
         android:paddingEnd="@dimen/space_s">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPrevDay"
-            style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/cd_prev_day"
-            app:icon="@drawable/ic_chevron_left" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPickDate"
-            style="@style/Widget.Material3.Button.TextButton"
+        <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            tools:text="Hôm nay, 09/10/2026" />
+            android:text="@string/nav_diary"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
+        <!-- Thêm bữa nhập tay cho ngày đang xem (U08) -->
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNextDay"
-            style="@style/Widget.Material3.Button.IconButton"
+            android:id="@+id/btnAddManual"
+            style="@style/Widget.NutriSnap.Button.Round"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="@string/cd_next_day"
-            app:icon="@drawable/ic_chevron_right" />
+            android:contentDescription="@string/action_add_manual_meal"
+            app:icon="@drawable/ic_add"
+            app:iconTint="?attr/colorOnSurface" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPickCalendar"
+            style="@style/Widget.NutriSnap.Button.Round"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/cd_pick_date"
+            app:icon="@drawable/ic_calendar_fill"
+            app:iconTint="?attr/colorOnSurface" />
     </LinearLayout>
 
-    <!-- Tổng của ngày đang xem: do backend cộng, luôn bằng trang chủ (nghiệm thu GĐ6) -->
-    <com.google.android.material.card.MaterialCardView
-        style="@style/Widget.Material3.CardView.Filled"
+    <com.example.nutrisnap.ui.diary.WeekStripView
+        android:id="@+id/weekStrip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screen_padding"
-        android:layout_marginEnd="@dimen/screen_padding">
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/space_xs"
+        android:background="@drawable/bg_card"
+        android:paddingHorizontal="@dimen/space_xs"
+        android:paddingVertical="6dp" />
 
-        <TextView
-            android:id="@+id/tvDayTotal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/space_m"
-            tools:text="Tổng: 1.246 kcal · P 68 g · C 150 g · F 38 g" />
-    </com.google.android.material.card.MaterialCardView>
+    <!-- Tổng của ngày đang xem: do backend cộng, luôn bằng trang chủ (nghiệm thu GĐ6) -->
+    <TextView
+        android:id="@+id/tvDayTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_card"
+        android:gravity="center"
+        android:padding="14dp"
+        android:textAppearance="?attr/textAppearanceTitleSmall"
+        tools:text="Tổng: 1.246 kcal · P 68 g · C 150 g · F 38 g" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeDiary"
@@ -83,7 +83,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:padding="@dimen/screen_padding"
+                android:paddingHorizontal="@dimen/screen_padding"
+                android:paddingBottom="@dimen/nav_clearance"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:itemCount="4"
                 tools:listitem="@layout/item_meal" />
@@ -94,7 +95,8 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:indeterminate="true"
-                android:visibility="gone" />
+                android:visibility="gone"
+                app:indicatorColor="@color/accent" />
 
             <!-- Rỗng hoặc lỗi (kèm nút Thử lại) -->
             <LinearLayout
@@ -111,8 +113,11 @@
                     android:id="@+id/tvEmpty"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/space_m"
                     android:gravity="center"
-                    android:text="@string/empty_meals_day" />
+                    android:text="@string/empty_meals_day"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    app:drawableTopCompat="@drawable/spot_diary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDiaryRetry"
@@ -124,15 +129,4 @@
             </LinearLayout>
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-    <!-- Thêm bữa nhập tay cho ngày đang xem (U08); chừa chỗ cho nút Chụp món nổi -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnAddManual"
-        style="@style/Widget.Material3.Button.TonalButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screen_padding"
-        android:layout_marginBottom="@dimen/space_m"
-        android:text="@string/action_add_manual_meal"
-        app:icon="@drawable/ic_add" />
 </LinearLayout>

@@ -47,19 +47,32 @@ public class BadgesActivity extends BaseActivity {
         if (r.data == null) return;
         list.removeAllViews();
         add(getString(R.string.streak_current, r.data.get("current_streak").getAsInt()),
-                getString(R.string.streak_longest, r.data.get("longest_streak").getAsInt()), false);
+                getString(R.string.streak_longest, r.data.get("longest_streak").getAsInt()), false, R.drawable.ic_fire_fill, 0, 0);
         for (JsonElement e : r.data.getAsJsonArray("badges")) {
             JsonObject badge = e.getAsJsonObject();
             String id = badge.get("id").getAsString();
             boolean earned = badge.get("earned").getAsBoolean();
+            int progress = badge.get("progress").getAsInt(), target = badge.get("target").getAsInt();
             String body = getString(description(id));
-            if (!earned) body += "\n" + getString(R.string.badge_progress, badge.get("progress").getAsInt(), badge.get("target").getAsInt());
-            add(getString(title(id)), body, earned);
+            if (!earned) body += "\n" + getString(R.string.badge_progress, progress, target);
+            add(getString(title(id)), body, earned, R.drawable.ic_medal, earned ? 0 : progress, earned ? 0 : target);
         }
     }
 
-    private void add(String title, String body, boolean earned) {
-        View row = LayoutInflater.from(this).inflate(R.layout.item_notification, list, false);
+    private void add(String title, String body, boolean earned, int icon, int progress, int target) {
+        View row = LayoutInflater.from(this).inflate(R.layout.item_badge, list, false);
+        android.widget.ImageView badge = row.findViewById(R.id.badgeIcon);
+        badge.setImageResource(icon);
+        boolean colored = earned || icon == R.drawable.ic_fire_fill;   // chuỗi ngày luôn có màu; huy hiệu chưa đạt để xám
+        androidx.core.widget.ImageViewCompat.setImageTintList(badge, android.content.res.ColorStateList.valueOf(
+                androidx.core.content.ContextCompat.getColor(this, colored ? R.color.accent : R.color.ns_outline)));
+        if (!colored) badge.setBackgroundResource(R.drawable.bg_badge_locked);
+        com.google.android.material.progressindicator.LinearProgressIndicator bar = row.findViewById(R.id.badgeProgress);
+        if (target > 0) {
+            bar.setVisibility(View.VISIBLE);
+            bar.setMax(target);
+            bar.setProgress(Math.min(progress, target));
+        }
         ((TextView) row.findViewById(R.id.notificationTitle)).setText(title);
         ((TextView) row.findViewById(R.id.notificationBody)).setText(body);
         TextView label = row.findViewById(R.id.notificationUnread);
@@ -68,7 +81,7 @@ public class BadgesActivity extends BaseActivity {
         list.addView(row);
     }
 
-    private static @StringRes int title(String id) {
+    public static @StringRes int title(String id) {
         switch (id) {
             case "first_meal": return R.string.badge_first_meal;
             case "streak_7": return R.string.badge_streak_7;

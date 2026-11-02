@@ -25,7 +25,7 @@ public final class HomeInsight {
         if (s.mealCount == 0) {
             return hourOfDay < 11
                     ? "Chưa ghi bữa nào hôm nay. Bắt đầu bằng bữa sáng nhé!"
-                    : "Chưa ghi bữa nào hôm nay. Bấm \"Chụp món\" để ghi bữa ăn.";
+                    : "Chưa ghi bữa nào hôm nay. Bấm nút máy ảnh để ghi bữa ăn.";
         }
         double overKcal = s.over != null ? s.over.kcal : 0;
         if (overKcal > 0) {

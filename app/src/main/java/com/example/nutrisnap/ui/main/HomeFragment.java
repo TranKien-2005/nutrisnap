@@ -1,11 +1,18 @@
 package com.example.nutrisnap.ui.main;
 
+import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.view.LayoutInflater;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,9 +23,11 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.example.nutrisnap.ServiceLocator;
 import com.example.nutrisnap.R;
 import com.example.nutrisnap.data.BodyChanges;
 import com.example.nutrisnap.data.MealChanges;
+import com.example.nutrisnap.data.model.StatsModels;
 import com.example.nutrisnap.data.model.MealModels.DailyStats;
 import com.example.nutrisnap.data.model.MealModels.MealOut;
 import com.example.nutrisnap.data.model.ProfileModels.MeResponse;
@@ -30,12 +39,17 @@ import com.example.nutrisnap.ui.stats.WaterActivity;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.HomeInsight;
 import com.example.nutrisnap.utils.Resource;
+import com.example.nutrisnap.utils.StreakRule;
+import com.example.nutrisnap.utils.HomeNotice;
+import com.example.nutrisnap.viewmodel.AccountViewModel;
 import com.example.nutrisnap.viewmodel.HomeViewModel;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.example.nutrisnap.viewmodel.ProfileViewModel;
-import com.google.android.material.progressindicator.CircularProgressIndicator;
-import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.util.ArrayList;
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Locale;
@@ -46,9 +60,20 @@ import java.util.Locale;
  */
 public class HomeFragment extends Fragment {
 
+    @Nullable private ValueAnimator countAnimator;
+    private float shownBig;
+
     private static final Locale VI = new Locale("vi", "VN");
     private static final int UNDO_MS = 5000;
     private HomeViewModel vm;
+    private AccountViewModel accountVm;
+    private static final int STREAK_WINDOW_DAYS = 365;     // giới hạn của GET /stats/range
+    private static final int NOTICE_SHOW_MS = 4500;
+    private int noticeOpens = -1;
+    private int noticeShownFor = -1;
+    @Nullable private boolean[] pastAchieved;
+    @Nullable private StreakRule lastStreak;
+    @Nullable private Runnable hideNoticeTask;
     private ProfileViewModel profileVm;
     private MealAdapter adapter;
     @Nullable private ColorStateList defaultBigColor;   // màu chữ số lớn ban đầu (để trả lại khi hết vượt)
@@ -67,6 +92,13 @@ public class HomeFragment extends Fragment {
 
         SwipeRefreshLayout swipe = view.findViewById(R.id.swipeHome);
         defaultBigColor = ((TextView) view.findViewById(R.id.tvKcalRemaining)).getTextColors();
+        view.findViewById(R.id.btnEmptySnap).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.meal.CaptureActivity.class)));
+        view.findViewById(R.id.layoutStreak).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.settings.BadgesActivity.class)));
+        accountVm = new ViewModelProvider(this).get(AccountViewModel.class);
+        accountVm.streak().observe(getViewLifecycleOwner(), r -> renderHeader());
+        accountVm.notifications().observe(getViewLifecycleOwner(), r -> renderHeader());
         View content = view.findViewById(R.id.layoutHomeContent);
         View loading = view.findViewById(R.id.layoutHomeLoading);
         View errorCard = view.findViewById(R.id.cardHomeError);
@@ -83,8 +115,14 @@ public class HomeFragment extends Fragment {
             if (requireActivity() instanceof MainShellActivity) ((MainShellActivity) requireActivity()).openDiary();
         });
         view.findViewById(R.id.btnHomeRetry).setOnClickListener(v -> vm.refresh());
-        view.findViewById(R.id.btnWater200).setOnClickListener(v -> vm.addWater(200));
-        view.findViewById(R.id.btnWater500).setOnClickListener(v -> vm.addWater(500));
+        view.findViewById(R.id.btnWater200).setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            vm.addWater(200);
+        });
+        view.findViewById(R.id.btnWater500).setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            vm.addWater(500);
+        });
         view.findViewById(R.id.cardWater).setOnClickListener(v -> startActivity(new Intent(requireContext(), WaterActivity.class)));
         vm.waterDisplay().observe(getViewLifecycleOwner(), ml -> renderWater(view));
         vm.waterAdded().observe(getViewLifecycleOwner(), e -> {
@@ -138,75 +176,287 @@ public class HomeFragment extends Fragment {
         if (!isHidden()) {
             vm.refreshIfStale();      // sang ngày mới / quay lại từ màn khác
             profileVm.load();
+            accountVm.loadStreak();
+            accountVm.loadNotifications();
+            int opens = HomeNotice.opens(requireContext());
+            if (opens != noticeOpens) {      // lần mở app mới: chuẩn bị thông báo, lấy số mới (có thể đã ghi ở thiết bị khác)
+                if (noticeOpens != -1) vm.refresh();
+                noticeOpens = opens;
+            }
+            loadStreakDays();
+            renderHeader();
         }
     }
 
     @Override
     public void onHiddenChanged(boolean hidden) {
         super.onHiddenChanged(hidden);
+        if (hidden && getView() != null) {
+            View card = getView().findViewById(R.id.cardHomeNotice);
+            if (hideNoticeTask != null) card.removeCallbacks(hideNoticeTask);
+            hideNoticeTask = null;
+            card.animate().cancel();
+            card.setVisibility(View.GONE);
+        }
         if (!hidden) vm.refreshIfStale();   // chuyển lại tab: chỉ gọi mạng nếu dữ liệu đã cũ
+    }
+
+    private static int promptOf(int hour) {
+        if (hour >= 5 && hour < 11) return R.string.prompt_morning;
+        if (hour >= 11 && hour < 13) return R.string.prompt_noon;
+        if (hour >= 13 && hour < 18) return R.string.prompt_afternoon;
+        return R.string.prompt_evening;
     }
 
     private void renderGreeting(View v, MeResponse me) {
         String name = me.profile != null && me.profile.displayName != null && !me.profile.displayName.isEmpty()
                 ? me.profile.displayName : getString(R.string.no_name);
-        ((TextView) v.findViewById(R.id.tvGreeting)).setText(getString(R.string.home_greeting, name));
+        ((TextView) v.findViewById(R.id.btnProfile)).setText(name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase());
     }
 
     private void render(View v, HomeViewModel.HomeData data) {
         DailyStats s = data.stats;
+        int hour = ZonedDateTime.now(DateUtils.VN).getHour();
         ((TextView) v.findViewById(R.id.tvToday)).setText(DateUtils.weekdayLabel(data.date));
+        ((TextView) v.findViewById(R.id.tvEmptyMeals)).setText(promptOf(hour));
         int overColor = ContextCompat.getColor(requireContext(), R.color.status_over);
 
         TextView tvBig = v.findViewById(R.id.tvKcalRemaining);
         TextView tvBigLabel = v.findViewById(R.id.tvKcalRemainingLabel);
         TextView tvOver = v.findViewById(R.id.tvOverBadge);
-        CircularProgressIndicator ring = v.findViewById(R.id.ringCalories);
-        ((TextView) v.findViewById(R.id.tvKcalEaten)).setText(getString(R.string.kcal_value, fmt(s.consumed.kcal)));
+        BowlView bowl = v.findViewById(R.id.ringCalories);
+        View pill = v.findViewById(R.id.layoutKcalPill);
+        ((TextView) v.findViewById(R.id.tvKcalEaten)).setText(fmt(s.consumed.kcal));
 
         if (s.goal == null) {
             ((TextView) v.findViewById(R.id.tvKcalTarget)).setText(R.string.no_goal);
-            tvBig.setText(fmt(s.consumed.kcal));
+            countTo(tvBig, s.consumed.kcal, "");
             tvBigLabel.setText(R.string.label_kcal_eaten_short);
-            ring.setProgress(0);
+            bowl.setFraction(0f);
             tvOver.setVisibility(View.GONE);
+            pill.setVisibility(View.VISIBLE);
         } else {
-            ((TextView) v.findViewById(R.id.tvKcalTarget)).setText(getString(R.string.kcal_value, fmt(s.goal.kcal)));
-            int pct = s.kcalPercent != null ? (int) Math.round(s.kcalPercent) : 0;
-            ring.setProgress(Math.min(pct, 100));
+            String goalText = getString(R.string.kcal_value, fmt(s.goal.kcal));
+            ((TextView) v.findViewById(R.id.tvKcalTarget)).setText(goalText);
+            float eatenShare = s.kcalPercent != null ? (float) (s.kcalPercent / 100d) : 0f;
+            bowl.setFraction(s.isOverKcal ? Math.max(eatenShare, 1.01f) : Math.min(eatenShare, 1f));
+            bowl.setContentDescription(getString(R.string.home_bowl_cd, getString(R.string.kcal_value, fmt(s.consumed.kcal)), goalText));
             if (s.isOverKcal) {
-                // Vượt: đổi màu VÀ đổi chữ (không chỉ dựa vào màu)
-                ring.setIndicatorColor(overColor);
-                tvBig.setTextColor(overColor);
-                tvBig.setText(fmt(s.over.kcal));
-                tvBigLabel.setText(R.string.label_kcal_over);
+                // Vượt: đổi chữ VÀ tô tràn (không chỉ dựa vào màu)
+                tvBig.setTextColor(ContextCompat.getColor(requireContext(), R.color.hero_over));
+                countTo(tvBig, s.over.kcal, "+");
+                tvBigLabel.setText(R.string.home_kcal_over);
                 tvOver.setVisibility(View.VISIBLE);
-                tvOver.setText(getString(R.string.over_badge, fmt(s.over.kcal)));
+                pill.setVisibility(View.GONE);
             } else {
-                ring.setIndicatorColor(ContextCompat.getColor(requireContext(), R.color.brand_primary));
                 if (defaultBigColor != null) tvBig.setTextColor(defaultBigColor);
-                tvBig.setText(fmt(s.remaining.kcal));
-                tvBigLabel.setText(R.string.label_kcal_remaining);
+                countTo(tvBig, s.remaining.kcal, "");
+                tvBigLabel.setText(R.string.home_kcal_left);
                 tvOver.setVisibility(View.GONE);
+                pill.setVisibility(View.VISIBLE);
             }
         }
 
-        setMacro(v, R.id.tvProtein, R.id.barProtein, R.string.macro_protein, s.consumed.protein,
-                s.goal != null ? s.goal.protein : null, R.color.macro_protein, overColor);
-        setMacro(v, R.id.tvCarb, R.id.barCarb, R.string.macro_carb, s.consumed.carb,
-                s.goal != null ? s.goal.carb : null, R.color.macro_carb, overColor);
-        setMacro(v, R.id.tvFat, R.id.barFat, R.string.macro_fat, s.consumed.fat,
-                s.goal != null ? s.goal.fat : null, R.color.macro_fat, overColor);
+        setMacro(v, R.id.tvProtein, R.id.tvProteinGoal, R.id.tvProteinOver, R.id.barProtein, s.consumed.protein,
+                s.goal != null ? s.goal.protein : null, R.color.macro_protein, R.color.ns_on_surface_variant);
+        setMacro(v, R.id.tvCarb, R.id.tvCarbGoal, R.id.tvCarbOver, R.id.barCarb, s.consumed.carb,
+                s.goal != null ? s.goal.carb : null, R.color.macro_carb, R.color.hint_warm);
+        setMacro(v, R.id.tvFat, R.id.tvFatGoal, R.id.tvFatOver, R.id.barFat, s.consumed.fat,
+                s.goal != null ? s.goal.fat : null, R.color.macro_fat, R.color.hint_warm);
 
         renderWater(v);
 
-        ((TextView) v.findViewById(R.id.tvInsight)).setText(
-                HomeInsight.build(s, ZonedDateTime.now(DateUtils.VN).getHour()));
-
         List<MealOut> meals = data.meals;
         adapter.submit(meals, getResources().getStringArray(R.array.meal_types));
-        v.findViewById(R.id.tvEmptyMeals).setVisibility(data.isEmpty() ? View.VISIBLE : View.GONE);
+        v.findViewById(R.id.layoutEmptyMeals).setVisibility(data.isEmpty() ? View.VISIBLE : View.GONE);
+        renderHeader();
         v.findViewById(R.id.rvTodayMeals).setVisibility(data.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    /** Lấy từng ngày từ backend để tính chuỗi 70–105%; hôm nay lấy từ số mới nhất của trang chủ. */
+    private void loadStreakDays() {
+        LocalDate today = DateUtils.today();
+        ServiceLocator.stats().range(DateUtils.toApi(today.minusDays(STREAK_WINDOW_DAYS)), DateUtils.toApi(today.minusDays(1)), r -> {
+            if (r.status != Resource.Status.SUCCESS || r.data == null || r.data.days == null) return;
+            boolean[] past = new boolean[r.data.days.size()];
+            for (int i = 0; i < past.length; i++) {
+                StatsModels.DayStat d = r.data.days.get(i);
+                past[i] = d.goal != null && StreakRule.achieved(d.logged, d.kcal, d.goal.kcal);
+            }
+            pastAchieved = past;
+            renderHeader();
+        });
+    }
+
+    /** Đầu trang: chuỗi, sợi xích 7 ngày, gợi ý mốc kế tiếp. Vừa đạt hôm nay thì ăn mừng một lần. */
+    private void renderHeader() {
+        View v = getView();
+        Resource<HomeViewModel.HomeData> home = vm.state().getValue();
+        if (v == null || home == null || home.data == null || pastAchieved == null) return;
+        DailyStats s = home.data.stats;
+        double goalKcal = s.goal != null ? s.goal.kcal : 0;
+        StreakRule rule = StreakRule.of(pastAchieved, s.mealCount > 0, s.consumed.kcal, goalKcal);
+
+        TextView label = v.findViewById(R.id.tvHomeStreak);
+        label.setText(rule.streak > 0 ? streakTitle(rule.streak) : getString(R.string.home_streak_zero));
+        StreakChainView chain = v.findViewById(R.id.streakDots);
+        chain.setDays(rule.dots);
+        StreakFlameView flame = v.findViewById(R.id.ivStreakFlame);
+        flame.setLit(rule.streak > 0);
+
+        TextView hint = v.findViewById(R.id.tvStreakHint);
+        hint.setTextColor(ContextCompat.getColor(requireContext(), rule.todayOver ? R.color.hint_warm : R.color.ns_on_surface_variant));
+        if (s.goal == null) hint.setText(R.string.streak_hint_nogoal);
+        else if (rule.todayOver) hint.setText(R.string.streak_hint_over);
+        else if (rule.streak == 0) hint.setText(R.string.streak_hint_start);
+        else {
+            int next = StreakRule.nextMilestone(rule.streak);
+            hint.setText(getString(R.string.streak_hint_next, next - rule.streak, next));
+        }
+        v.findViewById(R.id.layoutStreak).setVisibility(View.VISIBLE);
+
+        if (lastStreak != null && !lastStreak.todayAchieved && rule.todayAchieved) {   // vừa chạm 70% mục tiêu
+            chain.celebrateToday();
+            flame.pop();
+            label.setScaleX(1.12f);
+            label.setScaleY(1.12f);
+            label.animate().scaleX(1f).scaleY(1f).setDuration(350).start();
+            flame.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+        }
+        lastStreak = rule;
+        // Chỉ báo khi đã có số mới của lần mở này, tránh thẻ nói một đằng còn đầu trang một nẻo
+        if (home.status == Resource.Status.SUCCESS) showOpenNotice(s, rule);
+    }
+
+    /** "Chuỗi 2 ngày": chữ số to hơn, màu cam đậm. */
+    private CharSequence streakTitle(int days) {
+        String text = getString(R.string.home_streak_count, days);
+        String number = String.valueOf(days);
+        int at = text.indexOf(number);
+        SpannableString title = new SpannableString(text);
+        title.setSpan(new RelativeSizeSpan(1.45f), at, at + number.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        title.setSpan(new ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.hint_warm)), at, at + number.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return title;
+    }
+
+    /** Mỗi lần mở app: thẻ thông báo trượt xuống phủ lên đầu trang rồi tự trượt lên. Chờ đủ dữ liệu để nội dung đúng. */
+    private void showOpenNotice(DailyStats s, StreakRule rule) {
+        View v = getView();
+        Resource<JsonObject> badges = accountVm.streak().getValue();
+        Resource<JsonObject> inbox = accountVm.notifications().getValue();
+        if (v == null || isHidden() || noticeShownFor == noticeOpens || noticeOpens == -1) return;
+        if (badges == null || inbox == null || (badges.isLoading() && badges.data == null) || (inbox.isLoading() && inbox.data == null)) return;
+        HomeNotice notice = HomeNotice.pick(notices(s, rule, badges.data, inbox.data), noticeOpens, null);
+        if (notice == null) return;
+        noticeShownFor = noticeOpens;
+        int hour = ZonedDateTime.now(DateUtils.VN).getHour();
+        ((TextView) v.findViewById(R.id.tvNoticeTitle)).setText(notice.action == HomeNotice.Action.NOTIFICATIONS ? R.string.notifications_title : greetingOf(hour));
+        ((TextView) v.findViewById(R.id.tvHomeNotice)).setText(notice.text);
+        View card = v.findViewById(R.id.cardHomeNotice);
+        card.setOnClickListener(b -> {
+            hideNotice(card);
+            if (notice.action != HomeNotice.Action.NONE) openNotice(notice.action);
+        });
+        card.setVisibility(View.INVISIBLE);
+        card.post(() -> {
+            if (!isAdded()) return;      // màn hình đã bị tạo lại trong lúc chờ
+            card.setTranslationY(-noticeTravel(card));
+            card.setVisibility(View.VISIBLE);
+            card.animate().translationY(0f).setDuration(380).setInterpolator(new DecelerateInterpolator()).start();
+            hideNoticeTask = () -> hideNotice(card);
+            card.postDelayed(hideNoticeTask, noticeTimeoutMs());
+        });
+    }
+
+    /** Người dùng trình đọc màn hình cần lâu hơn: theo khuyến nghị của hệ thống (Android 10+). */
+    private int noticeTimeoutMs() {
+        android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager)
+                requireContext().getSystemService(android.content.Context.ACCESSIBILITY_SERVICE);
+        if (android.os.Build.VERSION.SDK_INT >= 29 && am != null) {
+            return am.getRecommendedTimeoutMillis(NOTICE_SHOW_MS, android.view.accessibility.AccessibilityManager.FLAG_CONTENT_TEXT);
+        }
+        return NOTICE_SHOW_MS;
+    }
+
+    /** Quãng trượt để thẻ ra hẳn khỏi màn hình. Lấy theo view vì hẹn giờ có thể chạy sau khi fragment đã rời activity. */
+    private static float noticeTravel(View card) {
+        return card.getHeight() + 24 * card.getResources().getDisplayMetrics().density;
+    }
+
+    private void hideNotice(View card) {
+        if (hideNoticeTask != null) card.removeCallbacks(hideNoticeTask);
+        hideNoticeTask = null;
+        if (card.getVisibility() != View.VISIBLE) return;
+        card.animate().translationY(-noticeTravel(card)).setDuration(280)
+                .withEndAction(() -> card.setVisibility(View.GONE)).start();
+    }
+
+    private static int greetingOf(int hour) {
+        if (hour >= 5 && hour < 11) return R.string.greeting_morning;
+        if (hour >= 11 && hour < 13) return R.string.greeting_noon;
+        if (hour >= 13 && hour < 18) return R.string.greeting_afternoon;
+        return R.string.greeting_evening;
+    }
+
+    /** Các thông báo đúng với hiện tại; mỗi lần mở app hiện một mục (thứ tự xoay vòng). */
+    private List<HomeNotice> notices(DailyStats s, StreakRule rule, @Nullable JsonObject badges, @Nullable JsonObject inbox) {
+        List<HomeNotice> items = new ArrayList<>();
+        if (inbox != null && inbox.has("items")) {
+            for (JsonElement e : inbox.getAsJsonArray("items")) {
+                JsonObject n = e.getAsJsonObject();
+                if (n.get("read_at").isJsonNull()) {
+                    items.add(new HomeNotice("inbox", n.get("title").getAsString(), HomeNotice.Action.NOTIFICATIONS, true));
+                    break;
+                }
+            }
+        }
+        int hour = ZonedDateTime.now(DateUtils.VN).getHour();
+        if (s.goal != null && !rule.todayOver) {
+            if (rule.todayAchieved) {
+                items.add(new HomeNotice("streak", getString(R.string.notice_streak_ok, rule.streak), HomeNotice.Action.NONE, false));
+            } else {
+                double need = s.goal.kcal * StreakRule.MIN_PERCENT / 100 - s.consumed.kcal;
+                items.add(new HomeNotice("streak", getString(R.string.notice_streak_need, fmt(Math.ceil(need))), HomeNotice.Action.CAPTURE, rule.streak > 0 && hour >= 18));
+            }
+            if (s.kcalPercent != null && s.kcalPercent > 0 && s.remaining != null) {
+                int meal = hour >= 21 ? R.string.notice_meal_today : hour >= 14 ? R.string.notice_meal_dinner : R.string.notice_meal_rest;
+                items.add(new HomeNotice("progress", getString(R.string.notice_progress, (int) Math.round(s.kcalPercent), fmt(s.remaining.kcal), getString(meal)), HomeNotice.Action.NONE, false));
+            }
+        }
+        if (s.mealCount > 0) items.add(new HomeNotice("insight", HomeInsight.build(s, hour), HomeNotice.Action.NONE, false));
+        Integer goal = s.goal != null ? s.goal.waterMl : null;
+        if (goal != null && goal > 0) {
+            Integer shown = vm.waterDisplay().getValue();
+            int total = shown != null ? shown : s.waterMl;
+            items.add(total >= goal
+                    ? new HomeNotice("water", getString(R.string.notice_water_done), HomeNotice.Action.NONE, false)
+                    : new HomeNotice("water", getString(R.string.notice_water_left, fmt(goal - total)), HomeNotice.Action.WATER, false));
+        }
+        if (badges != null && badges.has("badges")) {
+            int logged = badges.has("current_streak") ? badges.get("current_streak").getAsInt() : 0;
+            for (JsonElement e : badges.getAsJsonArray("badges")) {
+                JsonObject b = e.getAsJsonObject();
+                String id = b.get("id").getAsString();
+                int progress = b.get("progress").getAsInt(), target = b.get("target").getAsInt();
+                // Thành tích ghi liên tiếp tính theo chuỗi dài nhất: chỉ nhắc khi đang đi đúng hướng
+                if (b.get("earned").getAsBoolean() || progress <= 0 || (id.startsWith("streak") && logged < progress)) continue;
+                items.add(new HomeNotice("badge", getString(R.string.notice_badge_near, target - progress,
+                        getString(com.example.nutrisnap.ui.settings.BadgesActivity.title(id))), HomeNotice.Action.BADGES, false));
+                break;
+            }
+        }
+        return items;
+    }
+
+    private void openNotice(HomeNotice.Action action) {
+        Class<?> screen;
+        switch (action) {
+            case NOTIFICATIONS: screen = com.example.nutrisnap.ui.settings.NotificationsActivity.class; break;
+            case CAPTURE: screen = com.example.nutrisnap.ui.meal.CaptureActivity.class; break;
+            case WATER: screen = WaterActivity.class; break;
+            default: screen = com.example.nutrisnap.ui.settings.BadgesActivity.class; break;
+        }
+        startActivity(new Intent(requireContext(), screen));
     }
 
     /** Nước: tổng hiển thị = số backend + phần đang chờ (cập nhật lạc quan). */
@@ -218,24 +468,60 @@ public class HomeFragment extends Fragment {
         Integer goal = r.data.stats.goal != null ? r.data.stats.goal.waterMl : null;
         ((TextView) v.findViewById(R.id.tvWater)).setText(goal != null
                 ? getString(R.string.water_progress, fmt(total), fmt(goal)) : getString(R.string.water_only, fmt(total)));
+        ((WaterGlassView) v.findViewById(R.id.glassWater)).setWater(total, goal);
+        TextView hint = v.findViewById(R.id.tvWaterHint);
+        hint.setVisibility(goal != null && goal > 0 ? View.VISIBLE : View.GONE);
+        if (goal != null && goal > 0) {
+            hint.setText(total > goal ? getString(R.string.water_hint_over, fmt(total - goal))
+                    : total == goal ? getString(R.string.water_hint_done) : getString(R.string.water_hint_left, fmt(goal - total)));
+        }
     }
 
-    /** "Protein 68 / 110 g" + thanh tiến độ; vượt thì thanh đỏ và thêm chữ "(vượt 10 g)". */
-    private void setMacro(View v, int textId, int barId, int labelRes, double eaten, @Nullable Double target,
-                          int colorRes, int overColor) {
-        TextView tv = v.findViewById(textId);
-        LinearProgressIndicator bar = v.findViewById(barId);
-        String label = getString(labelRes);
+    /** Số to + "/ mục tiêu" + ống đầy dần; vượt thì ống tràn và thêm chữ "+10 g vượt". */
+    private void setMacro(View v, int textId, int goalId, int overId, int barId, double eaten, @Nullable Double target,
+                          int colorRes, int overColorRes) {
+        ((TextView) v.findViewById(textId)).setText(String.valueOf(Math.round(eaten)));
+        TextView goal = v.findViewById(goalId);
+        TextView over = v.findViewById(overId);
+        MacroTubeView tube = v.findViewById(barId);
+        int color = ContextCompat.getColor(requireContext(), colorRes);
         if (target == null || target <= 0) {
-            tv.setText(getString(R.string.macro_eaten_only, label, Math.round(eaten)));
-            bar.setProgress(0);
+            goal.setVisibility(View.GONE);
+            over.setVisibility(View.GONE);
+            tube.setValue(0f, color);
             return;
         }
-        boolean over = eaten > target;
-        String text = getString(R.string.macro_progress, label, (int) Math.round(eaten), (int) Math.round(target));
-        tv.setText(over ? text + " " + getString(R.string.macro_over, Math.round(eaten - target)) : text);
-        bar.setProgress((int) Math.min(100, Math.round(eaten / target * 100)));
-        bar.setIndicatorColor(over ? overColor : ContextCompat.getColor(requireContext(), colorRes));
+        goal.setVisibility(View.VISIBLE);
+        goal.setText(getString(R.string.macro_goal, (int) Math.round(target)));
+        boolean isOver = eaten > target;
+        over.setVisibility(isOver ? View.VISIBLE : View.GONE);
+        if (isOver) {
+            over.setText(getString(R.string.macro_over_short, (int) Math.round(eaten - target)));
+            over.setTextColor(ContextCompat.getColor(requireContext(), overColorRes));
+        }
+        tube.setValue((float) (eaten / target), color);
+    }
+
+    /** Số lớn chạy tới giá trị mới thay vì nhảy thẳng. */
+    private void countTo(TextView tv, double value, String prefix) {
+        if (countAnimator != null) countAnimator.cancel();
+        countAnimator = ValueAnimator.ofFloat(shownBig, (float) value).setDuration(450);
+        countAnimator.setInterpolator(new DecelerateInterpolator());
+        countAnimator.addUpdateListener(a -> {
+            shownBig = (float) a.getAnimatedValue();
+            tv.setText(prefix + fmt(shownBig));
+        });
+        countAnimator.start();
+    }
+
+    @Override
+    public void onDestroyView() {
+        View root = getView();
+        if (root != null && hideNoticeTask != null) root.findViewById(R.id.cardHomeNotice).removeCallbacks(hideNoticeTask);
+        hideNoticeTask = null;
+        if (countAnimator != null) countAnimator.end();
+        countAnimator = null;
+        super.onDestroyView();
     }
 
     private static String fmt(double v) {

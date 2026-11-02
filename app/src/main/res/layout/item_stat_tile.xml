@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một thẻ số liệu: giá trị lớn + nhãn chữ (không chỉ dựa vào màu) -->
+<!-- Một ô số liệu: số lớn + nhãn chữ (không chỉ dựa vào màu) -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Widget.Material3.CardView.Filled"
+    style="@style/Widget.NutriSnap.Card"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="18dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_m">
+        android:padding="14dp">
 
         <TextView
             android:id="@+id/tvTileValue"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceTitleLarge"
-            android:textStyle="bold"
             tools:text="1.693 kcal" />
 
         <TextView
             android:id="@+id/tvTileLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="Trung bình / ngày có ghi" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

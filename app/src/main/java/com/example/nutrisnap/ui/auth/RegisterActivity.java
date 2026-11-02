@@ -24,6 +24,11 @@ import static com.example.nutrisnap.ui.auth.LoginActivity.text;
 public class RegisterActivity extends EdgeToEdgeActivity {
 
     @Override
+    protected boolean drawsUnderStatusBar() {
+        return true;
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);

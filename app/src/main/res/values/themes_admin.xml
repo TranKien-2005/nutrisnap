@@ -13,7 +13,7 @@
         <item name="colorOutlineVariant">@color/admin_outline_variant</item>
         <item name="colorSurfaceContainerLowest">@color/admin_surface_lowest</item>
         <item name="colorSurfaceContainerLow">@color/admin_surface_low</item>
-        <item name="colorSurfaceContainer">@color/admin_surface_container</item>
+        <item name="colorSurfaceContainer">@color/ns_card</item>
         <item name="colorSurfaceContainerHigh">@color/admin_surface_high</item>
         <item name="colorSurfaceContainerHighest">@color/admin_surface_highest</item>
         <item name="colorSecondaryContainer">@color/admin_secondary_container</item>

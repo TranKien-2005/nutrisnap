@@ -25,7 +25,8 @@ final class AssistantUi {
         v.setAutoLinkMask(0); v.setLinksClickable(false); parent.addView(v);
     }
     static MaterialButton button(LinearLayout parent,int label,boolean enabled,View.OnClickListener click) {
-        MaterialButton b=new MaterialButton(parent.getContext()); b.setText(label); b.setEnabled(enabled);
+        MaterialButton b=(MaterialButton)LayoutInflater.from(parent.getContext()).inflate(R.layout.ai_button_tonal,parent,false);
+        b.setText(label); b.setEnabled(enabled);
         b.setOnClickListener(click); parent.addView(b); return b;
     }
 }

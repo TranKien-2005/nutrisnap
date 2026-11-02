@@ -59,7 +59,7 @@
 
             <!-- Đã uống / mục tiêu -->
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Material3.CardView.Elevated"
+                style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s">
@@ -75,7 +75,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                        android:textStyle="bold"
                         tools:text="1.500 / 2.000 ml" />
 
                     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -83,7 +82,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_s"
-                        app:indicatorColor="@color/macro_protein"
+                        app:indicatorColor="@color/water"
                         app:trackCornerRadius="4dp"
                         app:trackThickness="10dp" />
 
@@ -104,7 +103,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAdd200"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.NutriSnap.Button.Tonal"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/space_xs"
@@ -113,7 +112,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAdd500"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.NutriSnap.Button.Tonal"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/space_xs"
@@ -122,7 +121,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAddCustom"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            style="@style/Widget.NutriSnap.Button.Outlined"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -137,13 +136,6 @@
                         android:text="@string/action_set_water_goal" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                android:id="@+id/tvWaterNote"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
-                android:textAppearance="?attr/textAppearanceBodySmall" />
 
             <!-- Các lần ghi trong ngày -->
             <TextView
@@ -175,10 +167,31 @@
                 android:text="@string/section_water_week"
                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
 
-            <com.github.mikephil.charting.charts.CombinedChart
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NutriSnap.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
+
+                    <com.github.mikephil.charting.charts.CombinedChart
                 android:id="@+id/chartWaterWeek"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/chart_height" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <TextView
+                android:id="@+id/tvWaterNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:textAppearance="?attr/textAppearanceBodySmall" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

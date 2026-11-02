@@ -20,6 +20,11 @@ import com.google.android.material.textfield.TextInputLayout;
 /** U02: đăng nhập. Layout: res/layout/activity_login.xml */
 public class LoginActivity extends EdgeToEdgeActivity {
 
+    @Override
+    protected boolean drawsUnderStatusBar() {
+        return true;
+    }
+
     private AuthViewModel vm;
 
     @Override
