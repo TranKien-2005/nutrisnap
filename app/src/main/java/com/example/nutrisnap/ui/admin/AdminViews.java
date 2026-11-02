@@ -93,18 +93,58 @@ final class AdminViews {
         return card.findViewById(R.id.adminCardBody);
     }
 
-    /** Dòng danh sách; trả về thẻ để gắn nhãn (badges) hoặc thông tin phụ. */
-    static MaterialCardView row(ViewGroup parent, String title, @Nullable String subtitle, @Nullable Runnable click) {
-        MaterialCardView card = inflate(parent, R.layout.admin_row);
-        ((TextView) card.findViewById(R.id.adminRowTitle)).setText(title);
-        TextView sub = card.findViewById(R.id.adminRowSubtitle);
+    /** Tên mục trong tab Thêm theo ngôn ngữ app (Access.sectionLabel chỉ có tiếng Việt, giữ cho tầng dữ liệu). */
+    static String sectionTitle(Context c, String key) {
+        switch (key) {
+            case "tickets": return c.getString(R.string.admin_section_tickets);
+            case "suggestions": return c.getString(R.string.admin_section_suggestions);
+            case "feedback": return c.getString(R.string.admin_section_feedback);
+            case "ai": return c.getString(R.string.admin_section_ai);
+            case "chat": return c.getString(R.string.admin_section_chat);
+            case "settings": return c.getString(R.string.admin_section_settings);
+            case "reports": return c.getString(R.string.admin_section_reports);
+            default: return key;
+        }
+    }
+    /** Khối danh sách; các dòng thêm vào phần thân được ngăn bằng đường kẻ. */
+    static LinearLayout group(ViewGroup parent) {
+        MaterialCardView card = inflate(parent, R.layout.admin_group);
+        parent.addView(card);
+        return card.findViewById(R.id.adminGroupBody);
+    }
+    /** Tiêu đề nhóm ngoài khối, kèm chữ phụ ở cuối (vd. số kết quả); trailing null: không có. */
+    static TextView section(ViewGroup parent, String title, @Nullable String trailing) {
+        LinearLayout line = hrow(parent);
+        line.setPadding(dp(parent.getContext(), 4), dp(parent.getContext(), 8), dp(parent.getContext(), 4), dp(parent.getContext(), 6));
+        TextView t = text(line, title, com.google.android.material.R.attr.textAppearanceLabelLarge);
+        t.setTextAppearance(R.style.TextAppearance_NutriSnap_Admin_Section);
+        ViewCompat.setAccessibilityHeading(t, true);
+        weight(t, 1, 0);
+        if (trailing != null) caption(line, trailing);
+        return t;
+    }
+    /** Dòng danh sách (thêm vào khối group); trả về dòng để gắn nhãn hoặc thông tin phụ. */
+    static View row(ViewGroup parent, String title, @Nullable String subtitle, @Nullable Runnable click) {
+        View row = inflate(parent, R.layout.admin_row);
+        ((TextView) row.findViewById(R.id.adminRowTitle)).setText(title);
+        TextView sub = row.findViewById(R.id.adminRowSubtitle);
         if (subtitle == null) sub.setVisibility(View.GONE); else sub.setText(subtitle);
         if (click != null) {
-            card.setClickable(true); card.setFocusable(true);
-            card.setOnClickListener(v -> click.run());
-            card.findViewById(R.id.adminRowChevron).setVisibility(View.VISIBLE);
+            android.util.TypedValue ripple = new android.util.TypedValue();
+            row.getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
+            row.setBackgroundResource(ripple.resourceId);
+            row.setClickable(true); row.setFocusable(true);
+            row.setOnClickListener(v -> click.run());
+            row.findViewById(R.id.adminRowChevron).setVisibility(View.VISIBLE);
         }
-        parent.addView(card); return card;
+        parent.addView(row); return row;
+    }
+    /** Số ở cuối dòng; attention: tô màu nhấn khi có việc cần làm (số vẫn đọc được không cần màu). */
+    static void rowCount(View row, String value, boolean attention) {
+        TextView v = row.findViewById(R.id.adminRowCount);
+        v.setText(value); v.setVisibility(View.VISIBLE);
+        v.setTextColor(attention ? ContextCompat.getColor(v.getContext(), R.color.admin_attention)
+                : color(v.getContext(), com.google.android.material.R.attr.colorOnSurfaceVariant));
     }
     static void rowMeta(View row, String meta) {
         TextView v = row.findViewById(R.id.adminRowMeta); v.setText(meta); v.setVisibility(View.VISIBLE);
@@ -161,6 +201,61 @@ final class AdminViews {
         parent.addView(v, new LinearLayout.LayoutParams(1, dp(parent.getContext(), heightDp)));
     }
 
+    /** Phân trang dùng chung: Trang trước · "Trang x/y" · Trang sau; chỉ hiện khi có hơn một trang. */
+    static void pager(ViewGroup parent, int offset, int shown, int total, int size, Runnable prev, Runnable next) {
+        Context c = parent.getContext();
+        int pages = Math.max(1, (total + size - 1) / size);
+        if (pages <= 1) return;
+        LinearLayout line = hrow(parent);
+        line.setPadding(0, dp(c, 4), 0, dp(c, 8));
+        MaterialButton p = button(line, c.getString(R.string.admin_page_prev), Style.TEXT, R.drawable.ic_chevron_left, prev);
+        p.setEnabled(offset > 0);
+        TextView where = text(line, c.getString(R.string.admin_page_of, offset / size + 1, pages), com.google.android.material.R.attr.textAppearanceBodyMedium);
+        where.setGravity(Gravity.CENTER); weight(where, 1, 0);
+        MaterialButton n = button(line, c.getString(R.string.admin_page_next), Style.TEXT, R.drawable.ic_chevron_right, next);
+        n.setIconGravity(MaterialButton.ICON_GRAVITY_END); n.setEnabled(offset + shown < total);
+    }
+    /** Nội dung cần xem xét (tin, yêu cầu, đề xuất): khối có vạch trái, chữ thường, không chứa liên kết. */
+    static TextView quote(ViewGroup parent, String value) {
+        TextView v = text(parent, value, com.google.android.material.R.attr.textAppearanceBodyLarge);
+        v.setBackgroundResource(R.drawable.bg_admin_quote);
+        v.setPadding(dp(v.getContext(), 14), dp(v.getContext(), 10), dp(v.getContext(), 12), dp(v.getContext(), 10));
+        v.setTextIsSelectable(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(v.getContext(), 6); lp.bottomMargin = dp(v.getContext(), 8);
+        v.setLayoutParams(lp);
+        return v;
+    }
+    /** Dải thông báo có nền theo sắc thái; nội dung luôn là chữ đầy đủ. */
+    static TextView notice(ViewGroup parent, String value, Tone t) {
+        TextView v = text(parent, value);
+        v.setBackgroundResource(R.drawable.bg_admin_diff); tone(v, t);
+        v.setPadding(dp(v.getContext(), 12), dp(v.getContext(), 10), dp(v.getContext(), 12), dp(v.getContext(), 10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(v.getContext(), 4); lp.bottomMargin = dp(v.getContext(), 8);
+        v.setLayoutParams(lp);
+        return v;
+    }
+    /** Thanh bước (CSV): "Bước 2/3 · Xem trước" và danh sách bước, bước hiện tại in đậm. */
+    static void steps(ViewGroup parent, int current, String... labels) {
+        Context c = parent.getContext();
+        TextView head = text(parent, c.getString(R.string.admin_step_of, current, labels.length, labels[current - 1]),
+                com.google.android.material.R.attr.textAppearanceLabelLarge);
+        head.setTextColor(color(c, androidx.appcompat.R.attr.colorPrimary));
+        LinearLayout line = hrow(parent);
+        line.setPadding(0, dp(c, 6), 0, dp(c, 10));
+        for (int i = 0; i < labels.length; i++) {
+            TextView step = text(line, (i + 1) + ". " + labels[i], com.google.android.material.R.attr.textAppearanceBodySmall);
+            boolean now = i == current - 1, done = i < current - 1;
+            step.setTypeface(null, now ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+            step.setTextColor(now ? color(c, com.google.android.material.R.attr.colorOnSurface)
+                    : color(c, com.google.android.material.R.attr.colorOnSurfaceVariant));
+            step.setContentDescription(labels[i] + ": " + c.getString(now ? R.string.admin_step_now : done ? R.string.admin_step_done : R.string.admin_step_next));
+            step.setMaxLines(2);
+            weight(step, 1, i == 0 ? 0 : 6);
+        }
+    }
+
     static TextInputLayout box(ViewGroup parent, String label, String value, Consumer<String> changed) {
         TextInputLayout box = inflate(parent, R.layout.admin_field);
         box.setHint(label);
@@ -186,6 +281,8 @@ final class AdminViews {
         if (label != null) text(parent, label, com.google.android.material.R.attr.textAppearanceLabelLarge).setPadding(0, dp(parent.getContext(), 4), 0, 0);
         ChipGroup group = new ChipGroup(parent.getContext());
         group.setSingleSelection(true); group.setSelectionRequired(true); group.setSaveEnabled(false);
+        // Chip đã có vùng chạm 48dp; khoảng dọc mặc định làm hai hàng chip cách nhau quá xa.
+        group.setChipSpacingVertical(0); group.setChipSpacingHorizontal(dp(parent.getContext(), 8));
         for (int i = 0; i < values.length; i++) {
             Chip chip = inflate(group, R.layout.admin_chip);
             chip.setId(View.generateViewId()); chip.setText(labels[i]);

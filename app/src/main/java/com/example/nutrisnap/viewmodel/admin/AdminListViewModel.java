@@ -23,6 +23,8 @@ public class AdminListViewModel extends ViewModel {
     public final MutableLiveData<Resource<JsonObject>> detail = new MutableLiveData<>();
     public final MutableLiveData<Resource<JsonObject>> preview = new MutableLiveData<>();
     public final MutableLiveData<Event<Resource<JsonObject>>> mutation = new MutableLiveData<>();
+    /** Số việc đang chờ ở từng mục Đợt 2/hỗ trợ, đọc từ trường total của API danh sách sẵn có. */
+    public final MutableLiveData<Map<String,Resource<Integer>>> pending = new MutableLiveData<>();
     public boolean writing, readingCsv;
     public String previewQuery = "", previewFilter = "all";
     /** Bảng bộ lọc đang mở (chỉ là trạng thái hiển thị, giữ khi xoay màn hình). */
@@ -30,10 +32,10 @@ public class AdminListViewModel extends ViewModel {
     public String selectedUserId = "";
     private String commitKey;
     private long previewExpires;
-    private int request, detailRequest, previewRequest;
+    private int request, detailRequest, previewRequest, pendingRequest;
     private final Runnable cleaner = () -> {
-        request++; detailRequest++; previewRequest++; repositoryCancel();
-        page.postValue(null); detail.postValue(null); preview.postValue(null); mutation.postValue(null);
+        request++; detailRequest++; previewRequest++; pendingRequest++; repositoryCancel();
+        page.postValue(null); detail.postValue(null); preview.postValue(null); mutation.postValue(null); pending.postValue(null);
         query = filter = category = actor = entity = from = to = previewQuery = "";
         selectedUserId = "";
         commitKey = null; writing = readingCsv = false;
@@ -73,6 +75,35 @@ public class AdminListViewModel extends ViewModel {
             }
         }
         repository.execute(repository.api.list(section, filters), listener);
+    }
+    /** sections: các mục vai trò hiện tại được mở (Access.moreSections); mục khác không gọi mạng. */
+    public void loadPending(List<String> sections) {
+        int id = ++pendingRequest;
+        List<String> keys = new ArrayList<>();
+        for (String k : new String[]{"tickets", "suggestions", "feedback", "chat"}) if (sections.contains(k)) keys.add(k);
+        Map<String,Resource<Integer>> state = new LinkedHashMap<>();
+        for (String key : keys) state.put(key, Resource.loading());
+        pending.setValue(keys.isEmpty() ? null : state);
+        for (String key : keys) {
+            repository.execute(pendingCall(key), r -> {
+                if (id != pendingRequest) return;
+                Map<String,Resource<Integer>> now = pending.getValue() == null ? new LinkedHashMap<>() : new LinkedHashMap<>(pending.getValue());
+                JsonElement total = r.data == null ? null : r.data.get("total");
+                now.put(key, r.error != null ? Resource.error(r.error)
+                        : total != null && total.isJsonPrimitive() ? Resource.success(total.getAsInt())
+                        : Resource.error(new ApiError(ApiError.Kind.HTTP, 0, null, "")));
+                pending.setValue(now);
+            });
+        }
+    }
+    /** Chỉ lấy 1 dòng: cần trường total, không cần nội dung. */
+    private Call<JsonObject> pendingCall(String key) {
+        switch (key) {
+            case "tickets": return repository.api.tickets("open", 1, 0);
+            case "suggestions": return repository.api.suggestions(1, 0);
+            case "feedback": return repository.api.feedback("pending", 1, 0);
+            default: return repository.api.chatReported(false, 1, 0);
+        }
     }
     private static void put(Map<String,String> m, String k, String v) { if (!v.trim().isEmpty()) m.put(k,v.trim()); }
     public void user(String id) {
@@ -131,5 +162,5 @@ public class AdminListViewModel extends ViewModel {
             mutation.setValue(new Event<>(r));
         });
     }
-    @Override protected void onCleared() { request++; detailRequest++; previewRequest++; AdminMemory.remove(cleaner); }
+    @Override protected void onCleared() { request++; detailRequest++; previewRequest++; pendingRequest++; AdminMemory.remove(cleaner); }
 }

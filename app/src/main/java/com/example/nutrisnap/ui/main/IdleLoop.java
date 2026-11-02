@@ -1,6 +1,9 @@
 package com.example.nutrisnap.ui.main;
 
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.Build;
+import android.provider.Settings;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
@@ -21,8 +24,14 @@ final class IdleLoop {
         this.durationMs = durationMs;
     }
 
+    /** ValueAnimator.areAnimatorsEnabled() chỉ có từ Android 8; Android 7 đọc thẳng hệ số thời lượng hoạt ảnh. */
+    static boolean animatorsEnabled(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return ValueAnimator.areAnimatorsEnabled();
+        return Settings.Global.getFloat(context.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f;
+    }
+
     void update(boolean visible) {
-        boolean run = visible && ValueAnimator.areAnimatorsEnabled();
+        boolean run = visible && animatorsEnabled(view.getContext());
         if (run && animator == null) {
             animator = ValueAnimator.ofFloat(0f, 1f).setDuration(durationMs);
             animator.setRepeatCount(ValueAnimator.INFINITE);

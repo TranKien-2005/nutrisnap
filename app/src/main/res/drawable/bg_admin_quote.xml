@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khối nội dung cần xem xét (tin bị báo cáo, yêu cầu hỗ trợ): vạch trái đậm, nền dịu -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/admin_surface_low" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+    <item android:gravity="start" android:width="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/admin_outline" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</layer-list>

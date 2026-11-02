@@ -36,6 +36,7 @@ import static org.junit.Assert.*;
  */
 @RunWith(AndroidJUnit4.class)
 public class AdminScenariosTest {
+    @org.junit.Rule public final AppLocaleRule locale = new AppLocaleRule("vi");
     private Instrumentation inst;
     private AdminRepository old;
     private Fake repository;
@@ -169,7 +170,7 @@ public class AdminScenariosTest {
         onView(withText("Xem trước CSV")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Chưa ghi dữ liệu")).check(matches(isDisplayed()));
         onView(withText("Dòng 3 · mon-b")).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withText("⚠ Cảnh báo: Kcal lệch")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Cảnh báo: Kcal lệch")).perform(scrollTo()).check(matches(isDisplayed()));
         assertTrue(repository.capture.commitKeys.isEmpty());
 
         repository.queue("commit", error(ApiError.Kind.NETWORK, 0, "Mất mạng khi nhập CSV"));
@@ -194,7 +195,7 @@ public class AdminScenariosTest {
         repository.queue("preview", Resource.success(JsonParser.parseString(
                 "{can_commit:false,preview_token:null,rows:[{line:2,code:'',action:'error',errors:['Thiếu cột code'],warnings:[],duplicates:[]}]}").getAsJsonObject()));
         inst.runOnMainSync(() -> vm.csv("name_vi\nA\n".getBytes()));
-        onView(withText("✕ Lỗi: Thiếu cột code")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Lỗi: Thiếu cột code")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Có dòng lỗi nên chưa thể nhập. Sửa file CSV rồi chọn lại.")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Nhập 1 dòng")).perform(scrollTo()).check(matches(isNotEnabled()));
         inst.runOnMainSync(() -> vm.csv(new byte[AdminListViewModel.MAX_CSV_BYTES + 1]));

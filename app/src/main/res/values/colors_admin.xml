@@ -27,4 +27,9 @@
     <color name="admin_secondary_container">#FFD6DFCF</color>
     <color name="admin_on_secondary_container">#FF15171A</color>
     <color name="admin_on_primary_container">#FF7A2A08</color>
+    <!-- Điểm nhấn cam có tiết chế: chỉ dùng cho số việc đang chờ xử lý, luôn kèm chữ -->
+    <color name="admin_attention">#FFB23A0B</color>
+    <!-- Tin của admin trong luồng hỗ trợ: tông xanh rừng nhạt, có nhãn người gửi -->
+    <color name="admin_bubble_admin">#FFDCE7D8</color>
+    <color name="admin_bubble_user">#FFF4F7F1</color>
 </resources>

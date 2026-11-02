@@ -7,6 +7,7 @@ import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withHint;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.*;
 
@@ -33,11 +34,13 @@ import retrofit2.Call;
 /** Các mục Đợt 2 bằng dữ liệu tổng hợp, không gọi mạng; không thay thế tests_live/test_gd9_dot2_live.py. */
 @RunWith(AndroidJUnit4.class)
 public class AdminSectionScreensTest {
+    @org.junit.Rule public final AppLocaleRule locale = new AppLocaleRule("vi");
     private static final List<String> ALL = Arrays.asList("admin.me","stats.read","suggestions.review","feedback.review","feedback.export",
-            "ai.read","chat.reported","settings.write","reports.read");
+            "ai.read","chat.reported","settings.write","reports.read","tickets.manage");
     private static class Fake extends AdminRepository {
         final List<String> calls;
         List<String> permissions = ALL;
+        String ticketStatus = "open";
         Fake() { this(new ArrayList<>()); }
         private Fake(List<String> calls) {
             super((AdminApi) Proxy.newProxyInstance(AdminApi.class.getClassLoader(), new Class[]{AdminApi.class},
@@ -59,6 +62,11 @@ public class AdminSectionScreensTest {
                 case "chatReported": value = "{total:1,items:[{id:7,role:'assistant',content:'Nội dung bị báo cáo',report_reason:'Sai',created_at:'2026-11-01T00:00:00+00:00',report_reviewed_at:null}]}"; break;
                 case "settings": value = "{values:{daily_chat_limit:30}}"; break;
                 case "prompts": value = "{items:[]}"; break;
+                case "tickets": value = "{total:1,items:[{id:5,type:'bug',content:'Không lưu được bữa sáng',status:'open',"
+                        + "created_at:'2026-11-01T00:00:00+00:00',user_name:'Lan',needs_reply:true}]}"; break;
+                case "ticket": value = "{id:5,type:'bug',content:'Không lưu được bữa sáng',status:'" + ticketStatus + "',"
+                        + "created_at:'2026-11-01T00:00:00+00:00',resolved_at:null,user_name:'Lan',"
+                        + "messages:[{id:1,sender:'user',content:'Mình thử lại vẫn lỗi',created_at:'2026-11-01T01:00:00+00:00'}]}"; break;
                 case "reports": value = "{group:'week',ai_quality:{items:0,edited:0},periods:[{period:'2026-10-26',new_users:2,scans:5,successful_scans:4}],top_foods:[{name:'Phở bò',count:3}]}"; break;
                 default: value = "{ok:true}";
             }
@@ -128,9 +136,43 @@ public class AdminSectionScreensTest {
         onView(withText("Tuần từ 2026-10-26")).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Phở bò")).perform(scrollTo()).check(matches(isDisplayed()));
     }
+    @Test public void ticketThreadValidatesReplyThenSends() {
+        open("tickets");
+        onView(withText("Sự cố #5")).check(matches(isDisplayed()));
+        onView(withText("Cần trả lời")).check(matches(isDisplayed()));
+        onView(withText("Sự cố #5")).perform(click());
+        onView(withText("Không lưu được bữa sáng")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Mình thử lại vẫn lỗi")).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withText("Gửi trả lời")).perform(scrollTo(), click());
+        onView(withText("Nhập nội dung 1–2000 ký tự")).perform(scrollTo()).check(matches(isDisplayed()));
+        assertFalse(repository.calls.contains("replyTicket"));
+        onView(withHint("Nội dung trả lời người dùng")).perform(scrollTo(), androidx.test.espresso.action.ViewActions.replaceText("Bạn thử cập nhật app nhé"));
+        onView(withText("Gửi trả lời")).perform(scrollTo(), click());
+        assertTrue(repository.calls.contains("replyTicket"));
+        androidx.test.espresso.Espresso.pressBack();
+        onView(withText("Sự cố #5")).check(matches(isDisplayed()));
+    }
+    @Test public void closedTicketOffersReopenOnly() {
+        repository.ticketStatus = "done";
+        open("tickets");
+        onView(withText("Sự cố #5")).perform(click());
+        onView(withText("Gửi trả lời")).check(doesNotExist());
+        onView(withText("Mở lại yêu cầu")).perform(scrollTo(), click());
+        assertTrue(repository.calls.contains("setTicketStatus"));
+    }
     @Test public void missingPermissionClosesSection() {
-        repository.permissions = Arrays.asList("admin.me","stats.read","suggestions.review");
-        open("settings");
-        onView(withText("Tin nhắn mỗi người/ngày")).check(doesNotExist());
+        // Chặn MainShellActivity: nếu để mở thật, màn đó gọi Render bằng token giả, nhận 401 rồi mở Đăng nhập
+        // bất đồng bộ, đè lên Activity của test chạy sau (lỗi closedTicketOffersReopenOnly ngày 02/11).
+        android.app.Instrumentation inst = InstrumentationRegistry.getInstrumentation();
+        android.app.Instrumentation.ActivityMonitor home = inst.addMonitor(
+                com.example.nutrisnap.ui.main.MainShellActivity.class.getName(), new android.app.Instrumentation.ActivityResult(0, null), true);
+        try {
+            repository.permissions = Arrays.asList("admin.me","stats.read","suggestions.review");
+            open("settings");
+            inst.waitForIdleSync();
+            // Thiếu quyền settings.write: màn đóng trước khi hiện cấu hình và trả về phía người dùng đúng một lần.
+            assertEquals(androidx.lifecycle.Lifecycle.State.DESTROYED, screen.getState());
+            assertEquals(1, home.getHits());
+        } finally { inst.removeMonitor(home); }
     }
 }

@@ -28,6 +28,7 @@ import static org.junit.Assert.*;
 /** UI tổng hợp, tách khỏi kiểm thử 5 tài khoản Supabase thật trong check_gd9b_http.py. */
 @RunWith(AndroidJUnit4.class)
 public class AdminScreensTest {
+    @org.junit.Rule public final AppLocaleRule locale = new AppLocaleRule("vi");
     private Instrumentation inst;
     private AdminRepository old;
     private Fake repository;

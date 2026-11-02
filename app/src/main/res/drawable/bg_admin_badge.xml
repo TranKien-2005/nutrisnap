@@ -2,5 +2,5 @@
 <!-- Nền nhãn trạng thái; màu đặt bằng backgroundTint theo từng loại (luôn kèm chữ, không chỉ dựa vào màu) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@android:color/white" />
-    <corners android:radius="12dp" />
+    <corners android:radius="6dp" />
 </shape>

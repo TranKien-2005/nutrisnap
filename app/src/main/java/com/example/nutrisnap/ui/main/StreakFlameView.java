@@ -69,7 +69,7 @@ public class StreakFlameView extends View {
         animate().translationY(-6 * dp).setDuration(140).setInterpolator(new DecelerateInterpolator())
                 .withEndAction(() -> animate().translationY(0f).setDuration(220).start()).start();
         if (burstAnimator != null) burstAnimator.cancel();
-        if (streak <= 0 || !ValueAnimator.areAnimatorsEnabled()) return;
+        if (streak <= 0 || !IdleLoop.animatorsEnabled(getContext())) return;
         burstAnimator = ValueAnimator.ofFloat(0f, 1f).setDuration(950);
         burstAnimator.setInterpolator(new DecelerateInterpolator());
         burstAnimator.addUpdateListener(a -> {

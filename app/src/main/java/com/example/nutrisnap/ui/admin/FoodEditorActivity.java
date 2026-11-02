@@ -23,7 +23,8 @@ import static com.example.nutrisnap.ui.admin.AdminViews.*;
 import static com.example.nutrisnap.data.remote.admin.AdminModels.*;
 
 public class FoodEditorActivity extends BaseAdminActivity {
-    static final String[] TAG_LABELS = {"Thịt","Gia cầm","Cá","Hải sản có vỏ","Trứng","Sữa","Đậu phộng","Hạt cây","Đậu nành","Gluten","Mè (vừng)"};
+    /** Nhãn hiển thị của AdminFoodForm.TAGS, cùng thứ tự (R.array.admin_food_tags). */
+    static String[] tagLabels(android.content.Context c) { return c.getResources().getStringArray(R.array.admin_food_tags); }
     private AdminFoodViewModel vm;
     private LinearLayout body;
     private NestedScrollView scroll;
@@ -38,7 +39,7 @@ public class FoodEditorActivity extends BaseAdminActivity {
         vm=new ViewModelProvider(this).get(AdminFoodViewModel.class);
         if(!vm.loaded) vm.id=getIntent().getLongExtra("food_id",0);
         body=findViewById(R.id.adminBody); scroll=findViewById(R.id.adminScroll);
-        bar=findViewById(R.id.adminToolbar); bar.setTitle(vm.id==0 ? "Thêm món mới" : "Chi tiết món");
+        bar=findViewById(R.id.adminToolbar); bar.setTitle(vm.id==0 ? R.string.admin_food_new : R.string.admin_food_detail);
         bar.setNavigationOnClickListener(v -> finish());
         save=findViewById(R.id.adminSave); save.setOnClickListener(v -> save());
         vm.food.observe(this,r -> { if(!handleError(r) && access!=null) render(); });
@@ -48,17 +49,17 @@ public class FoodEditorActivity extends BaseAdminActivity {
         if(event==null || access==null) return;
         Resource<JsonObject> r=event.getIfNotHandled(); if(r==null || handleError(r)) return;
         updateSave();
-        if(r.error!=null) { trackDialog(new MaterialAlertDialogBuilder(this).setTitle("Chưa lưu được")
-                .setMessage(r.error.message+(r.error.details==null ? "" : "\n"+r.error.details)).setPositiveButton("Đóng",null).show()); return; }
+        if(r.error!=null) { trackDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.admin_food_save_failed)
+                .setMessage(r.error.message+(r.error.details==null ? "" : "\n"+r.error.details)).setPositiveButton(R.string.admin_close,null).show()); return; }
         if(r.data==null) return;
         JsonArray warnings=rows(r.data,"warnings"), duplicates=rows(r.data,"duplicates");
         if(warnings.size()==0 && duplicates.size()==0) {
-            snack("Đã lưu; thao tác được ghi trong nhật ký"); return;
+            snack(getString(R.string.admin_done_logged)); return;
         }
-        StringBuilder m=new StringBuilder("Đã lưu. Server lưu ý:");
-        for(JsonElement e:warnings) m.append("\n⚠ ").append(plain(e));
-        for(JsonElement e:duplicates) m.append("\n≈ Gần trùng: ").append(plain(e));
-        trackDialog(new MaterialAlertDialogBuilder(this).setTitle("Đã lưu").setMessage(m.toString()).setPositiveButton("Đóng",null).show());
+        StringBuilder m=new StringBuilder(getString(R.string.admin_food_saved_notes));
+        for(JsonElement e:warnings) m.append("\n").append(getString(R.string.admin_csv_row_warning,plain(e)));
+        for(JsonElement e:duplicates) m.append("\n").append(getString(R.string.admin_csv_row_duplicate,plain(e)));
+        trackDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.admin_food_saved).setMessage(m.toString()).setPositiveButton(R.string.admin_close,null).show());
     }
     /** Snackbar neo phía trên thanh Lưu để không che nút Lưu. */
     private void snack(String message) {
@@ -79,48 +80,54 @@ public class FoodEditorActivity extends BaseAdminActivity {
         View saveBar=findViewById(R.id.adminSaveBar);
         Resource<JsonObject> r=vm.food.getValue();
         if(r==null || r.status==Resource.Status.LOADING) { saveBar.setVisibility(View.GONE); state(body,State.LOADING,getString(R.string.admin_loading),null,null); return; }
-        if(r.error!=null) { saveBar.setVisibility(View.GONE); state(body,State.ERROR,r.error.message,"Thử lại",vm::load); return; }
+        if(r.error!=null) { saveBar.setVisibility(View.GONE); state(body,State.ERROR,r.error.message,getString(R.string.admin_retry),vm::load); return; }
         boolean editable=access.allows("foods.write");
         boolean enabled=editable && !vm.writing;
         saveBar.setVisibility(editable ? View.VISIBLE : View.GONE);
-        bar.setTitle(vm.id==0 ? "Thêm món mới" : editable ? "Chỉnh sửa món" : "Chi tiết món");
+        bar.setTitle(vm.id==0 ? R.string.admin_food_new : editable ? R.string.admin_food_edit : R.string.admin_food_detail);
         if(vm.id!=0) summary(r.data);
 
-        LinearLayout basic=card(body,"Thông tin cơ bản");
-        field(basic,"name_vi","Tên món tiếng Việt *",null,enabled);
-        field(basic,"name_en","Tên tiếng Anh (tùy chọn)",null,enabled);
-        TextInputLayout code=field(basic,"code","Mã món *",null,enabled);
-        code.setHelperText("Chữ thường không dấu, số và dấu -, ví dụ pho-bo");
+        section(body,getString(R.string.admin_food_group_basic),null);
+        LinearLayout basic=card(body,null);
+        field(basic,"name_vi",getString(R.string.admin_food_name_vi),null,enabled);
+        field(basic,"name_en",getString(R.string.admin_food_name_en),null,enabled);
+        TextInputLayout code=field(basic,"code",getString(R.string.admin_food_code),null,enabled);
+        code.setHelperText(getString(R.string.admin_food_code_helper));
         input(code).setTypeface(android.graphics.Typeface.MONOSPACE);
-        field(basic,"category","Nhóm món *",null,enabled).setHelperText("Ví dụ: mon-nuoc, com, do-uong");
-        group(basic,"food_kind","Loại",new String[]{"dish","ingredient","drink","snack"},new String[]{"Món ăn","Nguyên liệu","Đồ uống","Ăn vặt"},enabled);
+        field(basic,"category",getString(R.string.admin_food_category_required),null,enabled).setHelperText(getString(R.string.admin_food_category_helper));
+        group(basic,"food_kind",getString(R.string.admin_food_kind),new String[]{"dish","ingredient","drink","snack"},
+                new String[]{getString(R.string.admin_kind_dish),getString(R.string.admin_kind_ingredient),getString(R.string.admin_kind_drink),getString(R.string.admin_kind_snack)},enabled);
 
-        LinearLayout nutrition=card(body,"Dinh dưỡng trên 100 g");
+        section(body,getString(R.string.admin_food_group_nutrition),null);
+        LinearLayout nutrition=card(body,null);
         LinearLayout row1=hrow(nutrition), row2=hrow(nutrition), row3=hrow(nutrition);
-        number(row1,"kcal_100g","Năng lượng *","kcal",enabled,0);
-        number(row1,"protein_100g","Protein *","g",enabled,8);
-        number(row2,"carb_100g","Carb *","g",enabled,0);
-        number(row2,"fat_100g","Chất béo *","g",enabled,8);
-        number(row3,"fiber_100g","Chất xơ","g",enabled,0);
-        number(row3,"sodium_mg_100g","Natri","mg",enabled,8);
+        number(row1,"kcal_100g",getString(R.string.admin_food_kcal_required),"kcal",enabled,0);
+        number(row1,"protein_100g",getString(R.string.admin_food_protein_required),"g",enabled,8);
+        number(row2,"carb_100g",getString(R.string.admin_food_carb_required),"g",enabled,0);
+        number(row2,"fat_100g",getString(R.string.admin_food_fat_required),"g",enabled,8);
+        number(row3,"fiber_100g",getString(R.string.admin_food_fiber),"g",enabled,0);
+        number(row3,"sodium_mg_100g",getString(R.string.admin_food_sodium),"mg",enabled,8);
         groupError(nutrition,AdminFoodForm.MACROS);
-        caption(nutrition,"* bắt buộc. Tổng protein + carb + fat tối đa 100,5 g.");
+        caption(nutrition,getString(R.string.admin_food_macro_hint));
 
-        LinearLayout serving=card(body,"Khẩu phần");
-        number(serving,"default_serving_g","Khẩu phần mặc định *","g",enabled,-1);
-        field(serving,"serving_label","Tên khẩu phần (tùy chọn)",null,enabled).setHelperText("Ví dụ: 1 tô, 1 đĩa");
+        section(body,getString(R.string.admin_food_group_serving),null);
+        LinearLayout serving=card(body,null);
+        number(serving,"default_serving_g",getString(R.string.admin_food_serving_required),"g",enabled,-1);
+        field(serving,"serving_label",getString(R.string.admin_food_serving_label),null,enabled).setHelperText(getString(R.string.admin_food_serving_helper));
 
-        LinearLayout source=card(body,"Nguồn và kiểm duyệt");
-        group(source,"source","Nguồn dữ liệu",new String[]{"VN_FCT","USDA","custom","recipe"},new String[]{"Bảng TP Việt Nam","USDA","Tự nhập","Công thức"},enabled);
-        field(source,"source_ref","Nguồn tham chiếu *",null,enabled).setHelperText("Tên bảng, đường dẫn hoặc ghi chú nguồn số liệu");
+        section(body,getString(R.string.admin_food_group_source),null);
+        LinearLayout source=card(body,null);
+        group(source,"source",getString(R.string.admin_food_source),new String[]{"VN_FCT","USDA","custom","recipe"},
+                new String[]{getString(R.string.admin_food_source_vn),"USDA",getString(R.string.admin_food_source_custom),getString(R.string.admin_food_source_recipe)},enabled);
+        field(source,"source_ref",getString(R.string.admin_food_source_ref_required),null,enabled).setHelperText(getString(R.string.admin_food_source_ref_helper));
         MaterialSwitch verify=new MaterialSwitch(this);
-        verify.setText("Cần xác minh lại số liệu"); verify.setSaveEnabled(false);
+        verify.setText(R.string.admin_food_needs_verify_switch); verify.setSaveEnabled(false);
         verify.setChecked("true".equals(vm.draft.get("needs_verification"))); verify.setEnabled(enabled);
         verify.setOnCheckedChangeListener((b,checked) -> vm.draft.put("needs_verification",String.valueOf(checked)));
         source.addView(verify);
         groupError(source,"needs_verification");
         tags(source,enabled);
-        caption(body,"Nội dung được hiển thị như văn bản thuần. Server kiểm tra lại toàn bộ khi lưu.").setPadding(0,0,0,dp(this,12));
+        caption(body,getString(R.string.admin_food_plain_note)).setPadding(dp(this,4),0,dp(this,4),dp(this,12));
 
         if(vm.id==0) { updateSave(); return; }
         aliases(r.data,editable);
@@ -134,12 +141,13 @@ public class FoodEditorActivity extends BaseAdminActivity {
         ChipGroup badges=new ChipGroup(this); badges.setChipSpacingHorizontal(dp(this,6)); badges.setPadding(0,dp(this,8),0,0);
         c.addView(badges);
         switch(text(food,"status")) {
-            case "approved": badge(badges,"Đã duyệt",Tone.SUCCESS); break;
-            case "pending": badge(badges,"Chờ duyệt",Tone.WARNING); break;
-            case "rejected": badge(badges,"Từ chối",Tone.ERROR); break;
+            case "approved": badge(badges,getString(R.string.admin_status_approved),Tone.SUCCESS); break;
+            case "pending": badge(badges,getString(R.string.admin_status_pending),Tone.WARNING); break;
+            case "rejected": badge(badges,getString(R.string.admin_status_rejected),Tone.ERROR); break;
             default: badge(badges,text(food,"status"),Tone.NEUTRAL);
         }
-        if(Boolean.TRUE.equals(AdminActivity.bool(food,"is_deleted"))) badge(badges,"Đã xóa mềm",Tone.NEUTRAL);
+        if(Boolean.TRUE.equals(AdminActivity.bool(food,"needs_verification"))) badge(badges,getString(R.string.admin_food_needs_verify),Tone.WARNING);
+        if(Boolean.TRUE.equals(AdminActivity.bool(food,"is_deleted"))) badge(badges,getString(R.string.admin_food_deleted),Tone.NEUTRAL);
     }
     private TextInputLayout field(ViewGroup parent,String key,String label,String suffix,boolean enabled) {
         String value=vm.draft.get(key);
@@ -162,8 +170,9 @@ public class FoodEditorActivity extends BaseAdminActivity {
         groupError(parent,key);
     }
     private void tags(LinearLayout parent,boolean enabled) {
-        text(parent,"Thành phần dễ gây dị ứng / hạn chế ăn",com.google.android.material.R.attr.textAppearanceLabelLarge).setPadding(0,dp(this,12),0,0);
-        caption(parent,"Chọn các nguyên liệu có trong món.");
+        text(parent,getString(R.string.admin_food_allergens_long),com.google.android.material.R.attr.textAppearanceLabelLarge).setPadding(0,dp(this,12),0,0);
+        caption(parent,getString(R.string.admin_food_allergens_hint));
+        String[] labels=tagLabels(this);
         String raw=vm.draft.get("ingredient_tags");
         Set<String> current=new LinkedHashSet<>();
         if(raw!=null && !raw.trim().isEmpty()) for(String t:raw.split("\\|")) if(!t.trim().isEmpty()) current.add(t.trim());
@@ -171,7 +180,7 @@ public class FoodEditorActivity extends BaseAdminActivity {
         for(int i=0;i<AdminFoodForm.TAGS.length;i++) {
             String tag=AdminFoodForm.TAGS[i];
             Chip chip=(Chip) LayoutInflater.from(this).inflate(R.layout.admin_chip,g,false);
-            chip.setId(View.generateViewId()); chip.setText(TAG_LABELS[i]); chip.setChecked(current.contains(tag)); chip.setEnabled(enabled);
+            chip.setId(View.generateViewId()); chip.setText(labels[i]); chip.setChecked(current.contains(tag)); chip.setEnabled(enabled);
             chip.setOnCheckedChangeListener((c,checked) -> {
                 // Giữ nguyên tag lạ từ server để server/AdminFoodForm báo lỗi thay vì âm thầm bỏ đi.
                 String now=vm.draft.get("ingredient_tags");
@@ -192,28 +201,30 @@ public class FoodEditorActivity extends BaseAdminActivity {
     }
     private void clearGroupError(String key) { TextView v=groupErrors.get(key); if(v!=null) v.setVisibility(View.GONE); }
     private void aliases(JsonObject food,boolean editable) {
-        LinearLayout c=card(body,"Tên gọi khác (alias)");
         JsonArray list=rows(food,"aliases");
-        if(list.size()==0) caption(c,"Chưa có tên gọi khác.");
+        section(body,getString(R.string.admin_food_group_alias),String.valueOf(list.size()));
+        LinearLayout c=card(body,null);
+        if(list.size()==0) caption(c,getString(R.string.admin_food_no_alias));
         for(JsonElement e:list) {
             JsonObject a=e.getAsJsonObject(); String alias=text(a,"alias");
             LinearLayout row=hrow(c);
             TextView name=text(row,alias); weight(name,1,0);
             if(editable) {
-                MaterialButton remove=button(row,"",Style.TEXT,R.drawable.ic_delete,() -> confirm("Xóa alias","Xóa tên gọi khác \""+alias+"\" khỏi món?",
-                        "Xóa",() -> vm.write(vm.api().deleteAlias(vm.id,a.get("id").getAsLong()),false)));
-                remove.setContentDescription("Xóa alias: "+alias); remove.setIconPadding(0); remove.setEnabled(!vm.writing);
+                MaterialButton remove=button(row,"",Style.TEXT,R.drawable.ic_delete,() -> confirm(getString(R.string.admin_food_alias_delete),
+                        getString(R.string.admin_food_alias_delete_msg,alias),getString(R.string.admin_delete),
+                        () -> vm.write(vm.api().deleteAlias(vm.id,a.get("id").getAsLong()),false)));
+                remove.setContentDescription(getString(R.string.admin_food_alias_delete_desc,alias)); remove.setIconPadding(0); remove.setEnabled(!vm.writing);
             }
         }
         if(!editable) return;
         space(c,8);
         LinearLayout add=hrow(c);
-        TextInputLayout box=box(add,"Alias mới (1–120 ký tự)","",v -> {});
+        TextInputLayout box=box(add,getString(R.string.admin_food_alias_new),"",v -> {});
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1); lp.gravity=Gravity.TOP; box.setLayoutParams(lp);
         TextInputEditText alias=input(box);
-        MaterialButton plus=button(add,"Thêm",Style.TONAL,R.drawable.ic_add,() -> {
+        MaterialButton plus=button(add,getString(R.string.admin_add),Style.TONAL,R.drawable.ic_add,() -> {
             String value=alias.getText()==null ? "" : alias.getText().toString().trim();
-            if(value.isEmpty() || value.length()>120) { box.setError("Nhập 1–120 ký tự"); return; }
+            if(value.isEmpty() || value.length()>120) { box.setError(getString(R.string.admin_food_alias_error)); return; }
             JsonObject b=new JsonObject(); b.addProperty("alias",value); vm.write(vm.api().alias(vm.id,b),false);
         });
         LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -221,20 +232,24 @@ public class FoodEditorActivity extends BaseAdminActivity {
         plus.setEnabled(!vm.writing);
     }
     private void status(JsonObject food,boolean editable) {
-        LinearLayout c=card(body,"Trạng thái món");
         boolean deleted=Boolean.TRUE.equals(AdminActivity.bool(food,"is_deleted"));
-        info(c,"ID",String.valueOf(vm.id));
         String status=text(food,"status");
-        info(c,"Trạng thái duyệt",status.equals("approved") ? "Đã duyệt" : status.equals("pending") ? "Chờ duyệt" : status.equals("rejected") ? "Từ chối" : status);
-        info(c,"Hiển thị",deleted ? "Đã xóa mềm" : "Đang dùng");
+        section(body,getString(R.string.admin_food_group_status),null);
+        LinearLayout c=card(body,null);
+        info(c,"ID",String.valueOf(vm.id));
+        info(c,getString(R.string.admin_food_review_status),status.equals("approved") ? getString(R.string.admin_status_approved)
+                : status.equals("pending") ? getString(R.string.admin_status_pending) : status.equals("rejected") ? getString(R.string.admin_status_rejected) : status);
+        info(c,getString(R.string.admin_food_visibility),getString(deleted ? R.string.admin_food_deleted : R.string.admin_food_in_use));
         if(!editable) return;
-        caption(c,deleted ? "Khôi phục để món xuất hiện lại trong tìm kiếm của người dùng."
-                : "Xóa mềm ẩn món khỏi tìm kiếm; có thể khôi phục sau. Nhật ký bữa ăn cũ không bị ảnh hưởng.").setPadding(0,dp(this,8),0,dp(this,8));
+        // Thao tác ẩn/khôi phục tách khỏi nút Lưu ở cuối form để không bấm nhầm.
+        section(body,getString(deleted ? R.string.admin_food_group_restore : R.string.admin_food_group_danger),null);
+        LinearLayout d=card(body,null);
+        caption(d,getString(deleted ? R.string.admin_food_restore_hint : R.string.admin_food_delete_hint)).setPadding(0,0,0,dp(this,8));
         MaterialButton b=deleted
-                ? button(c,"Khôi phục món",Style.TONAL,R.drawable.ic_admin_history,() -> confirm("Khôi phục món",null,"Khôi phục",
-                        () -> vm.write(vm.api().restore(vm.id),false)))
-                : danger(c,"Xóa mềm món",R.drawable.ic_delete,() -> confirm("Xóa mềm món",null,"Xóa mềm",
-                        () -> vm.write(vm.api().delete(vm.id),false)));
+                ? button(d,getString(R.string.admin_food_restore),Style.TONAL,R.drawable.ic_admin_history,() -> confirm(getString(R.string.admin_food_restore),null,
+                        getString(R.string.admin_restore),() -> vm.write(vm.api().restore(vm.id),false)))
+                : danger(d,getString(R.string.admin_food_delete),R.drawable.ic_delete,() -> confirm(getString(R.string.admin_food_delete),null,
+                        getString(R.string.admin_food_delete_short),() -> vm.write(vm.api().delete(vm.id),false)));
         b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT));
         b.setEnabled(!vm.writing);
     }
@@ -254,7 +269,7 @@ public class FoodEditorActivity extends BaseAdminActivity {
             }
             View target=first;
             if(target!=null) scroll.post(() -> scroll.smoothScrollTo(0,Math.max(0,offset(target)-dp(this,16))));
-            snack(errors.size()==1 ? "Có 1 trường cần sửa" : "Có "+errors.size()+" trường cần sửa");
+            snack(getResources().getQuantityString(R.plurals.admin_food_fields_to_fix,errors.size(),errors.size()));
             return;
         }
         vm.save(AdminFoodForm.body(vm.draft));
@@ -273,11 +288,11 @@ public class FoodEditorActivity extends BaseAdminActivity {
     private void updateSave() {
         if(save==null) return;
         save.setEnabled(!vm.writing);
-        save.setText(vm.writing ? "Đang lưu…" : getString(R.string.admin_food_save));
+        save.setText(vm.writing ? getString(R.string.admin_saving) : getString(R.string.admin_food_save));
     }
     private void confirm(String action,String message,String positive,Runnable run) {
         trackDialog(new MaterialAlertDialogBuilder(this).setTitle(action)
-                .setMessage((message==null ? "" : message+"\n\n")+"Món: "+vm.draft.get("name_vi")+"\nID: "+vm.id+"\n\nThao tác được ghi vào nhật ký. Bạn xác nhận?")
-                .setPositiveButton(positive,(d,w) -> run.run()).setNegativeButton("Hủy",null).show());
+                .setMessage((message==null ? "" : message+"\n\n")+getString(R.string.admin_food_confirm_body,vm.draft.get("name_vi"),vm.id))
+                .setPositiveButton(positive,(d,w) -> run.run()).setNegativeButton(R.string.admin_cancel,null).show());
     }
 }

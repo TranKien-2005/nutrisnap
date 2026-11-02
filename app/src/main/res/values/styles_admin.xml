@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kiểu dùng chung cho khu quản trị (Material 3) -->
+<!-- Kiểu dùng chung cho khu quản trị (Material 3). Hướng "bảng điều hành gọn": bề mặt phẳng, bo 12dp,
+     danh sách là một khối có đường kẻ giữa các dòng, không đổ bóng, không gradient. -->
 <resources>
     <style name="Widget.NutriSnap.Admin.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/ns_card</item>
-        <item name="cardCornerRadius">20dp</item>
+        <item name="cardCornerRadius">12dp</item>
         <item name="strokeWidth">0dp</item>
         <item name="android:layout_marginBottom">12dp</item>
+    </style>
+    <!-- Khối chứa các dòng danh sách: dòng bên trong tự có đệm, khối không có đệm -->
+    <style name="Widget.NutriSnap.Admin.Group" parent="Widget.NutriSnap.Admin.Card" />
+    <!-- Tiêu đề nhóm nằm ngoài khối: chữ nhỏ, đậm vừa, màu phụ -->
+    <style name="TextAppearance.NutriSnap.Admin.Section" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <!-- Số đếm ở cuối dòng (việc chờ xử lý, tổng): chữ số đều nhau để cột thẳng -->
+    <style name="TextAppearance.NutriSnap.Admin.Count" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFeatureSettings">tnum</item>
     </style>
     <style name="Widget.NutriSnap.Admin.Badge" parent="">
         <item name="android:layout_width">wrap_content</item>
@@ -13,8 +24,8 @@
         <item name="android:background">@drawable/bg_admin_badge</item>
         <item name="android:paddingStart">10dp</item>
         <item name="android:paddingEnd">10dp</item>
-        <item name="android:paddingTop">3dp</item>
-        <item name="android:paddingBottom">3dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
         <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
         <item name="android:maxLines">1</item>
     </style>

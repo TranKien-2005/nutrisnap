@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuỗi giao diện quản trị (nâng cấp 02/11/2026). Bản tiếng Anh: values-en/admin_ui.xml.
+     Một số chuỗi được kiểm thử giao diện so khớp nguyên văn (androidTest/Admin*Test). -->
+<resources>
+    <!-- Chung -->
+    <string name="admin_nav_more">Thêm</string>
+    <string name="admin_done_logged">Đã thực hiện; thao tác được ghi trong nhật ký</string>
+    <string name="admin_retry">Thử lại</string>
+    <string name="admin_cancel">Hủy</string>
+    <string name="admin_confirm">Xác nhận</string>
+    <string name="admin_close">Đóng</string>
+    <string name="admin_save">Lưu</string>
+    <string name="admin_saving">Đang lưu…</string>
+    <string name="admin_sending">Đang gửi…</string>
+    <string name="admin_add">Thêm</string>
+    <string name="admin_delete">Xóa</string>
+    <string name="admin_restore">Khôi phục</string>
+    <string name="admin_approve">Duyệt</string>
+    <string name="admin_reject">Từ chối</string>
+    <string name="admin_all">Tất cả</string>
+    <string name="admin_unknown">Không rõ</string>
+    <string name="admin_no_data">Chưa có dữ liệu</string>
+    <string name="admin_status_label">Trạng thái</string>
+    <string name="admin_empty_filtered">Không có kết quả phù hợp từ khóa hoặc bộ lọc đang dùng.</string>
+    <string name="admin_empty_section">Không có mục nào cần hiển thị.</string>
+    <string name="admin_page_prev">Trước</string>
+    <string name="admin_page_next">Sau</string>
+    <string name="admin_page_of">Trang %1$d/%2$d</string>
+    <string name="admin_days">%1$d ngày</string>
+    <string name="admin_range">Từ %1$s đến %2$s (giờ Việt Nam)</string>
+    <string name="admin_times">%1$s lượt</string>
+    <string name="admin_search_clear">Xóa từ khóa</string>
+    <string name="admin_filters_open">Mở bộ lọc</string>
+    <string name="admin_filters_close">Thu gọn bộ lọc</string>
+    <string name="admin_filters_active">, đang dùng %1$d bộ lọc</string>
+    <string name="admin_number_error">Nhập một số hợp lệ</string>
+    <string name="admin_reason_required">Lý do bắt buộc (5–500 ký tự)</string>
+    <string name="admin_reason_logged">Lý do được lưu trong nhật ký hệ thống</string>
+    <string name="admin_reason_error">Nhập lý do 5–500 ký tự</string>
+    <string name="admin_step_of">Bước %1$d/%2$d · %3$s</string>
+    <string name="admin_step_now">bước hiện tại</string>
+    <string name="admin_step_done">đã xong</string>
+    <string name="admin_step_next">chưa tới</string>
+    <string name="admin_status_approved">Đã duyệt</string>
+    <string name="admin_status_pending">Chờ duyệt</string>
+    <string name="admin_status_rejected">Từ chối</string>
+    <string name="admin_kcal_per_100g">%1$s kcal/100 g</string>
+
+    <!-- Tổng quan -->
+    <string name="admin_dash_pending">Cần xử lý</string>
+    <string name="admin_dash_pending_loading">Đang đếm…</string>
+    <string name="admin_dash_pending_error">Không tải được số lượng. Mở mục để thử lại.</string>
+    <string name="admin_dash_pending_some">Đang chờ xử lý</string>
+    <string name="admin_dash_pending_none">Không có việc chờ</string>
+    <string name="admin_pending_tickets">Yêu cầu hỗ trợ mới</string>
+    <string name="admin_pending_suggestions">Món đề xuất chờ duyệt</string>
+    <string name="admin_pending_feedback">Phản hồi nhận diện chờ xử lý</string>
+    <string name="admin_pending_chat">Tin bị báo cáo chưa xem</string>
+    <string name="admin_quick_users">Tìm người dùng</string>
+    <string name="admin_dash_numbers">Số liệu %1$d ngày</string>
+    <string name="admin_dash_total_users">Tổng người dùng</string>
+    <string name="admin_dash_all_time">Toàn hệ thống</string>
+    <string name="admin_dash_new_users">Người dùng mới</string>
+    <string name="admin_dash_last_days">%1$d ngày qua</string>
+    <string name="admin_dash_scans">Lượt quét</string>
+    <string name="admin_dash_scans_ok">Quét thành công</string>
+    <string name="admin_dash_scans_ok_hint">nhận diện được món</string>
+    <string name="admin_dash_success_rate">Tỷ lệ quét thành công</string>
+    <string name="admin_dash_no_scans">Chưa có lượt quét</string>
+    <string name="admin_dash_success_detail">%1$d / %2$d lượt quét nhận diện thành công</string>
+    <string name="admin_dash_ai_budget">Ngân sách AI hôm nay</string>
+    <string name="admin_dash_ai_used">%1$s / %2$s yêu cầu</string>
+    <string name="admin_dash_ai_high">Gần hết ngân sách AI hôm nay</string>
+    <string name="admin_dash_daily">Lượt quét theo ngày</string>
+    <string name="admin_dash_no_scans_range">Chưa có lượt quét trong khoảng này</string>
+    <string name="admin_dash_daily_show">Xem số liệu từng ngày</string>
+    <string name="admin_dash_daily_hide">Ẩn số liệu từng ngày</string>
+    <string name="admin_dash_chart_desc">Biểu đồ cột lượt quét theo ngày: %1$d ngày, tổng %2$d lượt</string>
+    <string name="admin_dash_top_foods">Món phổ biến</string>
+
+    <!-- Món ăn -->
+    <string name="admin_foods_search">Tìm theo tên món</string>
+    <string name="admin_food_add">Thêm món</string>
+    <string name="admin_csv_import">Nhập CSV</string>
+    <string name="admin_csv_limit_hint">CSV tối đa 2 MiB / 1.000 dòng. Dữ liệu chỉ được ghi sau khi bạn xem trước và xác nhận.</string>
+    <string name="admin_food_category">Nhóm món</string>
+    <string name="admin_food_review_status">Trạng thái duyệt</string>
+    <string name="admin_food_visibility">Hiển thị</string>
+    <string name="admin_food_active">Món đang dùng</string>
+    <string name="admin_food_deleted_list">Món đã xóa mềm</string>
+    <string name="admin_food_deleted">Đã xóa mềm</string>
+    <string name="admin_food_in_use">Đang dùng</string>
+    <string name="admin_food_needs_verify">Cần xác minh</string>
+    <string name="admin_kind_dish">Món ăn</string>
+    <string name="admin_kind_ingredient">Nguyên liệu</string>
+    <string name="admin_kind_drink">Đồ uống</string>
+    <string name="admin_kind_snack">Ăn vặt</string>
+    <string name="admin_food_new">Thêm món mới</string>
+    <string name="admin_food_edit">Chỉnh sửa món</string>
+    <string name="admin_food_detail">Chi tiết món</string>
+    <string name="admin_food_save_failed">Chưa lưu được</string>
+    <string name="admin_food_saved">Đã lưu</string>
+    <string name="admin_food_saved_notes">Đã lưu. Máy chủ lưu ý:</string>
+    <string name="admin_food_group_basic">Thông tin cơ bản</string>
+    <string name="admin_food_group_nutrition">Dinh dưỡng trên 100 g</string>
+    <string name="admin_food_group_serving">Khẩu phần</string>
+    <string name="admin_food_group_source">Nguồn và kiểm duyệt</string>
+    <string name="admin_food_group_alias">Tên gọi khác (alias)</string>
+    <string name="admin_food_group_status">Trạng thái món</string>
+    <string name="admin_food_group_danger">Ẩn món khỏi danh mục</string>
+    <string name="admin_food_group_restore">Khôi phục món</string>
+    <string name="admin_food_name">Tên món</string>
+    <string name="admin_food_name_vi">Tên món tiếng Việt *</string>
+    <string name="admin_food_name_en">Tên tiếng Anh (tùy chọn)</string>
+    <string name="admin_food_code">Mã món *</string>
+    <string name="admin_food_code_hint">Mã món (chữ thường, số, dấu -)</string>
+    <string name="admin_food_code_helper">Chữ thường không dấu, số và dấu -, ví dụ pho-bo</string>
+    <string name="admin_food_code_example">Ví dụ: pho-bo</string>
+    <string name="admin_food_category_required">Nhóm món *</string>
+    <string name="admin_food_category_helper">Ví dụ: mon-nuoc, com, do-uong</string>
+    <string name="admin_food_kind">Loại</string>
+    <string name="admin_food_kcal">Năng lượng</string>
+    <string name="admin_food_protein">Protein</string>
+    <string name="admin_food_carb">Carb</string>
+    <string name="admin_food_fat">Chất béo</string>
+    <string name="admin_food_kcal_required">Năng lượng *</string>
+    <string name="admin_food_protein_required">Protein *</string>
+    <string name="admin_food_carb_required">Carb *</string>
+    <string name="admin_food_fat_required">Chất béo *</string>
+    <string name="admin_food_fiber">Chất xơ</string>
+    <string name="admin_food_sodium">Natri</string>
+    <string name="admin_food_macro_hint">* bắt buộc. Tổng protein + carb + fat tối đa 100,5 g.</string>
+    <string name="admin_food_serving_required">Khẩu phần mặc định *</string>
+    <string name="admin_food_serving_label">Tên khẩu phần (tùy chọn)</string>
+    <string name="admin_food_serving_helper">Ví dụ: 1 tô, 1 đĩa</string>
+    <string name="admin_food_source">Nguồn dữ liệu</string>
+    <string name="admin_food_source_vn">Bảng TP Việt Nam</string>
+    <string name="admin_food_source_custom">Tự nhập</string>
+    <string name="admin_food_source_recipe">Công thức</string>
+    <string name="admin_food_source_ref">Nguồn tham chiếu</string>
+    <string name="admin_food_source_ref_required">Nguồn tham chiếu *</string>
+    <string name="admin_food_source_ref_helper">Tên bảng, đường dẫn hoặc ghi chú nguồn số liệu</string>
+    <string name="admin_food_needs_verify_switch">Cần xác minh lại số liệu</string>
+    <string name="admin_food_allergens">Thành phần dễ gây dị ứng</string>
+    <string name="admin_food_allergens_long">Thành phần dễ gây dị ứng / hạn chế ăn</string>
+    <string name="admin_food_allergens_hint">Chọn các nguyên liệu có trong món.</string>
+    <string name="admin_food_plain_note">Nội dung được hiển thị như văn bản thuần. Máy chủ kiểm tra lại toàn bộ khi lưu.</string>
+    <string name="admin_food_no_alias">Chưa có tên gọi khác.</string>
+    <string name="admin_food_alias_delete">Xóa alias</string>
+    <string name="admin_food_alias_delete_msg">Xóa tên gọi khác \"%1$s\" khỏi món?</string>
+    <string name="admin_food_alias_delete_desc">Xóa alias: %1$s</string>
+    <string name="admin_food_alias_new">Alias mới (1–120 ký tự)</string>
+    <string name="admin_food_alias_error">Nhập 1–120 ký tự</string>
+    <string name="admin_food_restore">Khôi phục món</string>
+    <string name="admin_food_restore_hint">Khôi phục để món xuất hiện lại trong tìm kiếm của người dùng.</string>
+    <string name="admin_food_delete">Xóa mềm món</string>
+    <string name="admin_food_delete_short">Xóa mềm</string>
+    <string name="admin_food_delete_hint">Xóa mềm ẩn món khỏi tìm kiếm; có thể khôi phục sau. Nhật ký bữa ăn cũ không bị ảnh hưởng.</string>
+    <string name="admin_food_confirm_body">Món: %1$s\nID: %2$d\n\nThao tác được ghi vào nhật ký. Bạn xác nhận?</string>
+    <plurals name="admin_food_fields_to_fix">
+        <item quantity="other">Có %1$d trường cần sửa</item>
+    </plurals>
+    <string-array name="admin_food_tags">
+        <item>Thịt</item>
+        <item>Gia cầm</item>
+        <item>Cá</item>
+        <item>Hải sản có vỏ</item>
+        <item>Trứng</item>
+        <item>Sữa</item>
+        <item>Đậu phộng</item>
+        <item>Hạt cây</item>
+        <item>Đậu nành</item>
+        <item>Gluten</item>
+        <item>Mè (vừng)</item>
+    </string-array>
+
+    <!-- CSV -->
+    <string name="admin_csv_preview">Xem trước CSV</string>
+    <string name="admin_csv_step_pick">Chọn file</string>
+    <string name="admin_csv_step_preview">Xem trước</string>
+    <string name="admin_csv_step_confirm">Xác nhận</string>
+    <string name="admin_csv_checking">Đang kiểm tra file CSV…</string>
+    <string name="admin_csv_pick_other">Chọn file khác</string>
+    <string name="admin_csv_close">Đóng xem trước</string>
+    <string name="admin_csv_not_written">Chưa ghi dữ liệu</string>
+    <string name="admin_csv_count_add">Thêm mới: %1$d</string>
+    <string name="admin_csv_count_update">Cập nhật: %1$d</string>
+    <string name="admin_csv_count_error">Lỗi: %1$d</string>
+    <string name="admin_csv_count_warning">Cảnh báo: %1$d</string>
+    <string name="admin_csv_has_errors">Có dòng lỗi nên chưa thể nhập. Sửa file CSV rồi chọn lại.</string>
+    <string name="admin_csv_expired">Bản xem trước không còn hiệu lực. Chọn lại file để kiểm tra lại.</string>
+    <string name="admin_csv_filter_all">Tất cả (%1$d)</string>
+    <string name="admin_csv_filter_add">Thêm mới (%1$d)</string>
+    <string name="admin_csv_filter_update">Cập nhật (%1$d)</string>
+    <string name="admin_csv_filter_error">Lỗi (%1$d)</string>
+    <string name="admin_csv_filter_warning">Cảnh báo (%1$d)</string>
+    <string name="admin_csv_search">Tìm mã hoặc nội dung dòng</string>
+    <string name="admin_csv_search_desc">Lọc dòng xem trước</string>
+    <string name="admin_csv_no_match">Không có dòng phù hợp bộ lọc.</string>
+    <string name="admin_csv_cancel">Hủy xem trước</string>
+    <string name="admin_csv_invalid">Bản xem trước có lỗi hoặc đã hết hạn; chọn lại file</string>
+    <string name="admin_csv_confirm_title">Nhập CSV vào danh mục chung</string>
+    <string name="admin_csv_confirm_message">Sẽ thêm %1$d món mới và cập nhật %2$d món (%3$d dòng đã xem trước, bao gồm dòng đang ẩn bởi bộ lọc).\n\nDữ liệu được ghi vào danh mục dùng chung và lưu trong nhật ký. Xác nhận ghi?</string>
+    <string name="admin_csv_confirm">Xác nhận nhập</string>
+    <string name="admin_csv_action_add">Thêm mới</string>
+    <string name="admin_csv_action_update">Cập nhật</string>
+    <string name="admin_csv_action_error">Lỗi</string>
+    <string name="admin_csv_action_warning">Cảnh báo</string>
+    <string name="admin_csv_row_title">Dòng %1$s · %2$s</string>
+    <string name="admin_csv_no_code">(không có mã)</string>
+    <string name="admin_csv_row_error">Lỗi: %1$s</string>
+    <string name="admin_csv_row_warning">Cảnh báo: %1$s</string>
+    <string name="admin_csv_row_duplicate">Gần trùng: %1$s</string>
+    <string name="admin_csv_read_error">Không đọc được CSV hoặc file vượt 2 MiB. Chọn lại file.</string>
+
+    <!-- Người dùng -->
+    <string name="admin_users_search">Tìm tên hoặc email</string>
+    <string name="admin_user_role">Vai trò</string>
+    <string name="admin_user_account_status">Trạng thái tài khoản</string>
+    <string name="admin_user_active_filter">Đang hoạt động</string>
+    <string name="admin_user_active">Hoạt động</string>
+    <string name="admin_user_locked">Đang khóa</string>
+    <string name="admin_user_created">Tạo ngày %1$s</string>
+    <string name="admin_role_user">Người dùng</string>
+    <string name="admin_role_support">Hỗ trợ</string>
+    <string name="admin_role_content">Quản trị nội dung</string>
+    <string name="admin_role_super">Quản trị cấp cao</string>
+    <string name="admin_user_back">Danh sách người dùng</string>
+    <string name="admin_user_back_desc">Đóng chi tiết, quay lại danh sách người dùng</string>
+    <string name="admin_user_id">Mã người dùng</string>
+    <string name="admin_user_email">Email</string>
+    <string name="admin_user_status">Trạng thái</string>
+    <string name="admin_user_created_label">Ngày tạo</string>
+    <string name="admin_user_actions">Thao tác quản trị</string>
+    <string name="admin_user_view_only">Vai trò của bạn chỉ được xem thông tin tài khoản này.</string>
+    <string name="admin_user_actions_hint">Mỗi thao tác cần xác nhận kèm lý do và được ghi vào nhật ký hệ thống.</string>
+    <string name="admin_user_reset">Gửi email đặt lại mật khẩu</string>
+    <string name="admin_user_change_role">Đổi vai trò</string>
+    <string name="admin_user_unlock">Mở khóa tài khoản</string>
+    <string name="admin_user_unlock_short">Mở khóa</string>
+    <string name="admin_user_lock">Khóa tài khoản</string>
+    <string name="admin_user_lock_short">Khóa</string>
+    <string name="admin_user_pick_role">Chọn vai trò mới</string>
+    <string name="admin_user_role_change">Đổi vai trò: %1$s → %2$s</string>
+    <string name="admin_user_confirm_title">Xác nhận tác động tài khoản</string>
+
+    <!-- Nhật ký -->
+    <string name="admin_audit_search">Hành động, vd. food.update</string>
+    <string name="admin_audit_actor">ID người thao tác (UUID)</string>
+    <string name="admin_audit_entity">Đối tượng (entity), ví dụ food</string>
+    <string name="admin_audit_from">Từ thời điểm</string>
+    <string name="admin_audit_to">Đến thời điểm</string>
+    <string name="admin_audit_from_hint">ISO có múi giờ, ví dụ 2026-10-01T00:00:00+07:00</string>
+    <string name="admin_audit_to_hint">ISO có múi giờ, ví dụ 2026-10-31T23:59:59+07:00</string>
+    <string name="admin_audit_target">Đối tượng: %1$s</string>
+    <string name="admin_audit_actor_value">Người thao tác: %1$s</string>
+    <string name="admin_audit_no_diff">Không có thay đổi trước/sau</string>
+    <string name="admin_audit_show_diff">Xem thay đổi (%1$d trường)</string>
+    <string name="admin_audit_hide_diff">Ẩn thay đổi</string>
+    <string name="admin_audit_diff_desc">%1$s. Trước: %2$s. Sau: %3$s</string>
+
+    <!-- Hỗ trợ (A14) -->
+    <string name="admin_ticket_open">Mới</string>
+    <string name="admin_ticket_in_progress">Đang xử lý</string>
+    <string name="admin_ticket_done">Hoàn tất</string>
+    <string name="admin_ticket_type_bug">Sự cố</string>
+    <string name="admin_ticket_type_feedback">Góp ý</string>
+    <string name="admin_ticket_needs_reply">Cần trả lời</string>
+    <string name="admin_ticket_title">Yêu cầu #%1$d</string>
+    <string name="admin_ticket_back">Danh sách yêu cầu</string>
+    <string name="admin_ticket_load_error">Không tải được yêu cầu</string>
+    <string name="admin_ticket_resolved_at">Hoàn tất lúc %1$s</string>
+    <string name="admin_ticket_messages">Trao đổi</string>
+    <string name="admin_ticket_no_messages">Chưa có trao đổi nào.</string>
+    <string name="admin_ticket_from_admin">Hỗ trợ</string>
+    <string name="admin_ticket_from_user">Người dùng</string>
+    <string name="admin_ticket_closed_note">Yêu cầu đã hoàn tất. Mở lại nếu cần trả lời tiếp.</string>
+    <string name="admin_ticket_reopen">Mở lại yêu cầu</string>
+    <string name="admin_ticket_reply_title">Trả lời</string>
+    <string name="admin_ticket_reply_hint">Nội dung trả lời người dùng</string>
+    <string name="admin_ticket_reply_helper">Người dùng nhận thông báo khi bạn gửi; yêu cầu chuyển sang Đang xử lý.</string>
+    <string name="admin_ticket_reply_error">Nhập nội dung 1–2000 ký tự</string>
+    <string name="admin_ticket_mark_done">Đánh dấu hoàn tất</string>
+    <string name="admin_ticket_done_confirm">Người dùng sẽ nhận thông báo yêu cầu đã hoàn tất và không gửi thêm tin vào yêu cầu này được nữa. Bạn vẫn có thể mở lại sau.</string>
+    <string name="admin_ticket_send">Gửi trả lời</string>
+
+    <!-- Duyệt món đề xuất (A05) -->
+    <string name="admin_sugg_nutrition">%1$s kcal · P %2$s · C %3$s · F %4$s /100 g</string>
+    <string name="admin_sugg_duplicates">Có thể trùng: %1$s</string>
+    <string name="admin_sugg_merge">Gộp vào món đã có</string>
+    <string name="admin_sugg_approve_title">Duyệt vào danh mục chung</string>
+    <string name="admin_sugg_reason_helper">Người đề xuất sẽ thấy lý do này</string>
+    <string name="admin_sugg_reject_title">Từ chối: %1$s</string>
+    <string name="admin_sugg_merge_title">Gộp vào món</string>
+
+    <!-- Phản hồi nhận diện (A06) -->
+    <string name="admin_fb_pending">Chờ xử lý</string>
+    <string name="admin_fb_accepted">Đã nhận</string>
+    <string name="admin_fb_rejected">Đã từ chối</string>
+    <string name="admin_fb_export">Xuất tập huấn luyện (ZIP)</string>
+    <string name="admin_fb_ai_label">AI nhận là</string>
+    <string name="admin_fb_user_label">Người dùng sửa thành</string>
+    <string name="admin_fb_consent">Đồng ý dùng để huấn luyện</string>
+    <string name="admin_fb_no_consent">Không có đồng ý: không xem/xuất ảnh</string>
+    <string name="admin_fb_view_image">Xem ảnh</string>
+    <string name="admin_fb_accept">Nhận</string>
+    <string name="admin_fb_in_training">Trong tập huấn luyện</string>
+    <string name="admin_fb_correct_label">Nhãn đúng</string>
+    <string name="admin_fb_add_training">Đưa vào tập huấn luyện</string>
+    <string name="admin_fb_no_consent_note">Người dùng không đồng ý nên không thể đưa vào tập huấn luyện.</string>
+    <string name="admin_fb_accept_title">Nhận phản hồi</string>
+    <string name="admin_fb_label_error">Nhập nhãn đúng</string>
+    <string name="admin_fb_image_error">Không tải được ảnh</string>
+    <string name="admin_fb_image_desc">Ảnh bữa ăn: AI nhận %1$s, người dùng sửa thành %2$s</string>
+
+    <!-- Giám sát AI (A07) -->
+    <string name="admin_ai_overview">Tổng quan %1$d ngày</string>
+    <string name="admin_ai_calls">Lượt gọi AI</string>
+    <string name="admin_ai_edit_rate">Tỷ lệ chỉnh sửa</string>
+    <string name="admin_ai_edit_rate_hint">Món AI gợi ý mà người dùng đổi tên / tổng món có nhãn AI.</string>
+    <string name="admin_ai_by_kind">Theo loại yêu cầu</string>
+    <string name="admin_ai_total">Tổng</string>
+    <string name="admin_ai_success">Thành công</string>
+    <string name="admin_ai_error">Lỗi</string>
+    <string name="admin_ai_quota">Hết hạn mức</string>
+    <string name="admin_ai_fallback">Mô hình dự phòng</string>
+    <string name="admin_ai_latency">Độ trễ TB / p95</string>
+    <string name="admin_ai_errors">Mã lỗi thường gặp</string>
+    <string name="admin_ai_kind_recognize">Nhận diện ảnh</string>
+    <string name="admin_ai_kind_chat">Chatbot</string>
+    <string name="admin_ai_kind_menu">Thực đơn</string>
+    <string name="admin_ai_kind_review">Nhận xét</string>
+
+    <!-- Tin bị báo cáo (A08) -->
+    <string name="admin_chat_hint">Chỉ hiển thị tin đã bị báo cáo, không kèm danh tính người dùng.</string>
+    <string name="admin_chat_unreviewed">Chưa xem</string>
+    <string name="admin_chat_from_ai">Tin của trợ lý</string>
+    <string name="admin_chat_from_user">Tin của người dùng</string>
+    <string name="admin_chat_reason">Lý do báo cáo</string>
+    <string name="admin_chat_time">Thời điểm</string>
+    <string name="admin_chat_mark">Đánh dấu đã xem</string>
+    <string name="admin_chat_reviewed">Đã xem</string>
+
+    <!-- Cấu hình, prompt (A13, A08) -->
+    <string name="admin_settings_hint">Máy chủ kiểm tra kiểu và khoảng giá trị khi lưu. Thay đổi có hiệu lực trong tối đa 60 giây.</string>
+    <string name="admin_settings_values">Giá trị cấu hình</string>
+    <string name="admin_settings_default">Mặc định trong mã</string>
+    <string name="admin_settings_edit">Sửa cấu hình</string>
+    <string name="admin_settings_plain_helper">Văn bản thuần; quy tắc an toàn cố định vẫn được nối sau.</string>
+    <string name="admin_settings_json_helper">Giá trị JSON: số, true/false, mảng hoặc đối tượng.</string>
+    <string name="admin_settings_json_error">Giá trị JSON không hợp lệ</string>
+    <string name="admin_setting_chatbot_enabled">Bật chatbot (true/false)</string>
+    <string name="admin_setting_daily_chat_limit">Tin nhắn mỗi người/ngày</string>
+    <string name="admin_setting_chat_max_chars">Độ dài tối đa một tin</string>
+    <string name="admin_setting_chat_history_turns">Số lượt hội thoại gửi kèm</string>
+    <string name="admin_setting_chat_refuse_topics">Chủ đề từ chối (mảng JSON)</string>
+    <string name="admin_setting_chat_system_prompt">System prompt</string>
+    <string name="admin_setting_daily_scan_limit">Lượt quét mỗi người/ngày</string>
+    <string name="admin_setting_menu_daily_limit">Lượt gợi ý thực đơn/ngày</string>
+    <string name="admin_setting_ai_daily_budget">Ngân sách yêu cầu AI/ngày</string>
+    <string name="admin_setting_min_kcal">Calo tối thiểu (JSON male/female)</string>
+    <string name="admin_setting_crisis_support">Hỗ trợ khủng hoảng (JSON)</string>
+    <string name="admin_setting_kcal_ratio">Ngưỡng cảnh báo kcal (tỷ lệ)</string>
+    <string name="admin_setting_kcal_abs">Ngưỡng cảnh báo kcal (tuyệt đối)</string>
+    <string name="admin_prompt_versions">Phiên bản system prompt</string>
+    <string name="admin_prompt_hint">Quy tắc an toàn cố định luôn được nối sau prompt và không chỉnh được ở đây.</string>
+    <string name="admin_prompt_preview">Xem trước</string>
+    <string name="admin_prompt_restore">Khôi phục</string>
+    <string name="admin_prompt_restore_confirm">Khôi phục phiên bản này làm prompt đang dùng? Hệ thống tạo phiên bản mới, không xóa lịch sử.</string>
+    <string name="admin_prompt_preview_error">Không xem trước được</string>
+    <string name="admin_prompt_preview_title">Prompt gửi cho AI</string>
+
+    <!-- Báo cáo (A11) -->
+    <string name="admin_report_week">Theo tuần</string>
+    <string name="admin_report_month">Theo tháng</string>
+    <string name="admin_report_export">Xuất CSV ẩn danh</string>
+    <string name="admin_report_quality">Chất lượng AI</string>
+    <string name="admin_report_by_week">Theo tuần</string>
+    <string name="admin_report_by_month">Theo tháng</string>
+    <string name="admin_report_week_from">Tuần từ %1$s</string>
+    <string name="admin_report_month_from">Tháng từ %1$s</string>
+    <string name="admin_report_period_meta">%1$s người dùng mới · %2$s lượt quét · %3$s thành công</string>
+    <string name="admin_export_running">Đang tạo file…</string>
+    <string name="admin_export_error">Không xuất được</string>
+    <string name="admin_export_saved">Đã lưu file</string>
+    <string name="admin_export_save_error">Không lưu được file</string>
+    <string name="admin_section_tickets">Hỗ trợ người dùng</string>
+    <string name="admin_section_suggestions">Duyệt món đề xuất</string>
+    <string name="admin_section_feedback">Phản hồi nhận diện</string>
+    <string name="admin_section_ai">Giám sát AI</string>
+    <string name="admin_section_chat">Tin nhắn bị báo cáo</string>
+    <string name="admin_section_settings">Cấu hình và chatbot</string>
+    <string name="admin_section_reports">Báo cáo</string>
+    <plurals name="admin_results">
+        <item quantity="other">%1$d kết quả</item>
+    </plurals>
+    <plurals name="admin_csv_commit">
+        <item quantity="other">Nhập %1$d dòng</item>
+    </plurals>
+    <plurals name="admin_csv_more">
+        <item quantity="other">Hiển thị thêm (còn %1$d dòng)</item>
+    </plurals>
+    <string name="admin_ticket_done_short">Hoàn tất</string>
+</resources>

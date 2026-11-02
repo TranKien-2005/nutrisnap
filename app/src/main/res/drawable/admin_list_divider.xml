@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Đường kẻ giữa các dòng trong một khối danh sách quản trị, thụt lề theo chữ -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="16dp">
+    <shape android:shape="rectangle">
+        <size android:height="1dp" />
+        <solid android:color="@color/admin_outline_variant" />
+    </shape>
+</inset>

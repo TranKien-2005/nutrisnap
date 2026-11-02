@@ -22,10 +22,15 @@ public class AdminSectionViewModel extends ViewModel {
     public final MutableLiveData<Resource<JsonObject>> page = new MutableLiveData<>();
     public final MutableLiveData<Resource<JsonObject>> prompts = new MutableLiveData<>();
     public final MutableLiveData<Event<Resource<JsonObject>>> mutation = new MutableLiveData<>();
-    private int request;
+    /** Yêu cầu hỗ trợ đang mở (A14); 0: đang xem danh sách. Bản nháp trả lời giữ khi xoay màn hình. */
+    public final MutableLiveData<Resource<JsonObject>> ticket = new MutableLiveData<>();
+    public long ticketId;
+    public String replyDraft = "";
+    private int request, ticketRequest;
     private final Runnable cleaner = () -> {
-        request++; repositoryCancel();
-        page.postValue(null); prompts.postValue(null); mutation.postValue(null); writing = false;
+        request++; ticketRequest++; repositoryCancel();
+        page.postValue(null); prompts.postValue(null); mutation.postValue(null); ticket.postValue(null);
+        ticketId = 0; replyDraft = ""; writing = false;
     };
     public AdminSectionViewModel() { this(ServiceLocator.admin()); }
     public AdminSectionViewModel(AdminRepository repository) { this.repository = repository; AdminMemory.register(cleaner); }
@@ -51,18 +56,28 @@ public class AdminSectionViewModel extends ViewModel {
             default: repository.execute(repository.api.reports(from(), to(), group), listener);
         }
     }
-    /** Không tự gửi lại thao tác ghi; thành công mới tải lại danh sách. */
-    public void write(Call<JsonObject> call) {
+    public void openTicket(long id) {
+        ticketId = id;
+        int n = ++ticketRequest;
+        ticket.setValue(Resource.loading());
+        repository.execute(repository.api.ticket(id), r -> { if (n == ticketRequest) ticket.setValue(r); });
+    }
+    public void closeTicket() { ticketRequest++; ticketId = 0; replyDraft = ""; ticket.setValue(null); }
+    /** Không tự gửi lại thao tác ghi; thành công mới tải lại danh sách (và yêu cầu đang mở). */
+    public void write(Call<JsonObject> call) { write(call, false); }
+    /** clearDraft: xóa bản nháp trả lời khi gửi thành công (lỗi thì giữ để gửi lại). */
+    public void write(Call<JsonObject> call, boolean clearDraft) {
         if (writing) return;
         writing = true;
         repository.execute(call, r -> {
             writing = false;
+            if (r.status == Resource.Status.SUCCESS && clearDraft) replyDraft = "";
             mutation.setValue(new Event<>(r));
-            if (r.status == Resource.Status.SUCCESS) load();
+            if (r.status == Resource.Status.SUCCESS) { load(); if (ticketId != 0) openTicket(ticketId); }
         });
     }
     public Call<ResponseBody> exportCall() {
         return section.equals("feedback") ? repository.api.exportTraining() : repository.api.exportReport(from(), to(), group);
     }
-    @Override protected void onCleared() { request++; AdminMemory.remove(cleaner); }
+    @Override protected void onCleared() { request++; ticketRequest++; AdminMemory.remove(cleaner); }
 }

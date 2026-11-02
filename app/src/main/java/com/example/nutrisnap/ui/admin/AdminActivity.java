@@ -71,12 +71,13 @@ public class AdminActivity extends BaseAdminActivity {
         vm.page.observe(this, r -> { if (!handleError(r) && access != null) render(); });
         vm.preview.observe(this, r -> { if (!handleError(r) && access != null) render(); });
         vm.detail.observe(this, r -> { if (!handleError(r) && access != null) render(); });
+        vm.pending.observe(this, p -> { if (access != null && vm.section.equals("dashboard")) render(); });
         vm.mutation.observe(this, event -> {
             if (event == null) return;
             Resource<JsonObject> r = event.getIfNotHandled();
             if (r == null || handleError(r)) return;
             // Toast không chặn chạm: bấm lại ngay (vd. thử lại sau lỗi mạng) không bị lớp thông báo che.
-            Toast.makeText(this, r.error == null ? "Đã thực hiện; thao tác được ghi trong nhật ký" : r.error.message, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, r.error == null ? getString(R.string.admin_done_logged) : r.error.message, Toast.LENGTH_LONG).show();
             if (access != null) render();
         });
     }
@@ -87,16 +88,18 @@ public class AdminActivity extends BaseAdminActivity {
         buildNav(access.menu());
         buildHeader(); bar.setTitle(label(vm.section));
         vm.load();
+        // load() có thể gặp 403 ngay (fake đồng bộ hoặc cache) và denied() đã đặt access = null.
+        if (access != null && vm.section.equals("dashboard")) vm.loadPending(access.moreSections());
     }
 
     // ---------- Điều hướng ----------
-    private static String label(String key) {
+    private String label(String key) {
         switch (key) {
-            case "foods": return "Món ăn";
-            case "users": return "Người dùng";
-            case "audit-logs": return "Nhật ký";
-            case "more": return "Thêm";
-            default: return "Tổng quan";
+            case "foods": return getString(R.string.admin_nav_foods);
+            case "users": return getString(R.string.admin_nav_users);
+            case "audit-logs": return getString(R.string.admin_nav_audit);
+            case "more": return getString(R.string.admin_nav_more);
+            default: return getString(R.string.admin_nav_dashboard);
         }
     }
     private static int navId(String key) {
@@ -145,6 +148,7 @@ public class AdminActivity extends BaseAdminActivity {
         vm.filtersOpen = false; previewLimit = PREVIEW_PAGE;
         // select() đưa trang về loading trước khi vẽ: không hiện dữ liệu của tab trước.
         vm.select(section);
+        if (access != null && section.equals("dashboard")) vm.loadPending(access.moreSections());
         buildHeader(); bar.setTitle(label(section));
         scroll.scrollTo(0, 0);
     }
@@ -166,25 +170,24 @@ public class AdminActivity extends BaseAdminActivity {
             case "dashboard": dashboardHeader(); break;
             case "more": return;
             case "foods":
-                search("Tìm theo tên món");
+                search(getString(R.string.admin_foods_search));
                 if (access.allows("foods.write")) {
-                    space(header, 12);
+                    space(header, 8);
                     LinearLayout actions = hrow(header);
-                    MaterialButton add = button(actions, "Thêm món", Style.FILLED, R.drawable.ic_add,
+                    MaterialButton add = button(actions, getString(R.string.admin_food_add), Style.FILLED, R.drawable.ic_add,
                             () -> startActivity(new Intent(this, FoodEditorActivity.class)));
                     weight(add, 1, 0);
                     if (access.allows("foods.import")) {
-                        MaterialButton csv = button(actions, "Nhập CSV", Style.TONAL, R.drawable.ic_upload, this::pickCsv);
+                        MaterialButton csv = button(actions, getString(R.string.admin_csv_import), Style.OUTLINED, R.drawable.ic_upload, this::pickCsv);
                         weight(csv, 1, 8);
-                        caption(header, "CSV tối đa 2 MiB / 1.000 dòng. Dữ liệu chỉ được ghi sau khi bạn xem trước và xác nhận.")
-                                .setPadding(0, dp(this, 6), 0, 0);
+                        caption(header, getString(R.string.admin_csv_limit_hint)).setPadding(0, dp(this, 4), 0, 0);
                     }
                 }
                 break;
-            case "users": search("Tìm tên hoặc email"); break;
-            default: search("Hành động, vd. food.update");
+            case "users": search(getString(R.string.admin_users_search)); break;
+            default: search(getString(R.string.admin_audit_search));
         }
-        space(header, 12);
+        space(header, 8);
     }
     private void dashboardHeader() {
         MaterialButtonToggleGroup group = new MaterialButtonToggleGroup(this);
@@ -193,7 +196,7 @@ public class AdminActivity extends BaseAdminActivity {
         for (int i = 0; i < 2; i++) {
             int days = i == 0 ? 7 : 30;
             MaterialButton b = (MaterialButton) getLayoutInflater().inflate(R.layout.admin_button_segment, group, false);
-            b.setText(days + " ngày");
+            b.setText(getString(R.string.admin_days, days));
             group.addView(b);
             b.setId(View.generateViewId()); ids[i] = b.getId();
             weight(b, 1, 0);
@@ -212,7 +215,7 @@ public class AdminActivity extends BaseAdminActivity {
     private String rangeText() {
         LocalDate today = LocalDate.now(ZoneId.of("Asia/Ho_Chi_Minh"));
         DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "Từ " + today.minusDays(vm.days - 1).format(f) + " đến " + today.format(f) + " (giờ Việt Nam)";
+        return getString(R.string.admin_range, today.minusDays(vm.days - 1).format(f), today.format(f));
     }
     private void search(String hint) {
         View v = LayoutInflater.from(this).inflate(R.layout.admin_search, header, false);
@@ -227,7 +230,7 @@ public class AdminActivity extends BaseAdminActivity {
         });
         edit.setOnEditorActionListener((t, action, e) -> { if (action == EditorInfo.IME_ACTION_SEARCH) { apply(); return true; } return false; });
         layout.setEndIconOnClickListener(w -> { edit.setText(""); apply(); });
-        layout.setEndIconContentDescription("Xóa từ khóa");
+        layout.setEndIconContentDescription(getString(R.string.admin_search_clear));
         LinearLayout panel = v.findViewById(R.id.adminFilterPanel);
         filterFields(v.findViewById(R.id.adminFilterFields));
         panel.setVisibility(vm.filtersOpen ? View.VISIBLE : View.GONE);
@@ -248,22 +251,25 @@ public class AdminActivity extends BaseAdminActivity {
     }
     private void filterFields(LinearLayout p) {
         if (vm.section.equals("foods")) {
-            field(p, "Nhóm món", vm.category, v -> vm.category = v);
-            choices(p, "Trạng thái duyệt", new String[]{"","approved","pending","rejected"},
-                    new String[]{"Tất cả","Đã duyệt","Chờ duyệt","Từ chối"}, vm.filter, v -> vm.filter = v);
-            choices(p, "Hiển thị", new String[]{"false","true"}, new String[]{"Món đang dùng","Món đã xóa mềm"}, vm.deleted, v -> vm.deleted = v);
+            field(p, getString(R.string.admin_food_category), vm.category, v -> vm.category = v);
+            choices(p, getString(R.string.admin_food_review_status), new String[]{"","approved","pending","rejected"},
+                    new String[]{getString(R.string.admin_all), getString(R.string.admin_status_approved), getString(R.string.admin_status_pending),
+                            getString(R.string.admin_status_rejected)}, vm.filter, v -> vm.filter = v);
+            choices(p, getString(R.string.admin_food_visibility), new String[]{"false","true"},
+                    new String[]{getString(R.string.admin_food_active), getString(R.string.admin_food_deleted_list)}, vm.deleted, v -> vm.deleted = v);
         } else if (vm.section.equals("users")) {
             String[] values = {"","user","support","content_admin","super_admin"};
-            String[] labels = new String[values.length]; labels[0] = "Tất cả";
-            for (int i = 1; i < values.length; i++) labels[i] = roleLabel(values[i]);
-            choices(p, "Vai trò", values, labels, vm.filter, v -> vm.filter = v);
-            choices(p, "Trạng thái tài khoản", new String[]{"","false","true"},
-                    new String[]{"Tất cả","Đang hoạt động","Đang khóa"}, vm.category, v -> vm.category = v);
+            String[] labels = new String[values.length]; labels[0] = getString(R.string.admin_all);
+            for (int i = 1; i < values.length; i++) labels[i] = roleLabel(this, values[i]);
+            choices(p, getString(R.string.admin_user_role), values, labels, vm.filter, v -> vm.filter = v);
+            choices(p, getString(R.string.admin_user_account_status), new String[]{"","false","true"},
+                    new String[]{getString(R.string.admin_all), getString(R.string.admin_user_active_filter), getString(R.string.admin_user_locked)},
+                    vm.category, v -> vm.category = v);
         } else {
-            field(p, "ID người thao tác (UUID)", vm.actor, v -> vm.actor = v);
-            field(p, "Đối tượng (entity), ví dụ food", vm.entity, v -> vm.entity = v);
-            box(p, "Từ thời điểm", vm.from, v -> vm.from = v).setHelperText("ISO có múi giờ, ví dụ 2026-10-01T00:00:00+07:00");
-            box(p, "Đến thời điểm", vm.to, v -> vm.to = v).setHelperText("ISO có múi giờ, ví dụ 2026-10-31T23:59:59+07:00");
+            field(p, getString(R.string.admin_audit_actor), vm.actor, v -> vm.actor = v);
+            field(p, getString(R.string.admin_audit_entity), vm.entity, v -> vm.entity = v);
+            box(p, getString(R.string.admin_audit_from), vm.from, v -> vm.from = v).setHelperText(getString(R.string.admin_audit_from_hint));
+            box(p, getString(R.string.admin_audit_to), vm.to, v -> vm.to = v).setHelperText(getString(R.string.admin_audit_to_hint));
         }
     }
     private int activeFilters() {
@@ -280,7 +286,8 @@ public class AdminActivity extends BaseAdminActivity {
         int n = activeFilters();
         filterToggle.setText(n == 0 ? getString(R.string.admin_filters) : getString(R.string.admin_filters) + " · " + n);
         filterToggle.setIconResource(vm.filtersOpen ? R.drawable.ic_expand_less : R.drawable.ic_tune);
-        filterToggle.setContentDescription((vm.filtersOpen ? "Thu gọn bộ lọc" : "Mở bộ lọc") + (n == 0 ? "" : ", đang dùng " + n + " bộ lọc"));
+        filterToggle.setContentDescription(getString(vm.filtersOpen ? R.string.admin_filters_close : R.string.admin_filters_open)
+                + (n == 0 ? "" : getString(R.string.admin_filters_active, n)));
     }
     private void apply() {
         hideKeyboard();
@@ -304,7 +311,8 @@ public class AdminActivity extends BaseAdminActivity {
         closeDetail.setEnabled(detailOpen);
         if (vm.section.equals("dashboard")) { dashboard(); return; }
         if (vm.section.equals("more")) {
-            for (String s : access.moreSections()) row(body, Access.sectionLabel(s), null,
+            LinearLayout list = group(body);
+            for (String s : access.moreSections()) row(list, sectionTitle(this, s), null,
                     () -> startActivity(new Intent(this, AdminSectionActivity.class).putExtra(AdminSectionActivity.EXTRA_SECTION, s)));
             return;
         }
@@ -315,138 +323,227 @@ public class AdminActivity extends BaseAdminActivity {
         JsonArray items = rows(r.data,"items");
         JsonElement totalValue = r.data.get("total");
         int total = totalValue != null && totalValue.isJsonPrimitive() ? totalValue.getAsInt() : items.size();
-        int pages = Math.max(1, (total + 19) / 20);
-        if (items.size() == 0) { state(body, State.EMPTY, getString(R.string.admin_empty), null, null); return; }
-        caption(body, total + " kết quả · Trang " + (vm.offset/20+1) + "/" + pages).setPadding(0, 0, 0, dp(this, 8));
+        if (items.size() == 0) {
+            // Rỗng do bộ lọc khác rỗng do chưa có dữ liệu: chỉ đưa nút xóa bộ lọc khi thật sự đang lọc.
+            boolean filtered = activeFilters() > 0 || !vm.query.trim().isEmpty();
+            if (filtered) state(body, State.EMPTY, getString(R.string.admin_empty_filtered), getString(R.string.admin_filters_clear), this::clearFilters);
+            else state(body, State.EMPTY, getString(R.string.admin_empty), null, null);
+            return;
+        }
+        AdminViews.section(body, label(vm.section), getResources().getQuantityString(R.plurals.admin_results, total, total));
+        LinearLayout list = vm.section.equals("audit-logs") ? body : group(body);
         for (JsonElement e : items) {
             JsonObject item = e.getAsJsonObject();
-            if (vm.section.equals("foods")) foodRow(item);
-            else if (vm.section.equals("users")) userRow(item);
+            if (vm.section.equals("foods")) foodRow(list, item);
+            else if (vm.section.equals("users")) userRow(list, item);
             else audit(item);
         }
-        if (pages > 1) {
-            LinearLayout pager = hrow(body);
-            pager.setPadding(0, dp(this, 8), 0, 0);
-            MaterialButton prev = button(pager, "Trang trước", Style.OUTLINED, R.drawable.ic_chevron_left, () -> { vm.offset -= 20; vm.load(); scroll.scrollTo(0, 0); });
-            weight(prev, 1, 0); prev.setEnabled(vm.offset > 0);
-            MaterialButton next = button(pager, "Trang sau", Style.OUTLINED, R.drawable.ic_chevron_right, () -> { vm.offset += 20; vm.load(); scroll.scrollTo(0, 0); });
-            next.setIconGravity(MaterialButton.ICON_GRAVITY_END);
-            weight(next, 1, 8); next.setEnabled(vm.offset + items.size() < total);
-        }
+        pager(body, vm.offset, items.size(), total, 20,
+                () -> { vm.offset -= 20; vm.load(); scroll.scrollTo(0, 0); },
+                () -> { vm.offset += 20; vm.load(); scroll.scrollTo(0, 0); });
+    }
+    private void clearFilters() {
+        if (vm.section.equals("foods")) { vm.category = ""; vm.filter = ""; vm.deleted = "false"; }
+        else if (vm.section.equals("users")) { vm.filter = ""; vm.category = ""; }
+        else { vm.actor = ""; vm.entity = ""; vm.from = ""; vm.to = ""; }
+        vm.query = "";
+        buildHeader(); apply();
     }
     /** false: đã vẽ trạng thái đang tải / lỗi (kèm Thử lại), chưa có dữ liệu để hiển thị. */
     private boolean ready(Resource<JsonObject> r) {
         if (r == null || r.status == Resource.Status.LOADING) { state(body, State.LOADING, getString(R.string.admin_loading), null, null); return false; }
-        if (r.error != null) { state(body, State.ERROR, r.error.message, "Thử lại", vm::load); return false; }
+        if (r.error != null) { state(body, State.ERROR, r.error.message, getString(R.string.admin_retry), vm::load); return false; }
         return r.data != null;
     }
-    private void foodRow(JsonObject item) {
-        View row = row(body, text(item,"name_vi"), text(item,"code"),
+    private void foodRow(LinearLayout list, JsonObject item) {
+        View row = row(list, text(item,"name_vi"), text(item,"code"),
                 () -> startActivity(new Intent(this,FoodEditorActivity.class).putExtra("food_id",item.get("id").getAsLong())));
         ((TextView) row.findViewById(R.id.adminRowSubtitle)).setTypeface(android.graphics.Typeface.MONOSPACE);
+        List<String> meta = new ArrayList<>();
+        String kind = kindLabel(this, text(item,"food_kind")), category = text(item,"category"), kcal = text(item,"kcal_100g");
+        if (!kind.equals("—")) meta.add(kind);
+        if (!category.equals("—")) meta.add(category);
+        if (!kcal.equals("—")) meta.add(getString(R.string.admin_kcal_per_100g, kcal));
+        if (!meta.isEmpty()) rowMeta(row, android.text.TextUtils.join(" · ", meta));
         statusBadge(row, text(item,"status"));
-        if (Boolean.TRUE.equals(bool(item,"is_deleted"))) rowBadge(row, "Đã xóa mềm", Tone.NEUTRAL);
+        if (Boolean.TRUE.equals(bool(item,"needs_verification"))) rowBadge(row, getString(R.string.admin_food_needs_verify), Tone.WARNING);
+        if (Boolean.TRUE.equals(bool(item,"is_deleted"))) rowBadge(row, getString(R.string.admin_food_deleted), Tone.NEUTRAL);
+    }
+    static String kindLabel(android.content.Context c, String kind) {
+        switch (kind) {
+            case "dish": return c.getString(R.string.admin_kind_dish);
+            case "ingredient": return c.getString(R.string.admin_kind_ingredient);
+            case "drink": return c.getString(R.string.admin_kind_drink);
+            case "snack": return c.getString(R.string.admin_kind_snack);
+            default: return kind;
+        }
     }
     static void statusBadge(View row, String status) {
+        android.content.Context c = row.getContext();
         switch (status) {
-            case "approved": rowBadge(row, "Đã duyệt", Tone.SUCCESS); break;
-            case "pending": rowBadge(row, "Chờ duyệt", Tone.WARNING); break;
-            case "rejected": rowBadge(row, "Từ chối", Tone.ERROR); break;
+            case "approved": rowBadge(row, c.getString(R.string.admin_status_approved), Tone.SUCCESS); break;
+            case "pending": rowBadge(row, c.getString(R.string.admin_status_pending), Tone.WARNING); break;
+            case "rejected": rowBadge(row, c.getString(R.string.admin_status_rejected), Tone.ERROR); break;
             default: rowBadge(row, status, Tone.NEUTRAL);
         }
     }
-    private void userRow(JsonObject item) {
+    private void userRow(LinearLayout list, JsonObject item) {
         String name = text(item,"display_name"), email = text(item,"email");
-        View row = row(body, name.equals("—") ? email : name, email, () -> vm.user(item.get("id").getAsString()));
+        View row = row(list, name.equals("—") ? email : name, email, () -> vm.user(item.get("id").getAsString()));
+        rowMeta(row, getString(R.string.admin_user_created, time(text(item,"created_at"))));
         String role = text(item,"role");
-        rowBadge(row, roleLabel(role), role.equals("user") ? Tone.NEUTRAL : Tone.INFO);
+        rowBadge(row, roleLabel(this, role), role.equals("user") ? Tone.NEUTRAL : Tone.INFO);
         Boolean locked = bool(item,"is_locked");
-        if (locked != null) rowBadge(row, locked ? "Đang khóa" : "Hoạt động", locked ? Tone.ERROR : Tone.SUCCESS);
+        if (locked != null) rowBadge(row, getString(locked ? R.string.admin_user_locked : R.string.admin_user_active), locked ? Tone.ERROR : Tone.SUCCESS);
     }
-    static String roleLabel(String role) {
+    static String roleLabel(android.content.Context c, String role) {
         switch (role) {
-            case "user": return "Người dùng";
-            case "support": return "Hỗ trợ";
-            case "content_admin": return "Quản trị nội dung";
-            case "super_admin": return "Quản trị cấp cao";
+            case "user": return c.getString(R.string.admin_role_user);
+            case "support": return c.getString(R.string.admin_role_support);
+            case "content_admin": return c.getString(R.string.admin_role_content);
+            case "super_admin": return c.getString(R.string.admin_role_super);
             default: return role;
         }
     }
 
     // ---------- Tổng quan ----------
+    /** Thứ tự: việc cần xử lý → tác vụ thường dùng → số liệu → xu hướng. Mọi con số lấy từ server. */
     private void dashboard() {
+        pendingWork();
+        quickActions();
         Resource<JsonObject> r = vm.page.getValue(); if (!ready(r)) return;
         JsonObject o = r.data;
         double scans = number(o,"scans"), ok = number(o,"successful_scans");
-        LinearLayout row1 = hrow(body), row2 = hrow(body);
-        row1.setPadding(0, 0, 0, dp(this, 8)); row2.setPadding(0, 0, 0, dp(this, 12));
-        metric(row1, "Tổng người dùng", text(o,"total_users"), "Toàn hệ thống", 0);
-        metric(row1, "Người dùng mới", text(o,"new_users"), vm.days + " ngày qua", 8);
-        metric(row2, "Lượt quét", text(o,"scans"), vm.days + " ngày qua", 0);
-        metric(row2, "Quét thành công", text(o,"successful_scans"), "nhận diện được món", 8);
+        AdminViews.section(body, getString(R.string.admin_dash_numbers, vm.days), null);
+        LinearLayout numbers = group(body);
+        LinearLayout row1 = hrow(numbers), row2 = hrow(numbers);
+        metric(row1, getString(R.string.admin_dash_total_users), text(o,"total_users"), getString(R.string.admin_dash_all_time));
+        metric(row1, getString(R.string.admin_dash_new_users), text(o,"new_users"), getString(R.string.admin_dash_last_days, vm.days));
+        metric(row2, getString(R.string.admin_dash_scans), text(o,"scans"), getString(R.string.admin_dash_last_days, vm.days));
+        metric(row2, getString(R.string.admin_dash_scans_ok), text(o,"successful_scans"), getString(R.string.admin_dash_scans_ok_hint));
 
-        LinearLayout rate = card(body, "Tỷ lệ quét thành công");
+        LinearLayout rate = vertical(numbers);
+        text(rate, getString(R.string.admin_dash_success_rate), com.google.android.material.R.attr.textAppearanceLabelLarge)
+                .setTextColor(color(this, com.google.android.material.R.attr.colorOnSurfaceVariant));
         JsonElement rateValue = o.get("success_rate");
-        if (rateValue == null || rateValue.isJsonNull()) caption(rate, "Chưa có lượt quét");
+        if (rateValue == null || rateValue.isJsonNull()) caption(rate, getString(R.string.admin_dash_no_scans));
         else {
             double value = rateValue.getAsDouble();
-            text(rate, String.format(Locale.US, "%.1f%%", value*100), com.google.android.material.R.attr.textAppearanceHeadlineSmall);
+            text(rate, String.format(Locale.US, "%.1f%%", value*100), com.google.android.material.R.attr.textAppearanceTitleLarge);
             progress(rate, (int) Math.round(value*100), Tone.SUCCESS);
-            caption(rate, (long) ok + " / " + (long) scans + " lượt quét nhận diện thành công");
+            caption(rate, getString(R.string.admin_dash_success_detail, (long) ok, (long) scans));
         }
 
-        LinearLayout ai = card(body, "Ngân sách AI hôm nay");
+        LinearLayout ai = vertical(numbers);
+        text(ai, getString(R.string.admin_dash_ai_budget), com.google.android.material.R.attr.textAppearanceLabelLarge)
+                .setTextColor(color(this, com.google.android.material.R.attr.colorOnSurfaceVariant));
         JsonObject aiToday = o.has("ai_today") && o.get("ai_today").isJsonObject() ? o.getAsJsonObject("ai_today") : new JsonObject();
         double used = number(aiToday,"used"), budget = number(aiToday,"budget");
-        text(ai, text(aiToday,"used") + " / " + text(aiToday,"budget") + " yêu cầu", com.google.android.material.R.attr.textAppearanceTitleLarge);
+        text(ai, getString(R.string.admin_dash_ai_used, text(aiToday,"used"), text(aiToday,"budget")), com.google.android.material.R.attr.textAppearanceTitleLarge);
         boolean high = budget > 0 && used >= budget * .8;
         if (budget > 0) progress(ai, (int) Math.min(100, Math.round(used / budget * 100)), high ? Tone.WARNING : Tone.INFO);
-        if (high) { space(ai, 4); badge(ai, "⚠ Gần hết ngân sách AI hôm nay", Tone.WARNING); }
+        if (high) { space(ai, 4); badge(ai, getString(R.string.admin_dash_ai_high), Tone.WARNING); }
 
-        LinearLayout chartCard = card(body, "Lượt quét theo ngày");
+        AdminViews.section(body, getString(R.string.admin_dash_daily), null);
+        LinearLayout chartCard = card(body, null);
         JsonArray daily = rows(o,"daily");
-        if (daily.size() == 0) caption(chartCard, "Chưa có lượt quét trong khoảng này");
+        if (daily.size() == 0) caption(chartCard, getString(R.string.admin_dash_no_scans_range));
         else {
             chart(chartCard, daily);
             LinearLayout list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); list.setVisibility(View.GONE);
-            MaterialButton toggle = button(chartCard, "Xem số liệu từng ngày", Style.TEXT, R.drawable.ic_expand_more, () -> { });
+            MaterialButton toggle = button(chartCard, getString(R.string.admin_dash_daily_show), Style.TEXT, R.drawable.ic_expand_more, () -> { });
             toggle.setOnClickListener(w -> {
                 boolean open = list.getVisibility() != View.VISIBLE;
                 list.setVisibility(open ? View.VISIBLE : View.GONE);
-                toggle.setText(open ? "Ẩn số liệu từng ngày" : "Xem số liệu từng ngày");
+                toggle.setText(open ? R.string.admin_dash_daily_hide : R.string.admin_dash_daily_show);
                 toggle.setIconResource(open ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
             });
             chartCard.addView(list);
-            for (JsonElement e : daily) { JsonObject d = e.getAsJsonObject(); info(list, time(text(d,"day")), text(d,"scans") + " lượt"); }
+            for (JsonElement e : daily) { JsonObject d = e.getAsJsonObject(); info(list, time(text(d,"day")), getString(R.string.admin_times, text(d,"scans"))); }
         }
 
-        LinearLayout top = card(body, "Món phổ biến");
         JsonArray foods = rows(o,"top_foods");
-        if (foods.size() == 0) caption(top, "Chưa có dữ liệu");
+        AdminViews.section(body, getString(R.string.admin_dash_top_foods), null);
+        if (foods.size() == 0) { caption(card(body, null), getString(R.string.admin_no_data)); return; }
+        LinearLayout top = group(body);
         int i = 0;
-        for (JsonElement e : foods) { JsonObject f = e.getAsJsonObject(); info(top, (++i) + ". " + text(f,"name"), text(f,"n") + " lượt"); }
+        for (JsonElement e : foods) {
+            JsonObject f = e.getAsJsonObject();
+            View row = row(top, (++i) + ". " + text(f,"name"), null, null);
+            rowCount(row, text(f,"n"), false);
+            row.setContentDescription(text(f,"name") + ": " + getString(R.string.admin_times, text(f,"n")));
+        }
+    }
+    /** Số việc đang chờ ở các mục vai trò được mở; lỗi một mục chỉ ghi ở dòng đó, không chặn cả trang. */
+    private void pendingWork() {
+        Map<String,Resource<Integer>> p = vm.pending.getValue();
+        if (p == null || p.isEmpty()) return;
+        AdminViews.section(body, getString(R.string.admin_dash_pending), null);
+        LinearLayout list = group(body);
+        for (Map.Entry<String,Resource<Integer>> e : p.entrySet()) {
+            String key = e.getKey(); Resource<Integer> r = e.getValue();
+            View row = row(list, pendingLabel(key), null,
+                    () -> startActivity(new Intent(this, AdminSectionActivity.class).putExtra(AdminSectionActivity.EXTRA_SECTION, key)));
+            if (r.status == Resource.Status.LOADING) rowMeta(row, getString(R.string.admin_dash_pending_loading));
+            else if (r.error != null || r.data == null) {
+                rowMeta(row, getString(R.string.admin_dash_pending_error));
+                ((TextView) row.findViewById(R.id.adminRowMeta)).setTextColor(fg(this, Tone.ERROR));
+            } else {
+                int n = r.data;
+                rowCount(row, String.valueOf(n), n > 0);
+                rowMeta(row, getString(n > 0 ? R.string.admin_dash_pending_some : R.string.admin_dash_pending_none));
+                row.setContentDescription(pendingLabel(key) + ": " + n + ". " + getString(n > 0 ? R.string.admin_dash_pending_some : R.string.admin_dash_pending_none));
+            }
+        }
+    }
+    private String pendingLabel(String key) {
+        switch (key) {
+            case "tickets": return getString(R.string.admin_pending_tickets);
+            case "suggestions": return getString(R.string.admin_pending_suggestions);
+            case "feedback": return getString(R.string.admin_pending_feedback);
+            default: return getString(R.string.admin_pending_chat);
+        }
+    }
+    /** Lối tắt cho việc làm thường xuyên; chỉ hiện nút vai trò được phép. */
+    private void quickActions() {
+        boolean add = access.allows("foods.write") && access.menu().contains("foods");
+        boolean csv = add && access.allows("foods.import");
+        boolean users = access.menu().contains("users");
+        if (!add && !users) return;
+        LinearLayout line = hrow(body);
+        line.setPadding(0, 0, 0, dp(this, 8));
+        if (add) weight(button(line, getString(R.string.admin_food_add), Style.OUTLINED, R.drawable.ic_add,
+                () -> startActivity(new Intent(this, FoodEditorActivity.class))), 1, 0);
+        if (csv) weight(button(line, getString(R.string.admin_csv_import), Style.OUTLINED, R.drawable.ic_upload,
+                () -> { nav.setSelectedItemId(R.id.admin_nav_foods); pickCsv(); }), 1, 8);
+        else if (users) weight(button(line, getString(R.string.admin_quick_users), Style.OUTLINED, R.drawable.ic_admin_users,
+                () -> nav.setSelectedItemId(R.id.admin_nav_users)), 1, add ? 8 : 0);
+    }
+    private LinearLayout vertical(LinearLayout parent) {
+        LinearLayout v = new LinearLayout(this); v.setOrientation(LinearLayout.VERTICAL);
+        v.setPadding(dp(this, 16), dp(this, 12), dp(this, 16), dp(this, 12));
+        parent.addView(v); return v;
     }
     private static double number(JsonObject o, String k) {
         JsonElement e = o.get(k);
         try { return e != null && e.isJsonPrimitive() ? e.getAsDouble() : 0; } catch (NumberFormatException ex) { return 0; }
     }
-    private void metric(LinearLayout row, String label, String value, String hint, int marginDp) {
+    private void metric(LinearLayout row, String label, String value, String hint) {
         View v = LayoutInflater.from(this).inflate(R.layout.admin_metric, row, false);
         ((TextView) v.findViewById(R.id.adminMetricLabel)).setText(label);
         ((TextView) v.findViewById(R.id.adminMetricValue)).setText(value);
         TextView h = v.findViewById(R.id.adminMetricHint); h.setText(hint); h.setVisibility(View.VISIBLE);
         v.setContentDescription(label + ": " + value + ", " + hint);
-        ((LinearLayout.LayoutParams) v.getLayoutParams()).setMarginStart(dp(this, marginDp));
         row.addView(v);
     }
     private void progress(LinearLayout parent, int percent, Tone t) {
         LinearProgressIndicator p = new LinearProgressIndicator(this);
         p.setMax(100); p.setProgressCompat(Math.max(0, Math.min(100, percent)), false);
         p.setIndicatorColor(fg(this, t)); p.setTrackColor(bg(this, t));
-        p.setTrackThickness(dp(this, 8)); p.setTrackCornerRadius(dp(this, 4));
+        p.setTrackThickness(dp(this, 6)); p.setTrackCornerRadius(dp(this, 3));
         p.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(this, 8); lp.bottomMargin = dp(this, 6);
+        lp.topMargin = dp(this, 6); lp.bottomMargin = dp(this, 4);
         parent.addView(p, lp);
     }
     private void chart(LinearLayout parent, JsonArray daily) {
@@ -461,7 +558,7 @@ public class AdminActivity extends BaseAdminActivity {
             dates.add(day);
         }
         int textColor = ContextCompat.getColor(this, R.color.chart_text), grid = ContextCompat.getColor(this, R.color.chart_grid);
-        BarDataSet set = new BarDataSet(entries, "Lượt quét/ngày (server)");
+        BarDataSet set = new BarDataSet(entries, getString(R.string.admin_dash_daily));
         set.setColor(color(this, androidx.appcompat.R.attr.colorPrimary));
         set.setDrawValues(entries.size() <= 10); set.setValueTextColor(textColor); set.setValueTextSize(11f);
         set.setValueFormatter(new ValueFormatter() {
@@ -480,8 +577,8 @@ public class AdminActivity extends BaseAdminActivity {
         x.setPosition(XAxis.XAxisPosition.BOTTOM); x.setGranularity(1f); x.setDrawGridLines(false);
         x.setTextColor(textColor); x.setValueFormatter(new IndexAxisValueFormatter(dates));
         x.setLabelCount(Math.min(dates.size(), 7));
-        chart.setContentDescription("Biểu đồ cột lượt quét theo ngày: " + dates.size() + " ngày, tổng " + sum + " lượt");
-        parent.addView(chart, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(this, 220)));
+        chart.setContentDescription(getString(R.string.admin_dash_chart_desc, dates.size(), sum));
+        parent.addView(chart, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(this, 200)));
     }
 
     // ---------- Nhật ký ----------
@@ -495,20 +592,20 @@ public class AdminActivity extends BaseAdminActivity {
         when.setGravity(Gravity.END); weight(when, 1, 8);
         space(c, 6);
         String entityId = text(item,"entity_id");
-        text(c, "Đối tượng: " + text(item,"entity") + (entityId.equals("—") ? "" : " #" + entityId));
-        TextView actor = caption(c, "Người thao tác: " + text(item,"actor_id"));
+        text(c, getString(R.string.admin_audit_target, text(item,"entity") + (entityId.equals("—") ? "" : " #" + entityId)));
+        TextView actor = caption(c, getString(R.string.admin_audit_actor_value, text(item,"actor_id")));
         actor.setSingleLine(true); actor.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         JsonObject before = item.has("before") && item.get("before").isJsonObject() ? item.getAsJsonObject("before") : new JsonObject();
         JsonObject after = item.has("after") && item.get("after").isJsonObject() ? item.getAsJsonObject("after") : new JsonObject();
         Set<String> keys = new TreeSet<>(before.keySet()); keys.addAll(after.keySet());
-        if (keys.isEmpty()) { caption(c, "Không có thay đổi trước/sau").setPadding(0, dp(this, 6), 0, 0); return; }
+        if (keys.isEmpty()) { caption(c, getString(R.string.admin_audit_no_diff)).setPadding(0, dp(this, 6), 0, 0); return; }
         LinearLayout diff = new LinearLayout(this); diff.setOrientation(LinearLayout.VERTICAL); diff.setVisibility(View.GONE);
-        String closed = "Xem thay đổi (" + keys.size() + " trường)";
+        String closed = getString(R.string.admin_audit_show_diff, keys.size());
         MaterialButton toggle = button(c, closed, Style.TEXT, R.drawable.ic_expand_more, () -> { });
         toggle.setOnClickListener(w -> {
             boolean open = diff.getVisibility() != View.VISIBLE;
             diff.setVisibility(open ? View.VISIBLE : View.GONE);
-            toggle.setText(open ? "Ẩn thay đổi" : closed);
+            toggle.setText(open ? getString(R.string.admin_audit_hide_diff) : closed);
             toggle.setIconResource(open ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
         });
         c.addView(diff);
@@ -521,7 +618,7 @@ public class AdminActivity extends BaseAdminActivity {
             ((TextView) d.findViewById(R.id.adminDiffAfterValue)).setText(now);
             paint(d.findViewById(R.id.adminDiffBefore), d.findViewById(R.id.adminDiffBeforeLabel), d.findViewById(R.id.adminDiffBeforeValue), same ? Tone.NEUTRAL : Tone.ERROR);
             paint(d.findViewById(R.id.adminDiffAfter), d.findViewById(R.id.adminDiffAfterLabel), d.findViewById(R.id.adminDiffAfterValue), same ? Tone.NEUTRAL : Tone.SUCCESS);
-            d.setContentDescription(key + ". Trước: " + old + ". Sau: " + now);
+            d.setContentDescription(getString(R.string.admin_audit_diff_desc, key, old, now));
             diff.addView(d);
         }
     }
@@ -532,14 +629,16 @@ public class AdminActivity extends BaseAdminActivity {
     // ---------- Người dùng ----------
     private void userDetail() {
         Resource<JsonObject> r=vm.detail.getValue(); if(r==null) return;
-        MaterialButton back = button(body, "Danh sách người dùng", Style.TEXT, R.drawable.ic_chevron_left, () -> vm.detail.setValue(null));
-        back.setContentDescription("Đóng chi tiết, quay lại danh sách người dùng");
+        MaterialButton back = button(body, getString(R.string.admin_user_back), Style.TEXT, R.drawable.ic_chevron_left, () -> vm.detail.setValue(null));
+        back.setContentDescription(getString(R.string.admin_user_back_desc));
         if(r.status==Resource.Status.LOADING) { state(body, State.LOADING, getString(R.string.admin_loading), null, null); return; }
-        if(r.error!=null) { state(body, State.ERROR, r.error.message, "Thử lại", () -> vm.user(vm.selectedUserId)); return; }
+        if(r.error!=null) { state(body, State.ERROR, r.error.message, getString(R.string.admin_retry), () -> vm.user(vm.selectedUserId)); return; }
         if(r.data==null) return;
         JsonObject u=r.data;
         String name = text(u,"display_name"), email = text(u,"email"), role = text(u,"role");
         Boolean lockedState=bool(u,"is_locked");
+        String stateLabel = lockedState == null ? getString(R.string.admin_unknown)
+                : getString(lockedState ? R.string.admin_user_locked : R.string.admin_user_active);
         LinearLayout c = card(body, null);
         LinearLayout top = hrow(c);
         TextView avatar = new TextView(this);
@@ -554,14 +653,14 @@ public class AdminActivity extends BaseAdminActivity {
         TextView mail = text(names, email); mail.setTextColor(color(this, com.google.android.material.R.attr.colorOnSurfaceVariant));
         ChipGroup badges = new ChipGroup(this); badges.setChipSpacingHorizontal(dp(this, 6));
         c.addView(badges); badges.setPadding(0, dp(this, 12), 0, dp(this, 4));
-        badge(badges, roleLabel(role), role.equals("user") ? Tone.NEUTRAL : Tone.INFO);
-        if (lockedState != null) badge(badges, lockedState ? "Đang khóa" : "Hoạt động", lockedState ? Tone.ERROR : Tone.SUCCESS);
+        badge(badges, roleLabel(this, role), role.equals("user") ? Tone.NEUTRAL : Tone.INFO);
+        if (lockedState != null) badge(badges, stateLabel, lockedState ? Tone.ERROR : Tone.SUCCESS);
         c.addView(new MaterialDivider(this)); space(c, 4);
-        info(c, "Mã người dùng", text(u,"id"));
-        info(c, "Email", email);
-        info(c, "Vai trò", roleLabel(role));
-        info(c, "Trạng thái", lockedState == null ? "Không rõ" : lockedState ? "Đang khóa" : "Hoạt động");
-        info(c, "Ngày tạo", time(text(u,"created_at")));
+        info(c, getString(R.string.admin_user_id), text(u,"id"));
+        info(c, getString(R.string.admin_user_email), email);
+        info(c, getString(R.string.admin_user_role), roleLabel(this, role));
+        info(c, getString(R.string.admin_user_status), stateLabel);
+        info(c, getString(R.string.admin_user_created_label), time(text(u,"created_at")));
 
         boolean targetAdmin=!role.equals("user");
         boolean root="super_admin".equals(access.role);
@@ -570,23 +669,27 @@ public class AdminActivity extends BaseAdminActivity {
         boolean canRole = root && access.allows("users.role");
         // Cùng quy tắc backend: support chỉ gửi cho tài khoản user.
         boolean canReset = access.allows("users.reset_password") && (!targetAdmin || root);
-        LinearLayout actions = card(body, "Thao tác quản trị");
-        if (!canLock && !canRole && !canReset) { caption(actions, "Vai trò của bạn chỉ được xem thông tin tài khoản này."); return; }
-        caption(actions, "Mỗi thao tác cần xác nhận kèm lý do và được ghi vào nhật ký hệ thống.").setPadding(0, 0, 0, dp(this, 8));
-        if (canLock) {
-            boolean locked=lockedState;
-            MaterialButton b = locked
-                    ? button(actions, "Mở khóa tài khoản", Style.TONAL, R.drawable.ic_lock_open, () -> confirmUser(u,"lock","Mở khóa",null))
-                    : danger(actions, "Khóa tài khoản", R.drawable.ic_lock, () -> confirmUser(u,"lock","Khóa",null));
+        AdminViews.section(body, getString(R.string.admin_user_actions), null);
+        LinearLayout actions = card(body, null);
+        if (!canLock && !canRole && !canReset) { caption(actions, getString(R.string.admin_user_view_only)); return; }
+        caption(actions, getString(R.string.admin_user_actions_hint)).setPadding(0, 0, 0, dp(this, 8));
+        // Thao tác thường trước, thao tác nguy hiểm (khóa) cuối cùng và có màu lỗi.
+        if (canReset) {
+            MaterialButton b = button(actions, getString(R.string.admin_user_reset), Style.OUTLINED, R.drawable.ic_key,
+                    () -> confirmUser(u, "reset-password", getString(R.string.admin_user_reset), null));
             b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         if (canRole) {
-            MaterialButton b = button(actions, "Đổi vai trò", Style.OUTLINED, R.drawable.ic_swap_role, () -> chooseRole(u));
+            MaterialButton b = button(actions, getString(R.string.admin_user_change_role), Style.OUTLINED, R.drawable.ic_swap_role, () -> chooseRole(u));
             b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        if (canReset) {
-            MaterialButton b = button(actions, "Gửi email đặt lại mật khẩu", Style.OUTLINED, R.drawable.ic_lock,
-                    () -> confirmUser(u, "reset-password", "Gửi email đặt lại mật khẩu", null));
+        if (canLock) {
+            boolean locked=lockedState;
+            MaterialButton b = locked
+                    ? button(actions, getString(R.string.admin_user_unlock), Style.TONAL, R.drawable.ic_lock_open,
+                        () -> confirmUser(u,"lock",getString(R.string.admin_user_unlock_short),null))
+                    : danger(actions, getString(R.string.admin_user_lock), R.drawable.ic_lock,
+                        () -> confirmUser(u,"lock",getString(R.string.admin_user_lock_short),null));
             b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
     }
@@ -605,11 +708,11 @@ public class AdminActivity extends BaseAdminActivity {
     private void chooseRole(JsonObject u) {
         String current = text(u,"role");
         List<String> values = new ArrayList<>(); List<String> labels = new ArrayList<>();
-        for (String role : ROLES) if (!role.equals(current)) { values.add(role); labels.add(roleLabel(role)); }
-        trackDialog(new MaterialAlertDialogBuilder(this).setTitle("Chọn vai trò mới")
+        for (String role : ROLES) if (!role.equals(current)) { values.add(role); labels.add(roleLabel(this, role)); }
+        trackDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.admin_user_pick_role)
                 .setItems(labels.toArray(new String[0]), (d, w) -> confirmUser(u, "role",
-                        "Đổi vai trò: " + roleLabel(current) + " → " + roleLabel(values.get(w)), values.get(w)))
-                .setNegativeButton("Hủy", null).show());
+                        getString(R.string.admin_user_role_change, roleLabel(this, current), roleLabel(this, values.get(w))), values.get(w)))
+                .setNegativeButton(R.string.admin_cancel, null).show());
     }
     private void confirmUser(JsonObject u,String operation,String action,String role) {
         LinearLayout form=new LinearLayout(this); form.setOrientation(LinearLayout.VERTICAL);
@@ -617,16 +720,16 @@ public class AdminActivity extends BaseAdminActivity {
         text(form, action, com.google.android.material.R.attr.textAppearanceTitleSmall);
         text(form, text(u,"display_name") + "\n" + text(u,"email"));
         caption(form, "ID: " + text(u,"id")).setPadding(0, dp(this, 2), 0, dp(this, 12));
-        TextInputLayout box = box(form,"Lý do bắt buộc (5–500 ký tự)","",v -> {});
+        TextInputLayout box = box(form,getString(R.string.admin_reason_required),"",v -> {});
         box.setCounterEnabled(true); box.setCounterMaxLength(500);
-        box.setHelperText("Lý do được lưu trong nhật ký hệ thống");
+        box.setHelperText(getString(R.string.admin_reason_logged));
         TextInputEditText reason = input(box);
         reason.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        androidx.appcompat.app.AlertDialog dialog=new MaterialAlertDialogBuilder(this).setTitle("Xác nhận tác động tài khoản")
-                .setView(form).setPositiveButton("Xác nhận",null).setNegativeButton("Hủy",null).create();
+        androidx.appcompat.app.AlertDialog dialog=new MaterialAlertDialogBuilder(this).setTitle(R.string.admin_user_confirm_title)
+                .setView(form).setPositiveButton(R.string.admin_confirm,null).setNegativeButton(R.string.admin_cancel,null).create();
         dialog.setOnShowListener(v -> dialog.getButton(-1).setOnClickListener(w -> {
             String why=reason.getText()==null ? "" : reason.getText().toString().trim();
-            if(why.length()<5 || why.length()>500) { box.setError("Nhập lý do 5–500 ký tự"); return; }
+            if(why.length()<5 || why.length()>500) { box.setError(getString(R.string.admin_reason_error)); return; }
             JsonObject b=new JsonObject(); b.addProperty("reason",why);
             if(operation.equals("reset-password")) { vm.write(vm.api().resetPassword(text(u,"id"),b)); dialog.dismiss(); return; }
             if(role!=null) b.addProperty("role",role); else b.addProperty("is_locked",!Boolean.TRUE.equals(bool(u,"is_locked")));
@@ -639,15 +742,21 @@ public class AdminActivity extends BaseAdminActivity {
         if (!vm.writing && !vm.readingCsv) csvPicker.launch(new String[]{"text/*","application/csv","application/vnd.ms-excel"});
     }
     private static String plain(JsonElement e) { return e.isJsonPrimitive() ? e.getAsString() : e.toString(); }
+    private String[] csvSteps() {
+        return new String[]{getString(R.string.admin_csv_step_pick), getString(R.string.admin_csv_step_preview), getString(R.string.admin_csv_step_confirm)};
+    }
+    /** Chọn file → xem trước (dòng lỗi) → xác nhận. Không ghi gì trước bước xác nhận. */
     private void preview() {
         Resource<JsonObject> r=vm.preview.getValue(); if(r==null) return;
-        LinearLayout c = card(body, "Xem trước CSV");
-        TextView note = badge(c, "Chưa ghi dữ liệu", Tone.WARNING);
-        ((LinearLayout.LayoutParams) note.getLayoutParams()).bottomMargin = dp(this, 8);
-        if(r.status==Resource.Status.LOADING) { state(c, State.LOADING, "Đang kiểm tra file CSV…", null, null); return; }
+        LinearLayout c = card(body, getString(R.string.admin_csv_preview));
+        if(r.status==Resource.Status.LOADING) {
+            steps(c, 2, csvSteps());
+            state(c, State.LOADING, getString(R.string.admin_csv_checking), null, null); return;
+        }
         if(r.error!=null) {
-            state(c, State.ERROR, r.error.message, "Chọn file khác", this::pickCsv);
-            button(c, "Đóng xem trước", Style.TEXT, R.drawable.ic_close, vm::clearPreview);
+            steps(c, 1, csvSteps());
+            state(c, State.ERROR, r.error.message, getString(R.string.admin_csv_pick_other), this::pickCsv);
+            button(c, getString(R.string.admin_csv_close), Style.TEXT, R.drawable.ic_close, vm::clearPreview);
             return;
         }
         JsonArray all = rows(r.data,"rows");
@@ -657,26 +766,25 @@ public class AdminActivity extends BaseAdminActivity {
             if (action.equals("add")) add++; else if (action.equals("update")) update++; else if (action.equals("error")) errors++;
             if (rows(row,"warnings").size() > 0) warnings++;
         }
-        ChipGroup summary = new ChipGroup(this); summary.setChipSpacingHorizontal(dp(this, 6)); c.addView(summary);
-        badge(summary, "Thêm mới: " + add, Tone.SUCCESS); badge(summary, "Cập nhật: " + update, Tone.INFO);
-        badge(summary, "Lỗi: " + errors, errors > 0 ? Tone.ERROR : Tone.NEUTRAL);
-        badge(summary, "Cảnh báo: " + warnings, warnings > 0 ? Tone.WARNING : Tone.NEUTRAL);
         boolean commit = vm.canCommit();
-        if (!commit) {
-            TextView banner = text(c, errors > 0 || hasRowErrors(all)
-                    ? "Có dòng lỗi nên chưa thể nhập. Sửa file CSV rồi chọn lại."
-                    : "Bản xem trước không còn hiệu lực. Chọn lại file để kiểm tra lại.");
-            banner.setBackgroundResource(R.drawable.bg_admin_diff); tone(banner, Tone.ERROR);
-            banner.setPadding(dp(this, 12), dp(this, 10), dp(this, 12), dp(this, 10));
-            ((LinearLayout.LayoutParams) banner.getLayoutParams()).topMargin = dp(this, 8);
-        }
+        steps(c, commit ? 3 : 2, csvSteps());
+        TextView note = badge(c, getString(R.string.admin_csv_not_written), Tone.WARNING);
+        ((LinearLayout.LayoutParams) note.getLayoutParams()).bottomMargin = dp(this, 8);
+        ChipGroup summary = new ChipGroup(this); summary.setChipSpacingHorizontal(dp(this, 6)); c.addView(summary);
+        badge(summary, getString(R.string.admin_csv_count_add, add), Tone.SUCCESS);
+        badge(summary, getString(R.string.admin_csv_count_update, update), Tone.INFO);
+        badge(summary, getString(R.string.admin_csv_count_error, errors), errors > 0 ? Tone.ERROR : Tone.NEUTRAL);
+        badge(summary, getString(R.string.admin_csv_count_warning, warnings), warnings > 0 ? Tone.WARNING : Tone.NEUTRAL);
+        if (!commit) notice(c, getString(errors > 0 || hasRowErrors(all) ? R.string.admin_csv_has_errors : R.string.admin_csv_expired), Tone.ERROR);
         space(c, 8);
         choices(c, null, new String[]{"all","add","update","error","warning"},
-                new String[]{"Tất cả (" + all.size() + ")", "Thêm mới (" + add + ")", "Cập nhật (" + update + ")", "Lỗi (" + errors + ")", "Cảnh báo (" + warnings + ")"},
+                new String[]{getString(R.string.admin_csv_filter_all, all.size()), getString(R.string.admin_csv_filter_add, add),
+                        getString(R.string.admin_csv_filter_update, update), getString(R.string.admin_csv_filter_error, errors),
+                        getString(R.string.admin_csv_filter_warning, warnings)},
                 vm.previewFilter, v -> { vm.previewFilter = v; previewLimit = PREVIEW_PAGE; body.post(this::render); });
-        TextInputLayout query = box(c, "Tìm mã hoặc nội dung dòng", vm.previewQuery, v -> vm.previewQuery = v);
+        TextInputLayout query = box(c, getString(R.string.admin_csv_search), vm.previewQuery, v -> vm.previewQuery = v);
         query.setEndIconMode(TextInputLayout.END_ICON_CUSTOM); query.setEndIconDrawable(R.drawable.ic_search);
-        query.setEndIconContentDescription("Lọc dòng xem trước");
+        query.setEndIconContentDescription(getString(R.string.admin_csv_search_desc));
         query.setEndIconOnClickListener(w -> { hideKeyboard(); previewLimit = PREVIEW_PAGE; render(); });
         input(query).setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input(query).setOnEditorActionListener((t, a, e) -> {
@@ -692,22 +800,21 @@ public class AdminActivity extends BaseAdminActivity {
             matched++;
             if (shown < previewLimit) { previewRow(c, row, action, warning); shown++; }
         }
-        if (matched == 0) caption(c, "Không có dòng phù hợp bộ lọc.").setPadding(0, dp(this, 8), 0, dp(this, 8));
+        if (matched == 0) caption(c, getString(R.string.admin_csv_no_match)).setPadding(0, dp(this, 8), 0, dp(this, 8));
         if (matched > shown) {
             int rest = matched - shown;
-            button(c, "Hiển thị thêm (còn " + rest + " dòng)", Style.TEXT, R.drawable.ic_expand_more, () -> { previewLimit += PREVIEW_PAGE; render(); });
+            button(c, getResources().getQuantityString(R.plurals.admin_csv_more, rest, rest), Style.TEXT, R.drawable.ic_expand_more, () -> { previewLimit += PREVIEW_PAGE; render(); });
         }
         space(c, 8);
         LinearLayout actions = hrow(c);
-        MaterialButton cancel = button(actions, "Hủy xem trước", Style.OUTLINED, 0, vm::clearPreview);
+        MaterialButton cancel = button(actions, getString(R.string.admin_csv_cancel), Style.OUTLINED, 0, vm::clearPreview);
         weight(cancel, 1, 0);
         int total = all.size(); int added = add, updated = update;
-        MaterialButton confirm = button(actions, "Nhập " + total + " dòng", Style.FILLED, R.drawable.ic_check, () -> {
-            if(!vm.canCommit()) { Toast.makeText(this,"Preview có lỗi hoặc hết hạn; chọn lại file",Toast.LENGTH_LONG).show(); return; }
-            trackDialog(new MaterialAlertDialogBuilder(this).setTitle("Nhập CSV vào danh mục chung")
-                    .setMessage("Sẽ thêm " + added + " món mới và cập nhật " + updated + " món (" + total
-                            + " dòng đã xem trước, bao gồm dòng đang ẩn bởi bộ lọc).\n\nDữ liệu được ghi vào danh mục dùng chung và lưu trong nhật ký. Xác nhận ghi?")
-                    .setPositiveButton("Xác nhận nhập",(d,w) -> vm.commit()).setNegativeButton("Hủy",null).show());
+        MaterialButton confirm = button(actions, getResources().getQuantityString(R.plurals.admin_csv_commit, total, total), Style.FILLED, R.drawable.ic_check, () -> {
+            if(!vm.canCommit()) { Toast.makeText(this,R.string.admin_csv_invalid,Toast.LENGTH_LONG).show(); return; }
+            trackDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.admin_csv_confirm_title)
+                    .setMessage(getString(R.string.admin_csv_confirm_message, added, updated, total))
+                    .setPositiveButton(R.string.admin_csv_confirm,(d,w) -> vm.commit()).setNegativeButton(R.string.admin_cancel,null).show());
         });
         weight(confirm, 1, 8); confirm.setEnabled(commit);
     }
@@ -722,14 +829,15 @@ public class AdminActivity extends BaseAdminActivity {
         LinearLayout block = new LinearLayout(this); block.setOrientation(LinearLayout.VERTICAL);
         block.setPadding(0, dp(this, 8), 0, 0); parent.addView(block);
         String code = text(row,"code");
-        String actionLabel=action.equals("add") ? "Thêm mới" : action.equals("update") ? "Cập nhật" : "Lỗi";
-        text(block, "Dòng " + text(row,"line") + " · " + (code.isEmpty() ? "(không có mã)" : code), com.google.android.material.R.attr.textAppearanceTitleSmall);
+        String actionLabel=getString(action.equals("add") ? R.string.admin_csv_action_add : action.equals("update") ? R.string.admin_csv_action_update : R.string.admin_csv_action_error);
+        text(block, getString(R.string.admin_csv_row_title, text(row,"line"), code.isEmpty() ? getString(R.string.admin_csv_no_code) : code),
+                com.google.android.material.R.attr.textAppearanceTitleSmall);
         ChipGroup badges = new ChipGroup(this); badges.setChipSpacingHorizontal(dp(this, 6)); block.addView(badges);
         badge(badges, actionLabel, action.equals("add") ? Tone.SUCCESS : action.equals("update") ? Tone.INFO : Tone.ERROR);
-        if (warning) badge(badges, "Cảnh báo", Tone.WARNING);
-        for (JsonElement e : rows(row,"errors")) line(block, "✕ Lỗi: " + plain(e), Tone.ERROR);
-        for (JsonElement e : rows(row,"warnings")) line(block, "⚠ Cảnh báo: " + plain(e), Tone.WARNING);
-        for (JsonElement e : rows(row,"duplicates")) caption(block, "≈ Gần trùng: " + plain(e)).setPadding(0, dp(this, 4), 0, 0);
+        if (warning) badge(badges, getString(R.string.admin_csv_action_warning), Tone.WARNING);
+        for (JsonElement e : rows(row,"errors")) line(block, getString(R.string.admin_csv_row_error, plain(e)), Tone.ERROR);
+        for (JsonElement e : rows(row,"warnings")) line(block, getString(R.string.admin_csv_row_warning, plain(e)), Tone.WARNING);
+        for (JsonElement e : rows(row,"duplicates")) caption(block, getString(R.string.admin_csv_row_duplicate, plain(e))).setPadding(0, dp(this, 4), 0, 0);
     }
     private void line(LinearLayout parent, String value, Tone t) {
         TextView v = text(parent, value); v.setTextColor(fg(this, t)); v.setPadding(0, dp(this, 4), 0, 0);
@@ -753,7 +861,7 @@ public class AdminActivity extends BaseAdminActivity {
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if(generation!=AdminMemory.epoch()) return;
                     target.readingCsv=false;
-                    target.preview.setValue(Resource.error(new ApiError(ApiError.Kind.HTTP,0,null,"Không đọc được CSV hoặc file vượt 2 MiB. Chọn lại file.")));
+                    target.preview.setValue(Resource.error(new ApiError(ApiError.Kind.HTTP,0,null,getString(R.string.admin_csv_read_error))));
                 });
             } finally { worker.shutdown(); }
         });
