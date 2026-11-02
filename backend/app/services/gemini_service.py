@@ -29,7 +29,9 @@ Phân tích ảnh và trả về JSON đúng cấu trúc đã cho, không thêm 
 Quy tắc:
 - Tách từng món riêng nếu có nhiều món trên đĩa / bàn (ví dụ cơm tấm và chén canh là 2 món).
 - name_vi: tên món bằng tiếng Việt theo cách gọi phổ biến (ví dụ "Phở bò", "Cơm tấm sườn", "Bánh mì thịt").
-- estimated_grams: khối lượng phần ăn ước lượng (gam), tính cả nước dùng với món nước.
+- Món có tên phổ biến thì giữ 1 mục. Món tự nấu, không có tên phổ biến thì mỗi thành phần nhìn thấy là 1 mục riêng,
+  không gộp vào một tên dài (ví dụ tô mì trứng nấu nước xương heo với cà rốt là 3 mục: "Mì trứng", "Nước xương heo", "Cà rốt").
+- estimated_grams: khối lượng ước lượng (gam) của riêng mục đó; món nước có tên phổ biến thì tính cả nước dùng.
 - confidence: từ 0 đến 1; không chắc thì hạ confidence, không bịa món.
 - Nếu ảnh không phải đồ ăn / đồ uống: is_food = false và items rỗng."""
 

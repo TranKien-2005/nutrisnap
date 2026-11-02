@@ -45,18 +45,30 @@ KNOWN_DISHES: dict[str, set[str]] = {
     "ca kho to": {_F}, "ga ran": {_P, _G, _E}, "goi cuon": {_S, _M, _PN}, "ca ri ga": {_P}, "thit kho trung": {_M, _E},
     "dau hu sot ca chua": {_SO}, "cha gio": {_M, _S, _E}, "nem chua": {_M},
     "ha cao": {_S, _M, _G}, "tau hu nuoc duong": {_SO}, "bot chien": {_E}, "bap xao": {_MI, _S}, "goi ga": {_P, _PN},
+    "mi xao hai san": {_E}, "mi xao rau": {_E}, "mi bo kho": {_E}, "bun bo nam bo": {_PN}, "bun thang": {_P, _M, _E},
+    "pho tron": {_M, _PN}, "hu tieu xao": {_M, _S}, "hu tieu kho": {_M, _S}, "mien xao cua": {_E, _SO},
+    "com chien hai san": {_E, _SO}, "com chien xuc xich": {_E, _SO}, "xoi thit kho": {_E},
+    "xiu mai": {_M}, "hau nuong mo hanh": {_PN}, "lau thai": {_M, _S}, "goi du du": {_M, _S, _PN},
+    "goi xoai": {_S, _PN}, "goi tom thit": {_PN}, "canh rau den": {_S}, "sup bi do": {_MI},
+    "hamburger": {_M, _G, _E, _SE}, "pizza pho mai": {_G, _MI}, "banh donut": {_G, _E, _MI},
+    "banh bong lan": {_G, _E, _MI}, "banh sung bo": {_G, _E, _MI}, "banh pancake": {_G, _E, _MI},
+    "banh waffle": {_G, _E, _MI}, "banh quy socola": {_E, _MI}, "banh tieu": {_G, _SE},
+    "banh mi cha lua": {_E}, "sandwich trung": {_MI}, "sandwich ga": {_E}, "vo banh hamburger": {_G, _SE},
+    "socola den": {_MI, _SO}, "yen mach nau": {_G}, "tuong miso": {_SO}, "dau hao": {_S}, "tuong den": {_SO, _G},
+    "khoai tay nghien": {_MI}, "thanh cua": {_F, _E}, "che thai": {_MI}, "bac xiu": {_MI}, "sinh to xoai": {_MI},
+    "sinh to dau": {_MI}, "sinh to chuoi": {_MI},
 }
 
 # ----- 3. Quy tắc theo tên (chữ thường CÓ DẤU: "cá" khác "cà", "bơ (butter)" khác quả bơ) -----
 _RULES = {
-    "shellfish": r"\b(tôm|cua|ghẹ|mực|bạch tuộc|nghêu|ngao|sò|hến|ốc|hàu|tép|hải sản)\b",
+    "shellfish": r"\b(tôm|cua|ghẹ|mực|bạch tuộc|nghêu|ngao|sò|hến|ốc|hàu|tép|hải sản|chem chép|vẹm)\b",
     "fish": r"\b(cá|mắm|lươn)\b",
     "egg": r"\btrứng\b|\bhột (gà|vịt|cút)|ốp la|\bflan\b|mayonnaise",
     "milk": r"\bsữa\b(?! đậu| hạt| dừa)|phô mai|\(butter\)|\bbơ sữa|\bkem\b|sữa chua|yaourt",
     "peanut": r"đậu phộng|\blạc\b",
     "tree_nut": r"hạt điều|hạnh nhân|óc chó|hạt dẻ|mắc ca|macca",
     "soy": r"đậu nành|đậu hũ|đậu hủ|đậu phụ|tàu hũ|tào phớ|nước tương|xì dầu|\bchao\b",
-    "gluten": r"bánh mì|bột mì|\bmì\b(?! quảng)|bánh bao|\bnui\b|bánh quy|sủi cảo|hoành thánh|vằn thắn|\bbia\b|há cảo|bánh pía",
+    "gluten": r"bánh mì|bột mì|(?<!khoai )\bmì\b(?! quảng)|bánh bao|\bnui\b|bánh quy|sủi cảo|hoành thánh|vằn thắn|\bbia\b|há cảo|bánh pía",
     "sesame": r"\bmè\b|\bvừng\b",
     "poultry": r"\b(gà|vịt|ngan|chim|bồ câu|cút)\b",
     "meat": r"\b(thịt|heo|lợn|bò|sườn|giò|nem|dê|bê|lòng|bì|gân)\b|chả lụa|chả giò|xúc xích|lạp xưởng|pate|giăm bông|"
@@ -66,7 +78,7 @@ _RULES_RE = {k: re.compile(v) for k, v in _RULES.items()}
 # Bỏ các cụm làm nhầm trước khi áp quy tắc: "trứng gà" / "hột vịt" là trứng (không phải thịt gà, vịt), "rau chân vịt"
 # là rau bina, "sữa bò" là sữa, "lòng trắng trứng" không phải lòng heo, "thịt gà" là gia cầm (không tính là thịt đỏ)
 _NOT_POULTRY = re.compile(r"(trứng|hột) (gà|vịt lộn|vịt|cút)|chân vịt")
-_NOT_MEAT = re.compile(r"sữa bò|lòng (trắng|đỏ)|thịt (gà|vịt|ngan|chim|bồ câu|cút)")
+_NOT_MEAT = re.compile(r"sữa bò|bò húc|sừng bò|lòng (trắng|đỏ)|thịt (gà|vịt|ngan|chim|bồ câu|cút)")
 
 
 def infer_tags(name: str, aliases: list[str] | None = None) -> set[str]:

@@ -196,8 +196,8 @@ class FakeDB:
         return []
 
 
-def hit(food_id, rank=1, score=1.0):
-    return {**FOODS[food_id], "match_rank": rank, "score": score}
+def hit(food_id, rank=1, score=1.0, alias=None):
+    return {**FOODS[food_id], "match_rank": rank, "score": score, "matched_alias": alias or FOODS[food_id]["name_vi"]}
 
 
 @pytest.fixture(autouse=True)
@@ -234,6 +234,64 @@ def test_match_ai_name_longer_than_alias():
 
 def test_contained_alias_requires_two_words():
     assert food_matching._contained_alias("Bò") is None          # không khớp nhầm theo 1 từ
+
+
+def test_contained_alias_must_lead_and_not_swallow_other_components():
+    """Lỗi thật: tên AI gộp nhiều thành phần chỉ còn lại "Cà rốt luộc"."""
+    assert food_matching._contained_alias("Canh chả giò") is None
+    assert food_matching._contained_alias("Chả giò chiên giòn") == 3
+    assert food_matching._contained_alias("Chả giò nước xương heo cà rốt") is None
+
+
+@pytest.mark.parametrize("query, alias, expected", [
+    ("Mì trứng", "Mì trứng luộc", True),
+    ("Phở bò", "phở bò", True),
+    ("pho bo", "Phở bò", True),             # gõ không dấu vẫn khớp
+    ("Mì", "Mì Quảng", False),              # 1 từ phải trùng hẳn
+    ("Mì", "mì", True),
+    ("Mì nước", "Nước mía", False),         # lỗi thật: gần giống theo trigram
+    ("Xương heo", "cháo lòng heo", False),
+    ("Bò", "Bơ", False),                    # khác dấu là khác món
+    ("Cá kho", "Cà kho", False),
+    ("Trứng luộc", "Mì trứng luộc", False), # không khớp giữa tên
+    ("Mì trứng luộc nước", "Mì trứng luộc", False),
+])
+def test_same_name(query, alias, expected):
+    assert food_matching._same_name(query, alias) is expected
+
+
+def test_find_food_skips_wrong_accent_hit_and_finds_next():
+    """search_foods so không dấu nên kết quả đầu có thể sai dấu: phải xét tiếp các kết quả sau."""
+    class Db(FakeDB):
+        def rpc(self, name, params):
+            rows = [hit(4, rank=1, alias="Bơ"), hit(1, rank=1, alias="Bò")]
+            return SimpleNamespace(execute=lambda: SimpleNamespace(data=rows))
+    food, how = food_matching.find_food(Db(), "Bò", None)
+    assert food["id"] == 1 and how == "name_vi"
+
+
+def test_find_food_prefers_food_named_exactly_over_alias_of_other_food():
+    class Db(FakeDB):
+        def rpc(self, name, params):
+            rows = [hit(1, rank=1, alias="Chả giò"), hit(3, rank=1, alias="Chả giò")]
+            return SimpleNamespace(execute=lambda: SimpleNamespace(data=rows))
+    assert food_matching.find_food(Db(), "Chả giò", None)[0]["id"] == 3
+
+
+def test_find_food_never_substitutes_a_similar_food():
+    db = FakeDB({"Mì nước": hit(2, rank=4, score=0.88), "Noodle soup": hit(1, rank=4, score=0.6)})
+    assert food_matching.find_food(db, "Mì nước", "Noodle soup") == (None, None)
+
+
+def test_food_data_covers_home_cooked_noodle_components():
+    import csv
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "data" / "foods" / "foods_vn.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = {r["code"]: r for r in csv.DictReader(f)}
+    assert "mì trứng" in rows["mi-trung-luoc"]["aliases"].split("|")
+    assert "nước xương heo" in rows["nuoc-dung-xuong-heo"]["aliases"].split("|")
+    assert rows["nuoc-dung-xuong-heo"]["needs_verification"] == "true"     # số liệu mượn phải được đánh dấu
 
 
 # =========================== POST /ai/recognize ===========================

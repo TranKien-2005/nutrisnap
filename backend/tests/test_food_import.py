@@ -153,3 +153,16 @@ def test_recipes_use_only_verified_ingredients():
         if foods[d]["source"] != "recipe" or foods[d]["needs_verification"] != "false":
             problems.append(f"{d}: chưa chạy recipe_calc.py")
     assert not problems, problems
+
+
+def test_new_foods_have_expected_allergy_tags():
+    """Thẻ dị ứng suy theo tên: món mới có thành phần tên không nói ra thì phải khai trong KNOWN_DISHES."""
+    from app.services.food_tags import infer_tags
+    assert {"meat"} <= infer_tags("Xíu mại")
+    assert {"meat", "gluten"} <= infer_tags("Hamburger")
+    assert {"shellfish", "peanut"} <= infer_tags("Gỏi đu đủ")
+    assert {"gluten", "egg", "milk"} <= infer_tags("Bánh donut")
+    assert "shellfish" in infer_tags("Chem chép (chín)")
+    assert "gluten" not in infer_tags("Khoai mì (củ sắn)")
+    assert "meat" not in infer_tags("Nước tăng lực", ["bò húc"])
+    assert "meat" not in infer_tags("Bánh sừng bò")

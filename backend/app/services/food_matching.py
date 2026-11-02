@@ -2,22 +2,27 @@
 
 Thứ tự khớp:
 1. Nhãn dataset (food_dataset_labels): tên AI trùng một nhãn 30VNFoods / VinaFood21 (so không dấu)
-2. search_foods(tên tiếng Việt) của GĐ3: không dấu, tên gọi khác, chịu sai chính tả nhẹ
-3. search_foods(tên tiếng Anh)
+2. search_foods(tên tiếng Việt) của GĐ3, chỉ nhận tên gọi trùng các từ đầu của tên AI (xem _same_name)
+3. Tên AI dài hơn tên trong CSDL (xem _contained_alias)
+4. search_foods(tên tiếng Anh), cùng quy tắc với bước 2
 search_foods chạy bằng USER client -> RLS áp dụng: chỉ món chung + món riêng của chính người dùng.
 
 KHÔNG bịa số liệu: món chưa có số liệu (no_data) hoặc không tìm thấy (not_found) trả về số trống.
+KHÔNG thay bằng món gần giống: thà not_found để người dùng tự chọn còn hơn tính calo theo món khác.
 """
 import logging
+import re
 import time
+import unicodedata
 
 from app.core.supabase_client import get_admin_client
 from app.core.text import normalize_text
 
 logger = logging.getLogger(__name__)
 
-# Chỉ chấp nhận kết quả search đủ tốt: khớp chính xác / đầu chuỗi / chứa chuỗi, hoặc gần giống đủ cao
-MIN_FUZZY_SCORE = 0.45
+SEARCH_PAGE_SIZE = 10          # search_foods so không dấu nên kết quả đầu có thể là món khác ("Cá" -> "Cà chua")
+MAX_EXTRA_WORDS = 2            # "Phở bò tái nạm" vẫn là phở bò; dài hơn thế thường là món khác hoặc nhiều thành phần
+_WORD = re.compile(r"\w+")
 FOOD_COLUMNS = ("id, name_vi, kcal_100g, protein_100g, carb_100g, fat_100g, default_serving_g, "
                 "serving_label, needs_verification")
 
@@ -52,26 +57,46 @@ def public_aliases() -> list[tuple[str, int]]:
 
 
 def _contained_alias(name: str) -> int | None:
-    """Tên AI dài hơn tên trong CSDL, ví dụ "Chả giò chiên" chứa trọn alias "chả giò":
-    chọn alias DÀI NHẤT nằm trọn trong tên AI (khớp cả từ), tối thiểu 2 từ để tránh khớp nhầm "cơm", "bò"."""
-    padded = f" {normalize_text(name)} "
+    """Tên AI dài hơn tên trong CSDL, ví dụ "Chả giò chiên" bắt đầu bằng alias "chả giò":
+    chọn alias DÀI NHẤT ở ĐẦU tên AI, tối thiểu 2 từ để tránh khớp nhầm "cơm", "bò".
+    Phải ở đầu vì tiếng Việt đặt từ chính trước: "Canh cà rốt" là canh, không phải cà rốt."""
+    words = normalize_text(name).split()
     for alias, food_id in public_aliases():
-        if len(alias.split()) >= 2 and f" {alias} " in padded:
+        alias_words = alias.split()
+        if (len(alias_words) >= 2 and words[:len(alias_words)] == alias_words
+                and len(words) - len(alias_words) <= MAX_EXTRA_WORDS):
             return food_id
     return None
 
 
-def _search(user_db, query: str | None, strict: bool) -> dict | None:
-    """strict: chỉ nhận khớp chính xác / khớp đầu chuỗi; ngược lại nhận cả chứa chuỗi / gần giống."""
+def _words(text: str) -> list[str]:
+    return _WORD.findall(unicodedata.normalize("NFC", text).lower())
+
+
+def _same_word(query_word: str, alias_word: str) -> bool:
+    """So có dấu để "cá" không thành "cà", "bò" không thành "bơ"; từ gõ không dấu thì so không dấu."""
+    if query_word == alias_word:
+        return True
+    return query_word == normalize_text(query_word) and query_word == normalize_text(alias_word)
+
+
+def _same_name(query: str, alias: str) -> bool:
+    """Tên gọi phải bắt đầu đúng bằng các từ của tên cần tìm ("Mì trứng" -> "Mì trứng luộc").
+    Tên chỉ 1 từ phải trùng hẳn, vì "Mì" không có nghĩa là "Mì Quảng"."""
+    q, a = _words(query), _words(alias)
+    if not q or len(q) > len(a) or (len(q) == 1 and len(a) > 1):
+        return False
+    return all(_same_word(x, y) for x, y in zip(q, a))
+
+
+def _search(user_db, query: str | None) -> dict | None:
     if not query or not normalize_text(query):
         return None
-    rows = user_db.rpc("search_foods", {"q": query, "page_size": 1}).execute().data or []
-    if not rows:
-        return None
-    top = rows[0]
-    if top["match_rank"] <= 2 or (not strict and (top["match_rank"] == 3 or (top.get("score") or 0) >= MIN_FUZZY_SCORE)):
-        return top
-    return None
+    rows = user_db.rpc("search_foods", {"q": query, "page_size": SEARCH_PAGE_SIZE}).execute().data or []
+    hits = [r for r in rows if _same_name(query, r.get("matched_alias") or "")]
+    # Nhiều món cùng tên gọi ("Cơm gà xối mỡ" cũng là alias của "Cơm gà"): ưu tiên món mang đúng tên đó
+    return next((r for r in hits if _same_name(query, r["name_vi"]) and len(_words(query)) == len(_words(r["name_vi"]))),
+                hits[0] if hits else None)
 
 
 def _food_by_id(user_db, food_id: int) -> dict | None:
@@ -81,18 +106,16 @@ def _food_by_id(user_db, food_id: int) -> dict | None:
 
 def find_food(user_db, name_vi: str, name_en: str | None) -> tuple[dict | None, str | None]:
     """Thứ tự ưu tiên (từ chắc chắn nhất đến kém chắc chắn nhất):
-    nhãn dataset -> khớp chính xác / đầu chuỗi -> tên AI chứa trọn một alias -> chứa chuỗi / gần giống -> tên tiếng Anh."""
+    nhãn dataset -> tên tiếng Việt -> tên AI bắt đầu bằng một alias -> tên tiếng Anh."""
     label_id = dataset_label_map().get(normalize_text(name_vi))
     if label_id and (food := _food_by_id(user_db, label_id)):
         return food, "dataset_label"
-    if hit := _search(user_db, name_vi, strict=True):
+    if hit := _search(user_db, name_vi):
         return hit, "name_vi"
     contained = _contained_alias(name_vi)
     if contained and (food := _food_by_id(user_db, contained)):
         return food, "alias_in_name"
-    if hit := _search(user_db, name_vi, strict=False):
-        return hit, "name_vi"
-    if hit := _search(user_db, name_en, strict=False):
+    if hit := _search(user_db, name_en):
         return hit, "name_en"
     return None, None
 
