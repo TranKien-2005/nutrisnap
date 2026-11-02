@@ -100,6 +100,19 @@ public interface ApiService {
     @POST("notifications/{id}/read")
     Call<com.google.gson.JsonObject> markNotificationRead(@Path("id") long id);
 
+    // ---------- Hỗ trợ (U20) ----------
+    @GET("support/tickets")
+    Call<com.google.gson.JsonObject> supportTickets();
+
+    @POST("support/tickets")
+    Call<com.google.gson.JsonObject> createSupportTicket(@Body com.google.gson.JsonObject body);
+
+    @GET("support/tickets/{id}")
+    Call<com.google.gson.JsonObject> supportTicket(@Path("id") long id);
+
+    @POST("support/tickets/{id}/messages")
+    Call<com.google.gson.JsonObject> sendSupportMessage(@Path("id") long id, @Body com.google.gson.JsonObject body);
+
     @GET("stats/streak")
     Call<com.google.gson.JsonObject> streak();
 

@@ -50,8 +50,10 @@ def test_dot2_operations_use_separate_sql_function(monkeypatch):
 
 
 def test_sql_permissions_match_python():
-    for role, marker in (("super_admin", "when p_role='super_admin'"), ("content_admin", "when p_role='content_admin'")):
-        block = SQL[SQL.index(marker):].split("\n when", 1)[0]
+    latest = (Path(__file__).resolve().parents[2] / "supabase/14_support.sql").read_text(encoding="utf-8")   # định nghĩa quyền mới nhất
+    for role, marker in (("super_admin", "when p_role='super_admin'"), ("content_admin", "when p_role='content_admin'"),
+                         ("support", "when p_role='support'")):
+        block = latest[latest.index(marker):].split("\n when", 1)[0]
         for permission in service.PERMISSIONS[role]:
             assert f"'{permission}'" in block, (role, permission)
 

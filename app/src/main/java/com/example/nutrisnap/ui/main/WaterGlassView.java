@@ -29,6 +29,7 @@ public class WaterGlassView extends View {
     private final float dp;
     private float target, shown, from, time = 1f;
     @Nullable private ValueAnimator animator;
+    private final IdleLoop idle = new IdleLoop(this, 3200);
 
     public WaterGlassView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -64,7 +65,14 @@ public class WaterGlassView extends View {
     }
 
     @Override
+    public void onVisibilityAggregated(boolean visible) {
+        super.onVisibilityAggregated(visible);
+        idle.update(visible);
+    }
+
+    @Override
     protected void onDetachedFromWindow() {
+        idle.update(false);
         if (animator != null) animator.end();
         super.onDetachedFromWindow();
     }
@@ -75,6 +83,9 @@ public class WaterGlassView extends View {
         float w = getWidth(), h = getHeight(), pad = 7 * dp;
         float top = pad, bottom = h - dp * 2, left = pad, right = w - pad, taper = (right - left) * .1f;
         boolean over = shown > 1f;
+        float spin = idle.angle();
+        c.save();
+        c.rotate((float) Math.sin(spin) * 1.6f, w / 2, bottom);    // ly nghiêng nhẹ, nước sóng sánh theo
         glass.reset();
         glass.moveTo(left, top);
         glass.lineTo(right, top);
@@ -91,19 +102,21 @@ public class WaterGlassView extends View {
             surface.reset();
             surface.moveTo(left, level);
             for (float x = left; x <= right; x += 2 * dp) {
-                surface.lineTo(x, level + (float) Math.sin(x / (9 * dp) + time * 9f) * amp);
+                surface.lineTo(x, level + (float) Math.sin(x / (9 * dp) + time * 9f + spin) * amp);
             }
             surface.lineTo(right, bottom);
             surface.lineTo(left, bottom);
             surface.close();
             c.drawPath(surface, water);
-            if (bottom - level > 22 * dp) {
-                c.drawCircle(left + (right - left) * .3f, bottom - (bottom - level) * .3f, 2 * dp, bubble);
-                c.drawCircle(left + (right - left) * .62f, bottom - (bottom - level) * .55f, 1.5f * dp, bubble);
+            if (bottom - level > 22 * dp) {     // bọt khí nổi dần lên mặt nước
+                float rise = idle.value();
+                c.drawCircle(left + (right - left) * .3f, bottom - (bottom - level) * rise, 2 * dp, bubble);
+                c.drawCircle(left + (right - left) * .62f, bottom - (bottom - level) * ((rise + .5f) % 1f), 1.5f * dp, bubble);
             }
         }
         c.restore();
         c.drawPath(glass, outline);
+        c.restore();
 
         if (over) {
             for (float[] s : SPARKLES) star(c, s[0] * w, s[1] * h, s[2] * dp);

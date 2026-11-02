@@ -39,6 +39,7 @@ public class AdminSectionViewModel extends ViewModel {
         page.setValue(Resource.loading());
         ApiCall.Listener<JsonObject> listener = r -> { if (id == request) page.setValue(r); };
         switch (section) {
+            case "tickets": repository.execute(repository.api.tickets(status, 20, offset), listener); break;
             case "suggestions": repository.execute(repository.api.suggestions(20, offset), listener); break;
             case "feedback": repository.execute(repository.api.feedback(status, 20, offset), listener); break;
             case "ai": repository.execute(repository.api.aiUsage(from(), to()), listener); break;

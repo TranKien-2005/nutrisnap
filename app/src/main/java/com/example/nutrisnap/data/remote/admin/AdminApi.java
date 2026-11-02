@@ -37,6 +37,10 @@ public interface AdminApi {
     @GET("admin/feedback/{id}/image") Call<JsonObject> feedbackImage(@Path("id") long id);
     @GET("admin/feedback/export") Call<ResponseBody> exportTraining();
     @GET("admin/ai-usage") Call<JsonObject> aiUsage(@Query("from") String from, @Query("to") String to);
+    @GET("admin/tickets") Call<JsonObject> tickets(@Query("status") String status, @Query("page_size") int size, @Query("offset") int offset);
+    @GET("admin/tickets/{id}") Call<JsonObject> ticket(@Path("id") long id);
+    @POST("admin/tickets/{id}/reply") Call<JsonObject> replyTicket(@Path("id") long id, @Body JsonObject body);
+    @PUT("admin/tickets/{id}/status") Call<JsonObject> setTicketStatus(@Path("id") long id, @Body JsonObject body);
     @GET("admin/chat/reported") Call<JsonObject> chatReported(@Query("include_reviewed") boolean all, @Query("page_size") int size, @Query("offset") int offset);
     @POST("admin/chat/reported/{id}/review") Call<JsonObject> reviewChat(@Path("id") long id);
     @GET("admin/settings") Call<JsonObject> settings();

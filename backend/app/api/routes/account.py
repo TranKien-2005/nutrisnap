@@ -24,6 +24,7 @@ EXPORT_TABLES = {
     "meals": ("meals", "*, meal_items(*)"), "water_logs": ("water_logs", "*"), "weight_logs": ("weight_logs", "*"),
     "chat_messages": ("chat_messages", "*"), "reviews": ("ai_reviews", "*"), "menu_plans": ("menu_plans", "*"),
     "ai_feedback": ("ai_feedback", "*"), "ai_consent": ("ai_consents", "*"), "support_tickets": ("support_tickets", "*"),
+    "support_messages": ("support_messages", "*"),
     "notifications": ("user_notifications", "*"),
 }
 

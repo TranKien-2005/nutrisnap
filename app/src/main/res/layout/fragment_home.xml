@@ -92,21 +92,16 @@
                     app:icon="@drawable/ic_sparkle_fill"
                     app:iconTint="@color/accent" />
 
-                <!-- Chữ cái đầu tên: bấm mở hồ sơ -->
-                <TextView
-                    android:id="@+id/btnProfile"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                <!-- Hỗ trợ: trao đổi với admin khi gặp sự cố hoặc có góp ý -->
+                <com.example.nutrisnap.ui.main.HeadsetBuddyView
+                    android:id="@+id/btnSupport"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:layout_marginStart="4dp"
-                    android:background="@drawable/bg_monogram"
                     android:clickable="true"
-                    android:contentDescription="@string/title_profile"
+                    android:contentDescription="@string/support_title"
                     android:focusable="true"
-                    android:foreground="?attr/selectableItemBackgroundBorderless"
-                    android:gravity="center"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/hero_on"
-                    tools:text="N" />
+                    android:foreground="?attr/selectableItemBackgroundBorderless" />
             </LinearLayout>
 
             <!-- Lỗi tải (mất mạng, máy chủ khởi động lâu) khi CHƯA có dữ liệu nào -->
@@ -580,59 +575,50 @@
                     tools:itemCount="3"
                     tools:listitem="@layout/item_meal" />
 
-                <!-- Chưa có bữa nào: lời mời theo giờ, bấm là mở camera -->
-                <LinearLayout
+                <!-- Chưa có bữa nào: bàn ăn chờ được chụp, lời mời theo giờ, bấm là mở camera -->
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/layoutEmptyMeals"
+                    style="@style/Widget.NutriSnap.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_dashed"
-                    android:orientation="vertical"
-                    android:padding="@dimen/space_m"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_m">
 
-                        <ImageView
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_snap_prompt" />
+                        <com.example.nutrisnap.ui.main.MealSceneView
+                            android:layout_width="match_parent"
+                            android:layout_height="128dp" />
 
-                        <LinearLayout
-                            android:layout_width="0dp"
+                        <TextView
+                            android:id="@+id/tvEmptyMeals"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                            android:layout_marginTop="@dimen/space_s"
+                            android:gravity="center"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            tools:text="Tối nay bạn ăn gì?" />
 
-                            <TextView
-                                android:id="@+id/tvEmptyMeals"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textAppearance="?attr/textAppearanceTitleMedium"
-                                tools:text="Tối nay bạn ăn gì?" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/prompt_sub"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/prompt_sub"
-                                android:textColor="?attr/colorOnSurfaceVariant" />
-                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEmptySnap"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:text="@string/action_snap"
+                            app:icon="@drawable/ic_camera_fill" />
                     </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnEmptySnap"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_s"
-                        android:text="@string/action_snap"
-                        app:icon="@drawable/ic_camera_fill" />
-                </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
                     android:layout_width="match_parent"

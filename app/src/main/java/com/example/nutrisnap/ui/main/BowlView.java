@@ -35,6 +35,7 @@ public class BowlView extends View {
     private boolean onLight;
     private float target, shown, from, time = 1f;
     @Nullable private ValueAnimator animator;
+    private final IdleLoop idle = new IdleLoop(this, 3600);
 
     public BowlView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -47,6 +48,7 @@ public class BowlView extends View {
     /** Tô đặt trên nền sáng (thẻ trong khung chat): vẽ thành tô bằng màu tối, bỏ hơi nóng. */
     public void setOnLight(boolean light) {
         onLight = light;
+        idle.update(!light && isShown());
         invalidate();
     }
 
@@ -78,7 +80,14 @@ public class BowlView extends View {
     }
 
     @Override
+    public void onVisibilityAggregated(boolean visible) {
+        super.onVisibilityAggregated(visible);
+        idle.update(visible && !onLight);      // tô nhỏ trong khung chat đứng yên
+    }
+
+    @Override
     protected void onDetachedFromWindow() {
+        idle.update(false);
         if (animator != null) animator.end();
         super.onDetachedFromWindow();
     }
@@ -99,7 +108,8 @@ public class BowlView extends View {
         float f = Math.min(shown, 1f);
         // Vừa vượt đã tràn rõ ràng; vượt càng nhiều càng dữ
         float over = shown > 1f ? .55f + .45f * Math.min(1f, (shown - 1f) / OVERFLOW_FULL) : 0f;
-        float slosh = (1f - time) * (1f - time), phase = time * 11f;
+        float spin = onLight ? 0f : idle.angle();
+        float slosh = (1f - time) * (1f - time), phase = time * 11f + spin;
 
         // Vũng đồ ăn trên bàn, đế tô, mặt bàn
         line.setColor(onLight ? 0x33000000 : 0x33FFFFFF);
@@ -110,6 +120,9 @@ public class BowlView extends View {
             oval.set(cx - rx * (.35f + .6f * over), h * .93f, cx + rx * (.35f + .6f * over), h * .97f);
             c.drawOval(oval, fill);
         }
+        // Tô đung đưa nhẹ quanh đế, mặt bàn đứng yên
+        c.save();
+        c.rotate((float) Math.sin(spin) * 2.6f, cx, h * .95f);
         fill.setColor(FOOT);
         path.reset();
         path.moveTo(cx - rx * .34f, bottom - dp);
@@ -148,7 +161,7 @@ public class BowlView extends View {
             float depth = bottom - level;
             for (int i = 0; i < 3 && depth > 14 * dp; i++) {
                 float y = bottom - depth * (.22f + i * .26f);
-                wave(cx - rx * (.75f - i * .1f), cx + rx * (.7f - i * .12f), y, 3 * dp, phase * .4f + i * 1.7f);
+                wave(cx - rx * (.75f - i * .1f), cx + rx * (.7f - i * .12f), y, 3 * dp, time * 4.4f + spin + i * 1.7f);
                 c.drawPath(path, line);
             }
             if (over <= 0f) drawToppings(c, cx, rx, level, f);
@@ -217,11 +230,12 @@ public class BowlView extends View {
                 path.reset();
                 path.moveTo(x, rim - 8 * dp);
                 for (float y = rim - 8 * dp; y > top; y -= 3 * dp) {
-                    path.lineTo(x + (float) Math.sin(y / (9 * dp) + phase * .6f + i) * 3 * dp, y);
+                    path.lineTo(x + (float) Math.sin(y / (9 * dp) - spin + time * 6.6f + i) * 3 * dp, y);
                 }
                 c.drawPath(path, line);
             }
         }
+        c.restore();
     }
 
     /** Hành lá, ớt nổi trên mặt; đủ nửa tô thì thêm trứng. */

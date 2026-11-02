@@ -28,7 +28,7 @@ import java.io.OutputStream;
 import java.util.*;
 import java.util.concurrent.*;
 
-/** Các mục Đợt 2 (A05, A06, A07, A08, A11, A13). Quyền kiểm tại server; màn này chỉ ẩn lối vào. */
+/** Các mục Đợt 2 (A05, A06, A07, A08, A11, A13) và Hỗ trợ (A14). Quyền kiểm tại server; màn này chỉ ẩn lối vào. */
 public class AdminSectionActivity extends BaseAdminActivity {
     public static final String EXTRA_SECTION = "section";
     private static final Map<String,String> SETTINGS = new LinkedHashMap<>();
@@ -58,6 +58,7 @@ public class AdminSectionActivity extends BaseAdminActivity {
         super.onCreate(state); setContentView(R.layout.activity_admin);
         vm = new ViewModelProvider(this).get(AdminSectionViewModel.class);
         vm.section = String.valueOf(getIntent().getStringExtra(EXTRA_SECTION));
+        if (vm.section.equals("tickets") && state == null) vm.status = "open";
         header = findViewById(R.id.adminHeader); body = findViewById(R.id.adminBody);
         findViewById(R.id.adminNav).setVisibility(View.GONE);
         MaterialToolbar bar = findViewById(R.id.adminToolbar);
@@ -82,6 +83,10 @@ public class AdminSectionActivity extends BaseAdminActivity {
     private void buildHeader() {
         header.removeAllViews();
         switch (vm.section) {
+            case "tickets":
+                choices(header, "Trạng thái", new String[]{"open","in_progress","done"}, new String[]{"Mới","Đang xử lý","Hoàn tất"},
+                        vm.status, v -> { vm.status = v; vm.offset = 0; vm.load(); });
+                break;
             case "feedback":
                 choices(header, "Trạng thái", new String[]{"pending","accepted","rejected"}, new String[]{"Chờ xử lý","Đã nhận","Đã từ chối"},
                         vm.status, v -> { vm.status = v; vm.offset = 0; vm.load(); });
@@ -116,6 +121,7 @@ public class AdminSectionActivity extends BaseAdminActivity {
         if (r.error != null) { state(body, State.ERROR, r.error.message, "Thử lại", vm::load); return; }
         if (r.data == null) return;
         switch (vm.section) {
+            case "tickets": list(r.data, this::ticket); break;
             case "suggestions": list(r.data, this::suggestion); break;
             case "feedback": list(r.data, this::feedback); break;
             case "chat": list(r.data, this::reported); break;
@@ -135,6 +141,53 @@ public class AdminSectionActivity extends BaseAdminActivity {
         weight(prev, 1, 0); prev.setEnabled(vm.offset > 0);
         MaterialButton next = button(pager, "Trang sau", Style.OUTLINED, R.drawable.ic_chevron_right, () -> { vm.offset += 20; vm.load(); });
         weight(next, 1, 8); next.setEnabled(vm.offset + items.size() < total);
+    }
+
+    // ---------- A14 ----------
+    private void ticket(JsonObject item) {
+        LinearLayout c = card(body, ("feedback".equals(text(item,"type")) ? "Góp ý" : "Sự cố") + " #" + text(item,"id"));
+        caption(c, text(item,"user_name") + " · " + time(text(item,"created_at")));
+        text(c, text(item,"content"));
+        if (Boolean.TRUE.equals(AdminActivity.bool(item,"needs_reply"))) badge(c, "Cần trả lời", Tone.WARNING);
+        button(c, "Mở trao đổi", Style.TONAL, R.drawable.ic_chat, () -> openTicket(item.get("id").getAsLong()));
+    }
+    private void openTicket(long id) {
+        vm.execute(vm.api().ticket(id), r -> {
+            if (handleError(r) || access == null) return;
+            if (r.data == null) { Toast.makeText(this, r.error != null ? r.error.message : "Không tải được yêu cầu", Toast.LENGTH_LONG).show(); return; }
+            showTicket(id, r.data);
+        });
+    }
+    private void showTicket(long id, JsonObject data) {
+        boolean closed = "done".equals(text(data,"status"));
+        LinearLayout form = form();
+        caption(form, text(data,"user_name") + " · " + time(text(data,"created_at")));
+        text(form, text(data,"content"));
+        for (JsonElement e : rows(data,"messages")) {
+            JsonObject m = e.getAsJsonObject();
+            space(form, 8);
+            caption(form, ("admin".equals(text(m,"sender")) ? "Hỗ trợ" : "Người dùng") + " · " + time(text(m,"created_at")));
+            text(form, text(m,"content"));
+        }
+        space(form, 8);
+        TextInputLayout reply = closed ? null : box(form, "Trả lời người dùng", "", v -> { });
+        if (reply != null) input(reply).setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        ScrollView scroll = new ScrollView(this); scroll.addView(form);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this).setTitle("Yêu cầu #" + id).setView(scroll)
+                .setNegativeButton("Đóng", null)
+                .setNeutralButton(closed ? "Mở lại" : "Hoàn tất", (d, w) -> {
+                    JsonObject b = new JsonObject(); b.addProperty("status", closed ? "in_progress" : "done");
+                    vm.write(vm.api().setTicketStatus(id, b));
+                });
+        if (!closed) builder.setPositiveButton("Gửi", null);
+        androidx.appcompat.app.AlertDialog dialog = builder.create();
+        if (!closed) dialog.setOnShowListener(v -> dialog.getButton(-1).setOnClickListener(w -> {
+            String answer = value(reply);
+            if (answer.isEmpty() || answer.length() > 2000) { reply.setError("Nhập nội dung 1–2000 ký tự"); return; }
+            JsonObject b = new JsonObject(); b.addProperty("content", answer);
+            vm.write(vm.api().replyTicket(id, b)); dialog.dismiss();
+        }));
+        dialog.show(); trackDialog(dialog);
     }
 
     // ---------- A05 ----------

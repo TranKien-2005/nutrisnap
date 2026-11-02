@@ -34,7 +34,6 @@ import com.example.nutrisnap.data.model.ProfileModels.MeResponse;
 import com.example.nutrisnap.ui.common.SlowServerNotice;
 import com.example.nutrisnap.ui.diary.MealAdapter;
 import com.example.nutrisnap.ui.diary.MealDetailSheet;
-import com.example.nutrisnap.ui.profile.ProfileActivity;
 import com.example.nutrisnap.ui.stats.WaterActivity;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.HomeInsight;
@@ -74,6 +73,8 @@ public class HomeFragment extends Fragment {
     @Nullable private boolean[] pastAchieved;
     @Nullable private StreakRule lastStreak;
     @Nullable private Runnable hideNoticeTask;
+    @Nullable private String displayName;
+    private boolean noticeIsGreeting;
     private ProfileViewModel profileVm;
     private MealAdapter adapter;
     @Nullable private ColorStateList defaultBigColor;   // màu chữ số lớn ban đầu (để trả lại khi hết vượt)
@@ -109,8 +110,8 @@ public class HomeFragment extends Fragment {
                 .show(getParentFragmentManager(), MealDetailSheet.TAG));
         ((RecyclerView) view.findViewById(R.id.rvTodayMeals)).setAdapter(adapter);
 
-        view.findViewById(R.id.btnProfile).setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), ProfileActivity.class)));
+        view.findViewById(R.id.btnSupport).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.support.SupportActivity.class)));
         view.findViewById(R.id.btnOpenDiary).setOnClickListener(v -> {
             if (requireActivity() instanceof MainShellActivity) ((MainShellActivity) requireActivity()).openDiary();
         });
@@ -209,9 +210,10 @@ public class HomeFragment extends Fragment {
     }
 
     private void renderGreeting(View v, MeResponse me) {
-        String name = me.profile != null && me.profile.displayName != null && !me.profile.displayName.isEmpty()
-                ? me.profile.displayName : getString(R.string.no_name);
-        ((TextView) v.findViewById(R.id.btnProfile)).setText(name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase());
+        displayName = me.profile != null && me.profile.displayName != null && !me.profile.displayName.trim().isEmpty()
+                ? me.profile.displayName.trim() : null;
+        // Thẻ có thể đã hiện trước khi hồ sơ tải xong: điền tên vào lời chào đang hiển thị
+        if (noticeIsGreeting) ((TextView) v.findViewById(R.id.tvNoticeTitle)).setText(noticeGreeting());
     }
 
     private void render(View v, HomeViewModel.HomeData data) {
@@ -302,7 +304,7 @@ public class HomeFragment extends Fragment {
         StreakChainView chain = v.findViewById(R.id.streakDots);
         chain.setDays(rule.dots);
         StreakFlameView flame = v.findViewById(R.id.ivStreakFlame);
-        flame.setLit(rule.streak > 0);
+        flame.setStreak(rule.streak);
 
         TextView hint = v.findViewById(R.id.tvStreakHint);
         hint.setTextColor(ContextCompat.getColor(requireContext(), rule.todayOver ? R.color.hint_warm : R.color.ns_on_surface_variant));
@@ -349,8 +351,8 @@ public class HomeFragment extends Fragment {
         HomeNotice notice = HomeNotice.pick(notices(s, rule, badges.data, inbox.data), noticeOpens, null);
         if (notice == null) return;
         noticeShownFor = noticeOpens;
-        int hour = ZonedDateTime.now(DateUtils.VN).getHour();
-        ((TextView) v.findViewById(R.id.tvNoticeTitle)).setText(notice.action == HomeNotice.Action.NOTIFICATIONS ? R.string.notifications_title : greetingOf(hour));
+        noticeIsGreeting = notice.action != HomeNotice.Action.NOTIFICATIONS;
+        ((TextView) v.findViewById(R.id.tvNoticeTitle)).setText(noticeIsGreeting ? noticeGreeting() : getString(R.string.notifications_title));
         ((TextView) v.findViewById(R.id.tvHomeNotice)).setText(notice.text);
         View card = v.findViewById(R.id.cardHomeNotice);
         card.setOnClickListener(b -> {
@@ -396,6 +398,19 @@ public class HomeFragment extends Fragment {
         if (hour >= 11 && hour < 13) return R.string.greeting_noon;
         if (hour >= 13 && hour < 18) return R.string.greeting_afternoon;
         return R.string.greeting_evening;
+    }
+
+    private static int namedGreetingOf(int hour) {
+        if (hour >= 5 && hour < 11) return R.string.greeting_morning_named;
+        if (hour >= 11 && hour < 13) return R.string.greeting_noon_named;
+        if (hour >= 13 && hour < 18) return R.string.greeting_afternoon_named;
+        return R.string.greeting_evening_named;
+    }
+
+    /** Lời chào theo giờ, kèm tên nếu hồ sơ có tên. */
+    private String noticeGreeting() {
+        int hour = ZonedDateTime.now(DateUtils.VN).getHour();
+        return displayName != null ? getString(namedGreetingOf(hour), displayName) : getString(greetingOf(hour));
     }
 
     /** Các thông báo đúng với hiện tại; mỗi lần mở app hiện một mục (thứ tự xoay vòng). */

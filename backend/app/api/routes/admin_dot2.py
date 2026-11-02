@@ -17,6 +17,7 @@ from app.core.errors import AppError
 from app.schemas.admin import Reason
 from app.schemas.admin_dot2 import (FeedbackReview, PromptPreview, SettingWrite, SuggestionApprove, SuggestionMerge,
                                     validate_setting)
+from app.schemas.support import TicketMessage, TicketStatus, TicketStatusWrite
 from app.services import admin_service as service, ai_usage, chat_service, safety
 from app.services.admin_import import safe_cell
 from app.services.image_service import normalize_image
@@ -153,6 +154,31 @@ def settings_save(key: str, body: SettingWrite, user: Annotated[CurrentUser, Dep
     result = service.rpc(user.id, "settings.save", {"key": key, "value": validate_setting(key, body.value)})
     invalidate_cache()  # Worker này áp dụng ngay; worker khác nhận sau tối đa 60 giây.
     return result
+
+
+# ---------- A14 ----------
+@router.get("/tickets")
+def tickets(user: Annotated[CurrentUser, Depends(require_permission("tickets.manage"))],
+            status: TicketStatus | None = "open", page_size: int = Query(20, ge=1, le=100),
+            offset: int = Query(0, ge=0, le=1_000_000)):
+    return service.rpc(user.id, "tickets.list", {"status": status, "page_size": page_size, "offset": offset})
+
+
+@router.get("/tickets/{ticket_id}")
+def ticket_detail(ticket_id: int, user: Annotated[CurrentUser, Depends(require_permission("tickets.manage"))]):
+    return service.rpc(user.id, "tickets.detail", {"id": ticket_id})
+
+
+@router.post("/tickets/{ticket_id}/reply")
+def ticket_reply(ticket_id: int, body: TicketMessage,
+                 user: Annotated[CurrentUser, Depends(require_permission("tickets.manage"))]):
+    return service.rpc(user.id, "tickets.reply", {"id": ticket_id, "content": body.content})
+
+
+@router.put("/tickets/{ticket_id}/status")
+def ticket_status(ticket_id: int, body: TicketStatusWrite,
+                  user: Annotated[CurrentUser, Depends(require_permission("tickets.manage"))]):
+    return service.rpc(user.id, "tickets.status", {"id": ticket_id, "status": body.status})
 
 
 # ---------- A11 ----------

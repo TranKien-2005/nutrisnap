@@ -6,7 +6,7 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import (account, admin, admin_dot2, ai, ai_consent, auth, chat, custom_foods, foods, health, insights, me, meals, menu, stats,
+from app.api.routes import (account, admin, admin_dot2, ai, ai_consent, auth, chat, custom_foods, foods, health, insights, me, meals, menu, stats, support,
                             water, weight)
 from app.core.config import get_settings
 from app.core.admin_body_limit import AdminBodyLimit
@@ -80,6 +80,7 @@ def create_app() -> FastAPI:
     app.include_router(admin.login_router)
     app.include_router(admin_dot2.router)
     app.include_router(account.router)
+    app.include_router(support.router)
 
     logger.info("Khởi động %s v%s (env=%s)", settings.app_name, settings.app_version, settings.app_env)
     return app
