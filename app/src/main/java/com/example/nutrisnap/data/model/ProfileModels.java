@@ -15,10 +15,12 @@ public final class ProfileModels {
         public Profile profile;
         public Goal goal;                 // null nếu chưa thiết lập
         public boolean profileCompleted;
+        public String avatarUrl;          // link ký tạm, null nếu chưa có ảnh
     }
 
     public static class Profile {
         public String displayName;
+        public String avatarPath;
         public String gender;             // "male" | "female"
         public String birthDate;          // "yyyy-MM-dd"
         public Double heightCm;

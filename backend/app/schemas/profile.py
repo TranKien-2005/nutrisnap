@@ -91,3 +91,4 @@ class MeResponse(BaseModel):
     profile: Profile
     goal: Goal | None = Field(None, description="Mục tiêu đang dùng (null nếu chưa thiết lập)")
     profile_completed: bool
+    avatar_url: str | None = Field(None, description="Link xem ảnh đại diện, hết hạn sau 1 giờ")

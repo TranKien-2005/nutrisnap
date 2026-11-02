@@ -58,6 +58,7 @@
         <activity android:name=".ui.settings.SettingsActivity" />
         <activity android:name=".ui.settings.NotificationsActivity" />
         <activity android:name=".ui.settings.BadgesActivity" />
+        <activity android:name=".ui.profile.AvatarCropActivity" />
         <activity android:name=".ui.support.SupportActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.support.SupportThreadActivity" android:windowSoftInputMode="adjustResize" />
         <!-- Lưu ngôn ngữ đã chọn trên Android dưới 13 -->

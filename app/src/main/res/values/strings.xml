@@ -53,6 +53,12 @@
     <string name="action_settings">Cài đặt</string>
     <string name="action_logout">Đăng xuất</string>
     <string name="label_share_images">Cho phép dùng ảnh để cải thiện AI</string>
+    <string name="avatar_crop_hint">Kéo để di chuyển, chụm hai ngón để phóng to</string>
+    <string name="avatar_crop_confirm">Dùng ảnh này</string>
+    <string name="avatar_read_error">Không đọc được ảnh này, hãy chọn ảnh khác</string>
+    <string name="avatar_change">Đổi ảnh đại diện</string>
+    <string name="avatar_choose">Chọn ảnh mới</string>
+    <string name="avatar_remove">Xóa ảnh</string>
     <string name="cd_avatar">Ảnh đại diện</string>
 
     <string-array name="activity_levels">

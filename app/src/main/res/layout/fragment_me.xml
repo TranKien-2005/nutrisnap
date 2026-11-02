@@ -30,16 +30,29 @@
                 android:paddingStart="@dimen/space_m"
                 android:paddingEnd="14dp">
 
-                <TextView
-                    android:id="@+id/tvMeInitial"
+                <FrameLayout
                     android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="@drawable/bg_monogram"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:textAppearance="?attr/textAppearanceTitleLarge"
-                    android:textColor="@color/hero_on"
-                    tools:text="M" />
+                    android:layout_height="56dp">
+
+                    <TextView
+                        android:id="@+id/tvMeInitial"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_monogram"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="@color/hero_on"
+                        tools:text="M" />
+
+                    <ImageView
+                        android:id="@+id/ivMeAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"

@@ -31,16 +31,51 @@
             android:paddingHorizontal="@dimen/screen_padding"
             android:paddingBottom="@dimen/space_l">
 
-            <TextView
-                android:id="@+id/tvProfileInitial"
+            <FrameLayout
+                android:id="@+id/layoutProfileAvatar"
+                android:clickable="true"
+                android:contentDescription="@string/avatar_change"
+                android:focusable="true"
                 android:layout_width="84dp"
-                android:layout_height="84dp"
-                android:background="@drawable/bg_monogram"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:textColor="@color/hero_on"
-                tools:text="K" />
+                android:layout_height="84dp">
+
+                <TextView
+                    android:id="@+id/tvProfileInitial"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:background="@drawable/bg_monogram"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="@color/hero_on"
+                    tools:text="K" />
+
+                <ImageView
+                    android:id="@+id/ivProfileAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/progressAvatar"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_monogram"
+                    android:backgroundTint="@color/accent"
+                    android:importantForAccessibility="no"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_camera_fill"
+                    app:tint="@color/hero_on" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tvName"

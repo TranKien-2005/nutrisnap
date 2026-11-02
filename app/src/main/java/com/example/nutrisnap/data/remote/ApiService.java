@@ -129,6 +129,13 @@ public interface ApiService {
     @PUT("me")
     Call<MeResponse> updateMe(@Body ProfileUpdate body);
 
+    @Multipart
+    @POST("me/avatar")
+    Call<MeResponse> uploadAvatar(@Part MultipartBody.Part image);
+
+    @DELETE("me/avatar")
+    Call<MeResponse> deleteAvatar();
+
     @PUT("me/goal")
     Call<MeResponse> setGoal(@Body GoalUpdate body);
 

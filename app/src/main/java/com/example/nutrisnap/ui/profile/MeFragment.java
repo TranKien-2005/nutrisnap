@@ -66,7 +66,20 @@ public class MeFragment extends Fragment {
             ((TextView) v.findViewById(R.id.tvMeName)).setText(shown);
             ((TextView) v.findViewById(R.id.tvMeInitial)).setText(shown.substring(0, shown.offsetByCodePoints(0, 1)).toUpperCase());
             ((TextView) v.findViewById(R.id.tvMeEmail)).setText(r.data.email);
+            AvatarLoader.show(v.findViewById(R.id.ivMeAvatar), r.data);
         });
         if (vm.me().getValue() == null) vm.load();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (!isHidden()) new ViewModelProvider(requireActivity()).get(ProfileViewModel.class).load();   // vừa đổi ảnh / tên ở màn Hồ sơ
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden) new ViewModelProvider(requireActivity()).get(ProfileViewModel.class).load();
     }
 }

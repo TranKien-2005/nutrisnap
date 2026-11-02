@@ -6,6 +6,9 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -32,6 +35,19 @@ public class ProfileActivity extends BaseActivity {
     private ProfileViewModel vm;
     private MaterialSwitch switchShare;
     private boolean bindingSwitch = false;
+    private boolean hasAvatar = false;
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickAvatar =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) this.cropAvatar.launch(new Intent(this, AvatarCropActivity.class)
+                        .putExtra(AvatarCropActivity.EXTRA_SOURCE, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+            });
+    private final ActivityResultLauncher<Intent> cropAvatar =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() != RESULT_OK || result.getData() == null) return;
+                String path = result.getData().getStringExtra(AvatarCropActivity.EXTRA_RESULT_PATH);
+                if (path != null) vm.uploadAvatar(new java.io.File(path));
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +62,14 @@ public class ProfileActivity extends BaseActivity {
         switchShare = findViewById(R.id.switchShareImages);
         switchShare.setOnCheckedChangeListener((b, checked) -> {
             if (!bindingSwitch) vm.setShareImages(checked);
+        });
+
+        findViewById(R.id.layoutProfileAvatar).setOnClickListener(v -> showAvatarOptions());
+        vm.avatarBusy().observe(this, busy ->
+                findViewById(R.id.progressAvatar).setVisibility(Boolean.TRUE.equals(busy) ? View.VISIBLE : View.GONE));
+        vm.avatarError().observe(this, e -> {
+            String message = e.getIfNotHandled();
+            if (message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
         });
 
         findViewById(R.id.btnEditProfile).setOnClickListener(v -> {
@@ -81,6 +105,26 @@ public class ProfileActivity extends BaseActivity {
         vm.load();   // tải lại sau khi sửa hồ sơ
     }
 
+    private void showAvatarOptions() {
+        if (!hasAvatar) {
+            launchAvatarPicker();
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.cd_avatar)
+                .setItems(new CharSequence[]{getString(R.string.avatar_choose), getString(R.string.avatar_remove)}, (d, which) -> {
+                    if (which == 0) launchAvatarPicker();
+                    else vm.deleteAvatar();
+                })
+                .show();
+    }
+
+    private void launchAvatarPicker() {
+        pickAvatar.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
+    }
+
     private void render(MeResponse me) {
         Profile p = me.profile;
         Goal g = me.goal;
@@ -88,6 +132,8 @@ public class ProfileActivity extends BaseActivity {
         ((TextView) findViewById(R.id.tvName)).setText(name);
         ((TextView) findViewById(R.id.tvProfileInitial)).setText(name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase());
         ((TextView) findViewById(R.id.tvEmail)).setText(me.email);
+        hasAvatar = me.avatarUrl != null;
+        AvatarLoader.show(findViewById(R.id.ivProfileAvatar), me);
 
         StringBuilder body = new StringBuilder();
         if (p != null && p.heightCm != null && p.weightKg != null) {

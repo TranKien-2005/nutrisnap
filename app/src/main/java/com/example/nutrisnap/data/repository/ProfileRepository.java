@@ -7,6 +7,12 @@ import com.example.nutrisnap.data.remote.ApiCall;
 import com.example.nutrisnap.data.remote.ApiService;
 import com.example.nutrisnap.utils.Resource;
 
+import java.io.File;
+
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+
 /** Hồ sơ và mục tiêu (U03, U04, U05). */
 public class ProfileRepository {
 
@@ -18,6 +24,16 @@ public class ProfileRepository {
 
     public void getMe(ApiCall.Listener<MeResponse> listener) {
         ApiCall.enqueue(api.getMe(), listener);
+    }
+
+    /** RequestBody đọc từ file nên gửi lại được khi token hết hạn hoặc Render đang khởi động. */
+    public void uploadAvatar(File jpeg, ApiCall.Listener<MeResponse> listener) {
+        ApiCall.enqueue(api.uploadAvatar(MultipartBody.Part.createFormData("image", "avatar.jpg",
+                RequestBody.create(jpeg, MediaType.get("image/jpeg")))), listener);
+    }
+
+    public void deleteAvatar(ApiCall.Listener<MeResponse> listener) {
+        ApiCall.enqueue(api.deleteAvatar(), listener);
     }
 
     public void updateProfile(ProfileUpdate update, ApiCall.Listener<MeResponse> listener) {

@@ -5,7 +5,9 @@ sửa được hồ sơ của mình và không sửa được role / is_locked d
 """
 from datetime import date
 
-from fastapi import APIRouter
+from typing import Annotated
+
+from fastapi import APIRouter, File, UploadFile
 
 from app.api.deps import CurrentUserDep
 from app.core.errors import AppError
@@ -13,7 +15,7 @@ from app.core.supabase_client import get_user_client
 from app.schemas.body import WaterGoalIn
 from app.schemas.profile import GoalUpdate, MeResponse, ProfileUpdate
 from app.core.config import get_settings
-from app.services import body_service
+from app.services import admin_service, avatar_service, body_service
 from app.services.daytime import today_local
 from app.services.profile_service import RESTRICTED_FLAGS, age_on, is_profile_completed, min_kcal_for
 
@@ -33,7 +35,8 @@ def _load_me(user) -> MeResponse:
     goal = db.table("goals").select(GOAL_COLUMNS).eq("is_active", True).limit(1).execute()
     profile, active_goal = prof.data[0], (goal.data[0] if goal.data else None)
     return MeResponse(id=user.id, email=user.email, role=user.role, profile=profile, goal=active_goal,
-                      profile_completed=is_profile_completed(profile, active_goal))
+                      profile_completed=is_profile_completed(profile, active_goal),
+                      avatar_url=avatar_service.signed_url(user.id, profile.get("avatar_path")))
 
 
 @router.get("", response_model=MeResponse, summary="Hồ sơ + mục tiêu hiện tại")
@@ -49,6 +52,48 @@ def update_me(body: ProfileUpdate, user: CurrentUserDep):
         res = get_user_client(user.access_token).table("profiles").update(changes).eq("id", user.id).execute()
         if not res.data:
             raise AppError(404, "PROFILE_NOT_FOUND", "Chưa có hồ sơ")
+    return _load_me(user)
+
+
+def _set_avatar(db, user_id: str, path: str | None) -> None:
+    db.table("profiles").update({"avatar_path": path}).eq("id", user_id).execute()
+
+
+def _current_avatar(db) -> str | None:
+    rows = db.table("profiles").select("avatar_path").limit(1).execute().data
+    return rows[0]["avatar_path"] if rows else None
+
+
+@router.post("/avatar", response_model=MeResponse, summary="Đổi ảnh đại diện (U05)")
+def upload_avatar(user: CurrentUserDep, image: Annotated[UploadFile, File(description="Ảnh JPEG / PNG / WebP, tối đa 8 MB")]):
+    admin_service.check_rate("avatar:" + user.id, 10, 3600)
+    limit = int(get_settings().max_upload_mb * 1024 * 1024)
+    raw = image.file.read(limit + 1)
+    if len(raw) > limit:
+        raise AppError(413, "IMAGE_TOO_LARGE", f"Ảnh quá lớn (tối đa {limit // (1024 * 1024)} MB)")
+    data = avatar_service.prepare(raw)
+    db = get_user_client(user.access_token)
+    old = _current_avatar(db)
+    path = avatar_service.new_path(user.id)
+    try:
+        avatar_service.upload(path, data)
+    except Exception as exc:
+        raise AppError(503, "STORAGE_UNAVAILABLE", "Không lưu được ảnh, vui lòng thử lại") from exc
+    try:
+        _set_avatar(db, user.id, path)
+    except Exception as exc:
+        avatar_service.remove(user.id, path)       # không để sót tệp mồ côi, ảnh cũ vẫn còn dùng được
+        raise AppError(503, "STORAGE_UNAVAILABLE", "Không lưu được ảnh, vui lòng thử lại") from exc
+    avatar_service.remove(user.id, old)
+    return _load_me(user)
+
+
+@router.delete("/avatar", response_model=MeResponse, summary="Xóa ảnh đại diện (U05)")
+def delete_avatar(user: CurrentUserDep):
+    db = get_user_client(user.access_token)
+    old = _current_avatar(db)
+    _set_avatar(db, user.id, None)
+    avatar_service.remove(user.id, old)
     return _load_me(user)
 
 

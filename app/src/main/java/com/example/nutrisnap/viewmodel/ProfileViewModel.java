@@ -9,8 +9,11 @@ import com.example.nutrisnap.data.model.AuthModels.MessageResponse;
 import com.example.nutrisnap.data.model.ProfileModels.MeResponse;
 import com.example.nutrisnap.data.model.ProfileModels.ProfileUpdate;
 import com.example.nutrisnap.utils.Event;
+import com.example.nutrisnap.utils.ImageUtils;
 import com.example.nutrisnap.utils.Resource;
 import com.example.nutrisnap.utils.Validators;
+
+import java.io.File;
 
 /** Màn hồ sơ cá nhân (U05) và trang chủ: xem hồ sơ, đổi mật khẩu, đăng xuất. */
 public class ProfileViewModel extends ViewModel {
@@ -20,6 +23,11 @@ public class ProfileViewModel extends ViewModel {
     private final MutableLiveData<Event<Boolean>> loggedOut = new MutableLiveData<>();
     private final MutableLiveData<String> passwordFormError = new MutableLiveData<>();
 
+    private final MutableLiveData<Boolean> avatarBusy = new MutableLiveData<>(false);
+    private final MutableLiveData<Event<String>> avatarError = new MutableLiveData<>();
+
+    public LiveData<Boolean> avatarBusy() { return avatarBusy; }
+    public LiveData<Event<String>> avatarError() { return avatarError; }
     public LiveData<Resource<MeResponse>> me() { return me; }
     public LiveData<Resource<MessageResponse>> passwordState() { return passwordState; }
     public LiveData<Event<Boolean>> loggedOut() { return loggedOut; }
@@ -38,6 +46,31 @@ public class ProfileViewModel extends ViewModel {
                 me.setValue(result);
             }
         });
+    }
+
+    /** Gửi ảnh đã cắt; file tạm luôn được xóa sau khi gửi. */
+    public void uploadAvatar(File jpeg) {
+        if (Boolean.TRUE.equals(avatarBusy.getValue())) {
+            ImageUtils.deleteQuietly(jpeg);
+            return;
+        }
+        avatarBusy.setValue(true);
+        ServiceLocator.profile().uploadAvatar(jpeg, r -> {
+            ImageUtils.deleteQuietly(jpeg);
+            onAvatarResult(r);
+        });
+    }
+
+    public void deleteAvatar() {
+        if (Boolean.TRUE.equals(avatarBusy.getValue())) return;
+        avatarBusy.setValue(true);
+        ServiceLocator.profile().deleteAvatar(this::onAvatarResult);
+    }
+
+    private void onAvatarResult(Resource<MeResponse> r) {
+        avatarBusy.setValue(false);
+        if (r.status == Resource.Status.SUCCESS) me.setValue(r);
+        else if (r.error != null) avatarError.setValue(new Event<>(r.error.message));
     }
 
     public void setShareImages(boolean share) {
