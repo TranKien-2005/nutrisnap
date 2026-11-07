@@ -6,10 +6,12 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Nhắc nhở cục bộ (U19), Android 13+ hỏi khi người dùng bật -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Khung chụp CameraX trong tab Hôm nay; chỉ xin khi người dùng bấm "Bật camera" -->
+    <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- KHÔNG khai báo quyền CAMERA: app mở camera hệ thống bằng Intent nên không cần quyền.
-         (Nếu khai báo CAMERA mà người dùng chưa cấp, ACTION_IMAGE_CAPTURE sẽ bị SecurityException.)
-         Chọn ảnh bằng Photo Picker cũng không cần quyền đọc bộ nhớ. -->
+    <!-- Đã khai báo CAMERA nên ACTION_IMAGE_CAPTURE (CaptureActivity, mở từ chat) cũng phải có quyền trước,
+         nếu không sẽ bị SecurityException: CaptureActivity xin quyền rồi mới mở camera hệ thống.
+         Chọn ảnh bằng Photo Picker không cần quyền đọc bộ nhớ. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <!-- Android 11+: được phép "thấy" app camera để kiểm tra máy có camera hay không -->
@@ -58,6 +60,7 @@
         <activity android:name=".ui.settings.SettingsActivity" />
         <activity android:name=".ui.settings.NotificationsActivity" />
         <activity android:name=".ui.settings.BadgesActivity" />
+        <activity android:name=".ui.stats.StatsActivity" />
         <activity android:name=".ui.profile.AvatarCropActivity" />
         <activity android:name=".ui.support.SupportActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.support.SupportThreadActivity" android:windowSoftInputMode="adjustResize" />

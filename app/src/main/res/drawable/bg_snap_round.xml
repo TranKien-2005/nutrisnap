@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nút tròn nhỏ (thư viện ảnh, nhập tay) trên khung chụp: nền mờ để thấy được trên mọi ảnh -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/snap_scrim" />
+</shape>

@@ -1,0 +1,58 @@
+@startuml usecase_p1_chup_nhanh
+!pragma layout smetana
+!include _style.iuml
+title NutriSnap - Phần 1: khung app mới và chụp nhanh (use case)
+left to right direction
+
+actor "Người dùng" as User
+actor "Gemini API" as Gemini <<hệ thống>>
+
+package "Tab Hôm nay (mở app là vào đây)" {
+  usecase "U11 Xem mâm hôm nay:\ntô calo, bữa đã ghi, nước, chuỗi" as U11
+  usecase "U13 Thêm 1 ly nước\nbằng một chạm" as U13
+  usecase "U24 Chụp món bằng\ncamera trong app" as U24
+  usecase "Chọn ảnh từ thư viện" as Gallery
+  usecase "U08 Nhập tay / tìm món" as U08
+}
+
+package "Nhận diện và lưu" {
+  usecase "U06 Tự nhận diện món\n(không cần bấm Nhận diện)" as U06
+  usecase "Xem thẻ kết quả\ntrên ảnh vừa chụp" as Card
+  usecase "U25 Lưu bữa một chạm" as U25
+  usecase "Hoàn tác bữa vừa lưu\n(trong 5 giây)" as Undo
+  usecase "U07 Hoàn tất ở màn chỉnh sửa" as U07
+}
+
+package "Tab Nhật ký và Tôi" {
+  usecase "U10 Xem, sửa, xóa bữa sau" as U10
+  usecase "U12 Thống kê, cân nặng,\nthành tích (chuyển vào tab Tôi)" as U12
+}
+
+User --> U11
+User --> U13
+User --> U24
+User --> Gallery
+User --> U08
+User --> U10
+User --> U12
+
+U24 ..> U06 : <<include>>
+Gallery ..> U06 : <<include>>
+U06 --> Gemini
+U06 ..> Card : <<include>>
+U25 .up.> Card : <<extend>>\n[mọi món đều có\nsố liệu dinh dưỡng]
+U07 .up.> Card : <<extend>>\n[có món thiếu số liệu\nhoặc người dùng bấm Sửa]
+Undo .up.> U25 : <<extend>>
+U08 ..> U07 : <<include>>
+
+note bottom of U25
+  Mở app -> bấm chụp -> Lưu: 2 chạm
+  (hiện tại khoảng 7 chạm)
+end note
+
+note right of U24
+  Camera chỉ bật khi tab Hôm nay đang hiện.
+  Chưa cấp quyền camera hoặc chưa đồng ý AI:
+  hiện cảnh bàn ăn minh hoạ + nút bật.
+end note
+@enduml

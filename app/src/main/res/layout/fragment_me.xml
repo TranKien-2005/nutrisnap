@@ -94,6 +94,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
+                <LinearLayout android:id="@+id/btnMeStats" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_nav_stats" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/me_stats" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
                 <LinearLayout android:id="@+id/btnMeFoods" style="@style/Widget.NutriSnap.MenuRow">
                     <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_admin_food" />
                     <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/my_foods_title" />

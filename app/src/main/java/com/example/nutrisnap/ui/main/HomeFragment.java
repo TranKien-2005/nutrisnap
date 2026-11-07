@@ -93,8 +93,10 @@ public class HomeFragment extends Fragment {
 
         SwipeRefreshLayout swipe = view.findViewById(R.id.swipeHome);
         defaultBigColor = ((TextView) view.findViewById(R.id.tvKcalRemaining)).getTextColors();
-        view.findViewById(R.id.btnEmptySnap).setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.meal.CaptureActivity.class)));
+        if (getChildFragmentManager().findFragmentById(R.id.snapPanelContainer) == null) {
+            getChildFragmentManager().beginTransaction().add(R.id.snapPanelContainer, new SnapPanelFragment()).commitNow();
+        }
+        view.findViewById(R.id.btnEmptySnap).setOnClickListener(v -> scrollToSnap());   // khung chụp ở đầu trang
         view.findViewById(R.id.layoutStreak).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.settings.BadgesActivity.class)));
         accountVm = new ViewModelProvider(this).get(AccountViewModel.class);
@@ -131,7 +133,7 @@ public class HomeFragment extends Fragment {
             if (a == null) return;
             Snackbar.make(view, getString(R.string.water_added, a.ml), UNDO_MS)    // 5 giây: đủ thời gian bấm Hoàn tác
                     .setAction(R.string.action_undo, b -> vm.undoWater(a.logId, a.ml))
-                    .setAnchorView(requireActivity().findViewById(R.id.fabSnap)).show();
+                    .setAnchorView(requireActivity().findViewById(R.id.bottomNav)).show();
         });
         vm.message().observe(getViewLifecycleOwner(), e -> {
             String m = e.getIfNotHandled();
@@ -200,6 +202,14 @@ public class HomeFragment extends Fragment {
             card.setVisibility(View.GONE);
         }
         if (!hidden) vm.refreshIfStale();   // chuyển lại tab: chỉ gọi mạng nếu dữ liệu đã cũ
+        Fragment snap = getChildFragmentManager().findFragmentById(R.id.snapPanelContainer);
+        if (snap instanceof SnapPanelFragment) ((SnapPanelFragment) snap).updateCamera();   // rời tab: tắt camera
+    }
+
+    /** Cuộn lên khung chụp (thay cho mở màn chụp riêng như trước). */
+    private void scrollToSnap() {
+        View v = getView();
+        if (v != null) ((androidx.core.widget.NestedScrollView) v.findViewById(R.id.scrollHome)).smoothScrollTo(0, 0);
     }
 
     private static int promptOf(int hour) {
@@ -464,10 +474,13 @@ public class HomeFragment extends Fragment {
     }
 
     private void openNotice(HomeNotice.Action action) {
+        if (action == HomeNotice.Action.CAPTURE) {
+            scrollToSnap();
+            return;
+        }
         Class<?> screen;
         switch (action) {
             case NOTIFICATIONS: screen = com.example.nutrisnap.ui.settings.NotificationsActivity.class; break;
-            case CAPTURE: screen = com.example.nutrisnap.ui.meal.CaptureActivity.class; break;
             case WATER: screen = WaterActivity.class; break;
             default: screen = com.example.nutrisnap.ui.settings.BadgesActivity.class; break;
         }

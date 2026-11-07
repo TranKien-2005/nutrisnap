@@ -566,4 +566,32 @@ You can search for and use the existing food when adding a meal.</string>
     <string name="greeting_noon_named">Good afternoon, %1$s!</string>
     <string name="greeting_afternoon_named">Good afternoon, %1$s!</string>
     <string name="greeting_evening_named">Good evening, %1$s!</string>
+    <!-- ===== Part 1: snap panel on the Today tab ===== -->
+    <string name="snap_enable_camera">Turn on camera</string>
+    <string name="snap_enable_hint">Snap your meal right here, no camera app needed</string>
+    <string name="snap_open_settings">Open permission settings</string>
+    <string name="snap_denied_hint">The camera is off for NutriSnap. You can still pick a photo or enter the meal manually.</string>
+    <string name="snap_camera_denied">No camera permission. You can still pick a photo or enter the meal manually.</string>
+    <string name="snap_enable_ai">Turn on AI recognition to snap meals</string>
+    <string name="snap_shutter_cd">Snap meal</string>
+    <string name="snap_gallery_cd">Pick a photo</string>
+    <string name="snap_manual_cd">Enter manually</string>
+    <string name="snap_scanning">Recognizing your meal…</string>
+    <string name="snap_result_title">%1$s kcal</string>
+    <string name="snap_result_count">Dishes: %1$d</string>
+    <string name="snap_low_conf">AI unsure</string>
+    <string name="snap_no_data">no data</string>
+    <string name="snap_item_line">%1$s g · %2$s kcal</string>
+    <string name="snap_item_line_nodata">%1$s g · no nutrition data</string>
+    <string name="snap_missing_hint">Some dishes have no nutrition data. Tap Finish to pick the closest dish or enter calories.</string>
+    <string name="snap_save">Save meal</string>
+    <string name="snap_edit">Edit</string>
+    <string name="snap_finish">Finish</string>
+    <string name="snap_saved">Saved %1$s · %2$s kcal</string>
+    <string name="snap_undone">Removed the meal you just saved</string>
+    <string name="snap_camera_error">Could not open the camera. Please pick a photo instead.</string>
+    <string name="snap_capture_failed">Could not take the photo, please try again.</string>
+    <string name="snap_not_food">No food found in this photo. Shoot from above, in good light, with the whole plate visible.</string>
+    <string name="snap_save_failed">Could not save: %1$s</string>
+    <string name="me_stats">Statistics</string>
 </resources>

@@ -14,11 +14,15 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 
 import com.example.nutrisnap.ServiceLocator;
+import com.example.nutrisnap.data.MealChanges;
+import com.example.nutrisnap.data.model.MealModels.MealOut;
 import com.example.nutrisnap.data.model.MealModels.RecognizeResponse;
+import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.data.remote.ApiError;
 import com.example.nutrisnap.utils.Event;
 import com.example.nutrisnap.utils.ImageUtils;
 import com.example.nutrisnap.utils.MealTypes;
+import com.example.nutrisnap.utils.QuickSaveRule;
 import com.example.nutrisnap.utils.Resource;
 
 import java.io.File;
@@ -37,12 +41,17 @@ import retrofit2.Call;
  * - pending_camera_uri: file đang chờ app camera ghi ảnh vào
  * - source_uri: ảnh đã chụp / chọn, dùng để gửi lại khi lỗi
  * - meal_type: loại bữa người dùng chọn
+ * - pending_result: kết quả nhận diện đang hiện trên thẻ ở khung chụp (Phần 1), chờ Lưu / Sửa / Chụp lại
+ *
+ * Dùng cho cả CaptureActivity (mở màn kết quả ngay) và khung chụp ở tab Hôm nay (holdResult = true:
+ * giữ kết quả và ảnh gốc để hiện thẻ, lưu một chạm, hoàn tác).
  */
 public class CaptureViewModel extends AndroidViewModel {
 
     private static final String KEY_PENDING = "pending_camera_uri";
     private static final String KEY_SOURCE = "source_uri";
     private static final String KEY_MEAL_TYPE = "meal_type";
+    private static final String KEY_RESULT = "pending_result";
     private static final String CAPTURE_DIR = "captures";   // khớp res/xml/file_paths.xml
 
     private final SavedStateHandle state;
@@ -53,6 +62,12 @@ public class CaptureViewModel extends AndroidViewModel {
     private final MutableLiveData<ApiError> error = new MutableLiveData<>();
     private final MutableLiveData<Event<RecognizeResponse>> recognized = new MutableLiveData<>();
     private final MutableLiveData<Event<Boolean>> notFood = new MutableLiveData<>();
+    private final MutableLiveData<RecognizeResponse> pending = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> saving = new MutableLiveData<>(false);
+    private final MutableLiveData<Event<MealOut>> saved = new MutableLiveData<>();
+    private final MutableLiveData<Event<String>> message = new MutableLiveData<>();
+    private final MutableLiveData<Event<Boolean>> undone = new MutableLiveData<>();
+    private boolean holdResult;
 
     @Nullable private Call<RecognizeResponse> call;
     @Nullable private File uploadFile;
@@ -64,6 +79,8 @@ public class CaptureViewModel extends AndroidViewModel {
         if (!state.contains(KEY_MEAL_TYPE)) {
             state.set(KEY_MEAL_TYPE, MealTypes.byHour(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)));
         }
+        String json = state.get(KEY_RESULT);
+        if (json != null) pending.setValue(ApiClient.GSON.fromJson(json, RecognizeResponse.class));
         if (state.get(KEY_SOURCE) == null && state.get(KEY_PENDING) == null) {
             cleanCaptureDir();   // dọn ảnh tạm còn sót từ lần trước (app bị tắt giữa chừng)
         }
@@ -76,6 +93,16 @@ public class CaptureViewModel extends AndroidViewModel {
     public LiveData<ApiError> error() { return error; }
     public LiveData<Event<RecognizeResponse>> recognized() { return recognized; }
     public LiveData<Event<Boolean>> notFood() { return notFood; }
+    public LiveData<RecognizeResponse> pendingResult() { return pending; }
+    public LiveData<Boolean> saving() { return saving; }
+    public LiveData<Event<MealOut>> saved() { return saved; }
+    public LiveData<Event<String>> message() { return message; }
+    public LiveData<Event<Boolean>> undone() { return undone; }
+
+    /** Khung chụp ở tab Hôm nay: giữ kết quả để hiện thẻ thay vì mở màn kết quả. */
+    public void setHoldResult(boolean hold) {
+        holdResult = hold;
+    }
 
     public void setMealType(String code) {
         state.set(KEY_MEAL_TYPE, code);
@@ -104,6 +131,19 @@ public class CaptureViewModel extends AndroidViewModel {
         } else {
             deleteOwnFile(pending);
         }
+    }
+
+    /** File trống cho CameraX ghi ảnh vào (cùng thư mục ảnh tạm, được dọn như ảnh từ app camera). */
+    public File newCaptureFile() throws IOException {
+        File dir = captureDir();
+        if (!dir.exists() && !dir.mkdirs()) throw new IOException("Không tạo được thư mục ảnh tạm");
+        return new File(dir, "snap_" + System.currentTimeMillis() + ".jpg");
+    }
+
+    /** CameraX đã ghi xong ảnh: dùng Uri FileProvider để mọi bước sau giống ảnh từ app camera. */
+    public void onCaptured(@NonNull File file) {
+        setSource(FileProvider.getUriForFile(getApplication(),
+                getApplication().getPackageName() + ".fileprovider", file));
     }
 
     /** Kết quả từ Photo Picker; null = người dùng hủy. */
@@ -170,10 +210,13 @@ public class CaptureViewModel extends AndroidViewModel {
             error.setValue(new ApiError(ApiError.Kind.UNKNOWN, 0, null, "Máy chủ trả dữ liệu rỗng. Vui lòng thử lại."));
             return;
         }
-        clearSource();                          // đã có kết quả: xóa ảnh chụp tạm trên máy
         if (!body.isFood) {
+            clearSource();
             notFood.setValue(new Event<>(true));
+        } else if (holdResult) {
+            setPending(body);                   // giữ ảnh gốc để hiện dưới thẻ kết quả
         } else {
+            clearSource();                      // đã có kết quả: xóa ảnh chụp tạm trên máy
             recognized.setValue(new Event<>(body));
         }
     }
@@ -190,6 +233,57 @@ public class CaptureViewModel extends AndroidViewModel {
 
     public void dismissError() {
         error.setValue(null);
+    }
+
+    /** Bỏ ảnh đang lỗi (bấm "Chụp lại" trên thẻ lỗi) để bật lại khung chụp. */
+    public void discardSource() {
+        error.setValue(null);
+        clearSource();
+    }
+
+    // ---------- Thẻ kết quả ở khung chụp (Phần 1) ----------
+
+    private void setPending(@Nullable RecognizeResponse r) {
+        state.set(KEY_RESULT, r != null ? ApiClient.GSON.toJson(r) : null);
+        pending.setValue(r);
+    }
+
+    /** "Chụp lại" / đã mở màn chỉnh sửa: bỏ kết quả, xóa ảnh tạm, bật lại camera. */
+    public void discardResult() {
+        setPending(null);
+        clearSource();
+    }
+
+    /** Lưu bữa một chạm. Chỉ khi mọi món có số liệu (QuickSaveRule); chặn bấm hai lần. */
+    public void quickSave() {
+        RecognizeResponse r = pending.getValue();
+        if (r == null || Boolean.TRUE.equals(saving.getValue()) || !QuickSaveRule.canQuickSave(r)) return;
+        String mealType = state.get(KEY_MEAL_TYPE);
+        saving.setValue(true);
+        ServiceLocator.meals().createMeal(QuickSaveRule.build(r, mealType != null ? mealType
+                : MealTypes.byHour(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)), System.currentTimeMillis()), res -> {
+            saving.setValue(false);
+            if (res.status == Resource.Status.SUCCESS && res.data != null) {
+                saved.setValue(new Event<>(res.data));   // trước khi bỏ ảnh: màn hình còn ảnh để làm hiệu ứng
+                setPending(null);
+                clearSource();
+                MealChanges.notifyChanged();    // trang chủ, nhật ký tải lại: tô calo dâng lên
+            } else if (res.status == Resource.Status.ERROR) {
+                message.setValue(new Event<>(res.error != null ? res.error.message : "lỗi không xác định"));
+            }
+        });
+    }
+
+    /** Hoàn tác bữa vừa lưu nhanh (trong 5 giây). */
+    public void undo(long mealId) {
+        ServiceLocator.meals().deleteMeal(mealId, r -> {
+            if (r.status == Resource.Status.SUCCESS) {
+                MealChanges.notifyChanged();
+                undone.setValue(new Event<>(true));
+            } else if (r.status == Resource.Status.ERROR && r.error != null) {
+                message.setValue(new Event<>(r.error.message));
+            }
+        });
     }
 
     private void clearSource() {

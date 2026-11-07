@@ -59,4 +59,6 @@
     <color name="hero_pill">#26FFFFFF</color>
     <color name="hero_over">#FFFF8A5C</color>
     <color name="hint_warm">#FFD2421A</color>
+    <!-- Khung chụp (Phần 1): lớp mờ dưới nút / chữ đè lên ảnh camera, giống nhau ở chế độ sáng và tối -->
+    <color name="snap_scrim">#80000000</color>
 </resources>

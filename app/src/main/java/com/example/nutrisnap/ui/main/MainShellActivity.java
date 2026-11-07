@@ -16,10 +16,8 @@ import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.ui.common.BaseActivity;
 import com.example.nutrisnap.ui.diary.DiaryFragment;
 import com.example.nutrisnap.ui.diary.MealActionHost;
-import com.example.nutrisnap.ui.meal.CaptureActivity;
 import com.example.nutrisnap.ui.meal.RecognizeResultActivity;
 import com.example.nutrisnap.ui.profile.MeFragment;
-import com.example.nutrisnap.ui.stats.StatsFragment;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.HomeNotice;
 import com.example.nutrisnap.viewmodel.MealActionsViewModel;
@@ -38,9 +36,10 @@ import java.time.ZonedDateTime;
 import java.util.Locale;
 
 /**
- * Khung chính: thanh điều hướng dưới (Hôm nay, Nhật ký, Thống kê, Hồ sơ) + nút "Chụp món" nổi bật.
+ * Khung chính: thanh điều hướng dưới có chữ (Hôm nay, Nhật ký, Hồ sơ). Phần 1: chụp món nằm ngay đầu tab
+ * Hôm nay (SnapPanelFragment), không còn nút chụp nổi; Thống kê mở từ tab Hồ sơ (StatsActivity).
  *
- * Giữ trạng thái từng tab: 4 fragment được THÊM một lần rồi chỉ ẩn / hiện (không replace), nên chuyển tab
+ * Giữ trạng thái từng tab: 3 fragment được THÊM một lần rồi chỉ ẩn / hiện (không replace), nên chuyển tab
  * không tạo lại màn hình, không gọi mạng lại, giữ vị trí cuộn. Tab đang chọn lưu trong savedInstanceState.
  * Xử lý chung Sửa / Sao chép / Xóa bữa ăn cho trang chủ và nhật ký (MealActionHost).
  */
@@ -52,8 +51,8 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     private static final String STATE_COPY_DATE = "copy_date";
     private static final String TAG_COPY_DATE = "copy_date_picker";
     private static final String TAG_COPY_TIME = "copy_time_picker";
-    private static final int[] TAB_IDS = {R.id.nav_home, R.id.nav_diary, R.id.nav_stats, R.id.nav_profile};
-    private static final String[] TAB_TAGS = {"tab_home", "tab_diary", "tab_stats", "tab_profile"};
+    private static final int[] TAB_IDS = {R.id.nav_home, R.id.nav_diary, R.id.nav_profile};
+    private static final String[] TAB_TAGS = {"tab_home", "tab_diary", "tab_profile"};
 
     private MealActionsViewModel actions;
     private BottomNavigationView nav;
@@ -71,10 +70,14 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
 
         if (savedInstanceState != null) {
             currentTab = savedInstanceState.getInt(STATE_TAB, R.id.nav_home);
+            if (indexOfTab(currentTab) < 0) currentTab = R.id.nav_home;   // trạng thái cũ còn tab Thống kê
             copyMealJson = savedInstanceState.getString(STATE_COPY_MEAL);
             String d = savedInstanceState.getString(STATE_COPY_DATE);
             copyDate = d != null ? DateUtils.fromApi(d) : null;
         }
+        // Bản cũ có tab Thống kê: fragment đó có thể được khôi phục từ trạng thái lưu, bỏ đi để không đè lên tab khác
+        Fragment oldStats = getSupportFragmentManager().findFragmentByTag("tab_stats");
+        if (oldStats != null) getSupportFragmentManager().beginTransaction().remove(oldStats).commitNow();
         nav = findViewById(R.id.bottomNav);
         nav.setOnItemSelectedListener(item -> {
             showTab(item.getItemId());
@@ -83,13 +86,10 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
         nav.setSelectedItemId(currentTab);
         showTab(currentTab);
 
-        // U06: chụp / chọn ảnh món ăn
-        findViewById(R.id.fabSnap).setOnClickListener(v -> startActivity(new Intent(this, CaptureActivity.class)));
-
         actions.message().observe(this, e -> {
             String msg = e.getIfNotHandled();
             if (msg != null) Snackbar.make(findViewById(R.id.fragmentContainer), msg, Snackbar.LENGTH_LONG)
-                    .setAnchorView(R.id.fabSnap).show();
+                    .setAnchorView(R.id.bottomNav).show();
         });
         reattachCopyPickers();
     }
@@ -146,10 +146,14 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     private static Fragment createTab(int i) {
         switch (i) {
             case 1: return new DiaryFragment();
-            case 2: return new StatsFragment();
-            case 3: return new MeFragment();
+            case 2: return new MeFragment();
             default: return new HomeFragment();
         }
+    }
+
+    private static int indexOfTab(int id) {
+        for (int i = 0; i < TAB_IDS.length; i++) if (TAB_IDS[i] == id) return i;
+        return -1;
     }
 
     /** Từ trang chủ: mở nhật ký ở hôm nay. */

@@ -48,6 +48,12 @@ public class CaptureActivity extends BaseActivity {
             registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> vm.onCameraResult(success));
     private final ActivityResultLauncher<PickVisualMediaRequest> pickImage =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> vm.onPicked(uri));
+    // Manifest có khai báo CAMERA (khung chụp CameraX) nên intent camera hệ thống cũng cần quyền này
+    private final ActivityResultLauncher<String> cameraPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) launchCamera();
+                else Toast.makeText(this, R.string.snap_camera_denied, Toast.LENGTH_LONG).show();
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -155,9 +161,14 @@ public class CaptureActivity extends BaseActivity {
     }
 
     private void launchCamera() {
+        if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            cameraPermission.launch(android.Manifest.permission.CAMERA);
+            return;
+        }
         try {
             takePicture.launch(vm.newCameraUri());
-        } catch (ActivityNotFoundException e) {
+        } catch (ActivityNotFoundException | SecurityException e) {
             vm.onCameraResult(false);
             Toast.makeText(this, R.string.no_camera_app, Toast.LENGTH_LONG).show();
         } catch (IOException | IllegalArgumentException e) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nút chụp ở khung chụp: vòng trắng ngoài, đĩa trắng trong (giống nút chụp máy ảnh quen thuộc) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <stroke android:width="4dp" android:color="@color/hero_on" />
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <item android:bottom="8dp" android:left="8dp" android:right="8dp" android:top="8dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/hero_on" />
+        </shape>
+    </item>
+</layer-list>

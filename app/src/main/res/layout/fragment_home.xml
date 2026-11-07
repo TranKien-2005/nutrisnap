@@ -14,6 +14,7 @@
         android:layout_height="match_parent">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollHome"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -103,6 +104,14 @@
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackgroundBorderless" />
             </LinearLayout>
+
+            <!-- Phần 1: khung chụp ngay đầu trang (ui/main/SnapPanelFragment). Luôn hiện, kể cả khi số liệu chưa tải -->
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/snapPanelContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginBottom="@dimen/space_s" />
 
             <!-- Lỗi tải (mất mạng, máy chủ khởi động lâu) khi CHƯA có dữ liệu nào -->
             <com.google.android.material.card.MaterialCardView

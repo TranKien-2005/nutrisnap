@@ -1,0 +1,76 @@
+@startuml act_p1_chup_nhanh
+!include _style.iuml
+skinparam ActivityBorderColor #2E7D32
+skinparam ActivityBackgroundColor #F1F8E9
+skinparam ActivityDiamondBorderColor #2E7D32
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam SwimlaneBorderColor #90A4AE
+title NutriSnap - Phần 1: hoạt động chụp nhanh và lưu bữa
+
+|Người dùng|
+start
+:Mở app;
+|App Android|
+:Vào tab Hôm nay;
+if (Đã cấp quyền camera\nvà đã đồng ý AI?) then (có)
+  :Bật khung chụp trực tiếp (CameraX)\nloại bữa tự chọn theo giờ;
+else (chưa)
+  :Hiện cảnh bàn ăn minh hoạ\n+ nút "Bật camera";
+  |Người dùng|
+  :Cấp quyền / đồng ý AI;
+  |App Android|
+  :Bật khung chụp trực tiếp;
+endif
+
+|Người dùng|
+:Bấm nút chụp\n(hoặc chọn ảnh từ thư viện);
+|App Android|
+:Đóng băng ảnh trong khung,\nhiệu ứng quét;
+:Nén ảnh (cạnh dài <= 1024 px);
+:Gửi nhận diện ngay;
+|Backend|
+:POST /ai/recognize\n(kiểm tra token, lượt quét còn lại);
+:Gemini nhận diện, khớp bảng foods;
+
+|App Android|
+if (Kết quả?) then (lỗi mạng / quá thời gian)
+  :Giữ ảnh, hiện "Thử lại" và "Nhập tay";
+  stop
+elseif (hết lượt quét hôm nay)
+  :Báo hết lượt, mở nhập tay;
+  stop
+elseif (không phải đồ ăn)
+  :Báo "Không thấy món ăn", bật lại khung chụp;
+  stop
+else (có món)
+  :Trượt thẻ kết quả lên trên ảnh:\ntên món, gam, calo từng món, tổng calo;\nmón AI không chắc có nhãn riêng;
+endif
+
+if (Mọi món đều có\nsố liệu dinh dưỡng?) then (có)
+  |Người dùng|
+  if (Chọn) then (Lưu bữa)
+    |Backend|
+    :POST /meals\n(khóa chống gửi trùng);
+    |App Android|
+    :Ảnh thu nhỏ bay xuống mâm,\ntô calo dâng lên;
+    :Hiện "Đã lưu · Hoàn tác" 5 giây;
+    |Người dùng|
+    if (Bấm Hoàn tác?) then (có)
+      |Backend|
+      :DELETE /meals/{id};
+      |App Android|
+      :Gỡ bữa khỏi mâm;
+    else (không)
+    endif
+  else (Sửa)
+    |App Android|
+    :Mở màn chỉnh sửa hiện có (U07);
+  endif
+else (không)
+  |App Android|
+  :Không tự điền số;\nmở màn chỉnh sửa hiện có (U07)\nđể chọn món gần nhất hoặc nhập tay;
+endif
+|App Android|
+:Bật lại khung chụp cho bữa sau;
+stop
+@enduml

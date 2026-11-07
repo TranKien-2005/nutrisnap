@@ -620,4 +620,32 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="greeting_noon_named">Chào buổi trưa, %1$s!</string>
     <string name="greeting_afternoon_named">Chào buổi chiều, %1$s!</string>
     <string name="greeting_evening_named">Chào buổi tối, %1$s!</string>
+    <!-- ===== Phần 1: khung chụp trong tab Hôm nay ===== -->
+    <string name="snap_enable_camera">Bật camera</string>
+    <string name="snap_enable_hint">Chụp món ngay tại đây, không cần mở app camera</string>
+    <string name="snap_open_settings">Mở cài đặt quyền</string>
+    <string name="snap_denied_hint">Camera đang bị tắt cho NutriSnap. Bạn vẫn chọn ảnh từ thư viện hoặc nhập tay được.</string>
+    <string name="snap_camera_denied">Chưa có quyền camera. Bạn vẫn chọn ảnh từ thư viện hoặc nhập tay được.</string>
+    <string name="snap_enable_ai">Bật nhận diện AI để chụp món</string>
+    <string name="snap_shutter_cd">Chụp món</string>
+    <string name="snap_gallery_cd">Chọn ảnh từ thư viện</string>
+    <string name="snap_manual_cd">Nhập tay</string>
+    <string name="snap_scanning">Đang nhận diện món…</string>
+    <string name="snap_result_title">%1$s kcal</string>
+    <string name="snap_result_count">%1$d món</string>
+    <string name="snap_low_conf">AI chưa chắc</string>
+    <string name="snap_no_data">chưa có số liệu</string>
+    <string name="snap_item_line">%1$s g · %2$s kcal</string>
+    <string name="snap_item_line_nodata">%1$s g · chưa có số liệu</string>
+    <string name="snap_missing_hint">Có món chưa có số liệu dinh dưỡng. Bấm Hoàn tất để chọn món gần nhất hoặc nhập calo.</string>
+    <string name="snap_save">Lưu bữa</string>
+    <string name="snap_edit">Sửa</string>
+    <string name="snap_finish">Hoàn tất</string>
+    <string name="snap_saved">Đã lưu %1$s · %2$s kcal</string>
+    <string name="snap_undone">Đã bỏ bữa vừa lưu</string>
+    <string name="snap_camera_error">Không mở được camera. Hãy chọn ảnh từ thư viện.</string>
+    <string name="snap_capture_failed">Chụp chưa được, hãy thử lại.</string>
+    <string name="snap_not_food">Không thấy món ăn trong ảnh. Chụp từ trên xuống, đủ sáng, thấy rõ cả đĩa nhé.</string>
+    <string name="snap_save_failed">Chưa lưu được: %1$s</string>
+    <string name="me_stats">Thống kê</string>
 </resources>

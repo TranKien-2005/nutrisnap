@@ -13,4 +13,5 @@
     <dimen name="chart_height">200dp</dimen>
     <dimen name="chart_height_large">240dp</dimen>
     <dimen name="meal_thumb_size">60dp</dimen>
+    <dimen name="snap_panel_height">400dp</dimen>
 </resources>

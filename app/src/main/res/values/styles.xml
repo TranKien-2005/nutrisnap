@@ -57,6 +57,18 @@
         <item name="checkedIconVisible">false</item>
     </style>
 
+    <!-- Chip loại bữa đè lên ảnh camera (Phần 1) -->
+    <style name="Widget.NutriSnap.Chip.Snap" parent="Widget.NutriSnap.Chip.Filter">
+        <item name="chipBackgroundColor">@color/snap_chip_bg</item>
+        <item name="android:textColor">@color/snap_chip_text</item>
+    </style>
+
+    <!-- Nút chính trên nền tối của khung chụp: nền cam để không chìm vào nền -->
+    <style name="Widget.NutriSnap.Button.Snap" parent="Widget.NutriSnap.Button">
+        <item name="backgroundTint">@color/accent</item>
+        <item name="android:textColor">@color/on_accent</item>
+    </style>
+
     <!-- ===== Thanh tiêu đề: cùng màu nền, không đổi màu khi cuộn ===== -->
     <style name="Widget.NutriSnap.AppBar" parent="Widget.Material3.AppBarLayout">
         <item name="liftOnScroll">false</item>
