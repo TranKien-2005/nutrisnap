@@ -191,8 +191,8 @@ def main():
             d.tap(d.find("nav_diary")); d.wait(lambda: d.any_text(marker, "400"), 60, "diary_meal")
         run("user.diary_shows_meal", diary)
         def stats():
-            d.tap(d.find("nav_stats")); time.sleep(5)
-            assert PKG in d.top_activity()
+            me_button("btnMeStats"); time.sleep(5)      # Phần 1: Thống kê mở từ tab Hồ sơ, không còn tab riêng
+            assert "StatsActivity" in d.top_activity()
         run("user.stats", stats)
         for rid, name in (("btnMeWater", "water"), ("btnMeWeight", "weight"), ("btnMeFoods", "my_foods"), ("btnMeBadges", "badges"), ("btnMeNotifications", "notifications"), ("btnMeSettings", "settings"), ("btnMeProfile", "profile")):
             def open_screen(rid=rid):

@@ -59,7 +59,7 @@ Thư viện mới: CameraX 1.5.0 (`camera-camera2`, `camera-lifecycle`, `camera-
 
 ### Kết quả (07/11/2026)
 
-- `QuickSaveRuleTest`, toàn bộ `testDebugUnitTest`, `assembleDebug`, `lintDebug` (0 lỗi; sửa kèm 2 lỗi NewApi có từ trước ở `IdleLoop`, `StreakFlameView`): đạt.
+- `QuickSaveRuleTest`, toàn bộ `testDebugUnitTest`, `assembleDebug`, `lintDebug` (0 lỗi): đạt.
 - Máy ảo + Render production, tài khoản tạm (`backend/scripts/check_p1_render.py`, ảnh trong `docs/images/p1/`): mở app vào tab Hôm nay có khung chụp và 3 tab; xin quyền camera; camera chạy trong khung; sang tab Nhật ký camera đóng; bấm chụp → ảnh gửi `/ai/recognize` trả 200 sau 6,4 s, tự quay lại camera khi không phải đồ ăn.
 - Lỗi tìm thấy và đã sửa: vừa quay lại tab, bấm chụp khi camera chưa gắn xong thì không có gì xảy ra → nút chụp mờ, không bấm được cho tới khi camera sẵn sàng.
 - Camera máy ảo chỉ quay cảnh phòng giả, nên chụp món thật do sinh viên thử trên điện thoại thật.
