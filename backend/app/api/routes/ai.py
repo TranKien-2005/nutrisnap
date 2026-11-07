@@ -5,7 +5,7 @@ kiểm tra hạn mức -> kiểm tra & chuẩn hóa ảnh -> lưu Storage -> g�
 -> khớp foods -> tính dinh dưỡng -> trả kết quả (chưa lưu bữa ăn; người dùng xác nhận ở U07 rồi gọi POST /meals).
 """
 from functools import lru_cache
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 
@@ -17,6 +17,7 @@ from app.core.supabase_client import get_user_client
 from app.schemas.ai import MealType, RecognizeResponse
 from app.services import ai_usage
 from app.services.food_matching import match_items
+from app.services.meal_comment import clamp_diners, sanitize_comment
 from app.services.gemini_service import GeminiFailure, GeminiRecognizer
 from app.services.image_service import normalize_image
 
@@ -56,6 +57,8 @@ def recognize(
     recognizer: Annotated[GeminiRecognizer, Depends(get_recognizer)],
     image: Annotated[UploadFile, File(description="Ảnh JPEG / PNG / WebP, tối đa 8 MB")],
     meal_type: Annotated[MealType | None, Form(description="Bỏ trống: tự chọn theo giờ")] = None,
+    voice: Annotated[Literal["friend", "grandma", "chef"] | None,
+                     Form(description="Giọng lời bình: bạn thân / bà nội / đầu bếp (Phần 2)")] = None,
 ):
     # 1. Hạn mức mỗi ngày (BR14) - kiểm tra TRƯỚC khi tốn băng thông / lượt gọi AI
     limit = ai_usage.daily_scan_limit(settings)
@@ -81,7 +84,7 @@ def recognize(
 
     # 4. Gọi Gemini (chỉ gửi ảnh + prompt, không có thông tin định danh)
     try:
-        outcome = recognizer.recognize(img.data)
+        outcome = recognizer.recognize(img.data, voice=voice)
     except GeminiFailure as f:
         ai_usage.log_ai_request(user.id, "recognize", settings.gemini_model, f.status, f.latency_ms,
                                 f"{f.code}: {f.detail} (attempts={f.attempts})")
@@ -113,4 +116,6 @@ def recognize(
         total_fat=round(sum(i["fat"] for i in matched), 1),
         has_unresolved=len(matched) < len(items),
         scans_left_today=None if user.role in EXEMPT_ROLES else max(limit - used - 1, 0),
+        comment=sanitize_comment(result.comment),
+        diners_hint=clamp_diners(result.diners),
     )

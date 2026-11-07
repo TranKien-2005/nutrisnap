@@ -52,6 +52,7 @@ public class CaptureViewModel extends AndroidViewModel {
     private static final String KEY_SOURCE = "source_uri";
     private static final String KEY_MEAL_TYPE = "meal_type";
     private static final String KEY_RESULT = "pending_result";
+    private static final String KEY_DINERS = "diners";
     private static final String CAPTURE_DIR = "captures";   // khớp res/xml/file_paths.xml
 
     private final SavedStateHandle state;
@@ -98,6 +99,24 @@ public class CaptureViewModel extends AndroidViewModel {
     public LiveData<Event<MealOut>> saved() { return saved; }
     public LiveData<Event<String>> message() { return message; }
     public LiveData<Event<Boolean>> undone() { return undone; }
+    public LiveData<Integer> diners() { return state.getLiveData(KEY_DINERS, 1); }
+
+    /** Số người ăn chung mâm (Phần 2): chia số gam của món dùng chung. 1..12. */
+    public void setDiners(int n) {
+        state.set(KEY_DINERS, Math.max(1, Math.min(QuickSaveRule.MAX_DINERS, n)));
+    }
+
+    private int dinersValue() {
+        Integer n = state.get(KEY_DINERS);
+        return n != null ? n : 1;
+    }
+
+    /** Kết quả đang chờ, đã chia phần món dùng chung theo số người ăn (dùng để hiện, lưu nhanh, mở màn sửa). */
+    @Nullable
+    public RecognizeResponse myShare() {
+        RecognizeResponse r = pending.getValue();
+        return r != null ? QuickSaveRule.forDiners(r, dinersValue()) : null;
+    }
 
     /** Khung chụp ở tab Hôm nay: giữ kết quả để hiện thẻ thay vì mở màn kết quả. */
     public void setHoldResult(boolean hold) {
@@ -189,7 +208,8 @@ public class CaptureViewModel extends AndroidViewModel {
                     return;
                 }
                 uploadFile = prepared;
-                call = ServiceLocator.meals().recognize(prepared, mealType, r -> onResult(myAttempt, r));
+                call = ServiceLocator.meals().recognize(prepared, mealType,
+                        com.example.nutrisnap.utils.AppSettings.commentVoice(getApplication()), r -> onResult(myAttempt, r));
             });
         });
     }
@@ -244,6 +264,8 @@ public class CaptureViewModel extends AndroidViewModel {
     // ---------- Thẻ kết quả ở khung chụp (Phần 1) ----------
 
     private void setPending(@Nullable RecognizeResponse r) {
+        // Có món dùng chung: mặc định theo số người AI đoán, không đoán được thì 2 (người dùng chỉnh trên thẻ)
+        if (r != null) setDiners(QuickSaveRule.hasShared(r) ? (r.dinersHint != null ? r.dinersHint : 2) : 1);
         state.set(KEY_RESULT, r != null ? ApiClient.GSON.toJson(r) : null);
         pending.setValue(r);
     }
@@ -256,7 +278,7 @@ public class CaptureViewModel extends AndroidViewModel {
 
     /** Lưu bữa một chạm. Chỉ khi mọi món có số liệu (QuickSaveRule); chặn bấm hai lần. */
     public void quickSave() {
-        RecognizeResponse r = pending.getValue();
+        RecognizeResponse r = myShare();
         if (r == null || Boolean.TRUE.equals(saving.getValue()) || !QuickSaveRule.canQuickSave(r)) return;
         String mealType = state.get(KEY_MEAL_TYPE);
         saving.setValue(true);

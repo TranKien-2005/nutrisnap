@@ -323,6 +323,19 @@
                         tools:text="2 món" />
                 </LinearLayout>
 
+                <!-- Phần 2: lời bình (backend đã lọc), chỉ hiện khi có -->
+                <TextView
+                    android:id="@+id/tvSnapComment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textStyle="italic"
+                    android:visibility="gone"
+                    tools:text="Bún chả mà thêm đĩa rau sống là chuẩn Hà Nội rồi đó!"
+                    tools:visibility="visible" />
+
                 <androidx.core.widget.NestedScrollView
                     android:id="@+id/scrollSnapItems"
                     android:layout_width="match_parent"
@@ -335,6 +348,63 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical" />
                 </androidx.core.widget.NestedScrollView>
+
+                <!-- Phần 2: mâm cơm chung, chia số gam món dùng chung theo số người -->
+                <LinearLayout
+                    android:id="@+id/layoutSnapDiners"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_tip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="4dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/snap_diners_question"
+                        android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSnapDinersMinus"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/snap_diners_minus_cd"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:text="@string/snap_minus"
+                        android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+                    <TextView
+                        android:id="@+id/tvSnapDiners"
+                        android:layout_width="32dp"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        tools:text="3" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSnapDinersPlus"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/snap_diners_plus_cd"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:text="@string/snap_plus"
+                        android:textAppearance="?attr/textAppearanceTitleLarge" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvSnapMissing"

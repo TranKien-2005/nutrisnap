@@ -299,8 +299,9 @@ class FakeRecognizer:
     def __init__(self, outcome=None, failure=None):
         self.outcome, self.failure, self.called = outcome, failure, 0
 
-    def recognize(self, jpeg):
+    def recognize(self, jpeg, voice=None):
         self.called += 1
+        self.voice = voice
         if self.failure:
             raise self.failure
         return self.outcome

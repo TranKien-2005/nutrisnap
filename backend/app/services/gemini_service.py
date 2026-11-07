@@ -20,10 +20,13 @@ from pydantic import BaseModel, Field, ValidationError
 
 from app.core.config import Settings
 from app.core.errors import AppError
+from app.services.meal_comment import voice_line
 
 logger = logging.getLogger(__name__)
 
-# Prompt mục 5.2 (bổ sung: tên món theo cách gọi phổ biến ở Việt Nam để dễ khớp bảng foods)
+# Prompt mục 5.2 (bổ sung: tên món theo cách gọi phổ biến ở Việt Nam để dễ khớp bảng foods).
+# Phần 2 (07/11/2026): ước lượng phần NHÌN THẤY, lấy chén / đũa / đĩa làm thước đo, đánh dấu món dùng chung,
+# đoán số người ăn, và một câu lời bình (giọng nói ghép thêm ở cuối, xem meal_comment.VOICES).
 PROMPT = """Bạn là hệ thống nhận diện món ăn cho ứng dụng dinh dưỡng.
 Phân tích ảnh và trả về JSON đúng cấu trúc đã cho, không thêm chữ nào khác.
 Quy tắc:
@@ -31,9 +34,16 @@ Quy tắc:
 - name_vi: tên món bằng tiếng Việt theo cách gọi phổ biến (ví dụ "Phở bò", "Cơm tấm sườn", "Bánh mì thịt").
 - Món có tên phổ biến thì giữ 1 mục. Món tự nấu, không có tên phổ biến thì mỗi thành phần nhìn thấy là 1 mục riêng,
   không gộp vào một tên dài (ví dụ tô mì trứng nấu nước xương heo với cà rốt là 3 mục: "Mì trứng", "Nước xương heo", "Cà rốt").
-- estimated_grams: khối lượng ước lượng (gam) của riêng mục đó; món nước có tên phổ biến thì tính cả nước dùng.
+- estimated_grams: khối lượng (gam) của PHẦN NHÌN THẤY trong ảnh, không dùng khẩu phần chuẩn; món nước có tên phổ biến thì tính cả nước dùng.
+- Ước lượng kích thước bằng vật quen thuộc trong ảnh: chén cơm Việt Nam miệng khoảng 11–12 cm, đôi đũa dài khoảng 24 cm,
+  muỗng canh khoảng 14 cm, đĩa ăn cơm khoảng 20–24 cm, tô phở khoảng 18–20 cm.
+- shared: true nếu món đặt chung giữa mâm / bàn cho nhiều người gắp (đĩa rau, nồi canh, đĩa thịt, lẩu);
+  false nếu là phần riêng của một người (chén cơm, tô phở, đĩa cơm tấm, ly nước).
+- diners: số người ăn ước lượng theo số chén / bát riêng và bộ đũa nhìn thấy; chỉ có một phần riêng thì 1; không đoán được thì bỏ trống.
 - confidence: từ 0 đến 1; không chắc thì hạ confidence, không bịa món.
-- Nếu ảnh không phải đồ ăn / đồ uống: is_food = false và items rỗng."""
+- comment: MỘT câu tiếng Việt (tối đa 25 từ) nhận xét vui, cụ thể về bữa ăn trong ảnh (món gì, cách ăn, vùng miền, có rau...).
+  Không nhắc calo, cân nặng, giảm cân, ăn ít / ăn nhiều, không chê, không khuyên về bệnh hay thuốc.
+- Nếu ảnh không phải đồ ăn / đồ uống: is_food = false, items rỗng, không có comment."""
 
 
 class AiItem(BaseModel):
@@ -42,11 +52,15 @@ class AiItem(BaseModel):
     estimated_grams: float = Field(gt=0, le=3000)
     confidence: float = Field(ge=0, le=1)
     notes: str | None = Field(None, max_length=300)
+    shared: bool = False                     # món dùng chung giữa mâm (Phần 2)
 
 
 class AiResult(BaseModel):
     is_food: bool
     items: list[AiItem] = Field(default_factory=list, max_length=15)
+    # Không giới hạn cứng ở đây (sai một trường phụ không được làm hỏng cả lượt nhận diện): lọc ở meal_comment
+    comment: str | None = None
+    diners: float | None = None
 
 
 # JSON Schema gửi cho Gemini (ép đúng cấu trúc ngay từ phía mô hình)
@@ -64,10 +78,13 @@ RESPONSE_SCHEMA = {
                     "estimated_grams": {"type": "number"},
                     "confidence": {"type": "number"},
                     "notes": {"type": "string"},
+                    "shared": {"type": "boolean"},
                 },
                 "required": ["name_vi", "estimated_grams", "confidence"],
             },
         },
+        "diners": {"type": "integer"},
+        "comment": {"type": "string"},
     },
     "required": ["is_food", "items"],
 }
@@ -114,11 +131,11 @@ class GeminiRecognizer:
             self._client = genai.Client(api_key=self.settings.gemini_api_key.get_secret_value())
         return self._client
 
-    def recognize(self, jpeg: bytes) -> RecognitionOutcome:
+    def recognize(self, jpeg: bytes, voice: str | None = None) -> RecognitionOutcome:
         s = self.settings
         started = time.monotonic()
         request_input = [
-            {"type": "text", "text": PROMPT},
+            {"type": "text", "text": PROMPT + "\n" + voice_line(voice)},
             {"type": "image", "data": base64.b64encode(jpeg).decode("ascii"), "mime_type": "image/jpeg"},
         ]
         attempt, bad_json_retried = 0, False
@@ -152,6 +169,7 @@ class GeminiRecognizer:
                     continue
                 if not result.is_food:
                     result.items = []
+                    result.comment = None
                 return RecognitionOutcome(result, s.gemini_model, attempt, _ms(started))
             except GeminiFailure:
                 raise

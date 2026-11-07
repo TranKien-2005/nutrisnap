@@ -24,6 +24,18 @@
             tools:text="Cơm tấm sườn" />
 
         <TextView
+            android:id="@+id/tvSnapFoodShared"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_tip"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="@string/snap_shared_tag"
+            android:textAppearance="?attr/textAppearanceLabelSmall"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/tvSnapFoodTag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

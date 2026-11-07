@@ -16,6 +16,19 @@ public final class AppSettings {
         return c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
+    /** Giọng lời bình sau bữa (Phần 2): friend | grandma | chef. Gửi kèm ảnh nhận diện, không phải dữ liệu sức khỏe. */
+    public static final String[] VOICES = {"friend", "grandma", "chef"};
+
+    public static String commentVoice(Context c) {
+        String v = prefs(c).getString("comment_voice", VOICES[0]);
+        for (String ok : VOICES) if (ok.equals(v)) return v;
+        return VOICES[0];
+    }
+
+    public static void setCommentVoice(Context c, String voice) {
+        prefs(c).edit().putString("comment_voice", voice).apply();
+    }
+
     public static int nightMode(Context c) {
         return prefs(c).getInt("night_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
     }

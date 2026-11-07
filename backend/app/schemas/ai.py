@@ -33,6 +33,7 @@ class RecognizedItem(BaseModel):
     carb: float | None = None
     fat: float | None = None
     notes: str | None = None
+    shared: bool = Field(False, description="Món dùng chung giữa mâm: app chia số gam theo số người ăn (Phần 2)")
 
 
 class RecognizeResponse(BaseModel):
@@ -49,6 +50,8 @@ class RecognizeResponse(BaseModel):
     total_fat: float
     has_unresolved: bool = Field(description="true nếu có món no_data / not_found cần người dùng xử lý")
     scans_left_today: int | None = None
+    comment: str | None = Field(None, description="Một câu lời bình về bữa ăn (đã lọc), null nếu không có / bị lọc")
+    diners_hint: int | None = Field(None, description="Số người ăn AI đoán theo số chén / bộ đũa (1–12)")
     disclaimer: str = "Kết quả là ước lượng, hãy kiểm tra trước khi lưu."
 
 

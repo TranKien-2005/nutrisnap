@@ -93,6 +93,42 @@
                     android:text="@string/settings_lang_en" />
             </com.google.android.material.chip.ChipGroup>
 
+            <!-- Phần 2: giọng lời bình hiện trên thẻ kết quả sau khi chụp món -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:layout_marginBottom="@dimen/space_xs"
+                android:text="@string/settings_voice"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsVoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipVoiceFriend"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voice_friend" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipVoiceGrandma"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voice_grandma" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipVoiceChef"
+                    style="@style/Widget.NutriSnap.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voice_chef" />
+            </com.google.android.material.chip.ChipGroup>
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

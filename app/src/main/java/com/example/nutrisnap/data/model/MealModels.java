@@ -28,6 +28,8 @@ public final class MealModels {
         public boolean hasUnresolved;
         public Integer scansLeftToday;
         public String disclaimer;
+        public String comment;            // Phần 2: một câu lời bình (backend đã lọc), có thể null
+        public Integer dinersHint;        // Phần 2: số người ăn AI đoán theo số chén / bộ đũa
     }
 
     public static class RecognizedItem {
@@ -47,6 +49,7 @@ public final class MealModels {
         @SerializedName("fat_100g") public Double fat100g;
         public Double kcal;
         public String notes;
+        public boolean shared;            // Phần 2: món dùng chung giữa mâm, chia gam theo số người ăn
     }
 
     // ---------- GET /foods?q= ----------

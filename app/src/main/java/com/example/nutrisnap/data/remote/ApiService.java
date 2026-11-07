@@ -143,7 +143,8 @@ public interface ApiService {
     @Multipart
     @POST("ai/recognize")
     @Headers(SLOW_CALL)
-    Call<RecognizeResponse> recognize(@Part MultipartBody.Part image, @Part("meal_type") RequestBody mealType);
+    Call<RecognizeResponse> recognize(@Part MultipartBody.Part image, @Part("meal_type") RequestBody mealType,
+                                      @Part("voice") RequestBody voice);
 
     @GET("foods")
     Call<FoodSearchResponse> searchFoods(@Query("q") String query, @Query("page_size") int pageSize);

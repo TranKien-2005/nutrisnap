@@ -91,6 +91,48 @@ public class QuickSaveRuleTest {
         assertFalse(QuickSaveRule.canQuickSave(notFood));
     }
 
+    // ---------- Phần 2: mâm cơm chung ----------
+
+    @Test
+    public void forDiners_splitsOnlySharedDishes_andKeepsOriginal() {
+        RecognizedItem rice = matched("Cơm trắng", 1, "Cơm trắng", 150, 130);
+        RecognizedItem soup = matched("Canh chua", 2, "Canh chua cá", 900, 40);
+        soup.shared = true;
+        soup.kcal = 360.0;
+        RecognizeResponse r = response(rice, soup);
+        assertTrue(QuickSaveRule.hasShared(r));
+
+        RecognizeResponse mine = QuickSaveRule.forDiners(r, 3);
+        assertEquals(150, mine.items.get(0).grams, 0.001);       // phần riêng: giữ nguyên
+        assertEquals(300, mine.items.get(1).grams, 0.001);       // món chung: 900 / 3
+        assertEquals(120, mine.items.get(1).kcal, 0.001);
+        assertEquals(900, r.items.get(1).grams, 0.001);          // không sửa kết quả gốc
+
+        MealCreate body = QuickSaveRule.build(mine, "dinner", 1_793_160_000_000L);
+        assertEquals(300, body.items.get(1).grams, 0.001);
+        assertTrue(QuickSaveRule.canQuickSave(mine));
+    }
+
+    @Test
+    public void forDiners_oneDinerOrNoSharedDish_returnsSameResult() {
+        RecognizedItem soup = matched("Canh", 2, "Canh", 900, 40);
+        soup.shared = true;
+        RecognizeResponse r = response(soup);
+        assertTrue(QuickSaveRule.forDiners(r, 1) == r);
+        RecognizeResponse personal = response(matched("Phở", 3, "Phở bò", 500, 90));
+        assertFalse(QuickSaveRule.hasShared(personal));
+        assertTrue(QuickSaveRule.forDiners(personal, 4) == personal);
+    }
+
+    @Test
+    public void forDiners_clampsPeopleAndNeverZeroGrams() {
+        RecognizedItem sauce = matched("Nước chấm", 5, "Nước mắm", 0.5, 30);
+        sauce.shared = true;
+        RecognizeResponse r = response(sauce);
+        assertEquals(0.1, QuickSaveRule.forDiners(r, 99).items.get(0).grams, 0.0001);   // 12 người, tối thiểu 0,1 g
+        assertEquals(0.5, QuickSaveRule.forDiners(r, -3).items.get(0).grams, 0.0001);   // dưới 1 -> 1 người
+    }
+
     @Test
     public void build_sendsFoodIdGramsImageAndAiRequest() {
         RecognizeResponse r = response(matched("Cơm tấm", 1, "Cơm tấm sườn", 350, 180));

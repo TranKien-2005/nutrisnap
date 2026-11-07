@@ -594,4 +594,16 @@ You can search for and use the existing food when adding a meal.</string>
     <string name="snap_not_food">No food found in this photo. Shoot from above, in good light, with the whole plate visible.</string>
     <string name="snap_save_failed">Could not save: %1$s</string>
     <string name="me_stats">Statistics</string>
+    <!-- ===== Part 2: meal comment, shared table ===== -->
+    <string name="settings_voice">Meal comment voice</string>
+    <string name="voice_friend">Best friend</string>
+    <string name="voice_grandma">Grandma</string>
+    <string name="voice_chef">Chef</string>
+    <string name="snap_comment">“%1$s”</string>
+    <string name="snap_diners_question">How many people share this table?</string>
+    <string name="snap_diners_minus_cd">One person fewer</string>
+    <string name="snap_diners_plus_cd">One more person</string>
+    <string name="snap_shared_tag">Shared</string>
+    <string name="snap_item_line_shared">Your share %1$s g (whole dish %2$s g) · %3$s kcal</string>
+    <string name="snap_item_line_shared_nodata">Your share %1$s g (whole dish %2$s g) · no nutrition data</string>
 </resources>

@@ -45,10 +45,12 @@ public class MealRepository {
      * (TokenAuthenticator gửi lại request) hoặc khi Render đang khởi động (RetryInterceptor).
      * Tổng thời gian tối đa 180 s cho riêng request này (mặc định của app là 150 s).
      */
-    public Call<RecognizeResponse> recognize(File jpeg, String mealType, ApiCall.Listener<RecognizeResponse> listener) {
+    public Call<RecognizeResponse> recognize(File jpeg, String mealType, String voice,
+                                             ApiCall.Listener<RecognizeResponse> listener) {
         MultipartBody.Part image = MultipartBody.Part.createFormData(
                 "image", "meal.jpg", RequestBody.create(jpeg, JPEG));
-        Call<RecognizeResponse> call = api.recognize(image, RequestBody.create(mealType, TEXT));
+        Call<RecognizeResponse> call = api.recognize(image, RequestBody.create(mealType, TEXT),
+                RequestBody.create(voice, TEXT));     // giọng lời bình (Phần 2)
         call.timeout().timeout(180, TimeUnit.SECONDS);
         return ApiCall.enqueue(call, listener);
     }

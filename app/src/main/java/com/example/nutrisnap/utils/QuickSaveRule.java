@@ -9,6 +9,8 @@ import com.example.nutrisnap.data.model.MealModels.MealItemIn;
 import com.example.nutrisnap.data.model.MealModels.RecognizeResponse;
 import com.example.nutrisnap.data.model.MealModels.RecognizedItem;
 
+import com.google.gson.Gson;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,7 +23,35 @@ import java.util.List;
  */
 public final class QuickSaveRule {
 
+    public static final int MAX_DINERS = 12;
+    private static final Gson COPY = new Gson();   // chỉ để sao chép sâu (ghi rồi đọc lại cùng một Gson)
+
     private QuickSaveRule() { }
+
+    /** Có món dùng chung giữa mâm (Phần 2) không. */
+    public static boolean hasShared(@Nullable RecognizeResponse r) {
+        if (r == null || r.items == null) return false;
+        for (RecognizedItem it : r.items) if (it.shared) return true;
+        return false;
+    }
+
+    /**
+     * Phần của MỘT người khi cả mâm có {@code diners} người: món dùng chung chia đều số gam (và số liệu backend
+     * đã tính cho cả đĩa); món riêng giữ nguyên. Trả bản sao, không sửa kết quả gốc.
+     * Số người do người dùng chọn trên thẻ (mặc định theo số chén / bộ đũa AI đếm), không phải số tự đoán.
+     */
+    @NonNull
+    public static RecognizeResponse forDiners(@NonNull RecognizeResponse r, int diners) {
+        int n = Math.max(1, Math.min(MAX_DINERS, diners));
+        if (n == 1 || !hasShared(r)) return r;
+        RecognizeResponse copy = COPY.fromJson(COPY.toJson(r), RecognizeResponse.class);
+        for (RecognizedItem it : copy.items) {
+            if (!it.shared) continue;
+            it.grams = Math.max(0.1, Math.round(it.grams / n * 10) / 10.0);
+            if (it.kcal != null) it.kcal = it.kcal / n;
+        }
+        return copy;
+    }
 
     /** Các món của kết quả nhận diện dưới dạng bản nháp (rỗng nếu không có món). */
     @NonNull

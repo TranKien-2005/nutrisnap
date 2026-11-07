@@ -142,6 +142,7 @@ def match_items(user_db, ai_items, low_threshold: float) -> list[dict]:
             "ai_name": it.name_vi, "ai_name_en": it.name_en, "confidence": round(it.confidence, 2),
             "low_confidence": it.confidence < low_threshold, "grams": grams, "notes": it.notes,
             "status": "not_found", "food_id": None, "food_name": None, "matched_by": None,
+            "shared": bool(getattr(it, "shared", False)),
         }
         if food:
             row.update(food_id=food["id"], food_name=food["name_vi"], matched_by=how,

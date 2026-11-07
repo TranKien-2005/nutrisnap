@@ -648,4 +648,18 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="snap_not_food">Không thấy món ăn trong ảnh. Chụp từ trên xuống, đủ sáng, thấy rõ cả đĩa nhé.</string>
     <string name="snap_save_failed">Chưa lưu được: %1$s</string>
     <string name="me_stats">Thống kê</string>
+    <!-- ===== Phần 2: lời bình, mâm cơm chung ===== -->
+    <string name="settings_voice">Giọng lời bình sau bữa</string>
+    <string name="voice_friend">Bạn thân</string>
+    <string name="voice_grandma">Bà nội</string>
+    <string name="voice_chef">Đầu bếp</string>
+    <string name="snap_comment">“%1$s”</string>
+    <string name="snap_diners_question">Mâm này mấy người ăn?</string>
+    <string name="snap_diners_minus_cd">Bớt một người</string>
+    <string name="snap_diners_plus_cd">Thêm một người</string>
+    <string name="snap_minus" translatable="false">−</string>
+    <string name="snap_plus" translatable="false">+</string>
+    <string name="snap_shared_tag">Món chung</string>
+    <string name="snap_item_line_shared">Phần của bạn %1$s g (cả đĩa %2$s g) · %3$s kcal</string>
+    <string name="snap_item_line_shared_nodata">Phần của bạn %1$s g (cả đĩa %2$s g) · chưa có số liệu</string>
 </resources>

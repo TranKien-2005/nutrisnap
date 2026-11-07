@@ -111,6 +111,22 @@ public class SettingsActivity extends BaseActivity {
             AppCompatDelegate.setApplicationLocales(id == R.id.chipLangSystem ? LocaleListCompat.getEmptyLocaleList()
                     : LocaleListCompat.forLanguageTags(id == R.id.chipLangEn ? "en" : "vi"));
         });
+
+        // Phần 2: giọng lời bình sau bữa (lưu trên máy, gửi kèm ảnh khi nhận diện)
+        int[] voiceChips = {R.id.chipVoiceFriend, R.id.chipVoiceGrandma, R.id.chipVoiceChef};
+        ChipGroup voices = findViewById(R.id.chipsVoice);
+        String voice = com.example.nutrisnap.utils.AppSettings.commentVoice(this);
+        for (int i = 0; i < voiceChips.length; i++) {
+            if (com.example.nutrisnap.utils.AppSettings.VOICES[i].equals(voice)) voices.check(voiceChips[i]);
+        }
+        voices.setOnCheckedStateChangeListener((g, ids) -> {
+            if (ids.isEmpty()) return;
+            for (int i = 0; i < voiceChips.length; i++) {
+                if (voiceChips[i] == ids.get(0)) {
+                    com.example.nutrisnap.utils.AppSettings.setCommentVoice(this, com.example.nutrisnap.utils.AppSettings.VOICES[i]);
+                }
+            }
+        });
     }
 
     private void setupReminder(String type, int switchId, int buttonId) {

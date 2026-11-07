@@ -129,6 +129,8 @@ public class SnapPanelFragment extends Fragment {
         v.findViewById(R.id.btnSnapErrorRetake).setOnClickListener(b -> vm.discardSource());
         v.findViewById(R.id.btnSnapRetake).setOnClickListener(b -> vm.discardResult());
         v.findViewById(R.id.btnSnapEdit).setOnClickListener(b -> openEditor());
+        v.findViewById(R.id.btnSnapDinersMinus).setOnClickListener(b -> vm.setDiners(current(vm.diners().getValue()) - 1));
+        v.findViewById(R.id.btnSnapDinersPlus).setOnClickListener(b -> vm.setDiners(current(vm.diners().getValue()) + 1));
 
         ChipGroup chips = v.findViewById(R.id.chipSnapMeal);
         chips.setOnCheckedStateChangeListener((group, checked) -> {
@@ -144,6 +146,7 @@ public class SnapPanelFragment extends Fragment {
         vm.loading().observe(getViewLifecycleOwner(), l -> render());
         vm.error().observe(getViewLifecycleOwner(), e -> render());
         vm.pendingResult().observe(getViewLifecycleOwner(), r -> render());
+        vm.diners().observe(getViewLifecycleOwner(), n -> render());
         vm.saving().observe(getViewLifecycleOwner(), s -> v.findViewById(R.id.btnSnapSave).setEnabled(!Boolean.TRUE.equals(s)));
         aiConsent.state().observe(getViewLifecycleOwner(), r -> render());
 
@@ -277,23 +280,51 @@ public class SnapPanelFragment extends Fragment {
         req.into(photo);
     }
 
-    private void renderResult(View v, RecognizeResponse r) {
+    /** r: kết quả gốc của AI (cả mâm). Số hiện / lưu là phần của MỘT người (vm.myShare). */
+    private void renderResult(View v, RecognizeResponse original) {
+        RecognizeResponse r = vm.myShare();
+        if (r == null) r = original;
+        List<MealItemDraft> whole = QuickSaveRule.drafts(original);
         List<MealItemDraft> items = QuickSaveRule.drafts(r);
         Nutrition total = MealItemDraft.total(items);
+
+        TextView comment = v.findViewById(R.id.tvSnapComment);
+        boolean hasComment = original.comment != null && !original.comment.trim().isEmpty();
+        comment.setVisibility(hasComment ? View.VISIBLE : View.GONE);
+        if (hasComment) comment.setText(getString(R.string.snap_comment, original.comment.trim()));
+
+        boolean shared = QuickSaveRule.hasShared(original);
+        v.findViewById(R.id.layoutSnapDiners).setVisibility(shared ? View.VISIBLE : View.GONE);
+        Integer diners = vm.diners().getValue();
+        int n = diners != null ? diners : 1;
+        ((TextView) v.findViewById(R.id.tvSnapDiners)).setText(String.valueOf(n));
+        v.findViewById(R.id.btnSnapDinersMinus).setEnabled(n > 1);
+        v.findViewById(R.id.btnSnapDinersPlus).setEnabled(n < QuickSaveRule.MAX_DINERS);
         ((TextView) v.findViewById(R.id.tvSnapKcal)).setText(getString(R.string.snap_result_title, fmt(total.kcal)));
         ((TextView) v.findViewById(R.id.tvSnapCount)).setText(getString(R.string.snap_result_count, items.size()));
 
         LinearLayout list = v.findViewById(R.id.llSnapItems);
         list.removeAllViews();
         LayoutInflater inf = LayoutInflater.from(requireContext());
-        for (MealItemDraft d : items) {
+        for (int i = 0; i < items.size(); i++) {
+            MealItemDraft d = items.get(i);
+            boolean isShared = original.items.get(i).shared;
+            boolean split = isShared && n > 1;
             View row = inf.inflate(R.layout.item_snap_food, list, false);
             ((TextView) row.findViewById(R.id.tvSnapFoodName)).setText(d.name);
             row.findViewById(R.id.tvSnapFoodTag).setVisibility(d.lowConfidence ? View.VISIBLE : View.GONE);
-            Nutrition n = d.hasDatabaseNutrition() ? d.nutrition() : null;
-            ((TextView) row.findViewById(R.id.tvSnapFoodLine)).setText(n != null
-                    ? getString(R.string.snap_item_line, fmt(d.grams), fmt(n.kcal))
-                    : getString(R.string.snap_item_line_nodata, fmt(d.grams)));
+            row.findViewById(R.id.tvSnapFoodShared).setVisibility(isShared ? View.VISIBLE : View.GONE);
+            Nutrition nu = d.hasDatabaseNutrition() ? d.nutrition() : null;
+            String line;
+            if (split) {
+                String all = fmt(whole.get(i).grams);
+                line = nu != null ? getString(R.string.snap_item_line_shared, fmt(d.grams), all, fmt(nu.kcal))
+                        : getString(R.string.snap_item_line_shared_nodata, fmt(d.grams), all);
+            } else {
+                line = nu != null ? getString(R.string.snap_item_line, fmt(d.grams), fmt(nu.kcal))
+                        : getString(R.string.snap_item_line_nodata, fmt(d.grams));
+            }
+            ((TextView) row.findViewById(R.id.tvSnapFoodLine)).setText(line);
             list.addView(row);
         }
         // Nhiều món: giới hạn khoảng 3 dòng rưỡi, phần còn lại cuộn trong thẻ (thẻ không che hết ảnh)
@@ -402,7 +433,7 @@ public class SnapPanelFragment extends Fragment {
 
     /** Sửa / Hoàn tất: mở màn chỉnh sửa U07 với kết quả này rồi bỏ thẻ (màn đó tự lưu). */
     private void openEditor() {
-        RecognizeResponse r = vm.pendingResult().getValue();
+        RecognizeResponse r = vm.myShare();             // đã chia phần món dùng chung
         if (r == null) return;
         startActivity(RecognizeResultActivity.resultIntent(requireContext(), r));
         vm.discardResult();
@@ -484,6 +515,10 @@ public class SnapPanelFragment extends Fragment {
         if (err.is("AI_QUOTA_EXCEEDED")) return getString(R.string.err_ai_quota);
         if (err.is("IMAGE_TOO_LARGE")) return getString(R.string.err_image_too_large);
         return err.message;
+    }
+
+    private static int current(@Nullable Integer n) {
+        return n != null ? n : 1;
     }
 
     private static String fmt(double value) {
