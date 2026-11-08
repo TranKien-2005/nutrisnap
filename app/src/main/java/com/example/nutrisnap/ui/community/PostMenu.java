@@ -74,7 +74,7 @@ final class PostMenu {
             }
             return true;
         });
-        menu.show();
+        CommunityUi.actions(a, R.string.cm_design_actions, menu);
     }
 
     static Intent open(Activity a, Post p) { return PostDetailActivity.intent(a, p.id); }

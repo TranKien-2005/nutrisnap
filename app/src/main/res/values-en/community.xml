@@ -249,4 +249,7 @@
     <string name="acm_open_reports_short">%d reports</string>
     <string name="acm_restrict_author">Restrict author</string>
     <string name="acm_view_history">Action history</string>
+    <string name="cm_social_subtitle">Eat well. Share more. Grow together.</string>
+    <string name="cm_compose_prompt">What would you like to share today?</string>
+    <string name="cm_compose_support">Meals ? Recipes ? Your journey</string>
 </resources>

@@ -93,8 +93,16 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
 
         h.content.setText(p.content);
         h.content.setVisibility(p.content == null || p.content.isEmpty() ? View.GONE : View.VISIBLE);
-        h.content.setMaxLines(full ? Integer.MAX_VALUE : 8);
+        h.content.setMaxLines(full ? Integer.MAX_VALUE : 6);
         h.content.setTextIsSelectable(full);
+        h.readMore.setVisibility(View.GONE);
+        h.content.post(() -> {
+            if (full || h.getBindingAdapterPosition() == RecyclerView.NO_POSITION) return;
+            android.text.Layout layout = h.content.getLayout();
+            if (layout != null && layout.getLineCount() > 0 && layout.getEllipsisCount(layout.getLineCount() - 1) > 0)
+                h.readMore.setVisibility(View.VISIBLE);
+        });
+        h.readMore.setOnClickListener(v -> l.open(p));
         CommunityUi.images(h.images, p.images);
 
         String mealTitle = CommunityUi.mealTitle(c, p.meal);
@@ -107,14 +115,19 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
         } else h.meal.setVisibility(View.GONE);
 
         boolean live = CommunityModels.PUBLISHED.equals(status);
-        h.like.setText(CommunityFormat.count(p.likeCount));
+        h.like.setText(R.string.cm_like);
+        h.likeCount.setText(c.getString(R.string.cm_design_likes, CommunityFormat.count(p.likeCount)));
         h.like.setIconResource(p.liked ? R.drawable.ic_heart_fill : R.drawable.ic_heart);
         h.like.setContentDescription((p.liked ? c.getString(R.string.cm_unlike) : c.getString(R.string.cm_like))
                 + ", " + c.getString(R.string.cm_likes_count, CommunityFormat.count(p.likeCount)));
         h.like.setIconTintResource(p.liked ? R.color.persimmon : R.color.ns_on_surface_variant);
+        h.like.setTextColor(androidx.core.content.ContextCompat.getColor(c,
+                p.liked ? R.color.persimmon : R.color.ns_on_surface_variant));
         h.like.setEnabled(live);
         h.like.setOnClickListener(v -> l.like(p));
-        h.comment.setText(CommunityFormat.count(p.commentCount));
+        h.comment.setText(R.string.cm_comment);
+        h.commentCount.setText(c.getString(R.string.cm_design_comments, CommunityFormat.count(p.commentCount)));
+        h.commentCount.setOnClickListener(v -> l.open(p));
         h.comment.setContentDescription(c.getString(R.string.cm_comments_count, CommunityFormat.count(p.commentCount)));
         h.comment.setOnClickListener(v -> l.open(p));
         h.save.setImageResource(p.saved ? R.drawable.ic_bookmark_fill : R.drawable.ic_bookmark);
@@ -133,6 +146,8 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
         final TextView author, meta, status, statusNote, content, mealTitle, mealBody;
         final LinearLayout images, meal;
         final MaterialButton like, comment;
+        final TextView likeCount, commentCount;
+        final View readMore;
         final ImageButton save, more;
 
         Holder(View v) {
@@ -150,6 +165,9 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
             mealBody = v.findViewById(R.id.cmMealBody);
             like = v.findViewById(R.id.cmLike);
             comment = v.findViewById(R.id.cmComment);
+            likeCount = v.findViewById(R.id.cmLikeCount);
+            commentCount = v.findViewById(R.id.cmCommentCount);
+            readMore = v.findViewById(R.id.cmReadMore);
             save = v.findViewById(R.id.cmSave);
             more = v.findViewById(R.id.cmMore);
         }

@@ -14,6 +14,10 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.PopupMenu;
+import android.widget.ScrollView;
 
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -27,6 +31,7 @@ import com.example.nutrisnap.data.remote.ApiError;
 import com.example.nutrisnap.utils.CommunityFormat;
 import com.example.nutrisnap.utils.DateUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -47,6 +52,64 @@ public final class CommunityUi {
             R.string.cm_reason_misinformation, R.string.cm_reason_other};
 
     static int dp(Context c, int v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
+
+    static MaterialAlertDialogBuilder dialog(Context c) {
+        return new MaterialAlertDialogBuilder(c, R.style.ThemeOverlay_NutriSnap_Community_Dialog);
+    }
+
+    static void systemBars(Activity activity) {
+        boolean light = (activity.getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK) != android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        androidx.core.view.WindowInsetsControllerCompat bars = androidx.core.view.WindowCompat.getInsetsController(
+                activity.getWindow(), activity.getWindow().getDecorView());
+        bars.setAppearanceLightStatusBars(light);
+        bars.setAppearanceLightNavigationBars(light);
+    }
+
+    /** Reuse menu actions in a thumb-accessible sheet, preserving their existing callbacks. */
+    static void actions(Context c, int title, PopupMenu popup) {
+        BottomSheetDialog dialog = new BottomSheetDialog(c);
+        LinearLayout box = new LinearLayout(c);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(0, dp(c, 12), 0, dp(c, 24));
+        TextView heading = new TextView(c);
+        heading.setText(title);
+        heading.setTextAppearance(c, R.style.TextAppearance_NutriSnap_TitleLarge);
+        heading.setPadding(dp(c, 20), dp(c, 12), dp(c, 20), dp(c, 16));
+        ViewCompat.setAccessibilityHeading(heading, true);
+        box.addView(heading);
+        Menu menu = popup.getMenu();
+        for (int i = 0; i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            if (!item.isVisible()) continue;
+            View row = android.view.LayoutInflater.from(c).inflate(R.layout.item_community_action, box, false);
+            TextView label = row.findViewById(R.id.cmActionTitle);
+            ImageView icon = row.findViewById(R.id.cmActionIcon);
+            label.setText(item.getTitle());
+            String value = item.getTitle().toString();
+            int image = R.drawable.ic_more_vert;
+            if (value.equals(c.getString(R.string.cm_edit)) || value.equals(c.getString(R.string.cm_comment_edit))) image = R.drawable.ic_edit;
+            else if (value.equals(c.getString(R.string.cm_saved))) image = R.drawable.ic_bookmark;
+            else if (value.equals(c.getString(R.string.cm_my_posts)) || value.equals(c.getString(R.string.cm_view_profile))) image = R.drawable.ic_person;
+            else if (value.equals(c.getString(R.string.cm_report))) image = R.drawable.ic_flag;
+            else if (value.equals(c.getString(R.string.cm_rules)) || value.equals(c.getString(R.string.cm_appeal))) image = R.drawable.ic_shield;
+            else if (value.equals(c.getString(R.string.cm_blocked)) || value.equals(c.getString(R.string.cm_delete))
+                    || value.equals(c.getString(R.string.cm_comment_delete)) || item.getItemId() == 6) image = R.drawable.ic_block;
+            icon.setImageResource(image);
+            icon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.ns_on_surface)));
+            if (value.equals(c.getString(R.string.cm_delete)) || value.equals(c.getString(R.string.cm_comment_delete))) {
+                label.setTextColor(ContextCompat.getColor(c, R.color.ns_error));
+                icon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.ns_error)));
+            }
+            row.setEnabled(item.isEnabled());
+            row.setOnClickListener(v -> { dialog.dismiss(); menu.performIdentifierAction(item.getItemId(), 0); });
+            box.addView(row);
+        }
+        ScrollView scroll = new ScrollView(c);
+        scroll.addView(box);
+        dialog.setContentView(scroll);
+        dialog.show();
+    }
 
     public static String time(Context c, @Nullable String iso) {
         if (iso == null) return "";
@@ -99,9 +162,11 @@ public final class CommunityUi {
         if (url == null) {
             Glide.with(view).clear(view);
             view.setImageResource(R.drawable.ic_person);
-            view.setBackgroundResource(R.drawable.bg_cm_comment);
+            view.setBackgroundResource(R.drawable.bg_cm_avatar);
+            view.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(view.getContext(), R.color.brand_on_secondary_container)));
             view.setPadding(dp(view.getContext(), 6), dp(view.getContext(), 6), dp(view.getContext(), 6), dp(view.getContext(), 6));
         } else {
+            view.setImageTintList(null);
             view.setPadding(0, 0, 0, 0);
             view.setBackground(null);
             Glide.with(view).load(url).circleCrop().placeholder(R.drawable.ic_person).into(view);
@@ -146,7 +211,9 @@ public final class CommunityUi {
         for (int row = 0; row < (total == 1 ? 1 : (total + 1) / 2); row++) {
             LinearLayout line = new LinearLayout(c);
             line.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, total == 1 ? 220 : 150));
+            int screenWidth = c.getResources().getDisplayMetrics().widthPixels;
+            int height = total == 1 ? Math.min(dp(c, 360), Math.max(dp(c, 220), (int) ((screenWidth - dp(c, 32)) * 0.8f))) : dp(c, 150);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height);
             if (row > 0) lp.topMargin = gap;
             box.addView(line, lp);
             for (int col = 0; col < (total == 1 ? 1 : 2); col++) {
@@ -174,7 +241,19 @@ public final class CommunityUi {
         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
         iv.setContentDescription(c.getString(R.string.cm_post_title));
         iv.setOnClickListener(v -> d.dismiss());
-        d.setContentView(iv);
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(c);
+        frame.addView(iv, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        android.widget.ImageButton close = new androidx.appcompat.widget.AppCompatImageButton(c);
+        close.setImageResource(R.drawable.ic_close);
+        close.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.ns_on_surface)));
+        close.setBackgroundResource(R.drawable.bg_cm_surface);
+        close.setPadding(dp(c, 12), dp(c, 12), dp(c, 12), dp(c, 12));
+        close.setContentDescription(c.getString(R.string.cm_design_close));
+        android.widget.FrameLayout.LayoutParams closeParams = new android.widget.FrameLayout.LayoutParams(dp(c, 48), dp(c, 48), android.view.Gravity.TOP | android.view.Gravity.END);
+        closeParams.setMargins(dp(c, 16), dp(c, 24), dp(c, 16), dp(c, 16));
+        frame.addView(close, closeParams);
+        close.setOnClickListener(v -> d.dismiss());
+        d.setContentView(frame);
         Glide.with(iv).load(url).into(iv);
         d.show();
     }
@@ -182,13 +261,13 @@ public final class CommunityUi {
     // ---------- Hộp thoại ----------
     static void rules(Context c, CommunityModels.Status s, Runnable accept) {
         String text = s.rules == null ? "" : s.rules.text;
-        new MaterialAlertDialogBuilder(c).setTitle(R.string.cm_rules_title).setMessage(text)
+        dialog(c).setIcon(R.drawable.ic_shield).setTitle(R.string.cm_rules_title).setMessage(text)
                 .setPositiveButton(R.string.cm_rules_accept, (d, w) -> accept.run())
                 .setNegativeButton(R.string.cm_rules_later, null).show();
     }
 
     static void showRulesOnly(Context c, @Nullable CommunityModels.Status s) {
-        new MaterialAlertDialogBuilder(c).setTitle(R.string.cm_rules_title)
+        dialog(c).setIcon(R.drawable.ic_shield).setTitle(R.string.cm_rules_title)
                 .setMessage(s == null || s.rules == null ? "" : s.rules.text)
                 .setPositiveButton(android.R.string.ok, null).show();
     }
@@ -196,13 +275,14 @@ public final class CommunityUi {
     /** reason → (reason, detail). */
     static void report(Context c, BiConsumer<String, String> send) {
         LinearLayout box = form(c);
+        hint(c, box, R.string.cm_design_report_hint);
         TextView note = new TextView(c);
         note.setText(R.string.cm_report_private);
         note.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
         box.addView(note);
         RadioGroup group = new RadioGroup(c);
         for (int i = 0; i < REASONS.length; i++) {
-            RadioButton rb = new RadioButton(c);
+            RadioButton rb = new com.google.android.material.radiobutton.MaterialRadioButton(c);
             rb.setId(View.generateViewId());
             rb.setText(REASON_LABELS[i]);
             rb.setTag(REASONS[i]);
@@ -212,7 +292,7 @@ public final class CommunityUi {
         }
         box.addView(group);
         TextInputLayout detail = input(c, box, c.getString(R.string.cm_report_detail), 500, 2);
-        new MaterialAlertDialogBuilder(c).setTitle(R.string.cm_report_title).setView(scroll(c, box))
+        dialog(c).setIcon(R.drawable.ic_flag).setTitle(R.string.cm_report_title).setView(scroll(c, box))
                 .setPositiveButton(R.string.cm_report_send, (d, w) -> {
                     View checked = group.findViewById(group.getCheckedRadioButtonId());
                     send.accept(checked == null ? "other" : (String) checked.getTag(), text(detail));
@@ -222,8 +302,9 @@ public final class CommunityUi {
 
     static void appeal(Context c, Consumer<String> send) {
         LinearLayout box = form(c);
+        hint(c, box, R.string.cm_design_appeal_hint);
         TextInputLayout reason = input(c, box, c.getString(R.string.cm_appeal_hint), 1000, 4);
-        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(c).setTitle(R.string.cm_appeal_title).setView(box)
+        androidx.appcompat.app.AlertDialog dialog = dialog(c).setIcon(R.drawable.ic_shield).setTitle(R.string.cm_appeal_title).setView(scroll(c, box))
                 .setPositiveButton(R.string.cm_appeal_send, null).setNegativeButton(R.string.action_cancel, null).create();
         dialog.setOnShowListener(x -> dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String value = text(reason);
@@ -235,7 +316,7 @@ public final class CommunityUi {
     }
 
     static void confirm(Context c, String message, int positive, Runnable yes) {
-        new MaterialAlertDialogBuilder(c).setMessage(message).setPositiveButton(positive, (d, w) -> yes.run())
+        dialog(c).setTitle(R.string.cm_design_confirm).setMessage(message).setPositiveButton(positive, (d, w) -> yes.run())
                 .setNegativeButton(R.string.action_cancel, null).show();
     }
 
@@ -245,6 +326,15 @@ public final class CommunityUi {
         int p = dp(c, 20);
         box.setPadding(p, dp(c, 8), p, 0);
         return box;
+    }
+
+    private static void hint(Context c, LinearLayout box, int value) {
+        TextView hint = new TextView(c);
+        hint.setText(value);
+        hint.setTextAppearance(c, R.style.TextAppearance_NutriSnap_BodyMedium);
+        hint.setTextColor(ContextCompat.getColor(c, R.color.ns_on_surface_variant));
+        hint.setPadding(0, 0, 0, dp(c, 12));
+        box.addView(hint);
     }
 
     static View scroll(Context c, View child) {

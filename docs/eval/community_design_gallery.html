@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NutriSnap · Giao diện Cộng đồng</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7f1; color: #17261e; font-family: system-ui, sans-serif; }
+    header { padding: 48px max(24px, calc((100vw - 1280px)/2)); background: #17261e; color: #fff; }
+    header small { letter-spacing: .15em; color: #c8d7c3; }
+    h1 { margin: 12px 0; font-size: clamp(28px, 4vw, 46px); letter-spacing: -.04em; }
+    header p { max-width: 680px; color: #c8d7c3; line-height: 1.7; }
+    main { max-width: 1328px; margin: auto; padding: 32px 24px 64px; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    nav a { background: #fff; border: 1px solid #cfd7c9; border-radius: 24px; padding: 12px 20px; color: #17261e; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; align-items: start; }
+    figure { margin: 0; }
+    figure a { display: block; }
+    img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid #cfd7c9; box-shadow: 0 8px 28px #17261e0a; }
+    figcaption { font-size: 15px; font-weight: 650; padding: 14px 4px 22px; }
+    footer { margin-top: 32px; color: #5a655c; line-height: 1.7; }
+    a:focus-visible { outline: 3px solid #ee6a3c; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <small>NUTRISNAP / CỘNG ĐỒNG</small>
+    <h1>Cùng chia sẻ. Cùng sống khỏe.</h1>
+    <p>Một phong cách xuyên suốt từ bảng tin đến từng cuộc trò chuyện. Ảnh chụp giao diện Android thật với dữ liệu thử nghiệm, ngày 09/11/2026.</p>
+  </header>
+  <main>
+    <nav aria-label="Tài liệu">
+      <a href="community_design_refresh.md">Chi tiết thay đổi và kiểm thử</a>
+      <a href="https://www.mealligram.com/en/">Tham khảo · Mealligram</a>
+      <a href="https://dribbble.com/search/healthy-mobile-app">Tham khảo · Dribbble</a>
+    </nav>
+    <div class="grid">
+      <figure><a href="../images/community_design/01-feed.png"><img src="../images/community_design/01-feed.png" alt="Bảng tin Cộng đồng với thẻ bài và thông tin bữa ăn"></a><figcaption>01 · Bảng tin</figcaption></figure>
+      <figure><a href="../images/community_design/03-compose.png"><img src="../images/community_design/03-compose.png" alt="Màn viết bài với chọn chủ đề, nhập nội dung và thêm ảnh"></a><figcaption>02 · Viết bài</figcaption></figure>
+      <figure><a href="../images/community_design/04-detail-comments.png"><img src="../images/community_design/04-detail-comments.png" alt="Chi tiết bài viết và bình luận"></a><figcaption>03 · Chi tiết &amp; bình luận</figcaption></figure>
+      <figure><a href="../images/community_design/09-member.png"><img src="../images/community_design/09-member.png" alt="Trang thành viên với nút chặn và báo cáo"></a><figcaption>04 · Trang thành viên</figcaption></figure>
+      <figure><a href="../images/community_design/08-my-posts.png"><img loading="lazy" src="../images/community_design/08-my-posts.png" alt="Bài của tôi và bộ lọc trạng thái kiểm duyệt"></a><figcaption>05 · Bài của tôi</figcaption></figure>
+      <figure><a href="../images/community_design/07-saved.png"><img loading="lazy" src="../images/community_design/07-saved.png" alt="Danh sách bài đã lưu"></a><figcaption>06 · Đã lưu</figcaption></figure>
+      <figure><a href="../images/community_design/10-blocked.png"><img loading="lazy" src="../images/community_design/10-blocked.png" alt="Danh sách người đã chặn"></a><figcaption>07 · Người đã chặn</figcaption></figure>
+      <figure><a href="../images/community_design/11-empty.png"><img loading="lazy" src="../images/community_design/11-empty.png" alt="Trạng thái danh sách đã lưu còn trống"></a><figcaption>08 · Trạng thái trống</figcaption></figure>
+      <figure><a href="../images/community_design/02-community-menu.png"><img loading="lazy" src="../images/community_design/02-community-menu.png" alt="Menu cộng đồng mở từ dưới màn hình"></a><figcaption>09 · Góc cộng đồng</figcaption></figure>
+      <figure><a href="../images/community_design/05-post-actions.png"><img loading="lazy" src="../images/community_design/05-post-actions.png" alt="Bảng thao tác bài viết"></a><figcaption>10 · Thao tác bài viết</figcaption></figure>
+      <figure><a href="../images/community_design/06-report.png"><img loading="lazy" src="../images/community_design/06-report.png" alt="Hộp thoại báo cáo nội dung"></a><figcaption>11 · Báo cáo</figcaption></figure>
+      <figure><a href="../images/community_design/14-rules.png"><img loading="lazy" src="../images/community_design/14-rules.png" alt="Hộp thoại nội quy cộng đồng"></a><figcaption>12 · Nội quy</figcaption></figure>
+      <figure><a href="../images/community_design/12-detail-dark.png"><img loading="lazy" src="../images/community_design/12-detail-dark.png" alt="Chi tiết bài viết trong chế độ tối"></a><figcaption>13 · Bình luận / chế độ tối</figcaption></figure>
+      <figure><a href="../images/community_design/13-compose-dark.png"><img loading="lazy" src="../images/community_design/13-compose-dark.png" alt="Viết bài trong chế độ tối"></a><figcaption>14 · Viết bài / chế độ tối</figcaption></figure>
+    </div>
+    <footer>Nhấn vào ảnh để xem kích thước đầy đủ. Tên, nội dung và số đếm là dữ liệu giả lập phục vụ kiểm thử.</footer>
+  </main>
+</body>
+</html>

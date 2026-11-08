@@ -49,7 +49,7 @@ public class CommunityCompleteFlowsTest extends CommunityUserFlowsTest {
     @Test public void likeUnlikeSaveUnsave() throws Exception {
         try(ActivityScenario<PostDetailActivity> s=ActivityScenario.launch(PostDetailActivity.intent(context,701))) {
             onView(withId(R.id.cmLike)).perform(click()); assertTrue(repo.p.liked);
-            onView(withId(R.id.cmLike)).check(matches(withText("1")));
+            onView(withId(R.id.cmLikeCount)).check(matches(withText(context.getString(R.string.cm_design_likes, "1"))));
             onView(withId(R.id.cmLike)).perform(click()); assertFalse(repo.p.liked);
             onView(withId(R.id.cmSave)).perform(click()); assertTrue(repo.p.saved);
             onView(withId(R.id.cmSave)).check(matches(withContentDescription(R.string.cm_unsave)));

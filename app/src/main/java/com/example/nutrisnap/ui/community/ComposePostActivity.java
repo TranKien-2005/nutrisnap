@@ -108,6 +108,7 @@ public class ComposePostActivity extends BaseActivity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_compose_post);
+        CommunityUi.systemBars(this);
         vm = new ViewModelProvider(this).get(PostViewModel.class);
         draft = new ViewModelProvider(this).get(Draft.class);
         String json = getIntent().getStringExtra(EXTRA_POST);
@@ -170,7 +171,7 @@ public class ComposePostActivity extends BaseActivity {
             submit.setEnabled(!on);
             addPhoto.setEnabled(!on);
             content.setEnabled(!on);
-            checking.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+            checking.setVisibility(on ? View.VISIBLE : View.GONE);
         });
         vm.submitted().observe(this, e -> {
             Resource<Post> r = e.getIfNotHandled();
@@ -231,7 +232,7 @@ public class ComposePostActivity extends BaseActivity {
 
     private void renderPhotos() {
         photosBox.removeAllViews();
-        int size = CommunityUi.dp(this, 96);
+        int size = CommunityUi.dp(this, 120);
         for (Photo p : new ArrayList<>(draft.photos)) {
             FrameLayout cell = new FrameLayout(this);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
@@ -338,7 +339,7 @@ public class ComposePostActivity extends BaseActivity {
         boolean blocked = CommunityModels.BLOCKED.equals(status) || CommunityModels.BLOCKED.equals(edit);
         if (blocked) {
             // Giữ màn soạn để sửa tiếp; bản bị chặn đã nằm trong Bài của tôi để khiếu nại nếu cần.
-            new MaterialAlertDialogBuilder(this).setMessage(msg).setPositiveButton(android.R.string.ok, (d, w) -> {
+            CommunityUi.dialog(this).setIcon(R.drawable.ic_shield).setTitle(R.string.cm_post_title).setMessage(msg).setPositiveButton(android.R.string.ok, (d, w) -> {
                 if (editing == null && p != null) { startActivity(edit(this, p)); finish(); }
             }).show();
             return;
@@ -351,7 +352,7 @@ public class ComposePostActivity extends BaseActivity {
     private void leave() {
         boolean dirty = (content.getText() != null && content.getText().length() > 0 && editing == null) || hasNewPhotos();
         if (!dirty || vm.isSending()) { if (!vm.isSending()) finish(); return; }
-        new MaterialAlertDialogBuilder(this).setMessage(R.string.cm_compose_discard)
+        CommunityUi.dialog(this).setTitle(R.string.cm_design_confirm).setMessage(R.string.cm_compose_discard)
                 .setPositiveButton(R.string.cm_compose_discard_yes, (d, w) -> finish())
                 .setNegativeButton(R.string.cm_compose_keep, null).show();
     }

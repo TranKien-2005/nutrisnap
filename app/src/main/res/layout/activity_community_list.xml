@@ -1,51 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Đã lưu / Bài của tôi / Trang thành viên / Đã chặn: thanh tiêu đề, phần đầu dựng bằng code, danh sách -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
-
+    android:orientation="vertical"
+    android:background="@color/ns_surface_low">
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="?attr/homeAsUpIndicator" />
-
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        style="@style/Widget.NutriSnap.Community.Toolbar"
+        app:navigationContentDescription="@string/cm_design_back" />
+    <LinearLayout
+        android:id="@+id/cmlIntro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:padding="20dp"
+        android:background="@drawable/bg_cm_surface">
+        <ImageView
+            android:id="@+id/cmlIntroIcon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:background="@drawable/bg_cm_avatar"
+            android:importantForAccessibility="no"
+            app:tint="@color/brand_primary" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cm_saved"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:layout_marginTop="12dp"
+            android:id="@+id/cmlIntroTitle"
+            android:accessibilityHeading="true" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cm_design_saved_body"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/ns_on_surface_variant"
+            android:id="@+id/cmlIntroBody" />
+    </LinearLayout>
     <LinearLayout
         android:id="@+id/cmlHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical" />
-
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/cmRefresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="0dp"
+        android:layout_weight="1">
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/cmList"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingHorizontal="@dimen/screen_padding"
+                android:paddingHorizontal="12dp"
                 android:paddingTop="@dimen/space_s"
                 android:paddingBottom="@dimen/space_l" />
-
             <TextView
                 android:id="@+id/cmEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/space_l"
-                android:paddingTop="72dp"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:visibility="gone" />
+                android:visibility="gone"
+                style="@style/Widget.NutriSnap.Community.Empty"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="24dp"
+                android:background="@drawable/bg_cm_surface"
+                app:drawableTopCompat="@drawable/ic_bookmark"
+                app:drawableTint="@color/ns_on_surface_variant" />
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

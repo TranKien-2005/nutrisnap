@@ -33,7 +33,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
     private PostAdapter adapter;
     private SwipeRefreshLayout refresh;
     private TextView empty, banner;
-    private View gate, list;
+    private View gate, list, composer;
     private ChipGroup topics;
     private ExtendedFloatingActionButton write;
     private String topicsKey = "";
@@ -51,6 +51,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
         empty = v.findViewById(R.id.cmEmpty);
         banner = v.findViewById(R.id.cmBanner);
         gate = v.findViewById(R.id.cmGate);
+        composer = v.findViewById(R.id.cmComposer);
         topics = v.findViewById(R.id.cmTopics);
         write = v.findViewById(R.id.cmWrite);
         RecyclerView rv = v.findViewById(R.id.cmList);
@@ -78,6 +79,8 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
             }
             open(ComposePostActivity.create(requireContext(), null));
         });
+
+        v.findViewById(R.id.cmComposePrompt).setOnClickListener(b -> write.performClick());
 
         vm.status().observe(getViewLifecycleOwner(), this::renderStatus);
         vm.posts().observe(getViewLifecycleOwner(), this::renderPosts);
@@ -138,6 +141,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
         list.setVisibility(ok ? View.VISIBLE : View.GONE);
         topics.setVisibility(ok ? View.VISIBLE : View.GONE);
         write.setVisibility(ok ? View.VISIBLE : View.GONE);
+        composer.setVisibility(ok ? View.VISIBLE : View.GONE);
         if (!ok) {
             ((TextView) gate.findViewById(R.id.cmGateText)).setText(
                     s.rules != null && s.rules.version > 1 ? R.string.cm_rules_updated : R.string.cm_rules_needed);
@@ -219,7 +223,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
             }
             return true;
         });
-        m.show();
+        CommunityUi.actions(requireContext(), R.string.cm_design_manage, m);
     }
 
     // ---------- PostAdapter.Listener ----------

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cm_design_compose_title">A little sharing. A lot of inspiration.</string>
+    <string name="cm_design_compose_body">Share a meal, a recipe, or something you have learned.</string>
+    <string name="cm_design_public">Share with the community</string>
+    <string name="cm_design_photos">Bring your story to life</string>
+    <string name="cm_design_photos_body">Up to 4 photos. Tap × to remove a selected photo.</string>
+    <string name="cm_design_saved_body">Meals and ideas you would like to come back to.</string>
+    <string name="cm_design_mine_body">Your stories, all in one place.</string>
+    <string name="cm_design_blocked_body">Manage the people you have blocked in the community.</string>
+    <string name="cm_design_member">NutriSnap member</string>
+    <string name="cm_design_member_posts">Shared by this member</string>
+    <string name="cm_design_report_hint">Help keep the community safe. Choose the most relevant reason.</string>
+    <string name="cm_design_appeal_hint">Share more context so we can review this decision.</string>
+    <string name="cm_design_actions">Post options</string>
+    <string name="cm_design_comment_actions">Comment options</string>
+    <string name="cm_design_manage">Your community space</string>
+    <string name="cm_design_back">Go back</string>
+    <string name="cm_design_close">Close photo</string>
+    <string name="cm_design_view_more">Read more</string>
+    <string name="cm_design_likes">%1$s likes</string>
+    <string name="cm_design_comments">%1$s comments</string>
+    <string name="cm_design_confirm">Confirm action</string>
+</resources>

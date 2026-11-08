@@ -1,45 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bình luận một cấp; bình luận của mình bị chặn/đang kiểm tra hiện ghi chú trạng thái -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:paddingHorizontal="@dimen/screen_padding"
-    android:paddingVertical="6dp">
-
+    android:paddingVertical="8dp">
     <ImageView
         android:id="@+id/cmcAvatar"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:layout_marginTop="4dp"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
         android:src="@drawable/ic_person" />
-
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_weight="1"
-        android:background="@drawable/bg_cm_comment"
+        android:background="@drawable/bg_cm_surface"
         android:orientation="vertical"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
-
+        android:paddingVertical="12dp">
         <TextView
             android:id="@+id/cmcAuthor"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceLabelLarge" />
-
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:minHeight="32dp"
+            android:gravity="center_vertical" />
         <TextView
             android:id="@+id/cmcContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textAppearance="?attr/textAppearanceBodyMedium" />
-
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:lineSpacingExtra="3dp" />
         <TextView
             android:id="@+id/cmcStatus"
             android:layout_width="match_parent"
@@ -48,7 +46,6 @@
             android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="@color/ns_error"
             android:visibility="gone" />
-
         <TextView
             android:id="@+id/cmcTime"
             android:layout_width="wrap_content"
@@ -57,10 +54,9 @@
             android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
-
     <ImageButton
         android:id="@+id/cmcMore"
-        android:layout_width="40dp"
+        android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/cm_more"

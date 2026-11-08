@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.NutriSnap.Community.Card" parent="Widget.NutriSnap.Card">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/ns_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Community.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/ns_card</item>
+        <item name="titleTextAppearance">@style/TextAppearance.NutriSnap.TitleMedium</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.NutriSnap.BodySmall</item>
+        <item name="titleTextColor">@color/ns_on_surface</item>
+        <item name="subtitleTextColor">@color/ns_on_surface_variant</item>
+    </style>
+    <style name="Widget.NutriSnap.Community.Primary" parent="Widget.NutriSnap.Button">
+        <item name="backgroundTint">@color/brand_primary</item>
+        <item name="android:textColor">@color/brand_on_primary</item>
+        <item name="iconTint">@color/brand_on_primary</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Community.Empty" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:padding">24dp</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.NutriSnap.BodyMedium</item>
+        <item name="android:textColor">@color/ns_on_surface_variant</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+    <style name="ThemeOverlay.NutriSnap.Community.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.NutriSnap.Corner28</item>
+        <item name="colorSurfaceContainerHigh">@color/ns_card</item>
+    </style>
+    <string name="cm_design_compose_title">Một chia sẻ nhỏ, thêm nhiều cảm hứng</string>
+    <string name="cm_design_compose_body">Kể về bữa ăn, công thức hay một điều bạn vừa học được.</string>
+    <string name="cm_design_public">Chia sẻ với cộng đồng</string>
+    <string name="cm_design_photos">Thêm sắc màu cho bài viết</string>
+    <string name="cm_design_photos_body">Tối đa 4 ảnh. Chạm dấu × để bỏ ảnh đã chọn.</string>
+    <string name="cm_design_saved_body">Giữ lại những bữa ăn và ý tưởng bạn muốn xem lại.</string>
+    <string name="cm_design_mine_body">Những chia sẻ của bạn, trên cùng một hành trình.</string>
+    <string name="cm_design_blocked_body">Quản lý những người bạn đã chặn trong cộng đồng.</string>
+    <string name="cm_design_member">Thành viên NutriSnap</string>
+    <string name="cm_design_member_posts">Chia sẻ từ thành viên</string>
+    <string name="cm_design_report_hint">Giúp giữ cộng đồng an toàn. Chọn lý do phù hợp nhất.</string>
+    <string name="cm_design_appeal_hint">Chia sẻ thêm ngữ cảnh để chúng tôi xem xét lại quyết định.</string>
+    <string name="cm_design_actions">Tùy chọn bài viết</string>
+    <string name="cm_design_comment_actions">Tùy chọn bình luận</string>
+    <string name="cm_design_manage">Góc cộng đồng của bạn</string>
+    <string name="cm_design_back">Quay lại</string>
+    <string name="cm_design_close">Đóng ảnh</string>
+    <string name="cm_design_view_more">Xem thêm</string>
+    <string name="cm_design_likes">%1$s lượt thích</string>
+    <string name="cm_design_comments">%1$s bình luận</string>
+    <string name="cm_design_confirm">Xác nhận thao tác</string>
+</resources>

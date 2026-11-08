@@ -1,45 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tab Cộng đồng: tiêu đề + lối tắt, lọc chủ đề, thông báo hạn chế, bảng tin tải thêm khi cuộn, nút Viết bài -->
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
+    android:layout_height="match_parent"
+    android:background="@color/ns_surface_low">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/screen_padding"
-            android:paddingTop="12dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp"
             android:paddingEnd="4dp">
-
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:accessibilityHeading="true"
                     android:text="@string/cm_title"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall" />
-
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="?attr/colorPrimary" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cm_subtitle"
+                    android:text="@string/cm_social_subtitle"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
-
             <ImageButton
                 android:id="@+id/cmBtnSaved"
                 android:layout_width="48dp"
@@ -48,7 +45,6 @@
                 android:contentDescription="@string/cm_saved"
                 android:src="@drawable/ic_bookmark"
                 app:tint="?attr/colorOnSurface" />
-
             <ImageButton
                 android:id="@+id/cmBtnMine"
                 android:layout_width="48dp"
@@ -57,7 +53,6 @@
                 android:contentDescription="@string/cm_my_posts"
                 android:src="@drawable/ic_person"
                 app:tint="?attr/colorOnSurface" />
-
             <ImageButton
                 android:id="@+id/cmBtnMenu"
                 android:layout_width="48dp"
@@ -67,12 +62,48 @@
                 android:src="@drawable/ic_more_vert"
                 app:tint="?attr/colorOnSurface" />
         </LinearLayout>
-
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cmComposer"
+            style="@style/Widget.NutriSnap.Community.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"
+            app:cardCornerRadius="20dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cmComposePrompt"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:gravity="start|center_vertical"
+                    android:text="@string/cm_compose_prompt"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    app:backgroundTint="@color/ns_surface_low"
+                    app:cornerRadius="26dp"
+                    app:icon="@drawable/ic_edit"
+                    app:iconTint="@color/accent"
+                    android:textSize="13sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="@string/cm_compose_support"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none">
-
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/cmTopics"
                 android:layout_width="wrap_content"
@@ -82,7 +113,6 @@
                 app:singleLine="true"
                 app:singleSelection="true" />
         </HorizontalScrollView>
-
         <TextView
             android:id="@+id/cmBanner"
             android:layout_width="match_parent"
@@ -96,7 +126,6 @@
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="@color/status_warning"
             android:visibility="gone" />
-
         <LinearLayout
             android:id="@+id/cmGate"
             android:layout_width="match_parent"
@@ -104,15 +133,15 @@
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="@dimen/space_l"
-            android:visibility="gone">
-
+            android:visibility="gone"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_cm_surface">
             <ImageView
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_community_fill"
                 app:tint="@color/brand_primary" />
-
             <TextView
                 android:id="@+id/cmGateText"
                 android:layout_width="wrap_content"
@@ -121,48 +150,48 @@
                 android:gravity="center"
                 android:text="@string/cm_rules_needed"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cmGateButton"
-                style="@style/Widget.NutriSnap.Button"
+                style="@style/Widget.NutriSnap.Community.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="@string/cm_rules_open" />
         </LinearLayout>
-
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/cmRefresh"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
+            android:layout_height="0dp"
+            android:layout_weight="1">
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
-
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/cmList"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipToPadding="false"
-                    android:paddingHorizontal="@dimen/screen_padding"
+                    android:paddingHorizontal="12dp"
                     android:paddingTop="@dimen/space_s"
                     android:paddingBottom="96dp" />
-
                 <TextView
                     android:id="@+id/cmEmpty"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:paddingHorizontal="@dimen/space_l"
-                    android:paddingTop="72dp"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    style="@style/Widget.NutriSnap.Community.Empty"
+                    android:layout_gravity="center"
+                    android:layout_marginHorizontal="24dp"
+                    android:background="@drawable/bg_cm_surface"
+                    app:drawableTopCompat="@drawable/ic_community"
+                    app:drawableTint="@color/ns_on_surface_variant" />
             </FrameLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </LinearLayout>
-
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/cmWrite"
         android:layout_width="wrap_content"
@@ -170,5 +199,8 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/screen_padding"
         android:text="@string/cm_write"
-        app:icon="@drawable/ic_edit" />
+        app:icon="@drawable/ic_edit"
+        app:backgroundTint="@color/brand_primary"
+        app:iconTint="@color/brand_on_primary"
+        android:textColor="@color/brand_on_primary" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một bài cộng đồng: tác giả, trạng thái (bài của mình), nội dung, ảnh, bữa ăn, thích/bình luận/lưu -->
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cmCard"
-    style="@style/Widget.NutriSnap.Card"
+    style="@style/Widget.NutriSnap.Community.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/space_s">
-
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="20dp">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="@dimen/screen_padding"
-        android:paddingTop="12dp"
-        android:paddingEnd="4dp"
+        android:paddingStart="0dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="0dp"
         android:paddingBottom="4dp">
-
         <LinearLayout
             android:id="@+id/cmAuthorRow"
             android:layout_width="match_parent"
@@ -24,23 +23,22 @@
             android:background="?attr/selectableItemBackground"
             android:gravity="center_vertical"
             android:minHeight="48dp"
-            android:orientation="horizontal">
-
+            android:orientation="horizontal"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp">
             <ImageView
                 android:id="@+id/cmAvatar"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:importantForAccessibility="no"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_person" />
-
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:id="@+id/cmAuthor"
                     android:layout_width="wrap_content"
@@ -48,7 +46,6 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:textAppearance="?attr/textAppearanceTitleSmall" />
-
                 <TextView
                     android:id="@+id/cmMeta"
                     android:layout_width="wrap_content"
@@ -58,7 +55,6 @@
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
-
             <ImageButton
                 android:id="@+id/cmMore"
                 android:layout_width="48dp"
@@ -68,7 +64,6 @@
                 android:src="@drawable/ic_more_vert"
                 app:tint="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
-
         <TextView
             android:id="@+id/cmStatus"
             android:layout_width="wrap_content"
@@ -78,54 +73,62 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="3dp"
             android:textAppearance="?attr/textAppearanceLabelMedium"
-            android:visibility="gone" />
-
+            android:visibility="gone"
+            android:layout_marginStart="16dp" />
         <TextView
             android:id="@+id/cmStatusNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="16dp"
             android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:visibility="gone" />
-
+            android:visibility="gone"
+            android:layout_marginStart="16dp" />
         <TextView
             android:id="@+id/cmContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
             android:ellipsize="end"
-            android:textAppearance="?attr/textAppearanceBodyLarge" />
-
+            android:lineSpacingExtra="3dp"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:layout_marginStart="16dp" />
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button.TextButton"
+            android:id="@+id/cmReadMore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:minHeight="48dp"
+            android:text="@string/cm_design_view_more"
+            android:visibility="gone" />
         <LinearLayout
             android:id="@+id/cmImages"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="0dp"
             android:orientation="vertical"
             android:visibility="gone" />
-
         <LinearLayout
             android:id="@+id/cmMeal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="16dp"
             android:background="@drawable/bg_cm_meal"
             android:orientation="vertical"
             android:padding="12dp"
-            android:visibility="gone">
-
+            android:visibility="gone"
+            android:layout_marginStart="16dp">
             <TextView
                 android:id="@+id/cmMealTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceTitleSmall"
                 android:textColor="@color/brand_on_primary_container" />
-
             <TextView
                 android:id="@+id/cmMealBody"
                 android:layout_width="match_parent"
@@ -134,37 +137,71 @@
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/brand_on_primary_container" />
         </LinearLayout>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/cm_like"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/ns_on_surface_variant"
+                android:id="@+id/cmLikeCount"
+                android:layout_weight="1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cm_comment"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/ns_on_surface_variant"
+                android:minHeight="32dp"
+                android:gravity="center_vertical"
+                android:id="@+id/cmCommentCount" />
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="?attr/colorOutlineVariant" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
-
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cmLike"
                 style="@style/Widget.Material3.Button.TextButton.Icon"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:paddingHorizontal="4dp"
                 android:layout_height="48dp"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 app:icon="@drawable/ic_heart"
-                app:iconTint="?attr/colorOnSurfaceVariant" />
-
+                app:iconTint="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                app:iconSize="20dp"
+                app:iconPadding="6dp" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cmComment"
                 style="@style/Widget.Material3.Button.TextButton.Icon"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:paddingHorizontal="4dp"
                 android:layout_height="48dp"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 app:icon="@drawable/ic_chat"
-                app:iconTint="?attr/colorOnSurfaceVariant" />
-
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
+                app:iconTint="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                app:iconSize="20dp"
+                app:iconPadding="6dp" />
             <ImageButton
                 android:id="@+id/cmSave"
                 android:layout_width="48dp"

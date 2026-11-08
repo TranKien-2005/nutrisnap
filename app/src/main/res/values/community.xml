@@ -251,4 +251,7 @@
     <string name="acm_open_reports_short">%d báo cáo</string>
     <string name="acm_restrict_author">Hạn chế tác giả</string>
     <string name="acm_view_history">Lịch sử xử lý</string>
+    <string name="cm_social_subtitle">Cùng nhau ăn lành, sống khỏe</string>
+    <string name="cm_compose_prompt">Bạn muốn chia sẻ gì hôm nay?</string>
+    <string name="cm_compose_support">Bữa ăn · Công thức · Hành trình của bạn</string>
 </resources>

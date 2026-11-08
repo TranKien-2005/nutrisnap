@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chi tiết bài: bài + bình luận cuộn chung, ô viết bình luận dính đáy màn hình -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
-
+    android:orientation="vertical"
+    android:background="@color/ns_surface_low">
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="@string/cm_post_title" />
-
+        app:title="@string/cm_post_title"
+        style="@style/Widget.NutriSnap.Community.Toolbar"
+        app:navigationContentDescription="@string/cm_design_back"
+        app:subtitle="@string/cm_design_public" />
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/cmRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/cmList"
                 android:layout_width="match_parent"
@@ -30,29 +30,31 @@
                 android:clipToPadding="false"
                 android:paddingTop="@dimen/space_s"
                 android:paddingBottom="@dimen/space_m" />
-
             <TextView
                 android:id="@+id/cmEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/space_l"
-                android:paddingTop="72dp"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:visibility="gone" />
+                android:visibility="gone"
+                style="@style/Widget.NutriSnap.Community.Empty"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="24dp"
+                android:background="@drawable/bg_cm_surface"
+                app:drawableTopCompat="@drawable/ic_chat"
+                app:drawableTint="@color/ns_on_surface_variant" />
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
     <LinearLayout
         android:id="@+id/cmComposer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorSurfaceContainer"
+        android:background="@color/ns_card"
         android:orientation="vertical"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
-
+        android:paddingVertical="12dp">
         <LinearLayout
             android:id="@+id/cmEditing"
             android:layout_width="match_parent"
@@ -60,14 +62,12 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:visibility="gone">
-
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/cm_comment_editing"
                 android:textAppearance="?attr/textAppearanceLabelMedium" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cmCancelEdit"
                 style="@style/Widget.Material3.Button.TextButton"
@@ -75,7 +75,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/cm_comment_cancel_edit" />
         </LinearLayout>
-
         <TextView
             android:id="@+id/cmComposerNote"
             android:layout_width="match_parent"
@@ -84,13 +83,11 @@
             android:textAppearance="?attr/textAppearanceBodySmall"
             android:textColor="@color/status_warning"
             android:visibility="gone" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/cmCommentLayout"
                 style="@style/Widget.NutriSnap.TextInput.Dense"
@@ -99,8 +96,11 @@
                 android:layout_weight="1"
                 android:hint="@string/cm_comment_hint"
                 app:counterEnabled="true"
-                app:counterMaxLength="500">
-
+                app:counterMaxLength="500"
+                app:boxCornerRadiusTopStart="24dp"
+                app:boxCornerRadiusTopEnd="24dp"
+                app:boxCornerRadiusBottomStart="24dp"
+                app:boxCornerRadiusBottomEnd="24dp">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/cmCommentInput"
                     android:layout_width="match_parent"
@@ -108,22 +108,20 @@
                     android:inputType="textMultiLine|textCapSentences"
                     android:maxLines="4" />
             </com.google.android.material.textfield.TextInputLayout>
-
             <FrameLayout
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:layout_marginStart="4dp">
-
                 <ImageButton
                     android:id="@+id/cmSend"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_gravity="center"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/bg_cm_send"
                     android:contentDescription="@string/cm_comment_send"
                     android:src="@drawable/ic_send"
-                    app:tint="@color/brand_primary" />
-
+                    app:tint="@color/brand_on_primary"
+                    android:padding="13dp" />
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/cmSending"
                     android:layout_width="wrap_content"

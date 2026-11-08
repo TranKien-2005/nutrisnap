@@ -43,11 +43,13 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
     private SwipeRefreshLayout refresh;
     private TextView empty, composerNote;
     private boolean resumed;
+    private boolean commentRestricted, sending;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_post_detail);
+        CommunityUi.systemBars(this);
         vm = new ViewModelProvider(this).get(PostViewModel.class);
         vm.postId = getIntent().getLongExtra(EXTRA_ID, 0);
         MaterialToolbar bar = findViewById(R.id.toolbar);
@@ -76,9 +78,10 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
         });
         vm.sending().observe(this, s -> {
             boolean on = Boolean.TRUE.equals(s);
+            sending = on;
             findViewById(R.id.cmSend).setVisibility(on ? View.INVISIBLE : View.VISIBLE);
             findViewById(R.id.cmSending).setVisibility(on ? View.VISIBLE : View.GONE);
-            input.setEnabled(!on);
+            updateComposer();
         });
         vm.commented().observe(this, e -> {
             Resource<Comment> r = e.getIfNotHandled();
@@ -99,8 +102,10 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
         vm.error().observe(this, e -> CommunityUi.error(this, e.getIfNotHandled()));
         vm.status().observe(this, r -> {
             boolean blocked = r != null && r.data != null && r.data.restricted("no_comment");
+            commentRestricted = blocked;
             composerNote.setText(blocked ? getString(R.string.cm_restricted_no_comment) : "");
             composerNote.setVisibility(blocked ? View.VISIBLE : View.GONE);
+            updateComposer();
         });
         if (state == null) { vm.load(); vm.loadStatus(); }
         renderEditing();
@@ -130,10 +135,18 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
     }
 
     private void send() {
+        if (commentRestricted || sending) return;
         String text = input.getText() == null ? "" : input.getText().toString();
         if (!CommunityFormat.validComment(text)) { inputLayout.setError(getString(R.string.cm_comment_invalid)); return; }
         inputLayout.setError(null);
         vm.sendComment(text);
+    }
+
+    private void updateComposer() {
+        boolean enabled = !commentRestricted && !sending;
+        input.setEnabled(enabled);
+        findViewById(R.id.cmSend).setEnabled(enabled);
+        findViewById(R.id.cmSend).setAlpha(enabled ? 1f : 0.4f);
     }
 
     private void renderEditing() {
@@ -174,7 +187,7 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
             }
             return true;
         });
-        menu.show();
+        CommunityUi.actions(this, R.string.cm_design_comment_actions, menu);
     }
 
     /** Thẻ bài trong RecyclerView không có padding ngang; bọc lại để lề khớp màn hình. */
@@ -193,7 +206,7 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
         @Override public PostAdapter.Holder onCreateViewHolder(android.view.ViewGroup parent, int type) {
             PostAdapter.Holder h = inner.onCreateViewHolder(parent, type);
             RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams) h.itemView.getLayoutParams();
-            int m = CommunityUi.dp(parent.getContext(), 16);
+            int m = CommunityUi.dp(parent.getContext(), 12);
             lp.setMarginStart(m);
             lp.setMarginEnd(m);
             return h;
@@ -218,7 +231,7 @@ public class PostDetailActivity extends BaseActivity implements PostAdapter.List
             TextView t = (TextView) h.itemView;
             Context c = t.getContext();
             t.setText(none ? c.getString(R.string.cm_comments) + "\n" + c.getString(R.string.cm_no_comments) : c.getString(R.string.cm_comments));
-            t.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall);
+            t.setTextAppearance(c, R.style.TextAppearance_NutriSnap_TitleSmall);
         }
         @Override public int getItemCount() { return 1; }
     }

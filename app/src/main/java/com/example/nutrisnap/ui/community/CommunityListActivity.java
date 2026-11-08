@@ -52,12 +52,15 @@ public class CommunityListActivity extends BaseActivity implements PostAdapter.L
     private RecyclerView rv;
     private String mode;
     private boolean stale;
+    private BlockedAdapter blockedAdapter;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_community_list);
+        CommunityUi.systemBars(this);
         mode = String.valueOf(getIntent().getStringExtra(EXTRA_MODE));
+        setupIntro();
         MaterialToolbar bar = findViewById(R.id.toolbar);
         bar.setNavigationOnClickListener(v -> finish());
         header = findViewById(R.id.cmlHeader);
@@ -71,7 +74,7 @@ public class CommunityListActivity extends BaseActivity implements PostAdapter.L
         rv.setAdapter(adapter);
         rv.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override public void onScrolled(RecyclerView r, int dx, int dy) {
-                if (dy > 0 && lm.findLastVisibleItemPosition() >= adapter.getItemCount() - 4) vm.loadMore();
+                if (!BLOCKED.equals(mode) && dy > 0 && lm.findLastVisibleItemPosition() >= adapter.getItemCount() - 4) vm.loadMore();
             }
         });
         vm.message().observe(this, e -> {
@@ -83,6 +86,8 @@ public class CommunityListActivity extends BaseActivity implements PostAdapter.L
 
         if (BLOCKED.equals(mode)) {
             bar.setTitle(R.string.cm_blocked_list_title);
+            blockedAdapter = new BlockedAdapter();
+            rv.setAdapter(blockedAdapter);
             refresh.setOnRefreshListener(this::loadBlocked);
             loadBlocked();
             return;
@@ -106,6 +111,22 @@ public class CommunityListActivity extends BaseActivity implements PostAdapter.L
             if (vm.onCommunityChanged(version)) stale = false;
         });
         if (state == null || vm.posts().getValue() == null || vm.posts().getValue().isEmpty()) vm.refresh();
+    }
+
+    private void setupIntro() {
+        boolean author = "AUTHOR".equals(mode);
+        findViewById(R.id.cmlIntro).setVisibility(author ? View.GONE : View.VISIBLE);
+        if (author) return;
+        boolean mine = "MINE".equals(mode), blocked = BLOCKED.equals(mode);
+        ((TextView) findViewById(R.id.cmlIntroTitle)).setText(mine ? R.string.cm_my_posts
+                : blocked ? R.string.cm_blocked_list_title : R.string.cm_saved);
+        ((TextView) findViewById(R.id.cmlIntroBody)).setText(mine ? R.string.cm_design_mine_body
+                : blocked ? R.string.cm_design_blocked_body : R.string.cm_design_saved_body);
+        ((ImageView) findViewById(R.id.cmlIntroIcon)).setImageResource(mine ? R.drawable.ic_edit
+                : blocked ? R.drawable.ic_block : R.drawable.ic_bookmark);
+        TextView state = findViewById(R.id.cmEmpty);
+        state.setCompoundDrawablesWithIntrinsicBounds(0, mine ? R.drawable.ic_edit
+                : blocked ? R.drawable.ic_block : R.drawable.ic_bookmark, 0, 0);
     }
 
     @Override
@@ -152,53 +173,29 @@ public class CommunityListActivity extends BaseActivity implements PostAdapter.L
     private void authorHeader(@Nullable CommunityModels.Author a) {
         header.removeAllViews();
         if (a == null) return;
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = CommunityUi.dp(this, 16);
-        row.setPadding(pad, CommunityUi.dp(this, 8), pad, CommunityUi.dp(this, 8));
-        ImageView avatar = new ImageView(this);
+        View profile = getLayoutInflater().inflate(R.layout.community_profile_header, header, false);
+        header.addView(profile);
+        ImageView avatar = profile.findViewById(R.id.cmpAvatar);
         avatar.setContentDescription(getString(R.string.cm_author_avatar, a.name));
-        row.addView(avatar, new LinearLayout.LayoutParams(CommunityUi.dp(this, 56), CommunityUi.dp(this, 56)));
         CommunityUi.avatar(avatar, a.avatar);
-        LinearLayout texts = new LinearLayout(this);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        tp.setMarginStart(CommunityUi.dp(this, 12));
-        row.addView(texts, tp);
-        TextView name = new TextView(this);
-        name.setText(a.name);
-        name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium);
-        texts.addView(name);
-        TextView count = new TextView(this);
-        count.setText(getString(R.string.cm_author_posts, a.postCount));
-        count.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
-        texts.addView(count);
-        header.addView(row);
+        ((TextView) profile.findViewById(R.id.cmpName)).setText(a.name);
+        ((TextView) profile.findViewById(R.id.cmpCount)).setText(getString(R.string.cm_author_posts, a.postCount));
+        profile.findViewById(R.id.cmpActions).setVisibility(a.mine ? View.GONE : View.VISIBLE);
         if (a.mine) return;
-        LinearLayout actions = new LinearLayout(this);
-        actions.setPadding(pad, 0, pad, CommunityUi.dp(this, 4));
-        MaterialButton block = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        MaterialButton block = profile.findViewById(R.id.cmpBlock);
         block.setText(a.blockedByMe ? getString(R.string.cm_unblock) : getString(R.string.cm_block_user_short));
         block.setIconResource(R.drawable.ic_block);
         block.setOnClickListener(v -> {
             if (a.blockedByMe) vm.block(a.id, false);
             else CommunityUi.confirm(this, getString(R.string.cm_block_confirm, a.name), R.string.cm_block_user_short, () -> vm.block(a.id, true));
         });
-        actions.addView(block);
-        MaterialButton report = new MaterialButton(this, null, androidx.appcompat.R.attr.borderlessButtonStyle);
-        report.setText(R.string.cm_report_user);
-        report.setIconResource(R.drawable.ic_flag);
+        MaterialButton report = profile.findViewById(R.id.cmpReport);
         report.setOnClickListener(v -> CommunityUi.report(this, (reason, detail) -> vm.report("user", a.id, reason, detail)));
-        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rp.setMarginStart(CommunityUi.dp(this, 8));
-        actions.addView(report, rp);
-        header.addView(actions);
     }
 
     // ---------- Đã chặn ----------
     private void loadBlocked() {
         refresh.setRefreshing(true);
-        rv.setVisibility(View.GONE);
         ServiceLocator.community().blocks(r -> {
             refresh.setRefreshing(false);
             header.removeAllViews();
@@ -206,28 +203,23 @@ public class CommunityListActivity extends BaseActivity implements PostAdapter.L
             List<CommunityModels.Blocked> items = r.data == null ? java.util.Collections.emptyList() : r.data.items;
             empty.setText(R.string.cm_empty_blocked);
             empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
-            int pad = CommunityUi.dp(this, 16);
-            for (CommunityModels.Blocked b : items) {
-                LinearLayout row = new LinearLayout(this);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(pad, CommunityUi.dp(this, 6), pad, CommunityUi.dp(this, 6));
-                ImageView avatar = new ImageView(this);
-                avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-                row.addView(avatar, new LinearLayout.LayoutParams(CommunityUi.dp(this, 40), CommunityUi.dp(this, 40)));
-                CommunityUi.avatar(avatar, b.avatar);
-                TextView name = new TextView(this);
-                name.setText(b.name);
-                name.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
-                LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-                np.setMarginStart(CommunityUi.dp(this, 12));
-                row.addView(name, np);
-                MaterialButton unblock = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-                unblock.setText(R.string.cm_unblock);
-                unblock.setOnClickListener(v -> vm.block(b.userId, false));
-                row.addView(unblock);
-                header.addView(row);
-            }
+            blockedAdapter.items = items;
+            blockedAdapter.notifyDataSetChanged();
         });
+    }
+
+    private final class BlockedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+        private List<CommunityModels.Blocked> items = java.util.Collections.emptyList();
+        @Override public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int type) {
+            return new RecyclerView.ViewHolder(getLayoutInflater().inflate(R.layout.item_community_member, parent, false)) { };
+        }
+        @Override public void onBindViewHolder(RecyclerView.ViewHolder h, int position) {
+            CommunityModels.Blocked b = items.get(position);
+            CommunityUi.avatar(h.itemView.findViewById(R.id.cmbAvatar), b.avatar);
+            ((TextView) h.itemView.findViewById(R.id.cmbName)).setText(b.name);
+            h.itemView.findViewById(R.id.cmbUnblock).setOnClickListener(v -> vm.block(b.userId, false));
+        }
+        @Override public int getItemCount() { return items.size(); }
     }
 
     // ---------- PostAdapter.Listener ----------
