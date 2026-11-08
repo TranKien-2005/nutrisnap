@@ -18,13 +18,17 @@ logger = logging.getLogger(__name__)
 
 PERMISSIONS = {
     "user": (),
-    "support": ("admin.me", "stats.read", "users.read", "users.lock", "users.reset_password", "tickets.manage"),
+    "support": ("admin.me", "stats.read", "users.read", "users.lock", "users.reset_password", "tickets.manage",
+                "community.read", "community.moderate", "community.reports", "community.restrict"),
     "content_admin": ("admin.me", "stats.read", "foods.read", "foods.write", "foods.import", "foods.export",
-                      "suggestions.review", "feedback.review", "feedback.export"),
+                      "suggestions.review", "feedback.review", "feedback.export",
+                      "community.read", "community.moderate", "community.review", "community.topics", "community.ai"),
     "super_admin": ("admin.me", "stats.read", "users.read", "users.lock", "users.reset_password",
                     "users.role", "foods.read", "foods.write", "foods.import", "foods.export", "audit.read",
                     "suggestions.review", "feedback.review", "feedback.export", "ai.read", "chat.reported",
-                    "settings.write", "reports.read", "tickets.manage"),
+                    "settings.write", "reports.read", "tickets.manage",
+                    "community.read", "community.moderate", "community.reports", "community.restrict",
+                    "community.review", "community.topics", "community.ai", "community.appeals"),
 }
 # Thao tác Đợt 2 đi qua hàm SQL riêng (13_gd9_dot2.sql), không sửa admin_execute của Đợt 1.
 DOT2_GROUPS = {"suggestions", "feedback", "ai", "chat", "settings", "prompts", "reports"}
@@ -34,6 +38,8 @@ def _sql_function(operation: str) -> str:
     group = operation.split(".")[0]
     if group == "tickets":      # 14_support.sql
         return "admin_execute_support"
+    if group == "community":    # 15_community.sql
+        return "admin_execute_community"
     return "admin_execute_dot2" if group in DOT2_GROUPS else "admin_execute"
 
 

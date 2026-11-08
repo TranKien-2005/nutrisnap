@@ -49,6 +49,8 @@ public class MeFragment extends Fragment {
                 startActivity(new Intent(requireContext(), ProfileActivity.class)));
         v.findViewById(R.id.btnMeFoods).setOnClickListener(b ->
                 startActivity(new Intent(requireContext(), MyFoodsActivity.class)));
+        v.findViewById(R.id.btnMeStats).setOnClickListener(b ->
+                startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.stats.StatsActivity.class)));
         v.findViewById(R.id.btnMeWeight).setOnClickListener(b ->
                 startActivity(new Intent(requireContext(), WeightActivity.class)));
         v.findViewById(R.id.btnMeWater).setOnClickListener(b ->

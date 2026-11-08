@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Tài khoản"])
 
 PAGE = 1000
-IMAGE_BUCKETS = ("meal-images", "avatars")
+IMAGE_BUCKETS = ("meal-images", "avatars", "community-images")
 # Đọc bằng token người dùng nên RLS bảo đảm chỉ có dữ liệu của chính họ.
 EXPORT_TABLES = {
     "profile": ("profiles", "*"), "goals": ("goals", "*"), "custom_foods": ("foods", "*"),

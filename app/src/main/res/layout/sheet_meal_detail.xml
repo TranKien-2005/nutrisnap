@@ -90,5 +90,14 @@
                 android:layout_weight="1"
                 android:text="@string/action_edit" />
         </LinearLayout>
+
+        <!-- U26: chia sẻ bữa lên cộng đồng; chọn thông tin công khai ở màn tiếp theo -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSheetShare"
+            style="@style/Widget.Material3.Button.TextButton.Icon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cm_share_meal"
+            app:icon="@drawable/ic_community" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

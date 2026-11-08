@@ -1,12 +1,14 @@
 """Điểm khởi động FastAPI. Chạy:  uvicorn app.main:app --reload"""
 import logging
+import threading
+from contextlib import asynccontextmanager
 import time
 import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import (account, admin, admin_dot2, ai, ai_consent, auth, chat, custom_foods, foods, health, insights, me, meals, menu, stats, support,
+from app.api.routes import (account, admin, admin_community, admin_dot2, ai, ai_consent, auth, chat, community, custom_foods, foods, health, insights, me, meals, menu, stats, support,
                             water, weight)
 from app.core.config import get_settings
 from app.core.admin_body_limit import AdminBodyLimit
@@ -14,6 +16,14 @@ from app.core.errors import register_exception_handlers
 from app.core.logging import request_id_ctx, setup_logging
 
 logger = logging.getLogger("nutrisnap")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Việc kiểm tra cộng đồng dang dở trước khi Render khởi động lại được nhận lại ở đây (chạy nền).
+    from app.services.community_moderation import run_due_jobs
+    threading.Thread(target=run_due_jobs, kwargs={"force": True}, daemon=True).start()
+    yield
 
 
 def create_app() -> FastAPI:
@@ -28,6 +38,7 @@ def create_app() -> FastAPI:
         # Swagger (/docs) để mở cả trên bản thử; có thể tắt ở production nếu muốn
         docs_url="/docs",
         redoc_url="/redoc",
+        lifespan=lifespan,
     )
 
     # CORS chỉ cho phép web admin (trình duyệt). App Android không cần CORS.
@@ -81,6 +92,8 @@ def create_app() -> FastAPI:
     app.include_router(admin_dot2.router)
     app.include_router(account.router)
     app.include_router(support.router)
+    app.include_router(community.router)
+    app.include_router(admin_community.router)
 
     logger.info("Khởi động %s v%s (env=%s)", settings.app_name, settings.app_version, settings.app_env)
     return app

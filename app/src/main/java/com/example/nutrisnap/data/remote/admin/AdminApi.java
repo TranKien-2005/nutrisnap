@@ -50,4 +50,10 @@ public interface AdminApi {
     @POST("admin/prompts/{id}/restore") Call<JsonObject> restorePrompt(@Path("id") long id);
     @GET("admin/reports") Call<JsonObject> reports(@Query("from") String from, @Query("to") String to, @Query("group") String group);
     @GET("admin/reports/export") Call<ResponseBody> exportReport(@Query("from") String from, @Query("to") String to, @Query("group") String group);
+
+    // Cộng đồng, đối chiếu backend/app/api/routes/admin_community.py. path: "posts", "posts/12/hide", "review/post/3"...
+    @GET("admin/community/{path}") Call<JsonObject> communityGet(@Path(value = "path", encoded = true) String path,
+            @QueryMap Map<String, String> query);
+    @POST("admin/community/{path}") Call<JsonObject> communityPost(@Path(value = "path", encoded = true) String path, @Body JsonObject body);
+    @PUT("admin/community/{path}") Call<JsonObject> communityPut(@Path(value = "path", encoded = true) String path, @Body JsonObject body);
 }

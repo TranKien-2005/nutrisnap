@@ -312,8 +312,9 @@ public class AdminActivity extends BaseAdminActivity {
         if (vm.section.equals("dashboard")) { dashboard(); return; }
         if (vm.section.equals("more")) {
             LinearLayout list = group(body);
-            for (String s : access.moreSections()) row(list, sectionTitle(this, s), null,
-                    () -> startActivity(new Intent(this, AdminSectionActivity.class).putExtra(AdminSectionActivity.EXTRA_SECTION, s)));
+            for (String s : access.moreSections()) row(list, sectionTitle(this, s), null, () -> startActivity("community".equals(s)
+                    ? new Intent(this, AdminCommunityActivity.class)
+                    : new Intent(this, AdminSectionActivity.class).putExtra(AdminSectionActivity.EXTRA_SECTION, s)));
             return;
         }
         if (detailOpen) { userDetail(); return; }

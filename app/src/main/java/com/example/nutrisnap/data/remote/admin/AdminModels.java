@@ -26,6 +26,7 @@ public final class AdminModels {
         public List<String> moreSections() {
             List<String> items = new ArrayList<>();
             if (!isAdmin()) return items;
+            if (allows("community.read")) items.add("community");
             if (allows("tickets.manage")) items.add("tickets");
             if (allows("suggestions.review")) items.add("suggestions");
             if (allows("feedback.review")) items.add("feedback");
@@ -37,6 +38,7 @@ public final class AdminModels {
         }
         public static String sectionLabel(String key) {
             switch (key) {
+                case "community": return "Quản lý cộng đồng";
                 case "tickets": return "Hỗ trợ người dùng";
                 case "suggestions": return "Duyệt món đề xuất";
                 case "feedback": return "Phản hồi nhận diện";

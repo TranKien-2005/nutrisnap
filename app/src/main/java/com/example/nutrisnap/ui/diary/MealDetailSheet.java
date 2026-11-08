@@ -74,5 +74,9 @@ public class MealDetailSheet extends BottomSheetDialogFragment {
         v.findViewById(R.id.btnSheetEdit).setOnClickListener(b -> { dismiss(); host.onEditMeal(meal); });
         v.findViewById(R.id.btnSheetCopy).setOnClickListener(b -> { dismiss(); host.onCopyMeal(meal); });
         v.findViewById(R.id.btnSheetDelete).setOnClickListener(b -> { dismiss(); host.onDeleteMeal(meal); });
+        v.findViewById(R.id.btnSheetShare).setOnClickListener(b -> {
+            dismiss();
+            startActivity(com.example.nutrisnap.ui.community.ComposePostActivity.create(requireContext(), meal.id));
+        });
     }
 }

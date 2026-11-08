@@ -1,5 +1,8 @@
 package com.example.nutrisnap.data.remote;
 
+import com.example.nutrisnap.data.model.CommunityModels;
+import com.google.gson.JsonObject;
+
 import com.example.nutrisnap.data.model.AuthModels.ChangePasswordRequest;
 import com.example.nutrisnap.data.model.AuthModels.ForgotPasswordRequest;
 import com.example.nutrisnap.data.model.AuthModels.LoginRequest;
@@ -252,4 +255,38 @@ public interface ApiService {
     Call<com.example.nutrisnap.data.model.AssistantModels.Insight> dailyInsight(@Query("refresh") boolean refresh, @Query("auto_refresh") boolean autoRefresh);
     @Headers(SLOW_CALL) @GET("insights/weekly")
     Call<com.example.nutrisnap.data.model.AssistantModels.Insight> weeklyInsight(@Query("refresh") boolean refresh, @Query("auto_refresh") boolean autoRefresh);
+
+    // Cộng đồng (U23–U30), đối chiếu backend/app/api/routes/community.py. Đăng bài/bình luận chờ AI kiểm tra nên dùng SLOW_CALL.
+    @GET("community/status") Call<CommunityModels.Status> communityStatus();
+    @POST("community/rules/accept") Call<JsonObject> acceptCommunityRules();
+    @GET("community/feed") Call<CommunityModels.FeedPage> communityFeed(@Query("topic_id") Integer topicId,
+            @Query("before_at") String beforeAt, @Query("before_id") Long beforeId);
+    @GET("community/saved") Call<CommunityModels.FeedPage> communitySaved(@Query("before_at") String beforeAt, @Query("before_id") Long beforeId);
+    @GET("community/users/{id}") Call<CommunityModels.AuthorPage> communityAuthor(@Path("id") String id,
+            @Query("before_at") String beforeAt, @Query("before_id") Long beforeId);
+    @GET("community/posts/mine") Call<CommunityModels.Posts> communityMine(@Query("status") String status, @Query("offset") int offset);
+    @GET("community/posts/{id}") Call<CommunityModels.Post> communityPost(@Path("id") long id);
+    @Headers(SLOW_CALL) @Multipart @POST("community/posts")
+    Call<CommunityModels.Post> createCommunityPost(@Part("topic_id") RequestBody topicId, @Part("content") RequestBody content,
+            @Part("meal_id") RequestBody mealId, @Part("meal_fields") RequestBody mealFields, @Part List<MultipartBody.Part> images);
+    @Headers(SLOW_CALL) @Multipart @PUT("community/posts/{id}")
+    Call<CommunityModels.Post> updateCommunityPost(@Path("id") long id, @Part("topic_id") RequestBody topicId,
+            @Part("content") RequestBody content, @Part("keep_images") RequestBody keepImages, @Part List<MultipartBody.Part> images);
+    @DELETE("community/posts/{id}") Call<JsonObject> deleteCommunityPost(@Path("id") long id);
+    @POST("community/meal-preview") Call<CommunityModels.MealPreview> communityMealPreview(@Body JsonObject body);
+    @PUT("community/posts/{id}/like") Call<CommunityModels.LikeResult> likePost(@Path("id") long id);
+    @DELETE("community/posts/{id}/like") Call<CommunityModels.LikeResult> unlikePost(@Path("id") long id);
+    @PUT("community/posts/{id}/save") Call<JsonObject> savePost(@Path("id") long id);
+    @DELETE("community/posts/{id}/save") Call<JsonObject> unsavePost(@Path("id") long id);
+    @GET("community/posts/{id}/comments") Call<CommunityModels.Comments> communityComments(@Path("id") long id);
+    @Headers(SLOW_CALL) @POST("community/posts/{id}/comments")
+    Call<CommunityModels.Comment> createComment(@Path("id") long postId, @Body JsonObject body);
+    @Headers(SLOW_CALL) @PUT("community/comments/{id}")
+    Call<CommunityModels.Comment> updateComment(@Path("id") long id, @Query("post_id") long postId, @Body JsonObject body);
+    @DELETE("community/comments/{id}") Call<JsonObject> deleteComment(@Path("id") long id);
+    @POST("community/reports") Call<JsonObject> reportCommunity(@Body JsonObject body);
+    @POST("community/appeals") Call<JsonObject> appealCommunity(@Body JsonObject body);
+    @GET("community/blocks") Call<CommunityModels.BlockedList> communityBlocks();
+    @PUT("community/blocks/{id}") Call<JsonObject> blockUser(@Path("id") String id);
+    @DELETE("community/blocks/{id}") Call<JsonObject> unblockUser(@Path("id") String id);
 }

@@ -1,0 +1,6 @@
+Material Icons (https://github.com/google/material-design-icons)
+Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0
+
+Dùng trong NutriSnap: ic_community, ic_community_fill, ic_heart, ic_heart_fill, ic_bookmark, ic_bookmark_fill,
+ic_more_vert, ic_block (app/src/main/res/drawable).

@@ -61,6 +61,11 @@
         <activity android:name=".ui.profile.AvatarCropActivity" />
         <activity android:name=".ui.support.SupportActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.support.SupportThreadActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.stats.StatsActivity" />
+        <activity android:name=".ui.community.CommunityListActivity" />
+        <activity android:name=".ui.community.PostDetailActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.community.ComposePostActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminCommunityActivity" android:windowSoftInputMode="adjustResize" />
         <!-- Lưu ngôn ngữ đã chọn trên Android dưới 13 -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

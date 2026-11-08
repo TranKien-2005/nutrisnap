@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 4 tab chính của khung app; nút chụp ảnh là FAB riêng. Tab đang chọn dùng icon đặc (ic_nav_*) -->
+<!-- 4 tab chính của khung app (Thống kê mở từ tab Hồ sơ); nút chụp ảnh là FAB riêng. Tab đang chọn dùng icon đặc (ic_nav_*) -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_home"
@@ -16,9 +16,9 @@
         android:icon="@android:color/transparent"
         android:title="" />
     <item
-        android:id="@+id/nav_stats"
-        android:icon="@drawable/ic_nav_stats"
-        android:title="@string/nav_stats" />
+        android:id="@+id/nav_community"
+        android:icon="@drawable/ic_nav_community"
+        android:title="@string/nav_community" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_person"

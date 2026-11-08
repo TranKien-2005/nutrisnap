@@ -99,6 +99,11 @@
                     <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/my_foods_title" />
                     <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
                 </LinearLayout>
+                <LinearLayout android:id="@+id/btnMeStats" style="@style/Widget.NutriSnap.MenuRow">
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_stats" />
+                    <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/title_stats_screen" />
+                    <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                </LinearLayout>
                 <LinearLayout android:id="@+id/btnMeWeight" style="@style/Widget.NutriSnap.MenuRow">
                     <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_stats" />
                     <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/weight_title" />

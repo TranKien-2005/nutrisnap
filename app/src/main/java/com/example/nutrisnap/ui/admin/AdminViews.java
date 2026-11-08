@@ -96,6 +96,7 @@ final class AdminViews {
     /** Tên mục trong tab Thêm theo ngôn ngữ app (Access.sectionLabel chỉ có tiếng Việt, giữ cho tầng dữ liệu). */
     static String sectionTitle(Context c, String key) {
         switch (key) {
+            case "community": return c.getString(R.string.admin_section_community);
             case "tickets": return c.getString(R.string.admin_section_tickets);
             case "suggestions": return c.getString(R.string.admin_section_suggestions);
             case "feedback": return c.getString(R.string.admin_section_feedback);

@@ -19,7 +19,6 @@ import com.example.nutrisnap.ui.diary.MealActionHost;
 import com.example.nutrisnap.ui.meal.CaptureActivity;
 import com.example.nutrisnap.ui.meal.RecognizeResultActivity;
 import com.example.nutrisnap.ui.profile.MeFragment;
-import com.example.nutrisnap.ui.stats.StatsFragment;
 import com.example.nutrisnap.utils.DateUtils;
 import com.example.nutrisnap.utils.HomeNotice;
 import com.example.nutrisnap.viewmodel.MealActionsViewModel;
@@ -38,7 +37,7 @@ import java.time.ZonedDateTime;
 import java.util.Locale;
 
 /**
- * Khung chính: thanh điều hướng dưới (Hôm nay, Nhật ký, Thống kê, Hồ sơ) + nút "Chụp món" nổi bật.
+ * Khung chính: thanh điều hướng dưới (Hôm nay, Nhật ký, Cộng đồng, Hồ sơ; Thống kê mở từ Hồ sơ) + nút "Chụp món" nổi bật.
  *
  * Giữ trạng thái từng tab: 4 fragment được THÊM một lần rồi chỉ ẩn / hiện (không replace), nên chuyển tab
  * không tạo lại màn hình, không gọi mạng lại, giữ vị trí cuộn. Tab đang chọn lưu trong savedInstanceState.
@@ -52,8 +51,8 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     private static final String STATE_COPY_DATE = "copy_date";
     private static final String TAG_COPY_DATE = "copy_date_picker";
     private static final String TAG_COPY_TIME = "copy_time_picker";
-    private static final int[] TAB_IDS = {R.id.nav_home, R.id.nav_diary, R.id.nav_stats, R.id.nav_profile};
-    private static final String[] TAB_TAGS = {"tab_home", "tab_diary", "tab_stats", "tab_profile"};
+    private static final int[] TAB_IDS = {R.id.nav_home, R.id.nav_diary, R.id.nav_community, R.id.nav_profile};
+    private static final String[] TAB_TAGS = {"tab_home", "tab_diary", "tab_community", "tab_profile"};
 
     private MealActionsViewModel actions;
     private BottomNavigationView nav;
@@ -146,7 +145,7 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     private static Fragment createTab(int i) {
         switch (i) {
             case 1: return new DiaryFragment();
-            case 2: return new StatsFragment();
+            case 2: return new com.example.nutrisnap.ui.community.CommunityFragment();
             case 3: return new MeFragment();
             default: return new HomeFragment();
         }
