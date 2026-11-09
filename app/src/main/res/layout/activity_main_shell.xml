@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Khung chính: 4 fragment, thanh điều hướng trắng + nút chụp tròn nằm giữa -->
+<!-- Khung chính: 4 tab và nút ghi bữa nằm giữa. -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -19,11 +19,11 @@
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:layout_gravity="bottom"
-        android:background="@color/ns_card"
+        android:background="@drawable/bg_bottom_nav"
         app:elevation="0dp"
         app:itemActiveIndicatorStyle="@style/Widget.NutriSnap.BottomNav.Indicator"
         app:itemIconTint="@color/nav_icon"
-        app:itemRippleColor="@android:color/transparent"
+        app:itemRippleColor="@color/nav_ripple"
         app:itemTextAppearanceActive="?attr/textAppearanceLabelSmall"
         app:itemTextAppearanceInactive="?attr/textAppearanceLabelSmall"
         app:itemTextColor="@color/nav_text"
@@ -33,13 +33,13 @@
     <!-- Nút chụp ảnh nổi bật (U06), luôn hiện ở mọi tab -->
     <ImageButton
         android:id="@+id/fabSnap"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginBottom="30dp"
         android:background="@drawable/bg_fab"
         android:contentDescription="@string/action_snap"
-        android:elevation="6dp"
+        android:elevation="3dp"
         android:src="@drawable/ic_camera_fill"
         android:stateListAnimator="@animator/press_scale"
         app:tint="@color/on_accent" />

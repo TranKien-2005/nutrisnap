@@ -9,6 +9,7 @@
         <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/brand_on_secondary_container</item>
         <item name="colorTertiary">@color/accent</item>
+        <item name="colorOnTertiary">@color/on_accent</item>
         <item name="colorError">@color/ns_error</item>
         <item name="colorErrorContainer">@color/ns_error_container</item>
         <item name="colorOnErrorContainer">@color/ns_on_error_container</item>
@@ -35,7 +36,7 @@
         <item name="android:navigationBarColor">@color/ns_surface</item>
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
-        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/turmeric</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/auth_paper</item>
 
         <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.NutriSnap.Corner14</item>
         <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.NutriSnap.Corner14</item>

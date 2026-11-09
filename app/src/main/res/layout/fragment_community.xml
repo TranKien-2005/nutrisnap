@@ -13,11 +13,14 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/space_s"
+            android:background="@drawable/bg_auth_hero"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="@dimen/screen_padding"
-            android:paddingTop="12dp"
-            android:paddingEnd="4dp">
+            android:paddingStart="@dimen/space_m"
+            android:paddingVertical="@dimen/space_m"
+            android:paddingEnd="@dimen/space_s">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -30,14 +33,16 @@
                     android:layout_height="wrap_content"
                     android:accessibilityHeading="true"
                     android:text="@string/cm_title"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="@color/hero_on" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:text="@string/cm_subtitle"
                     android:textAppearance="?attr/textAppearanceBodySmall"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
+                    android:textColor="@color/hero_muted" />
             </LinearLayout>
 
             <ImageButton
@@ -47,7 +52,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cm_saved"
                 android:src="@drawable/ic_bookmark"
-                app:tint="?attr/colorOnSurface" />
+                app:tint="@color/hero_on" />
 
             <ImageButton
                 android:id="@+id/cmBtnMine"
@@ -56,7 +61,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cm_my_posts"
                 android:src="@drawable/ic_person"
-                app:tint="?attr/colorOnSurface" />
+                app:tint="@color/hero_on" />
 
             <ImageButton
                 android:id="@+id/cmBtnMenu"
@@ -65,23 +70,41 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cm_more"
                 android:src="@drawable/ic_more_vert"
-                app:tint="?attr/colorOnSurface" />
+                app:tint="@color/hero_on" />
         </LinearLayout>
 
-        <HorizontalScrollView
+        <LinearLayout
+            android:id="@+id/cmTopicsRail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:scrollbars="none">
+            android:orientation="vertical"
+            android:paddingTop="12dp"
+            android:visibility="gone">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/cmTopics"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/screen_padding"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true" />
-        </HorizontalScrollView>
+                android:layout_marginStart="@dimen/screen_padding"
+                android:accessibilityHeading="true"
+                android:text="@string/cm_explore_topics"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/cmTopics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/screen_padding"
+                    app:chipSpacingHorizontal="8dp"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true" />
+            </HorizontalScrollView>
+        </LinearLayout>
 
         <TextView
             android:id="@+id/cmBanner"
@@ -170,5 +193,8 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/screen_padding"
         android:text="@string/cm_write"
-        app:icon="@drawable/ic_edit" />
+        android:textColor="@color/on_accent"
+        app:backgroundTint="@color/accent"
+        app:icon="@drawable/ic_edit"
+        app:iconTint="@color/on_accent" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

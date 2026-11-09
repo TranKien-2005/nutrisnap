@@ -32,11 +32,12 @@
         <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
     </style>
 
-    <!-- ===== Thẻ trắng trên nền xám: không viền, không bóng ===== -->
+    <!-- ===== Thẻ kem nhạt, viền mảnh ===== -->
     <style name="Widget.NutriSnap.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/ns_card</item>
-        <item name="strokeWidth">0dp</item>
-        <item name="cardCornerRadius">20dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="cardCornerRadius">16dp</item>
     </style>
     <style name="Widget.NutriSnap.Card.Tinted">
         <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
@@ -63,15 +64,17 @@
         <item name="elevation">0dp</item>
     </style>
 
-    <!-- ===== Nút: viên tròn, dễ bấm ===== -->
+    <!-- ===== Nút bo góc, dễ bấm ===== -->
     <style name="Widget.NutriSnap.Button" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="android:minHeight">52dp</item>
-        <item name="cornerRadius">100dp</item>
+        <item name="cornerRadius">14dp</item>
         <item name="iconGravity">textStart</item>
     </style>
     <style name="Widget.NutriSnap.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="android:minHeight">52dp</item>
-        <item name="cornerRadius">100dp</item>
+        <item name="cornerRadius">14dp</item>
         <item name="iconGravity">textStart</item>
     </style>
     <style name="Widget.NutriSnap.Button.Small" parent="Widget.Material3.Button.TonalButton">
@@ -84,9 +87,10 @@
         <item name="cornerRadius">100dp</item>
     </style>
     <style name="Widget.NutriSnap.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="backgroundTint">@color/ns_card</item>
         <item name="android:minHeight">52dp</item>
-        <item name="cornerRadius">100dp</item>
+        <item name="cornerRadius">14dp</item>
         <item name="iconGravity">textStart</item>
         <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
@@ -100,16 +104,27 @@
 
     <!-- Nút nhỏ nền đậm: thêm nước -->
     <style name="Widget.NutriSnap.Button.Compact" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:minHeight">44dp</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:paddingStart">8dp</item>
         <item name="android:paddingEnd">8dp</item>
-        <item name="cornerRadius">100dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Button.Camera" parent="Widget.NutriSnap.Button">
+        <item name="backgroundTint">@color/camera_button_bg</item>
+        <item name="android:textColor">@color/camera_button_text</item>
+        <item name="iconTint">@color/camera_button_text</item>
+    </style>
+    <style name="Widget.NutriSnap.Button.Water" parent="Widget.NutriSnap.Button.Compact">
+        <item name="backgroundTint">@color/ns_card</item>
+        <item name="android:textColor">@color/water_ink</item>
     </style>
     <!-- Nút tròn nền trắng ở đầu trang chủ -->
     <style name="Widget.NutriSnap.Button.Round" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="android:stateListAnimator">@animator/press_scale</item>
         <item name="backgroundTint">@color/ns_card</item>
     </style>
 
@@ -145,22 +160,17 @@
         <item name="boxCornerRadiusBottomEnd">14dp</item>
     </style>
 
-    <!-- ===== Riêng màn đăng nhập / đăng ký: chữ có chân, ô nhập một đường kẻ, nút khối ===== -->
-    <style name="TextAppearance.NutriSnap.Auth.Display" parent="TextAppearance.Material3.DisplaySmall"><item name="android:fontFamily">@font/fraunces_semibold</item><item name="fontFamily">@font/fraunces_semibold</item><item name="android:letterSpacing">-0.02</item></style>
-    <style name="Widget.NutriSnap.Auth.Button" parent="Widget.Material3.Button">
-        <item name="android:minHeight">54dp</item>
-        <item name="cornerRadius">12dp</item>
-    </style>
-    <style name="Widget.NutriSnap.Auth.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
-        <item name="boxBackgroundColor">@android:color/transparent</item>
-        <item name="boxStrokeColor">@color/text_input_stroke</item>
-        <item name="boxStrokeWidth">1dp</item>
-        <item name="boxStrokeWidthFocused">2dp</item>
+    <style name="TextAppearance.NutriSnap.Auth.Display" parent="TextAppearance.NutriSnap.DisplaySmall" />
+    <style name="Widget.NutriSnap.Auth.Button" parent="Widget.NutriSnap.Button" />
+    <style name="Widget.NutriSnap.Auth.TextInput" parent="Widget.NutriSnap.TextInput" />
+    <style name="Widget.NutriSnap.Auth.IconField" parent="Widget.NutriSnap.Auth.TextInput">
+        <item name="boxBackgroundColor">@color/auth_paper</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <!-- ===== Thanh điều hướng: tab chọn là icon đặc + chữ đậm màu ===== -->
     <style name="Widget.NutriSnap.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@android:color/transparent</item>
+        <item name="android:color">?attr/colorSecondaryContainer</item>
     </style>
 
     <!-- ===== Dòng menu trong tab Hồ sơ ===== -->

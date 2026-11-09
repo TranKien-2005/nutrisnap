@@ -2,12 +2,12 @@ package com.example.nutrisnap.ui.main;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Build;
-import android.provider.Settings;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
 import androidx.annotation.Nullable;
+
+import com.example.nutrisnap.ui.common.UiMotion;
 
 /** Nhịp lặp cho hoạt ảnh nền của hình vẽ: chỉ chạy khi hình đang hiện và hệ thống không tắt hoạt ảnh. */
 final class IdleLoop {
@@ -24,10 +24,8 @@ final class IdleLoop {
         this.durationMs = durationMs;
     }
 
-    /** ValueAnimator.areAnimatorsEnabled() chỉ có từ Android 8; Android 7 đọc thẳng hệ số thời lượng hoạt ảnh. */
     static boolean animatorsEnabled(Context context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return ValueAnimator.areAnimatorsEnabled();
-        return Settings.Global.getFloat(context.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f;
+        return UiMotion.isEnabled(context);
     }
 
     void update(boolean visible) {

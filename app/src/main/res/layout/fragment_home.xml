@@ -25,7 +25,63 @@
             android:paddingTop="@dimen/space_s"
             android:paddingBottom="@dimen/nav_clearance">
 
-            <!-- Chuỗi ngày ghi bữa thay cho lời chào; bấm mở Thành tích -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_name"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+                    <TextView
+                        android:id="@+id/tvToday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="Thứ Hai, 09/11/2026" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHomeAi"
+                    style="@style/Widget.NutriSnap.Button.Round"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/ai_hub_title"
+                    app:icon="@drawable/ic_sparkle_fill"
+                    app:iconTint="@color/accent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHomeNotifications"
+                    style="@style/Widget.NutriSnap.Button.Round"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:contentDescription="@string/notifications_title"
+                    app:icon="@drawable/ic_notifications"
+                    app:iconTint="?attr/colorPrimary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHomeGreeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:accessibilityHeading="true"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                tools:text="Chào Minh Anh!" />
+
+            <!-- Chuỗi ngày ghi bữa; bấm mở Thành tích -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -42,13 +98,13 @@
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:visibility="invisible"
+                    android:visibility="gone"
                     tools:visibility="visible">
 
                     <com.example.nutrisnap.ui.main.StreakFlameView
                         android:id="@+id/ivStreakFlame"
-                        android:layout_width="68dp"
-                        android:layout_height="68dp"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
                         android:layout_marginStart="-8dp" />
 
                     <LinearLayout
@@ -82,15 +138,6 @@
                             tools:text="Còn 5 ngày đến mốc 7 ngày" />
                     </LinearLayout>
                 </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnHomeAi"
-                    style="@style/Widget.NutriSnap.Button.Round"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/ai_hub_title"
-                    app:icon="@drawable/ic_sparkle_fill"
-                    app:iconTint="@color/accent" />
 
                 <!-- Hỗ trợ: trao đổi với admin khi gặp sự cố hoặc có góp ý -->
                 <com.example.nutrisnap.ui.main.HeadsetBuddyView
@@ -174,21 +221,20 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- ===== Tô đồ ăn: đầy dần theo phần đã ăn, vượt mục tiêu thì tràn ===== -->
-                <FrameLayout
+                <!-- Năng lượng còn lại và tiến độ theo mục tiêu -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_hero">
+                    android:background="@drawable/bg_hero"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingVertical="@dimen/space_m"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="8dp">
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -208,8 +254,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:includeFontPadding="false"
-                                android:maxLines="1"
-                                android:textAppearance="?attr/textAppearanceDisplayMedium"
+                                android:textAppearance="?attr/textAppearanceHeadlineLarge"
                                 android:textColor="@color/hero_on"
                                 tools:text="1.307" />
 
@@ -263,24 +308,29 @@
                                 android:visibility="gone" />
                         </LinearLayout>
 
-                        <com.example.nutrisnap.ui.main.BowlView
-                            android:id="@+id/ringCalories"
-                            android:layout_width="172dp"
-                            android:layout_height="136dp" />
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:layout_width="88dp"
+                            android:layout_height="88dp"
+                            android:layout_marginStart="@dimen/space_s"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/nutrisnap_pho"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.NutriSnap.Round" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvToday"
-                        android:layout_width="wrap_content"
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/heroProgress"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="top|end"
-                        android:layout_margin="12dp"
-                        android:textAppearance="?attr/textAppearanceLabelSmall"
-                        android:textColor="@color/hero_muted"
-                        tools:text="Thứ Hai, 02/11/2026" />
-                </FrameLayout>
+                        android:layout_marginTop="@dimen/space_m"
+                        android:importantForAccessibility="no"
+                        app:indicatorColor="@color/hero_progress"
+                        app:trackColor="@color/hero_pill"
+                        app:trackCornerRadius="4dp"
+                        app:trackThickness="8dp" />
+                </LinearLayout>
 
-                <!-- ===== 3 macro: ống đầy dần, vượt thì tràn khỏi miệng ống ===== -->
+                <!-- Đạm, tinh bột và chất béo -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -299,53 +349,47 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:orientation="horizontal"
-                            android:paddingVertical="12dp"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="10dp">
+                            android:orientation="vertical"
+                            android:padding="10dp">
 
-                            <LinearLayout
-                                android:layout_width="0dp"
+                            <TextView
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:text="@string/macro_protein"
+                                android:textAppearance="?attr/textAppearanceLabelMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant" />
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/macro_protein"
-                                    android:textAppearance="?attr/textAppearanceLabelMedium"
-                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            <TextView
+                                android:id="@+id/tvProtein"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceTitleLarge"
+                                tools:text="64" />
 
-                                <TextView
-                                    android:id="@+id/tvProtein"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceTitleLarge"
-                                    tools:text="64" />
+                            <TextView
+                                android:id="@+id/tvProteinGoal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                tools:text="/ 200 g" />
 
-                                <TextView
-                                    android:id="@+id/tvProteinGoal"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceBodySmall"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
-                                    tools:text="/ 200 g" />
-
-                                <TextView
-                                    android:id="@+id/tvProteinOver"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceLabelSmall"
-                                    android:visibility="gone"
-                                    tools:text="+44 g vượt" />
-                            </LinearLayout>
-
-                            <com.example.nutrisnap.ui.main.MacroTubeView
+                            <TextView
+                                android:id="@+id/tvProteinOver"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceLabelSmall"
+                                android:visibility="gone"
+                                tools:text="+44 g vượt" />
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
                                 android:id="@+id/barProtein"
-                                android:layout_width="14dp"
-                                android:layout_height="match_parent"
-                                android:minHeight="60dp" />
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:importantForAccessibility="no"
+                                app:trackColor="?attr/colorOutlineVariant"
+                                app:trackCornerRadius="3dp"
+                                app:trackThickness="6dp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -360,53 +404,47 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:orientation="horizontal"
-                            android:paddingVertical="12dp"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="10dp">
+                            android:orientation="vertical"
+                            android:padding="10dp">
 
-                            <LinearLayout
-                                android:layout_width="0dp"
+                            <TextView
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:text="@string/macro_carb"
+                                android:textAppearance="?attr/textAppearanceLabelMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant" />
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/macro_carb"
-                                    android:textAppearance="?attr/textAppearanceLabelMedium"
-                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            <TextView
+                                android:id="@+id/tvCarb"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceTitleLarge"
+                                tools:text="164" />
 
-                                <TextView
-                                    android:id="@+id/tvCarb"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceTitleLarge"
-                                    tools:text="164" />
+                            <TextView
+                                android:id="@+id/tvCarbGoal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                tools:text="/ 200 g" />
 
-                                <TextView
-                                    android:id="@+id/tvCarbGoal"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceBodySmall"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
-                                    tools:text="/ 200 g" />
-
-                                <TextView
-                                    android:id="@+id/tvCarbOver"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceLabelSmall"
-                                    android:visibility="gone"
-                                    tools:text="+44 g vượt" />
-                            </LinearLayout>
-
-                            <com.example.nutrisnap.ui.main.MacroTubeView
+                            <TextView
+                                android:id="@+id/tvCarbOver"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceLabelSmall"
+                                android:visibility="gone"
+                                tools:text="+44 g vượt" />
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
                                 android:id="@+id/barCarb"
-                                android:layout_width="14dp"
-                                android:layout_height="match_parent"
-                                android:minHeight="60dp" />
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:importantForAccessibility="no"
+                                app:trackColor="?attr/colorOutlineVariant"
+                                app:trackCornerRadius="3dp"
+                                app:trackThickness="6dp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -420,53 +458,47 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:orientation="horizontal"
-                            android:paddingVertical="12dp"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="10dp">
+                            android:orientation="vertical"
+                            android:padding="10dp">
 
-                            <LinearLayout
-                                android:layout_width="0dp"
+                            <TextView
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:text="@string/macro_fat"
+                                android:textAppearance="?attr/textAppearanceLabelMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant" />
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/macro_fat"
-                                    android:textAppearance="?attr/textAppearanceLabelMedium"
-                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            <TextView
+                                android:id="@+id/tvFat"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceTitleLarge"
+                                tools:text="47" />
 
-                                <TextView
-                                    android:id="@+id/tvFat"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceTitleLarge"
-                                    tools:text="47" />
+                            <TextView
+                                android:id="@+id/tvFatGoal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                tools:text="/ 200 g" />
 
-                                <TextView
-                                    android:id="@+id/tvFatGoal"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceBodySmall"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
-                                    tools:text="/ 200 g" />
-
-                                <TextView
-                                    android:id="@+id/tvFatOver"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="?attr/textAppearanceLabelSmall"
-                                    android:visibility="gone"
-                                    tools:text="+44 g vượt" />
-                            </LinearLayout>
-
-                            <com.example.nutrisnap.ui.main.MacroTubeView
+                            <TextView
+                                android:id="@+id/tvFatOver"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceLabelSmall"
+                                android:visibility="gone"
+                                tools:text="+44 g vượt" />
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
                                 android:id="@+id/barFat"
-                                android:layout_width="14dp"
-                                android:layout_height="match_parent"
-                                android:minHeight="60dp" />
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:importantForAccessibility="no"
+                                app:trackColor="?attr/colorOutlineVariant"
+                                app:trackCornerRadius="3dp"
+                                app:trackThickness="6dp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -478,7 +510,8 @@
                     style="@style/Widget.NutriSnap.Card.Clickable"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/water_card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -523,7 +556,7 @@
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/btnWater200"
-                                    style="@style/Widget.NutriSnap.Button.Compact"
+                                    style="@style/Widget.NutriSnap.Button.Water"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginEnd="6dp"
@@ -532,7 +565,7 @@
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/btnWater500"
-                                    style="@style/Widget.NutriSnap.Button.Compact"
+                                    style="@style/Widget.NutriSnap.Button.Water"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"

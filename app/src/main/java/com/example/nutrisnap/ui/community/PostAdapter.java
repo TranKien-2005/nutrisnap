@@ -20,6 +20,7 @@ import com.example.nutrisnap.data.model.CommunityModels.Post;
 import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.utils.CommunityFormat;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
 
 /** Thẻ bài cộng đồng. full = màn chi tiết (không cắt nội dung, không bấm mở bài). */
 public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
@@ -64,7 +65,9 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
         h.avatarView.setContentDescription(c.getString(R.string.cm_author_avatar, p.authorName));
         CommunityUi.avatar(h.avatarView, p.authorAvatar);
         String when = CommunityUi.time(c, p.publishedAt != null ? p.publishedAt : p.createdAt);
-        h.meta.setText(p.topic == null ? when : CommunityTopics.label(c, p.topic) + " · " + when);
+        h.meta.setText(when);
+        h.topic.setVisibility(p.topic == null || p.topic.isEmpty() ? View.GONE : View.VISIBLE);
+        if (h.topic.getVisibility() == View.VISIBLE) CommunityTopics.bind(h.topic, p.topic, false);
         h.authorRow.setOnClickListener(v -> l.author(p));
 
         // Trạng thái chỉ hiện với bài của chính mình chưa/không còn công khai, hoặc bản sửa đang kiểm tra.
@@ -131,6 +134,7 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
         final View authorRow;
         final ImageView avatarView;
         final TextView author, meta, status, statusNote, content, mealTitle, mealBody;
+        final Chip topic;
         final LinearLayout images, meal;
         final MaterialButton like, comment;
         final ImageButton save, more;
@@ -141,6 +145,7 @@ public class PostAdapter extends ListAdapter<Post, PostAdapter.Holder> {
             avatarView = v.findViewById(R.id.cmAvatar);
             author = v.findViewById(R.id.cmAuthor);
             meta = v.findViewById(R.id.cmMeta);
+            topic = v.findViewById(R.id.cmTopic);
             status = v.findViewById(R.id.cmStatus);
             statusNote = v.findViewById(R.id.cmStatusNote);
             content = v.findViewById(R.id.cmContent);

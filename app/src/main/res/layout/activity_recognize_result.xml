@@ -31,13 +31,14 @@
             android:orientation="vertical"
             android:padding="@dimen/screen_padding">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/ivMeal"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
                 android:background="@drawable/bg_placeholder"
                 android:contentDescription="@string/cd_meal_image"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.NutriSnap.Corner20" />
 
             <!-- Nhắc nhở bắt buộc theo U06 -->
             <TextView
@@ -58,8 +59,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
-                android:gravity="bottom"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_tonal_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_m">
 
                 <TextView
                     android:layout_width="0dp"

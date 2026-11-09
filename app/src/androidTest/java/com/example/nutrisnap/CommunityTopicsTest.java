@@ -4,12 +4,12 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.view.ContextThemeWrapper;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.example.nutrisnap.data.model.CommunityModels;
 import com.example.nutrisnap.ui.community.CommunityTopics;
 import com.example.nutrisnap.ui.community.PostAdapter;
+import com.google.android.material.chip.Chip;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import java.util.Collections;
@@ -34,7 +34,7 @@ public class CommunityTopicsTest {
         }
         assertEquals("Món nhà mình", CommunityTopics.label(en, "Món nhà mình"));
     }
-    @Test public void postCardUsesEnglishTopicInMetadata() {
+    @Test public void postCardShowsLocalizedTopicWithIcon() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             PostAdapter.Listener listener = new PostAdapter.Listener() {
                 public void open(CommunityModels.Post p) { }
@@ -50,7 +50,10 @@ public class CommunityTopicsTest {
             PostAdapter.Holder holder=adapter.onCreateViewHolder(new FrameLayout(context("en")),0);
             adapter.submitList(Collections.singletonList(p));
             adapter.onBindViewHolder(holder,0);
-            assertTrue(((TextView)holder.itemView.findViewById(R.id.cmMeta)).getText().toString().startsWith("Recipes · "));
+            Chip chip = holder.itemView.findViewById(R.id.cmTopic);
+            assertEquals("Recipes", chip.getText().toString());
+            assertNotNull(chip.getChipIcon());
+            assertEquals(android.view.View.VISIBLE, chip.getVisibility());
         });
     }
 }

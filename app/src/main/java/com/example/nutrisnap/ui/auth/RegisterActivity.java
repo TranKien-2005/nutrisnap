@@ -1,6 +1,8 @@
 package com.example.nutrisnap.ui.auth;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.TextView;
 
@@ -10,7 +12,9 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.nutrisnap.R;
 import com.example.nutrisnap.ui.common.Navigator;
 import com.example.nutrisnap.ui.common.SlowServerNotice;
+import com.example.nutrisnap.ui.common.UiMotion;
 import com.example.nutrisnap.utils.Resource;
+import com.example.nutrisnap.utils.Validators;
 import com.example.nutrisnap.viewmodel.AuthViewModel;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
@@ -45,6 +49,18 @@ public class RegisterActivity extends EdgeToEdgeActivity {
         View progress = findViewById(R.id.progress);
         TextView tvError = findViewById(R.id.tvError);
         SlowServerNotice notice = new SlowServerNotice(findViewById(R.id.tvNotice));
+        if (savedInstanceState == null) UiMotion.enter(findViewById(R.id.heroInset));
+        findViewById(R.id.btnBackToLogin).setOnClickListener(v -> finish());
+        etPassword.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                boolean valid = Validators.passwordError(s.toString()) == null;
+                if (valid) tilPassword.setError(null);
+                tilPassword.setHelperText(getString(valid
+                        ? R.string.auth_password_ready : R.string.helper_password));
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
 
         findViewById(R.id.btnViewTerms).setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.terms_title)
@@ -71,6 +87,7 @@ public class RegisterActivity extends EdgeToEdgeActivity {
             if (r == null) return;
             boolean loading = r.isLoading();
             btnRegister.setEnabled(!loading);
+            btnRegister.setText(loading ? R.string.auth_creating_account : R.string.action_register);
             progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             notice.setLoading(loading);
             tvError.setVisibility(r.status == Resource.Status.ERROR ? View.VISIBLE : View.GONE);

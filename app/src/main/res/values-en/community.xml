@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="cm_explore_topics">Explore topics</string>
     <string name="nav_community">Community</string>
     <string name="cm_topic_daily_meals">Daily meals</string>
     <string name="cm_topic_recipes">Recipes</string>

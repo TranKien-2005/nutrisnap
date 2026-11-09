@@ -13,6 +13,7 @@ import com.example.nutrisnap.R;
 import com.example.nutrisnap.ui.auth.LoginActivity;
 import com.example.nutrisnap.ui.common.Navigator;
 import com.example.nutrisnap.ui.common.SlowServerNotice;
+import com.example.nutrisnap.ui.common.UiMotion;
 import com.example.nutrisnap.utils.Resource;
 import com.example.nutrisnap.viewmodel.SplashViewModel;
 
@@ -20,16 +21,13 @@ import com.example.nutrisnap.viewmodel.SplashViewModel;
 public class SplashActivity extends EdgeToEdgeActivity {
 
     @Override
-    protected boolean drawsUnderStatusBar() {
-        return true;
-    }
-
-    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+        if (savedInstanceState == null) UiMotion.enter(findViewById(R.id.splashContent));
 
         View progress = findViewById(R.id.progress);
+        TextView status = findViewById(R.id.tvSplashLoading);
         TextView tvError = findViewById(R.id.tvError);
         Button btnRetry = findViewById(R.id.btnRetry);
         SlowServerNotice notice = new SlowServerNotice(findViewById(R.id.tvNotice));
@@ -43,6 +41,8 @@ public class SplashActivity extends EdgeToEdgeActivity {
             progress.setVisibility(loading || r == null ? View.VISIBLE : View.GONE);
             boolean failed = r != null && r.status == Resource.Status.ERROR && r.error != null
                     && r.error.httpStatus != 401;
+            status.setVisibility(loading || failed || r == null ? View.VISIBLE : View.GONE);
+            status.setText(failed ? R.string.splash_retry_title : R.string.splash_loading);
             tvError.setVisibility(failed ? View.VISIBLE : View.GONE);
             btnRetry.setVisibility(failed ? View.VISIBLE : View.GONE);
             if (failed) tvError.setText(r.error.message);

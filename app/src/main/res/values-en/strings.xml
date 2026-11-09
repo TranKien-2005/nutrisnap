@@ -1,4 +1,16 @@
 <resources>
+    <string name="auth_welcome">Welcome back</string>
+    <string name="auth_login_banner">Snap a meal. Know what’s in it.</string>
+    <string name="auth_login_footer">Snap your meals, track your goals and share good food with the community.</string>
+    <string name="auth_register_banner">Start with today’s meal</string>
+    <string name="auth_login_intro">Sign in to keep tracking your meals and goals.</string>
+    <string name="auth_register_intro">Use your email to start logging meals and tracking your goals.</string>
+    <string name="auth_existing_account">Already have an account?</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_creating_account">Creating your account…</string>
+    <string name="auth_password_ready">Password meets the requirements</string>
+    <string name="splash_loading">Opening NutriSnap…</string>
+    <string name="splash_retry_title">Couldn’t open NutriSnap</string>
     <string name="app_name">NutriSnap</string>
     <string name="nav_home">Today</string>
     <string name="nav_diary">Diary</string>

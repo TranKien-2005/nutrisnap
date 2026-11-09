@@ -20,6 +20,7 @@ import com.example.nutrisnap.R;
 import com.example.nutrisnap.data.model.MealModels.RecognizeResponse;
 import com.example.nutrisnap.data.remote.ApiError;
 import com.example.nutrisnap.ui.common.BaseActivity;
+import com.example.nutrisnap.ui.common.UiMotion;
 import com.example.nutrisnap.ui.common.SlowServerNotice;
 import com.example.nutrisnap.utils.MealTypes;
 import com.example.nutrisnap.viewmodel.CaptureViewModel;
@@ -124,6 +125,7 @@ public class CaptureActivity extends BaseActivity {
         });
 
         vm.error().observe(this, err -> {
+            boolean reveal = err != null && cardError.getVisibility() != View.VISIBLE;
             cardError.setVisibility(err == null ? View.GONE : View.VISIBLE);
             if (err == null) return;
             tvError.setText(messageFor(err));
@@ -132,6 +134,7 @@ public class CaptureActivity extends BaseActivity {
                     && !err.is("UNSUPPORTED_IMAGE") && !err.is("INVALID_IMAGE") && !err.is("IMAGE_TOO_LARGE");
             btnRetry.setVisibility(retryable ? View.VISIBLE : View.GONE);
             updateRecognizeButton(btnRecognize);
+            if (reveal) UiMotion.enter(cardError);
         });
 
         vm.recognized().observe(this, e -> {

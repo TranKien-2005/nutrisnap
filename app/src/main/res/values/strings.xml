@@ -1,4 +1,16 @@
 <resources>
+    <string name="auth_welcome">Chào mừng trở lại</string>
+    <string name="auth_login_banner">Chụp bữa ăn, hiểu dinh dưỡng</string>
+    <string name="auth_login_footer">Ghi bữa bằng ảnh, theo dõi mục tiêu và chia sẻ món ngon cùng cộng đồng.</string>
+    <string name="auth_register_banner">Bắt đầu từ bữa ăn hôm nay</string>
+    <string name="auth_login_intro">Đăng nhập để tiếp tục theo dõi bữa ăn và mục tiêu của bạn.</string>
+    <string name="auth_register_intro">Dùng email của bạn để bắt đầu ghi bữa và theo dõi mục tiêu.</string>
+    <string name="auth_existing_account">Bạn đã có tài khoản?</string>
+    <string name="auth_signing_in">Đang đăng nhập…</string>
+    <string name="auth_creating_account">Đang tạo tài khoản…</string>
+    <string name="auth_password_ready">Mật khẩu đáp ứng yêu cầu</string>
+    <string name="splash_loading">Đang mở NutriSnap…</string>
+    <string name="splash_retry_title">Chưa mở được NutriSnap</string>
     <string name="app_name">NutriSnap</string>
 
     <!-- ===== Điều hướng ===== -->

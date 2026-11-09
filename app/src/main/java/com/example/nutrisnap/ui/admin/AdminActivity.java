@@ -14,6 +14,7 @@ import androidx.core.view.*;
 import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.nutrisnap.R;
+import com.example.nutrisnap.ui.common.UiMotion;
 import com.example.nutrisnap.data.remote.ApiError;
 import com.example.nutrisnap.data.remote.admin.*;
 import com.example.nutrisnap.utils.Resource;
@@ -86,6 +87,7 @@ public class AdminActivity extends BaseAdminActivity {
         findViewById(R.id.adminGuardStatus).setVisibility(View.GONE);
         if (!access.menu().contains(vm.section)) vm.section = access.menu().get(0);
         buildNav(access.menu());
+        bar.setSubtitle(roleLabel(this, access.role));
         buildHeader(); bar.setTitle(label(vm.section));
         vm.load();
         // load() có thể gặp 403 ngay (fake đồng bộ hoặc cache) và denied() đã đặt access = null.
@@ -151,6 +153,7 @@ public class AdminActivity extends BaseAdminActivity {
         if (access != null && section.equals("dashboard")) vm.loadPending(access.moreSections());
         buildHeader(); bar.setTitle(label(section));
         scroll.scrollTo(0, 0);
+        if (access != null) UiMotion.enter(scroll);
     }
     /** Ẩn thanh điều hướng khi bàn phím mở để ô nhập không bị đẩy lên quá cao. */
     private void hideNavWithKeyboard() {

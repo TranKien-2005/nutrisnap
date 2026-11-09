@@ -62,7 +62,8 @@
                 style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s">
+                android:layout_marginTop="@dimen/space_s"
+                app:cardBackgroundColor="@color/water_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"

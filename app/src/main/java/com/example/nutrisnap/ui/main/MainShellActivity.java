@@ -14,6 +14,7 @@ import com.example.nutrisnap.R;
 import com.example.nutrisnap.data.model.MealModels.MealOut;
 import com.example.nutrisnap.data.remote.ApiClient;
 import com.example.nutrisnap.ui.common.BaseActivity;
+import com.example.nutrisnap.ui.common.UiMotion;
 import com.example.nutrisnap.ui.diary.DiaryFragment;
 import com.example.nutrisnap.ui.diary.MealActionHost;
 import com.example.nutrisnap.ui.meal.CaptureActivity;
@@ -127,19 +128,28 @@ public class MainShellActivity extends BaseActivity implements MealActionHost {
     }
 
     private void showTab(int id) {
+        boolean changed = currentTab != id;
         currentTab = id;
         FragmentManager fm = getSupportFragmentManager();
         FragmentTransaction tx = fm.beginTransaction().setReorderingAllowed(true);
+        Fragment active = null;
         for (int i = 0; i < TAB_IDS.length; i++) {
             Fragment f = fm.findFragmentByTag(TAB_TAGS[i]);
             if (TAB_IDS[i] == id) {
-                if (f == null) tx.add(R.id.fragmentContainer, createTab(i), TAB_TAGS[i]);
-                else tx.show(f);
+                if (f == null) {
+                    f = createTab(i);
+                    tx.add(R.id.fragmentContainer, f, TAB_TAGS[i]);
+                } else {
+                    tx.show(f);
+                }
+                active = f;
             } else if (f != null) {
+                if (f.getView() != null) UiMotion.reset(f.getView());
                 tx.hide(f);
             }
         }
         tx.commitNow();
+        if (changed && active != null && active.getView() != null) UiMotion.enter(active.getView());
     }
 
     private static Fragment createTab(int i) {

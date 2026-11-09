@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Widget.NutriSnap.Chip.Filter"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:checkable="true" />
+    android:checkable="true"
+    android:textAppearance="?attr/textAppearanceLabelLarge"
+    app:chipIconSize="18dp"
+    app:chipMinHeight="40dp"
+    app:ensureMinTouchTargetSize="true"
+    app:iconStartPadding="4dp"
+    app:textStartPadding="6dp" />

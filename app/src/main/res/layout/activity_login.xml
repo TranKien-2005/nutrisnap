@@ -11,162 +11,230 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <!-- Mảng minh hoạ: giãn theo chỗ trống nên không còn khoảng trắng thừa ở mọi cỡ màn hình -->
-        <FrameLayout
-            android:id="@+id/heroInset"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="@color/turmeric"
-            android:minHeight="300dp">
-
-            <com.example.nutrisnap.ui.common.AuthHeroView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:tagName="@string/auth_tag_pho"
-                app:tagKcal="439"
-                app:dish="@drawable/illus_bowl_pho" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/space_l"
-                android:paddingTop="@dimen/space_s"
-                android:paddingEnd="@dimen/space_l">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/space_s"
-                    android:text="@string/app_name"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/fixed_ink" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/auth_login_headline"
-                    android:textAppearance="?attr/textAppearanceDisplaySmall"
-                    android:textColor="@color/fixed_ink" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:maxWidth="150dp"
-                    android:text="@string/login_subtitle"
-                    android:textColor="@color/fixed_ink" />
-            </LinearLayout>
-
-            <com.example.nutrisnap.ui.common.ScallopEdgeView
-                android:layout_width="match_parent"
-                android:layout_height="9dp"
-                android:layout_gravity="bottom" />
-        </FrameLayout>
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_m">
 
         <LinearLayout
+            android:id="@+id/heroInset"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="@dimen/space_l"
-            android:paddingTop="@dimen/space_m"
-            android:paddingBottom="@dimen/space_l">
+            android:paddingHorizontal="@dimen/screen_padding">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilEmail"
-            style="@style/Widget.NutriSnap.Auth.TextInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_email">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEmail"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="@dimen/space_m"
+                android:background="@drawable/bg_auth_hero"
+                android:gravity="center_vertical"
+                android:minHeight="184dp"
+                android:orientation="horizontal"
+                android:padding="14dp">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilPassword"
-            style="@style/Widget.NutriSnap.Auth.TextInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:hint="@string/hint_password"
-            app:endIconMode="password_toggle">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPassword" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_auth_brand_pill"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="12dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnForgot"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:text="@string/action_forgot_password" />
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_nutrisnap_mark" />
 
-        <!-- Vùng hiện lỗi chung: sai mật khẩu, tài khoản bị khóa, mất mạng -->
-        <TextView
-            android:id="@+id/tvError"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="?attr/colorError"
-            android:visibility="gone"
-            tools:text="Tài khoản đã bị khóa: vi phạm điều khoản"
-            tools:visibility="visible" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/app_name"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="#FFFFF4D9" />
+                    </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_m"
-            android:text="@string/action_login" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="@string/auth_login_banner"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="#FFFFFAEF" />
+                </LinearLayout>
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/progress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:indeterminate="true"
-            android:visibility="gone" />
-
-        <!-- Hiện sau 5 giây chờ: máy chủ Render gói free đang khởi động -->
-        <TextView
-            android:id="@+id/tvNotice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:gravity="center"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:visibility="gone" />
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/nutrisnap_pho"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.NutriSnap.Round" />
+            </LinearLayout>
+        </LinearLayout>
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_l"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/space_s"
+            android:background="@drawable/bg_auth_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_m">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/login_no_account" />
+                android:accessibilityHeading="true"
+                android:text="@string/auth_welcome"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:layout_marginBottom="@dimen/space_m"
+                android:text="@string/auth_login_intro"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                style="@style/Widget.NutriSnap.Auth.IconField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_email"
+                app:startIconDrawable="@drawable/ic_auth_mail">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPassword"
+                style="@style/Widget.NutriSnap.Auth.IconField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:hint="@string/hint_password"
+                app:startIconDrawable="@drawable/ic_lock"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnForgot"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="@string/action_forgot_password" />
+
+            <!-- Vùng hiện lỗi chung: sai mật khẩu, tài khoản bị khóa, mất mạng -->
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_auth_error"
+                android:padding="12dp"
+                android:textColor="?attr/colorOnErrorContainer"
+                android:visibility="gone"
+                tools:text="Tài khoản đã bị khóa: vi phạm điều khoản"
+                tools:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/action_login" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <!-- Hiện sau 5 giây chờ: máy chủ Render gói free đang khởi động -->
+            <TextView
+                android:id="@+id/tvNotice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/space_s"
+            android:background="@drawable/bg_tonal_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="@dimen/space_xs">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/login_no_account"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnPrimaryContainer" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGoRegister"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/action_register" />
+                android:minHeight="48dp"
+                android:minWidth="0dp"
+                android:text="@string/action_register"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="textEnd" />
         </LinearLayout>
-        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            android:background="@drawable/bg_auth_card"
+            android:drawablePadding="12dp"
+            android:gravity="center_vertical"
+            android:padding="@dimen/space_m"
+            android:text="@string/auth_login_footer"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            app:drawableStartCompat="@drawable/ic_camera"
+            app:drawableTint="?attr/colorPrimary" />
     </LinearLayout>
 </ScrollView>

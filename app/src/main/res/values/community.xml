@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Cộng đồng (U23–U30) và quản trị cộng đồng (A15–A23) -->
 <resources>
+    <string name="cm_explore_topics">Khám phá chủ đề</string>
     <string name="nav_community">Cộng đồng</string>
     <string name="cm_topic_daily_meals">Bữa ăn hằng ngày</string>
     <string name="cm_topic_recipes">Công thức</string>

@@ -18,7 +18,7 @@ import com.example.nutrisnap.R;
  */
 public abstract class EdgeToEdgeActivity extends AppCompatActivity {
 
-    /** Màn có mảng minh hoạ tràn lên thanh trạng thái (đăng nhập, đăng ký, khởi động) trả về true. */
+    /** Màn có nền tràn lên thanh trạng thái trả về true. */
     protected boolean drawsUnderStatusBar() {
         return false;
     }
@@ -28,19 +28,23 @@ public abstract class EdgeToEdgeActivity extends AppCompatActivity {
         super.setContentView(layoutResID);
         View root = findViewById(android.R.id.content);
         boolean underStatusBar = drawsUnderStatusBar();
+        View hero = underStatusBar ? findViewById(R.id.heroInset) : null;
+        int heroTopPadding = hero == null ? 0 : hero.getPaddingTop();
         if (underStatusBar) {
-            // Mảng màu tràn lên thanh trạng thái; các mảng này đều sáng nên dùng biểu tượng tối ở cả 2 chế độ
             WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
             getWindow().setStatusBarColor(Color.TRANSPARENT);
-            WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(true);
+            WindowCompat.getInsetsController(getWindow(), root)
+                    .setAppearanceLightStatusBars(getResources().getBoolean(R.bool.light_system_bars));
         }
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, underStatusBar ? 0 : bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
-            View hero = findViewById(R.id.heroInset);
-            if (underStatusBar && hero != null) hero.setPadding(0, bars.top, 0, 0);
+            if (hero != null) {
+                hero.setPaddingRelative(hero.getPaddingStart(), heroTopPadding + bars.top,
+                        hero.getPaddingEnd(), hero.getPaddingBottom());
+            }
             return WindowInsetsCompat.CONSUMED;
         });
     }

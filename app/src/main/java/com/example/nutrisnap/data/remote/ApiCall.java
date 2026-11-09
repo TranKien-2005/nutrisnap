@@ -4,6 +4,8 @@ import androidx.annotation.NonNull;
 
 import com.example.nutrisnap.utils.Resource;
 
+import java.io.InterruptedIOException;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -30,7 +32,8 @@ public final class ApiCall {
 
             @Override
             public void onFailure(@NonNull Call<T> c, @NonNull Throwable t) {
-                if (c.isCanceled()) return;   // người dùng rời màn hình: bỏ qua
+                // OkHttp cũng đánh dấu hủy khi hết thời gian chờ toàn bộ yêu cầu.
+                if (c.isCanceled() && !(t instanceof InterruptedIOException)) return;
                 listener.onResult(Resource.error(ApiError.fromThrowable(t)));
             }
         });

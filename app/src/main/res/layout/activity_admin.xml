@@ -75,12 +75,12 @@
                 android:id="@+id/adminNav"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/ns_card"
+                android:background="@drawable/bg_bottom_nav"
                 android:saveEnabled="false"
                 app:elevation="0dp"
                 app:itemActiveIndicatorStyle="@style/Widget.NutriSnap.BottomNav.Indicator"
                 app:itemIconTint="@color/nav_icon"
-                app:itemRippleColor="@android:color/transparent"
+                app:itemRippleColor="@color/nav_ripple"
                 app:itemTextColor="@color/nav_text"
                 app:labelVisibilityMode="labeled" />
         </LinearLayout>

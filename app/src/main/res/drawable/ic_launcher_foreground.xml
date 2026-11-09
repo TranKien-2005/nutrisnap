@@ -1,17 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo: tô phở trong khung ngắm -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path android:fillColor="#FFFBF6EA" android:pathData="M29,54a25,25 0 1,0 50,0a25,25 0 1,0 -50,0Z" />
-    <path android:pathData="M30.6,54a23.4,23.4 0 1,0 46.8,0a23.4,23.4 0 1,0 -46.8,0Z" android:strokeColor="#FF2B6C99" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="1.6" />
-    <path android:fillColor="#FFD98A2B" android:pathData="M34.5,54a19.5,19.5 0 1,0 39,0a19.5,19.5 0 1,0 -39,0Z" />
-    <path android:pathData="M41,50c5,10 14,16 26,14M41,57c5,8 12,12 21,12" android:strokeColor="#FFFFF3D2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="2.6" />
-    <path android:fillColor="#FF3D7A4A" android:pathData="M52,54Q53.51,44.4 64.44,42.41Q61.69,53.18 52,54Z" />
-    <path android:pathData="M23,32V23H32" android:strokeColor="#FF1F1B16" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3" />
-    <path android:pathData="M85,32V23H76" android:strokeColor="#FF1F1B16" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3" />
-    <path android:pathData="M23,76V85H32" android:strokeColor="#FF1F1B16" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3" />
-    <path android:pathData="M85,76V85H76" android:strokeColor="#FF1F1B16" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3" />
-</vector>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_nutrisnap_mark"
+    android:inset="18dp" />

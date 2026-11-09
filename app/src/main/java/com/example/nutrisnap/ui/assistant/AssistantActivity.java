@@ -11,6 +11,7 @@ import com.example.nutrisnap.R;
 import com.example.nutrisnap.data.MealChanges;
 import com.example.nutrisnap.data.model.AssistantModels.Consent;
 import com.example.nutrisnap.ui.common.BaseActivity;
+import com.example.nutrisnap.ui.common.UiMotion;
 import com.example.nutrisnap.utils.Resource;
 import com.example.nutrisnap.viewmodel.*;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -103,7 +104,17 @@ public class AssistantActivity extends BaseActivity {
         chatMenu.findItem(R.id.menu_chat_reload).setVisible(onChat).setEnabled(canReload);
         chatMenu.findItem(R.id.menu_chat_clear).setVisible(onChat).setEnabled(canClear);
     }
-    private void select(int index){state.set("ai_tab",index);for(int i=0;i<panels.length;i++)panels[i].setVisibility(i==index?View.VISIBLE:View.GONE);openCurrent();chatPanel.refresh();}
+    private void select(int index) {
+        boolean changed = panels[index].getVisibility() != View.VISIBLE;
+        state.set("ai_tab", index);
+        for (int i = 0; i < panels.length; i++) {
+            if (i != index) UiMotion.reset(panels[i]);
+            panels[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+        }
+        if (changed) UiMotion.enter(panels[index]);
+        openCurrent();
+        chatPanel.refresh();
+    }
     private void openCurrent(){
         if(panels==null)return;
         Integer tab=state.get("ai_tab");if(tab==null)return;

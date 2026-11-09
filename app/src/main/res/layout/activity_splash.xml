@@ -1,73 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Màn khởi động: kiểm tra phiên đăng nhập, đánh thức máy chủ, điều hướng -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/turmeric"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="@dimen/space_l"
+    android:background="@color/auth_paper"
+    android:fillViewport="true"
     tools:context=".ui.SplashActivity">
 
-    <ImageView
-        android:layout_width="184dp"
-        android:layout_height="184dp"
-        android:importantForAccessibility="no"
-        android:layerType="software"
-        android:src="@drawable/illus_bowl_pho" />
-
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/splashContent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_l"
-        android:text="@string/app_name"
-        android:textAppearance="?attr/textAppearanceDisplaySmall"
-        android:textColor="@color/fixed_ink" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/space_l"
         android:gravity="center"
-        android:text="@string/login_subtitle"
-        android:textColor="@color/fixed_ink" />
+        android:orientation="vertical"
+        android:padding="@dimen/space_l">
 
-    <com.google.android.material.progressindicator.CircularProgressIndicator
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:indeterminate="true"
-        app:indicatorColor="@color/fixed_ink"
-        app:indicatorSize="28dp"
-        app:trackThickness="3dp" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="176dp"
+            android:layout_height="176dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/nutrisnap_pho"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.NutriSnap.Round"
+            app:strokeColor="@color/brand_secondary_container"
+            app:strokeWidth="4dp" />
 
-    <TextView
-        android:id="@+id/tvNotice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_m"
-        android:gravity="center"
-        android:textColor="@color/fixed_ink"
-        android:visibility="gone" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/app_name"
+            android:accessibilityHeading="true"
+            android:textAppearance="?attr/textAppearanceHeadlineLarge"
+            android:textColor="@color/auth_ink_soft" />
 
-    <TextView
-        android:id="@+id/tvError"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_m"
-        android:gravity="center"
-        android:textColor="@color/fixed_ink"
-        android:visibility="gone" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_l"
+            android:gravity="center"
+            android:text="@string/login_subtitle"
+            android:textColor="@color/auth_ink" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnRetry"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_m"
-        android:text="@string/action_retry"
-        android:textColor="@color/fixed_paper"
-        android:visibility="gone"
-        app:backgroundTint="@color/fixed_ink" />
-</LinearLayout>
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:importantForAccessibility="no"
+            app:indicatorColor="?attr/colorPrimary"
+            app:indicatorSize="28dp"
+            app:trackThickness="3dp" />
+
+        <TextView
+            android:id="@+id/tvSplashLoading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:text="@string/splash_loading"
+            android:textColor="@color/auth_ink_soft" />
+
+        <TextView
+            android:id="@+id/tvNotice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:gravity="center"
+            android:textColor="@color/auth_ink"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_auth_error"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textColor="?attr/colorOnErrorContainer"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/action_retry"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

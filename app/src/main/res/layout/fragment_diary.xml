@@ -23,7 +23,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/nav_diary"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+            android:accessibilityHeading="true"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
         <!-- Thêm bữa nhập tay cho ngày đang xem (U08) -->
         <com.google.android.material.button.MaterialButton
@@ -62,7 +63,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_padding"
         android:layout_marginTop="8dp"
-        android:background="@drawable/bg_card"
+        android:background="@drawable/bg_tonal_card"
         android:gravity="center"
         android:padding="14dp"
         android:textAppearance="?attr/textAppearanceTitleSmall"

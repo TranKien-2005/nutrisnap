@@ -6,7 +6,8 @@
     style="@style/Widget.NutriSnap.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/space_s">
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -69,6 +70,21 @@
                 app:tint="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
+        <com.google.android.material.chip.Chip
+            android:id="@+id/cmTopic"
+            style="@style/Widget.NutriSnap.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:checkable="false"
+            android:clickable="false"
+            android:focusable="false"
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            app:chipIconSize="16dp"
+            app:chipMinHeight="30dp"
+            app:ensureMinTouchTargetSize="false"
+            app:textStartPadding="5dp" />
+
         <TextView
             android:id="@+id/cmStatus"
             android:layout_width="wrap_content"
@@ -97,6 +113,7 @@
             android:layout_marginTop="10dp"
             android:layout_marginEnd="12dp"
             android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
             android:textAppearance="?attr/textAppearanceBodyLarge" />
 
         <LinearLayout
@@ -134,6 +151,12 @@
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/brand_on_primary_container" />
         </LinearLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="12dp" />
 
         <LinearLayout
             android:layout_width="match_parent"

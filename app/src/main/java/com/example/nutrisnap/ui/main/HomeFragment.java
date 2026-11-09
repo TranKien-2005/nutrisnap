@@ -25,6 +25,9 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.nutrisnap.ServiceLocator;
 import com.example.nutrisnap.R;
+import com.example.nutrisnap.ui.common.UiMotion;
+import com.example.nutrisnap.ui.settings.NotificationsActivity;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.example.nutrisnap.data.BodyChanges;
 import com.example.nutrisnap.data.MealChanges;
 import com.example.nutrisnap.data.model.StatsModels;
@@ -88,8 +91,13 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         view.findViewById(R.id.btnHomeAi).setOnClickListener(v -> startActivity(new Intent(requireContext(), com.example.nutrisnap.ui.assistant.AssistantActivity.class)));
+        view.findViewById(R.id.btnHomeNotifications).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), NotificationsActivity.class)));
         vm = new ViewModelProvider(this).get(HomeViewModel.class);
         profileVm = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
+        TextView greeting = view.findViewById(R.id.tvHomeGreeting);
+        greeting.setText(noticeGreeting());
+        ((TextView) view.findViewById(R.id.tvToday)).setText(DateUtils.weekdayLabel(DateUtils.today()));
 
         SwipeRefreshLayout swipe = view.findViewById(R.id.swipeHome);
         defaultBigColor = ((TextView) view.findViewById(R.id.tvKcalRemaining)).getTextColors();
@@ -143,7 +151,10 @@ public class HomeFragment extends Fragment {
         });
 
         profileVm.me().observe(getViewLifecycleOwner(), r -> {
-            if (r != null && r.data != null) renderGreeting(view, r.data);
+            if (r != null && r.data != null) {
+                renderGreeting(view, r.data);
+                greeting.setText(noticeGreeting());
+            }
         });
 
         vm.state().observe(getViewLifecycleOwner(), r -> {
@@ -226,25 +237,28 @@ public class HomeFragment extends Fragment {
         TextView tvBig = v.findViewById(R.id.tvKcalRemaining);
         TextView tvBigLabel = v.findViewById(R.id.tvKcalRemainingLabel);
         TextView tvOver = v.findViewById(R.id.tvOverBadge);
-        BowlView bowl = v.findViewById(R.id.ringCalories);
+        LinearProgressIndicator progress = v.findViewById(R.id.heroProgress);
         View pill = v.findViewById(R.id.layoutKcalPill);
         ((TextView) v.findViewById(R.id.tvKcalEaten)).setText(fmt(s.consumed.kcal));
 
         if (s.goal == null) {
+            if (defaultBigColor != null) tvBig.setTextColor(defaultBigColor);
             ((TextView) v.findViewById(R.id.tvKcalTarget)).setText(R.string.no_goal);
             countTo(tvBig, s.consumed.kcal, "");
             tvBigLabel.setText(R.string.label_kcal_eaten_short);
-            bowl.setFraction(0f);
+            progress.setVisibility(View.GONE);
             tvOver.setVisibility(View.GONE);
             pill.setVisibility(View.VISIBLE);
         } else {
             String goalText = getString(R.string.kcal_value, fmt(s.goal.kcal));
             ((TextView) v.findViewById(R.id.tvKcalTarget)).setText(goalText);
-            float eatenShare = s.kcalPercent != null ? (float) (s.kcalPercent / 100d) : 0f;
-            bowl.setFraction(s.isOverKcal ? Math.max(eatenShare, 1.01f) : Math.min(eatenShare, 1f));
-            bowl.setContentDescription(getString(R.string.home_bowl_cd, getString(R.string.kcal_value, fmt(s.consumed.kcal)), goalText));
+            progress.setVisibility(View.VISIBLE);
+            progress.setIndicatorColor(ContextCompat.getColor(requireContext(),
+                    s.isOverKcal ? R.color.hero_over : R.color.hero_progress));
+            int percent = s.kcalPercent == null ? 0 : (int) Math.round(s.kcalPercent);
+            progress.setProgressCompat(Math.max(0, Math.min(100, percent)), UiMotion.isEnabled(requireContext()));
             if (s.isOverKcal) {
-                // Vượt: đổi chữ VÀ tô tràn (không chỉ dựa vào màu)
+                // Vượt: dùng nhãn riêng bên cạnh màu cảnh báo.
                 tvBig.setTextColor(ContextCompat.getColor(requireContext(), R.color.hero_over));
                 countTo(tvBig, s.over.kcal, "+");
                 tvBigLabel.setText(R.string.home_kcal_over);
@@ -492,18 +506,19 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    /** Số to + "/ mục tiêu" + ống đầy dần; vượt thì ống tràn và thêm chữ "+10 g vượt". */
+    /** Số đã ghi, mục tiêu và nhãn khi vượt. */
     private void setMacro(View v, int textId, int goalId, int overId, int barId, double eaten, @Nullable Double target,
                           int colorRes, int overColorRes) {
-        ((TextView) v.findViewById(textId)).setText(String.valueOf(Math.round(eaten)));
+        ((TextView) v.findViewById(textId)).setText(
+                getString(R.string.macro_value_eaten, (int) Math.round(eaten)));
         TextView goal = v.findViewById(goalId);
         TextView over = v.findViewById(overId);
-        MacroTubeView tube = v.findViewById(barId);
-        int color = ContextCompat.getColor(requireContext(), colorRes);
+        LinearProgressIndicator bar = v.findViewById(barId);
+        bar.setIndicatorColor(ContextCompat.getColor(requireContext(), colorRes));
         if (target == null || target <= 0) {
             goal.setVisibility(View.GONE);
             over.setVisibility(View.GONE);
-            tube.setValue(0f, color);
+            bar.setVisibility(View.GONE);
             return;
         }
         goal.setVisibility(View.VISIBLE);
@@ -514,17 +529,25 @@ public class HomeFragment extends Fragment {
             over.setText(getString(R.string.macro_over_short, (int) Math.round(eaten - target)));
             over.setTextColor(ContextCompat.getColor(requireContext(), overColorRes));
         }
-        tube.setValue((float) (eaten / target), color);
+        bar.setVisibility(View.VISIBLE);
+        int percent = (int) Math.round(Math.max(0, Math.min(100, eaten / target * 100)));
+        bar.setProgressCompat(percent, UiMotion.isEnabled(requireContext()));
     }
 
     /** Số lớn chạy tới giá trị mới thay vì nhảy thẳng. */
     private void countTo(TextView tv, double value, String prefix) {
         if (countAnimator != null) countAnimator.cancel();
-        countAnimator = ValueAnimator.ofFloat(shownBig, (float) value).setDuration(450);
+        if (!UiMotion.isEnabled(tv.getContext()) || shownBig == (float) value) {
+            shownBig = (float) value;
+            tv.setText(getString(R.string.kcal_value, prefix + fmt(shownBig)));
+            countAnimator = null;
+            return;
+        }
+        countAnimator = ValueAnimator.ofFloat(shownBig, (float) value).setDuration(280);
         countAnimator.setInterpolator(new DecelerateInterpolator());
         countAnimator.addUpdateListener(a -> {
             shownBig = (float) a.getAnimatedValue();
-            tv.setText(prefix + fmt(shownBig));
+            tv.setText(getString(R.string.kcal_value, prefix + fmt(shownBig)));
         });
         countAnimator.start();
     }

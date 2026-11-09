@@ -13,23 +13,23 @@
     <color name="admin_neutral_bg">#FFECEFF1</color>
     <color name="admin_neutral_fg">#FF37474F</color>
     <!-- Vai trò trung tính Material 3 tông xanh (cùng bảng màu với colors.xml), dùng trong Theme.NutriSnap.Admin -->
-    <color name="admin_surface">#FFEBF0E7</color>
-    <color name="admin_on_surface">#FF15171A</color>
-    <color name="admin_surface_variant">#FFE1E8DC</color>
-    <color name="admin_on_surface_variant">#FF5A655C</color>
-    <color name="admin_outline">#FF8A958A</color>
-    <color name="admin_outline_variant">#FFCFD7C9</color>
-    <color name="admin_surface_lowest">#FFFFFFFF</color>
-    <color name="admin_surface_low">#FFF4F7F1</color>
-    <color name="admin_surface_container">#FFE1E8DC</color>
-    <color name="admin_surface_high">#FFFFFFFF</color>
-    <color name="admin_surface_highest">#FFD4DDCD</color>
-    <color name="admin_secondary_container">#FFD6DFCF</color>
-    <color name="admin_on_secondary_container">#FF15171A</color>
-    <color name="admin_on_primary_container">#FF7A2A08</color>
+    <color name="admin_surface">@color/ns_surface</color>
+    <color name="admin_on_surface">@color/ns_on_surface</color>
+    <color name="admin_surface_variant">@color/ns_surface_variant</color>
+    <color name="admin_on_surface_variant">@color/ns_on_surface_variant</color>
+    <color name="admin_outline">@color/ns_outline</color>
+    <color name="admin_outline_variant">@color/ns_outline_variant</color>
+    <color name="admin_surface_lowest">@color/ns_surface_lowest</color>
+    <color name="admin_surface_low">@color/ns_surface_low</color>
+    <color name="admin_surface_container">@color/ns_surface_container</color>
+    <color name="admin_surface_high">@color/ns_surface_high</color>
+    <color name="admin_surface_highest">@color/ns_surface_highest</color>
+    <color name="admin_secondary_container">@color/brand_secondary_container</color>
+    <color name="admin_on_secondary_container">@color/brand_on_secondary_container</color>
+    <color name="admin_on_primary_container">@color/brand_on_primary_container</color>
     <!-- Điểm nhấn cam có tiết chế: chỉ dùng cho số việc đang chờ xử lý, luôn kèm chữ -->
     <color name="admin_attention">#FFB23A0B</color>
     <!-- Tin của admin trong luồng hỗ trợ: tông xanh rừng nhạt, có nhãn người gửi -->
-    <color name="admin_bubble_admin">#FFDCE7D8</color>
-    <color name="admin_bubble_user">#FFF4F7F1</color>
+    <color name="admin_bubble_admin">@color/brand_secondary_container</color>
+    <color name="admin_bubble_user">@color/ns_card</color>
 </resources>

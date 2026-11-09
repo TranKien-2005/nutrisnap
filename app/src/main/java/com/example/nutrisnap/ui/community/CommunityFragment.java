@@ -33,7 +33,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
     private PostAdapter adapter;
     private SwipeRefreshLayout refresh;
     private TextView empty, banner;
-    private View gate, list;
+    private View gate, list, topicsRail;
     private ChipGroup topics;
     private ExtendedFloatingActionButton write;
     private String topicsKey = "";
@@ -52,6 +52,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
         banner = v.findViewById(R.id.cmBanner);
         gate = v.findViewById(R.id.cmGate);
         topics = v.findViewById(R.id.cmTopics);
+        topicsRail = v.findViewById(R.id.cmTopicsRail);
         write = v.findViewById(R.id.cmWrite);
         RecyclerView rv = v.findViewById(R.id.cmList);
         list = refresh;
@@ -136,7 +137,7 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
         boolean ok = s.accepted;
         gate.setVisibility(ok ? View.GONE : View.VISIBLE);
         list.setVisibility(ok ? View.VISIBLE : View.GONE);
-        topics.setVisibility(ok ? View.VISIBLE : View.GONE);
+        topicsRail.setVisibility(ok ? View.VISIBLE : View.GONE);
         write.setVisibility(ok ? View.VISIBLE : View.GONE);
         if (!ok) {
             ((TextView) gate.findViewById(R.id.cmGateText)).setText(
@@ -175,13 +176,13 @@ public class CommunityFragment extends Fragment implements PostAdapter.Listener 
         if (key.toString().equals(topicsKey)) return;
         topicsKey = key.toString();
         topics.removeAllViews();
-        addChip(null, getString(R.string.cm_all_topics));
-        for (CommunityModels.Topic t : list) addChip(t.id, CommunityTopics.label(requireContext(), t.name));
+        addChip(null, null);
+        for (CommunityModels.Topic t : list) addChip(t.id, t.name);
     }
 
-    private void addChip(@Nullable Integer id, String label) {
+    private void addChip(@Nullable Integer id, @Nullable String name) {
         Chip chip = (Chip) getLayoutInflater().inflate(R.layout.chip_community_topic, topics, false);
-        chip.setText(label);
+        CommunityTopics.bind(chip, name, true);
         chip.setId(View.generateViewId());
         chip.setChecked(id == null ? vm.topic == null : id.equals(vm.topic));
         chip.setOnClickListener(b -> { if (id == null ? vm.topic != null : !id.equals(vm.topic)) vm.setTopic(id); chip.setChecked(true); });
