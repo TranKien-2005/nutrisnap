@@ -14,6 +14,7 @@ import com.example.nutrisnap.data.remote.ApiService;
 import com.example.nutrisnap.utils.Resource;
 
 import okhttp3.ResponseBody;
+import retrofit2.Call;
 
 /**
  * Nghiệp vụ tài khoản (U01, U02, U05 đổi mật khẩu). ViewModel không gọi Retrofit trực tiếp
@@ -38,9 +39,10 @@ public class AuthRepository {
         ApiCall.enqueue(api.health(), listener);
     }
 
-    public void login(String email, String password, ApiCall.Listener<TokenResponse> listener) {
-        ApiCall.enqueue(api.login(new LoginRequest(email.trim(), password)), result -> {
-            if (result.status == Resource.Status.SUCCESS && result.data != null) {
+    public Call<TokenResponse> login(String email, String password, ApiCall.Listener<TokenResponse> listener) {
+        Call<TokenResponse> call = api.login(new LoginRequest(email.trim(), password));
+        return ApiCall.enqueue(call, result -> {
+            if (!call.isCanceled() && result.status == Resource.Status.SUCCESS && result.data != null) {
                 session.saveSession(result.data);
                 com.example.nutrisnap.data.remote.admin.AdminMemory.loginVerified = true;
             }

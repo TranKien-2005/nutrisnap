@@ -176,7 +176,7 @@
                 android:indeterminate="true"
                 android:visibility="gone" />
 
-            <!-- Hiện sau 5 giây chờ: máy chủ Render gói free đang khởi động -->
+            <!-- Báo kết nối chậm sau vài giây. -->
             <TextView
                 android:id="@+id/tvNotice"
                 android:layout_width="match_parent"
@@ -184,6 +184,14 @@
                 android:layout_marginTop="@dimen/space_s"
                 android:gravity="center"
                 android:textAppearance="?attr/textAppearanceBodySmall"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelLogin"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_cancel"
                 android:visibility="gone" />
         </LinearLayout>
 

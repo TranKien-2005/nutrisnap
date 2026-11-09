@@ -7,6 +7,7 @@
     <string name="auth_register_intro">Use your email to start logging meals and tracking your goals.</string>
     <string name="auth_existing_account">Already have an account?</string>
     <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_login_waiting">The connection is slow. You can cancel and try again.</string>
     <string name="auth_creating_account">Creating your account…</string>
     <string name="auth_password_ready">Password meets the requirements</string>
     <string name="splash_loading">Opening NutriSnap…</string>

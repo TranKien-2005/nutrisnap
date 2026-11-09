@@ -40,22 +40,26 @@ public class LoginActivity extends EdgeToEdgeActivity {
         TextInputEditText etEmail = findViewById(R.id.etEmail);
         TextInputEditText etPassword = findViewById(R.id.etPassword);
         MaterialButton btnLogin = findViewById(R.id.btnLogin);
+        View btnCancelLogin = findViewById(R.id.btnCancelLogin);
+        View btnRegister = findViewById(R.id.btnGoRegister);
+        View btnForgot = findViewById(R.id.btnForgot);
         View progress = findViewById(R.id.progress);
         TextView tvError = findViewById(R.id.tvError);
-        SlowServerNotice notice = new SlowServerNotice(findViewById(R.id.tvNotice));
+        SlowServerNotice notice = new SlowServerNotice(findViewById(R.id.tvNotice), 5000, R.string.auth_login_waiting);
 
         if (savedInstanceState == null) vm.warmUpServer();
         if (savedInstanceState == null) UiMotion.enter(findViewById(R.id.heroInset));
 
         btnLogin.setOnClickListener(v -> vm.login(text(etEmail), text(etPassword)));
+        btnCancelLogin.setOnClickListener(v -> vm.cancelLogin());
         etPassword.setOnEditorActionListener((v, action, event) -> {
             if (action != EditorInfo.IME_ACTION_DONE || !btnLogin.isEnabled()) return false;
             btnLogin.performClick();
             return true;
         });
-        findViewById(R.id.btnGoRegister).setOnClickListener(v ->
+        btnRegister.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
-        findViewById(R.id.btnForgot).setOnClickListener(v -> {
+        btnForgot.setOnClickListener(v -> {
             Intent i = new Intent(this, ForgotPasswordActivity.class);
             i.putExtra(ForgotPasswordActivity.EXTRA_EMAIL, text(etEmail));
             startActivity(i);
@@ -67,13 +71,16 @@ public class LoginActivity extends EdgeToEdgeActivity {
         });
 
         vm.loginState().observe(this, r -> {
-            if (r == null) return;
-            boolean loading = r.isLoading();
+            boolean loading = r != null && r.isLoading();
             btnLogin.setEnabled(!loading);                 // chặn bấm nhiều lần
+            btnCancelLogin.setVisibility(loading ? View.VISIBLE : View.GONE);
+            btnRegister.setEnabled(!loading);
+            btnForgot.setEnabled(!loading);
             btnLogin.setText(loading ? R.string.auth_signing_in : R.string.action_login);
             progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             notice.setLoading(loading);
-            tvError.setVisibility(r.status == Resource.Status.ERROR ? View.VISIBLE : View.GONE);
+            tvError.setVisibility(r != null && r.status == Resource.Status.ERROR ? View.VISIBLE : View.GONE);
+            if (r == null) return;
             if (r.status == Resource.Status.ERROR && r.error != null) {
                 tvError.setText(r.error.message);
             } else if (r.status == Resource.Status.SUCCESS && r.data != null) {

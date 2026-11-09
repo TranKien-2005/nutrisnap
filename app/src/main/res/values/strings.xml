@@ -7,6 +7,7 @@
     <string name="auth_register_intro">Dùng email của bạn để bắt đầu ghi bữa và theo dõi mục tiêu.</string>
     <string name="auth_existing_account">Bạn đã có tài khoản?</string>
     <string name="auth_signing_in">Đang đăng nhập…</string>
+    <string name="auth_login_waiting">Kết nối đang chậm. Bạn có thể hủy và thử lại.</string>
     <string name="auth_creating_account">Đang tạo tài khoản…</string>
     <string name="auth_password_ready">Mật khẩu đáp ứng yêu cầu</string>
     <string name="splash_loading">Đang mở NutriSnap…</string>
