@@ -1,28 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U21: giao diện, ngôn ngữ, nhắc nhở (U19), quyền riêng tư, xuất và xóa dữ liệu -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="@string/settings_title" />
-
+        app:title="@string/settings_title"
+        style="@style/Widget.NutriSnap.Toolbar" />
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="@dimen/screen_padding">
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -30,14 +28,12 @@
                 android:layout_marginBottom="@dimen/space_xs"
                 android:text="@string/settings_theme"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
-
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipsTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:selectionRequired="true"
                 app:singleSelection="true">
-
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipThemeSystem"
                     style="@style/Widget.NutriSnap.Chip.Filter"
@@ -57,7 +53,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme_dark" />
             </com.google.android.material.chip.ChipGroup>
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,14 +60,12 @@
                 android:layout_marginBottom="@dimen/space_xs"
                 android:text="@string/settings_language"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
-
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipsLanguage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:selectionRequired="true"
                 app:singleSelection="true">
-
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipLangSystem"
                     style="@style/Widget.NutriSnap.Chip.Filter"
@@ -92,20 +85,17 @@
                     android:layout_height="wrap_content"
                     android:text="@string/settings_lang_en" />
             </com.google.android.material.chip.ChipGroup>
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_l"
                 android:text="@string/settings_reminders"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
-
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -113,109 +103,124 @@
                     android:paddingVertical="@dimen/space_xs"
                     android:paddingStart="@dimen/space_m"
                     android:paddingEnd="@dimen/space_xs">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switchReminderMeal"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/settings_reminder_meal" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnReminderMeal"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switchReminderWater"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/settings_reminder_water" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnReminderWater"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switchReminderWeight"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/settings_reminder_weight" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnReminderWeight"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchReminderMeal"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/settings_reminder_meal" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnReminderMeal"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchReminderWater"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/settings_reminder_water" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnReminderWater"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchReminderWeight"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/settings_reminder_weight" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnReminderWeight"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_l"
                 android:text="@string/settings_privacy"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
-
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.NutriSnap.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <LinearLayout android:id="@+id/btnSettingsShare" style="@style/Widget.NutriSnap.MenuRow">
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_image" />
-                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_share" />
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    <LinearLayout
+                        android:id="@+id/btnSettingsShare"
+                        style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Icon"
+                            android:src="@drawable/ic_image" />
+                        <TextView
+                            style="@style/Widget.NutriSnap.MenuRow.Text"
+                            android:text="@string/settings_share" />
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Chevron" />
                     </LinearLayout>
-                    <LinearLayout android:id="@+id/btnSettingsTerms" style="@style/Widget.NutriSnap.MenuRow">
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_shield" />
-                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/action_view_terms" />
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    <LinearLayout
+                        android:id="@+id/btnSettingsTerms"
+                        style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Icon"
+                            android:src="@drawable/ic_shield" />
+                        <TextView
+                            style="@style/Widget.NutriSnap.MenuRow.Text"
+                            android:text="@string/action_view_terms" />
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Chevron" />
                     </LinearLayout>
-                    <LinearLayout android:id="@+id/btnSettingsExport" style="@style/Widget.NutriSnap.MenuRow">
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_upload" />
-                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_export" />
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Chevron" />
+                    <LinearLayout
+                        android:id="@+id/btnSettingsExport"
+                        style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Icon"
+                            android:src="@drawable/ic_upload" />
+                        <TextView
+                            style="@style/Widget.NutriSnap.MenuRow.Text"
+                            android:text="@string/settings_export" />
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Chevron" />
                     </LinearLayout>
-                    <LinearLayout android:id="@+id/btnSettingsDelete" style="@style/Widget.NutriSnap.MenuRow">
-                        <ImageView style="@style/Widget.NutriSnap.MenuRow.Icon" android:src="@drawable/ic_delete" app:tint="?attr/colorError" />
-                        <TextView style="@style/Widget.NutriSnap.MenuRow.Text" android:text="@string/settings_delete" android:textColor="?attr/colorError" />
+                    <LinearLayout
+                        android:id="@+id/btnSettingsDelete"
+                        style="@style/Widget.NutriSnap.MenuRow">
+                        <ImageView
+                            style="@style/Widget.NutriSnap.MenuRow.Icon"
+                            android:src="@drawable/ic_delete"
+                            app:tint="?attr/colorError" />
+                        <TextView
+                            style="@style/Widget.NutriSnap.MenuRow.Text"
+                            android:text="@string/settings_delete"
+                            android:textColor="?attr/colorError" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <TextView
                 android:id="@+id/tvSettingsVersion"
                 android:layout_width="match_parent"

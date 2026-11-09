@@ -226,7 +226,8 @@ public class HomeFragment extends Fragment {
         TextView tvBig = v.findViewById(R.id.tvKcalRemaining);
         TextView tvBigLabel = v.findViewById(R.id.tvKcalRemainingLabel);
         TextView tvOver = v.findViewById(R.id.tvOverBadge);
-        BowlView bowl = v.findViewById(R.id.ringCalories);
+        CalorieDialView bowl = v.findViewById(R.id.ringCalories);
+        bowl.setGoalAvailable(s.goal != null);
         View pill = v.findViewById(R.id.layoutKcalPill);
         ((TextView) v.findViewById(R.id.tvKcalEaten)).setText(fmt(s.consumed.kcal));
 
@@ -307,7 +308,7 @@ public class HomeFragment extends Fragment {
         flame.setStreak(rule.streak);
 
         TextView hint = v.findViewById(R.id.tvStreakHint);
-        hint.setTextColor(ContextCompat.getColor(requireContext(), rule.todayOver ? R.color.hint_warm : R.color.ns_on_surface_variant));
+        hint.setTextColor(ContextCompat.getColor(requireContext(), rule.todayOver ? R.color.studio_warning_ink : R.color.studio_secondary_ink));
         if (s.goal == null) hint.setText(R.string.streak_hint_nogoal);
         else if (rule.todayOver) hint.setText(R.string.streak_hint_over);
         else if (rule.streak == 0) hint.setText(R.string.streak_hint_start);
@@ -337,7 +338,7 @@ public class HomeFragment extends Fragment {
         int at = text.indexOf(number);
         SpannableString title = new SpannableString(text);
         title.setSpan(new RelativeSizeSpan(1.45f), at, at + number.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        title.setSpan(new ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.hint_warm)), at, at + number.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        title.setSpan(new ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.studio_warning_ink)), at, at + number.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return title;
     }
 

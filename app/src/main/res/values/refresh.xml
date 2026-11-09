@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="macro_protein_bg">#FFFBEDE7</color>
+    <color name="macro_carb_bg">#FFF8F1DF</color>
+    <color name="macro_fat_bg">#FFEAF0F8</color>
+    <color name="water_container">#FFEAF3F6</color>
+    <color name="water_on_container">#FF26556B</color>
+    <style name="Widget.NutriSnap.WaterButton" parent="Widget.NutriSnap.Button.Compact">
+        <item name="backgroundTint">@color/water_container</item>
+        <item name="android:textColor">@color/water_on_container</item>
+        <item name="strokeColor">@color/water_on_container</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Widget.NutriSnap.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/ns_surface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.NutriSnap.Studio.Toolbar</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.NutriSnap.BodySmall</item>
+        <item name="titleTextColor">@color/ns_on_surface</item>
+        <item name="subtitleTextColor">@color/ns_on_surface_variant</item>
+    </style>
+    <string name="refresh_home_title">Hôm nay của bạn</string>
+    <string name="refresh_diary_subtitle">Từng bữa ăn, một thói quen tốt</string>
+    <string name="refresh_stats_subtitle">Nhìn lại hành trình dinh dưỡng</string>
+    <string name="refresh_profile_title">Góc của bạn</string>
+    <string name="refresh_profile_track">Sức khỏe &amp; thói quen</string>
+    <string name="refresh_profile_ai">Đồng hành cùng AI</string>
+    <string name="refresh_profile_account">Tài khoản &amp; tiện ích</string>
+    <string name="refresh_menu_title">Hôm nay, ăn gì nhỉ?</string>
+    <string name="refresh_menu_body">Gợi ý bữa ăn dựa trên mục tiêu và sở thích của bạn.</string>
+    <string name="refresh_insights_title">Hiểu bữa ăn của bạn hơn</string>
+    <string name="refresh_insights_body">Nhìn lại nhật ký và tìm một thay đổi nhỏ cho ngày mai.</string>
+    <string name="refresh_chart_details">Cách đọc dữ liệu</string>
+    <string name="refresh_chart_less">Ẩn chi tiết</string>
+    <string name="refresh_compose_hint">Viết chia sẻ của bạn…</string>
+    <string name="refresh_day_total">%1$s kcal đã ghi\nĐạm %2$.1f g · Tinh bột %3$.1f g · Béo %4$.1f g</string>
+</resources>

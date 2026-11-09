@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriSnap · Giao diện mới</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ee;color:#20382d;font-family:system-ui,sans-serif}header{background:#edf4d8;color:#172f25;padding:48px max(24px,calc((100vw - 1240px)/2))}header small{letter-spacing:.16em;color:#5d7050}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;margin:12px 0;font-family:Georgia,serif}header p{max-width:680px;line-height:1.8;color:#5d7050}main{max-width:1288px;margin:auto;padding:32px 24px 64px}.palette{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 28px}.swatch{display:flex;align-items:center;gap:10px;background:white;border:1px solid #e1e6de;padding:10px 14px;border-radius:14px;font-size:13px}.swatch i{height:28px;width:28px;border-radius:9px;border:1px solid #20382d15}nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}button,nav a{font:inherit;font-size:14px;border:1px solid #d6dfd4;border-radius:24px;padding:11px 18px;color:#264e40;background:#fff;cursor:pointer;text-decoration:none}button[aria-pressed=true]{background:#e5f4b3;color:#172f25;border-color:#d1dfa7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;align-items:start}figure{margin:0}figure[hidden]{display:none}img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #d6dfd4;box-shadow:0 8px 28px #20382d0a}figcaption{padding:14px 4px 20px;font-size:14px;font-weight:650}a:focus-visible,button:focus-visible{outline:3px solid #b94b2d;outline-offset:5px}footer{color:#606e64;margin-top:32px;line-height:1.7}
+</style>
+</head>
+<body>
+<header><small>NUTRISNAP / DAILY</small><h1>Ăn lành, sống chất.</h1><p>Bố cục mới, ảnh món ăn riêng và gam kem trắng, bạc hà, vàng bơ, cam đào. Ảnh chụp trực tiếp từ ứng dụng Android với dữ liệu thử nghiệm.</p></header>
+<main>
+<div class="palette" aria-label="Bảng màu sáng">
+<span class="swatch"><i style="background:#e5f4b3"></i>Bạc hà · #E5F4B3</span>
+<span class="swatch"><i style="background:#faf7ee"></i>Nền kem · #FAF7EE</span>
+<span class="swatch"><i style="background:#ffd1b4"></i>Cam đào · #FFD1B4</span>
+<span class="swatch"><i style="background:#f0f5dc"></i>Vàng bơ · #F0F5DC</span>
+<span class="swatch"><i style="background:#dceaf1"></i>Xanh lam · #DCEAF1</span>
+</div>
+<nav aria-label="Lọc ảnh">
+<button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+<button type="button" data-filter="light" aria-pressed="false">Chế độ sáng</button>
+<button type="button" data-filter="dark" aria-pressed="false">Chế độ tối</button>
+<button type="button" data-filter="compact" aria-pressed="false">Màn hình nhỏ · Chữ 130%</button>
+<a href="app_refresh.md">Thay đổi &amp; kiểm thử</a>
+</nav>
+<div class="grid" id="screens">
+<figure data-mode="light"><a href="../images/app_refresh/01-home.png"><img src="../images/app_refresh/01-home.png" alt="Trang chủ với thẻ calo, ba chất dinh dưỡng và nước uống"></a><figcaption>01 · Hôm nay của bạn</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/02-diary.png"><img src="../images/app_refresh/02-diary.png" alt="Nhật ký bữa ăn và tổng dinh dưỡng trong ngày"></a><figcaption>02 · Nhật ký</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/04-stats.png"><img src="../images/app_refresh/04-stats.png" alt="Thống kê với số liệu và biểu đồ"></a><figcaption>03 · Thống kê</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/05-meal.png"><img src="../images/app_refresh/05-meal.png" alt="Sửa bữa ăn và khẩu phần"></a><figcaption>04 · Bữa ăn</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/03-profile.png"><img loading="lazy" src="../images/app_refresh/03-profile.png" alt="Hồ sơ với các nhóm chức năng"></a><figcaption>05 · Góc của bạn</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/07-ai-menu.png"><img loading="lazy" src="../images/app_refresh/07-ai-menu.png" alt="Gợi ý thực đơn AI"></a><figcaption>06 · Thực đơn AI</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/08-ai-insights.png"><img loading="lazy" src="../images/app_refresh/08-ai-insights.png" alt="Nhận xét dinh dưỡng AI"></a><figcaption>07 · Nhận xét AI</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/06-compose.png"><img loading="lazy" src="../images/app_refresh/06-compose.png" alt="Viết bài cộng đồng với phần dẫn gọn hơn"></a><figcaption>08 · Viết bài</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/community/01-feed.png"><img loading="lazy" src="../images/app_refresh/community/01-feed.png" alt="Bảng tin cộng đồng với bảng màu mới"></a><figcaption>09 · Bảng tin cộng đồng</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/community/04-detail-comments.png"><img loading="lazy" src="../images/app_refresh/community/04-detail-comments.png" alt="Chi tiết bài và bình luận"></a><figcaption>10 · Bài viết &amp; bình luận</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/community/09-member.png"><img loading="lazy" src="../images/app_refresh/community/09-member.png" alt="Trang thành viên"></a><figcaption>11 · Thành viên</figcaption></figure>
+<figure data-mode="light"><a href="../images/app_refresh/community/06-report.png"><img loading="lazy" src="../images/app_refresh/community/06-report.png" alt="Hộp thoại báo cáo"></a><figcaption>12 · Hộp thoại</figcaption></figure>
+<figure data-mode="dark"><a href="../images/app_refresh/09-home-dark.png"><img loading="lazy" src="../images/app_refresh/09-home-dark.png" alt="Trang chủ trong chế độ tối"></a><figcaption>13 · Trang chủ / tối</figcaption></figure>
+<figure data-mode="dark"><a href="../images/app_refresh/10-meal-dark.png"><img loading="lazy" src="../images/app_refresh/10-meal-dark.png" alt="Bữa ăn trong chế độ tối"></a><figcaption>14 · Bữa ăn / tối</figcaption></figure>
+<figure data-mode="compact"><a href="../images/app_refresh/11-home-compact.png"><img loading="lazy" src="../images/app_refresh/11-home-compact.png" alt="Trang chủ ở chiều rộng 320dp và chữ 130%"></a><figcaption>15 · 320dp / chữ 130%</figcaption></figure>
+<figure data-mode="compact"><a href="../images/app_refresh/12-compose-compact.png"><img loading="lazy" src="../images/app_refresh/12-compose-compact.png" alt="Màn viết bài ở chiều rộng 320dp và chữ 130%"></a><figcaption>16 · Viết bài / chữ 130%</figcaption></figure>
+</div>
+<footer>Nhấn vào ảnh để xem kích thước đầy đủ. Dữ liệu giả lập chỉ phục vụ kiểm thử; một số màn được chụp ở vị trí cuộn khác nhau.</footer>
+</main>
+<script>
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  document.querySelectorAll('figure[data-mode]').forEach(f=>f.hidden=button.dataset.filter!=='all'&&f.dataset.mode!==button.dataset.filter);
+}));
+</script>
+</body>
+</html>

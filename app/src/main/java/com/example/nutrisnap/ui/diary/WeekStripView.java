@@ -85,10 +85,10 @@ public class WeekStripView extends LinearLayout {
         selected = day;
         LocalDate today = DateUtils.today();
         LocalDate monday = day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        int ink = ContextCompat.getColor(getContext(), R.color.ns_on_surface);
-        int soft = ContextCompat.getColor(getContext(), R.color.ns_on_surface_variant);
-        int faint = ContextCompat.getColor(getContext(), R.color.ns_outline);
-        int onSelected = ContextCompat.getColor(getContext(), R.color.brand_on_primary);
+        int ink = ContextCompat.getColor(getContext(), R.color.studio_ink);
+        int soft = ContextCompat.getColor(getContext(), R.color.studio_secondary_ink);
+        int faint = ContextCompat.getColor(getContext(), R.color.studio_secondary_ink);
+        int onSelected = ContextCompat.getColor(getContext(), R.color.studio_cream);
         for (int i = 0; i < DAYS; i++) {
             LocalDate d = monday.plusDays(i);
             boolean future = d.isAfter(today), chosen = d.equals(day);

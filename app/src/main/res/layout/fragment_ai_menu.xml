@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tab Thực đơn -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
-
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_studio_lime"
+            android:layout_marginBottom="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/studio_ai_menu"
+                android:textAppearance="@style/TextAppearance.NutriSnap.Studio.Display"
+                android:textColor="@color/studio_ink"
+                android:textSize="34sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/refresh_menu_body"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/studio_secondary_ink"
+                android:lineSpacingExtra="3dp" />
+        </LinearLayout>
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggleMenuDays"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:selectionRequired="true"
             app:singleSelection="true">
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMenuDay"
                 style="@style/Widget.NutriSnap.Button.Segment"
@@ -25,7 +46,6 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/ai_menu_day" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMenuWeek"
                 style="@style/Widget.NutriSnap.Button.Segment"
@@ -34,22 +54,20 @@
                 android:layout_weight="1"
                 android:text="@string/ai_menu_week" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMenuCreate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="@string/ai_menu_create" />
-
+            android:text="@string/ai_menu_create"
+            style="@style/Widget.NutriSnap.Studio.Button" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMenuList"
-            style="@style/Widget.NutriSnap.Button.Tonal"
+            style="@style/Widget.NutriSnap.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/ai_menu_saved" />
-
         <TextView
             android:id="@+id/tvMenuStatus"
             android:layout_width="match_parent"
@@ -57,8 +75,11 @@
             android:accessibilityLiveRegion="polite"
             android:text="@string/ai_menu_empty"
             android:layout_marginTop="12dp"
-            android:textColor="?attr/colorOnSurfaceVariant" />
-
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:padding="16dp"
+            android:background="@drawable/bg_refresh_panel"
+            android:lineSpacingExtra="3dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
         <TextView
             android:id="@+id/tvMenuSlow"
             android:visibility="gone"
@@ -68,14 +89,12 @@
             android:text="@string/ai_slow"
             android:layout_marginTop="12dp"
             android:textColor="?attr/colorOnSurfaceVariant" />
-
         <LinearLayout
             android:id="@+id/menuCards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:orientation="vertical" />
-
         <TextView
             android:id="@+id/tvMenuFilters"
             android:layout_width="match_parent"
@@ -84,8 +103,9 @@
             android:text="@string/ai_filters_loading"
             android:layout_marginTop="12dp"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="?attr/colorOnSurfaceVariant" />
-
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:padding="12dp"
+            android:background="@drawable/bg_refresh_soft" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMenuProfile"
             style="@style/Widget.Material3.Button.TextButton"
@@ -93,7 +113,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:text="@string/action_edit_profile" />
-
         <TextView
             android:id="@+id/tvMenuDisclaimer"
             android:layout_width="match_parent"

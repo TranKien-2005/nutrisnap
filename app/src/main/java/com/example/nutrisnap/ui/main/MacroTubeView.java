@@ -53,6 +53,15 @@ public class MacroTubeView extends View {
     protected void onDraw(Canvas c) {
         super.onDraw(c);
         float w = getWidth(), h = getHeight(), r = w / 2;
+        if (w > h) {
+            rect.set(0, 0, w, h);
+            c.drawRoundRect(rect, h / 2, h / 2, track);
+            if (shown > 0) {
+                rect.set(0, 0, Math.max(h, w * Math.min(shown, 1f)), h);
+                c.drawRoundRect(rect, h / 2, h / 2, fill);
+            }
+            return;
+        }
         rect.set(0, headroom, w, h);
         c.drawRoundRect(rect, r, r, track);
         if (shown <= 0f) return;

@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U20: các yêu cầu hỗ trợ đã gửi; nút dưới cùng để tạo yêu cầu mới -->
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="@string/support_title" />
-
+            app:title="@string/support_title"
+            style="@style/Widget.NutriSnap.Toolbar" />
         <TextView
             android:id="@+id/supportStatus"
             android:layout_width="match_parent"
@@ -26,16 +25,13 @@
             android:paddingTop="96dp"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:visibility="gone" />
-
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/supportRefresh"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
             <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
-
                 <LinearLayout
                     android:id="@+id/supportList"
                     android:layout_width="match_parent"
@@ -47,7 +43,6 @@
             </androidx.core.widget.NestedScrollView>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </LinearLayout>
-
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/btnSupportNew"
         android:layout_width="wrap_content"

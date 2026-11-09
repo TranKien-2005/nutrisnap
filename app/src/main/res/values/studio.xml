@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="studio_ink">#FF172F25</color>
+    <color name="studio_lime">#FFE5F4B3</color>
+    <color name="studio_cream">#FFFAF7EE</color>
+    <color name="studio_muted">#FFBDCCB7</color>
+    <color name="studio_secondary_ink">#FF56654A</color>
+    <color name="studio_sky">#FFDCEAF1</color>
+    <color name="studio_panel">#FFF0F5DC</color>
+    <color name="studio_on_panel">#FF244137</color>
+    <color name="studio_panel_muted">#FF5C7050</color>
+    <color name="studio_progress">#FF63843A</color>
+    <color name="studio_peach">#FFFFD1B4</color>
+    <color name="studio_warning_ink">#FF943C24</color>
+    <color name="studio_nav_surface">#FFFFFFFF</color>
+    <color name="studio_nav_text">#FF244137</color>
+    <color name="studio_nav_muted">#FF657764</color>
+    <color name="studio_nav_selected">#FFEAF2D6</color>
+    <style name="TextAppearance.NutriSnap.Studio.Display" parent="TextAppearance.NutriSnap.HeadlineSmall">
+        <item name="android:fontFamily">@font/fraunces_semibold</item>
+        <item name="fontFamily">@font/fraunces_semibold</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:letterSpacing">-0.035</item>
+        <item name="android:lineSpacingExtra">-4dp</item>
+    </style>
+    <style name="TextAppearance.NutriSnap.Studio.Eyebrow" parent="TextAppearance.NutriSnap.LabelSmall">
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+    <style name="Widget.NutriSnap.Studio.Button" parent="Widget.NutriSnap.Button">
+        <item name="backgroundTint">@color/studio_lime</item>
+        <item name="android:textColor">@color/studio_ink</item>
+        <item name="iconTint">@color/studio_ink</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="TextAppearance.NutriSnap.Studio.Toolbar" parent="TextAppearance.NutriSnap.Studio.Display">
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="Widget.NutriSnap.Studio.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/studio_nav_selected</item>
+        <item name="android:width">52dp</item>
+        <item name="android:height">30dp</item>
+    </style>
+    <string name="studio_wordmark">NUTRISNAP / DAILY</string>
+    <string name="studio_home_title">Ăn lành,\nsống chất.</string>
+    <string name="studio_energy">NĂNG LƯỢNG HÔM NAY</string>
+    <string name="studio_macros">ĐỦ CHẤT MỖI NGÀY</string>
+    <string name="studio_water">NẠP NƯỚC</string>
+    <string name="studio_streak">NHỊP KHỎE</string>
+    <string name="studio_snap">Quét món</string>
+    <string name="studio_diary">Bữa ăn &amp; bạn.</string>
+    <string name="studio_stats">Nhịp sống,\nqua con số.</string>
+    <string name="studio_profile">Rất riêng,\nrất bạn.</string>
+    <string name="studio_community">Ăn ngon.\nKể nhau nghe.</string>
+    <string name="studio_meals">Trên bàn hôm nay</string>
+    <string name="studio_ai_menu">Cảm hứng\ncho bữa tới.</string>
+    <string name="studio_ai_insight">Một góc nhìn\nmới về bạn.</string>
+    <string name="studio_today">HÔM NAY</string>
+    <string name="studio_compose">Hôm nay,\nbạn kể gì?</string>
+</resources>

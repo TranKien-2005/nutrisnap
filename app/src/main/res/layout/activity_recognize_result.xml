@@ -1,36 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Wireframe U06 (kết quả) + U07: xem, sửa từng món, tính lại tức thì, lưu bữa ăn -->
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.meal.RecognizeResultActivity">
-
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="@string/result_title" />
+            app:title="@string/result_title"
+            style="@style/Widget.NutriSnap.Toolbar" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:paddingBottom="88dp"
         android:clipToPadding="false"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="@dimen/screen_padding">
-
             <ImageView
                 android:id="@+id/ivMeal"
                 android:layout_width="match_parent"
@@ -38,8 +34,6 @@
                 android:background="@drawable/bg_placeholder"
                 android:contentDescription="@string/cd_meal_image"
                 android:scaleType="centerCrop" />
-
-            <!-- Nhắc nhở bắt buộc theo U06 -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -51,41 +45,50 @@
                 android:textColor="?attr/colorOnSurface"
                 app:drawableStartCompat="@drawable/ic_info"
                 app:drawableTint="@color/status_warning"
-                android:text="@string/result_disclaimer" />
-
-            <!-- Tổng calo + macro, cập nhật mỗi khi sửa gram / xóa / thêm món -->
+                android:text="@string/result_disclaimer"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:lineSpacingExtra="2dp" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_m"
-                android:gravity="bottom"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_studio_nav">
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/label_total"
-                    android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
-
+                    android:layout_marginTop="0dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/label_total"
+                        android:textAppearance="@style/TextAppearance.NutriSnap.Section"
+                        android:textColor="@color/ns_on_surface"
+                        android:textSize="16sp" />
+                    <TextView
+                        android:id="@+id/tvTotalKcal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/ns_on_surface"
+                        tools:text="682 kcal"
+                        android:textSize="32sp" />
+                </LinearLayout>
                 <TextView
-                    android:id="@+id/tvTotalKcal"
+                    android:id="@+id/tvTotalMacros"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                    android:textColor="?attr/colorPrimary"
-                    tools:text="682 kcal" />
+                    android:layout_gravity="start"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    tools:text="P 32 g · C 88 g · F 22 g"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/ns_on_surface_variant"
+                    android:lineSpacingExtra="3dp" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvTotalMacros"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                tools:text="P 32 g · C 88 g · F 22 g" />
-
-            <!-- Món chưa có dữ liệu: phải xử lý trước khi lưu -->
             <TextView
                 android:id="@+id/tvUnresolved"
                 android:layout_width="match_parent"
@@ -95,16 +98,12 @@
                 android:visibility="gone"
                 tools:text="Còn 1 món chưa có dữ liệu: nhập calo hoặc chọn món khác"
                 tools:visibility="visible" />
-
-            <!-- Danh sách món: thường ≤ 10 món nên thêm thẳng vào LinearLayout (không cần RecyclerView,
-                 tránh lỗi ô nhập bị tái sử dụng khi cuộn). Mỗi món: layout/item_recognized_food.xml -->
             <LinearLayout
                 android:id="@+id/containerItems"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
                 android:orientation="vertical" />
-
             <TextView
                 android:id="@+id/tvEmptyItems"
                 android:layout_width="match_parent"
@@ -113,22 +112,18 @@
                 android:padding="@dimen/space_m"
                 android:text="@string/result_empty_items"
                 android:visibility="gone" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddItem"
-                style="@style/Widget.NutriSnap.Button.Tonal"
+                style="@style/Widget.NutriSnap.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/action_add_missing_item"
                 app:icon="@drawable/ic_add" />
-
-            <!-- Loại bữa và giờ ăn có thể đổi trước khi lưu -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
                 android:orientation="horizontal">
-
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.NutriSnap.TextInput.Dropdown"
                     android:layout_width="0dp"
@@ -136,7 +131,6 @@
                     android:layout_marginEnd="@dimen/space_s"
                     android:layout_weight="1"
                     android:hint="@string/label_meal_type">
-
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/actMealType"
                         android:layout_width="match_parent"
@@ -145,14 +139,12 @@
                         app:simpleItems="@array/meal_types"
                         tools:text="Bữa trưa" />
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.NutriSnap.TextInput"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="@string/label_eaten_at">
-
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etEatenAt"
                         android:layout_width="match_parent"
@@ -161,22 +153,17 @@
                         tools:text="12:15" />
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
-
-            <!-- Nút "Kết quả sai?" (U20) chưa làm ở GĐ5: khi người dùng đổi món so với AI và đã bật
-                 "Cho phép dùng ảnh để cải thiện AI", backend tự ghi ai_feedback lúc lưu. -->
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!-- Thanh hành động cố định ở đáy -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="?attr/colorSurface"
-        android:elevation="8dp"
+        android:background="@color/ns_card"
+        android:elevation="0dp"
         android:orientation="horizontal"
-        android:padding="@dimen/space_m">
-
+        android:padding="@dimen/space_m"
+        android:paddingVertical="10dp">
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetake"
             style="@style/Widget.NutriSnap.Button.Outlined"
@@ -185,12 +172,12 @@
             android:layout_marginEnd="@dimen/space_s"
             android:layout_weight="1"
             android:text="@string/action_retake" />
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveMeal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="2"
-            android:text="@string/action_save_meal" />
+            android:text="@string/action_save_meal"
+            style="@style/Widget.NutriSnap.Button" />
     </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Thống kê mở từ tab Hồ sơ (vị trí tab dưới nhường cho Cộng đồng) -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        android:contentDescription="@string/title_stats_screen" />
-
+        android:contentDescription="@string/title_stats_screen"
+        style="@style/Widget.NutriSnap.Toolbar" />
     <FrameLayout
         android:id="@+id/statsContainer"
         android:layout_width="match_parent"

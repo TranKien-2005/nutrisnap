@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U12 (+ U13, U14): thống kê 7 / 30 ngày / tùy chọn. Mọi số liệu từ backend (/stats/range, /stats/summary, /weight).
-     Ngày không ghi: không vẽ cột + ghi chú bằng chữ. Có trạng thái đang tải / rỗng / lỗi + Thử lại. -->
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/swipeStats"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.stats.StatsFragment">
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipToPadding="false"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/screen_padding"
-            android:paddingTop="@dimen/space_s"
+            android:paddingTop="16dp"
             android:paddingBottom="@dimen/nav_clearance">
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/nav_stats"
-                android:textAppearance="?attr/textAppearanceHeadlineSmall" />
-
+                android:text="@string/studio_stats"
+                android:textAppearance="@style/TextAppearance.NutriSnap.Studio.Display"
+                android:accessibilityHeading="true"
+                android:layout_marginTop="8dp"
+                android:textSize="34sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/refresh_stats_subtitle"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:textColor="@color/ns_on_surface_variant" />
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggleRange"
                 android:layout_width="match_parent"
@@ -35,7 +41,6 @@
                 android:layout_marginTop="@dimen/space_s"
                 app:selectionRequired="true"
                 app:singleSelection="true">
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRange7"
                     style="@style/Widget.NutriSnap.Button.Segment"
@@ -43,7 +48,6 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/range_7_days" />
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRange30"
                     style="@style/Widget.NutriSnap.Button.Segment"
@@ -51,7 +55,6 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/range_30_days" />
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRangeCustom"
                     style="@style/Widget.NutriSnap.Button.Segment"
@@ -60,7 +63,6 @@
                     android:layout_weight="1"
                     android:text="@string/range_custom" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
-
             <TextView
                 android:id="@+id/tvRangeLabel"
                 android:layout_width="wrap_content"
@@ -69,8 +71,6 @@
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="03/10 – 09/10/2026" />
-
-            <!-- Đang tải lần đầu -->
             <LinearLayout
                 android:id="@+id/layoutStatsLoading"
                 android:layout_width="match_parent"
@@ -79,12 +79,10 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_l"
                 android:visibility="gone">
-
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:indeterminate="true" />
-
                 <TextView
                     android:id="@+id/tvStatsSlow"
                     android:layout_width="wrap_content"
@@ -93,8 +91,6 @@
                     android:gravity="center"
                     android:visibility="gone" />
             </LinearLayout>
-
-            <!-- Lỗi khi chưa có dữ liệu -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardStatsError"
                 style="@style/Widget.NutriSnap.Card.Tinted"
@@ -103,21 +99,18 @@
                 android:layout_marginTop="@dimen/space_m"
                 android:visibility="gone"
                 app:cardBackgroundColor="?attr/colorErrorContainer">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="@dimen/space_s">
-
                     <TextView
                         android:id="@+id/tvStatsError"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:textColor="?attr/colorOnErrorContainer" />
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnStatsRetry"
                         style="@style/Widget.Material3.Button.TextButton"
@@ -126,8 +119,6 @@
                         android:text="@string/action_retry" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <!-- Rỗng: chưa ghi bữa nào trong khoảng -->
             <TextView
                 android:id="@+id/tvStatsEmpty"
                 android:layout_width="match_parent"
@@ -141,119 +132,119 @@
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:visibility="gone"
                 app:drawableTopCompat="@drawable/spot_stats" />
-
             <LinearLayout
                 android:id="@+id/layoutStatsContent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
-
-                <!-- ===== Thẻ số liệu ===== -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m"
                     android:baselineAligned="false"
-                    android:orientation="horizontal">
-
+                    android:orientation="vertical">
                     <include
                         android:id="@+id/tileAvg"
                         layout="@layout/item_stat_tile"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_marginEnd="@dimen/space_s"
-                        android:layout_weight="1" />
-
-                    <include
-                        android:id="@+id/tileLogged"
-                        layout="@layout/item_stat_tile"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1" />
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="0dp" />
                 </LinearLayout>
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
                     android:baselineAligned="false"
                     android:orientation="horizontal">
-
+                    <include
+                        android:id="@+id/tileLogged"
+                        layout="@layout/item_stat_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp" />
                     <include
                         android:id="@+id/tileOnTarget"
                         layout="@layout/item_stat_tile"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginEnd="@dimen/space_s"
+                        android:layout_marginEnd="8dp"
                         android:layout_weight="1" />
-
                     <include
                         android:id="@+id/tileGoal"
                         layout="@layout/item_stat_tile"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1" />
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp" />
                 </LinearLayout>
-
-                <!-- ===== Calo theo ngày ===== -->
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.NutriSnap.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="@dimen/space_m">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/section_kcal_chart"
                             android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
-
                         <com.github.mikephil.charting.charts.CombinedChart
                             android:id="@+id/chartKcal"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/chart_height_large" />
-
-                        <!-- Ghi chú bằng chữ: ngày không ghi (không vẽ cột), ngày ghi 0 kcal -->
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/section_kcal_chart"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:id="@+id/tvKcalSummary"
+                            android:layout_marginTop="8dp"
+                            android:textColor="@color/ns_on_surface_variant" />
+                        <com.google.android.material.button.MaterialButton
+                            style="@style/Widget.Material3.Button.TextButton.Icon"
+                            android:id="@+id/btnChartDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:text="@string/refresh_chart_details"
+                            app:icon="@drawable/ic_info" />
                         <TextView
                             android:id="@+id/tvKcalNote"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_xs"
                             android:textAppearance="?attr/textAppearanceBodySmall"
-                            tools:text="Không ghi (không vẽ cột): 06/10" />
+                            tools:text="Không ghi (không vẽ cột): 06/10"
+                            android:visibility="gone"
+                            android:lineSpacingExtra="3dp"
+                            android:background="@drawable/bg_refresh_soft"
+                            android:padding="12dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Tỷ lệ macro ===== -->
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.NutriSnap.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="@dimen/space_m">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/section_macro_chart"
                             android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
-
                         <com.github.mikephil.charting.charts.PieChart
                             android:id="@+id/chartMacro"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/chart_height" />
-
                         <TextView
                             android:id="@+id/tvMacroText"
                             android:layout_width="match_parent"
@@ -263,21 +254,17 @@
                             tools:text="Protein 22,5% · Carb 43,3% · Fat 34,2%" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Món hay ăn ===== -->
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.NutriSnap.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m">
-
                     <LinearLayout
                         android:id="@+id/containerTopFoods"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="@dimen/space_m">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -285,33 +272,27 @@
                             android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Nước uống ===== -->
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.NutriSnap.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="@dimen/space_m">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="@string/section_water_chart"
                                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
-
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnOpenWater"
                                 style="@style/Widget.Material3.Button.TextButton"
@@ -319,40 +300,33 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/action_details" />
                         </LinearLayout>
-
                         <com.github.mikephil.charting.charts.CombinedChart
                             android:id="@+id/chartWater"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/chart_height" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Cân nặng ===== -->
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.NutriSnap.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_m">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="@dimen/space_m">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="@string/section_weight_chart"
                                 android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
-
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnOpenWeight"
                                 style="@style/Widget.Material3.Button.TextButton"
@@ -360,12 +334,10 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/action_details" />
                         </LinearLayout>
-
                         <com.github.mikephil.charting.charts.LineChart
                             android:id="@+id/chartWeight"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/chart_height" />
-
                         <TextView
                             android:id="@+id/tvWeightNote"
                             android:layout_width="match_parent"

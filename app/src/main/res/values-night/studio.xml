@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="studio_panel">#FF263B2C</color>
+    <color name="studio_on_panel">#FFE7F0DB</color>
+    <color name="studio_panel_muted">#FFBED0B4</color>
+    <color name="studio_progress">#FFB7D77A</color>
+    <color name="studio_nav_surface">#FF1B2D21</color>
+    <color name="studio_nav_text">#FFEBF3DF</color>
+    <color name="studio_nav_muted">#FFB5C8B0</color>
+    <color name="studio_nav_selected">#FF35573E</color>
+</resources>

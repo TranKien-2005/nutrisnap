@@ -36,7 +36,7 @@ public class StreakChainView extends View {
     public StreakChainView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         dp = getResources().getDisplayMetrics().density;
-        int accent = ContextCompat.getColor(context, R.color.accent);
+        int accent = ContextCompat.getColor(context, R.color.studio_ink);
         bar.setColor(accent);
         bar.setStyle(Paint.Style.STROKE);
         bar.setStrokeWidth(4 * dp);
@@ -46,7 +46,7 @@ public class StreakChainView extends View {
         dash.setStrokeWidth(2 * dp);
         dash.setPathEffect(new DashPathEffect(new float[]{3 * dp, 3 * dp}, 0));
         dot.setColor(accent);
-        empty.setColor(ContextCompat.getColor(context, R.color.ns_outline));
+        empty.setColor(ContextCompat.getColor(context, R.color.studio_secondary_ink));
         empty.setAlpha(130);
         ring.setColor(accent);
         ring.setStyle(Paint.Style.STROKE);

@@ -2,6 +2,7 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -12,7 +13,7 @@
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:title="@string/cm_post_title"
-        style="@style/Widget.NutriSnap.Community.Toolbar"
+        style="@style/Widget.NutriSnap.Toolbar"
         app:navigationContentDescription="@string/cm_design_back"
         app:subtitle="@string/cm_design_public" />
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout

@@ -1,32 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U06 (bước 1): chọn nguồn ảnh, loại bữa; trạng thái đang nhận diện + nút Hủy; lỗi + Thử lại.
-     Dùng Intent camera hệ thống (CameraX để sau khi nghiệm thu). -->
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.meal.CaptureActivity">
-
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="@string/capture_title" />
+            app:title="@string/capture_title"
+            style="@style/Widget.NutriSnap.Toolbar" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="@dimen/screen_padding"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <!-- Ảnh đã chụp / chọn; khi chưa có ảnh hiện khung hướng dẫn -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.NutriSnap.Card.Tinted"
             android:layout_width="match_parent"
@@ -34,83 +29,70 @@
             android:layout_weight="1"
             app:cardBackgroundColor="@color/fixed_ink"
             app:cardCornerRadius="24dp">
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <ImageView
-                android:id="@+id/ivPreview"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/cd_meal_image"
-                android:scaleType="centerCrop" />
-
-            <TextView
-                android:id="@+id/tvHint"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:drawablePadding="@dimen/space_m"
-                android:gravity="center"
-                android:padding="@dimen/space_l"
-                android:text="@string/capture_hint"
-                android:textColor="@color/fixed_paper"
-                app:drawableTint="@color/white"
-                app:drawableTopCompat="@drawable/ic_duo_camera_large" />
-
-            <com.example.nutrisnap.ui.common.ViewfinderView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-
-            <!-- Lớp phủ khi đang gửi ảnh và chờ AI (state = LOADING) -->
-            <LinearLayout
-                android:id="@+id/layoutLoading"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#B315171A"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <com.google.android.material.progressindicator.CircularProgressIndicator
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:indeterminate="true" />
-
+                android:layout_height="match_parent">
+                <ImageView
+                    android:id="@+id/ivPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_meal_image"
+                    android:scaleType="centerCrop" />
                 <TextView
+                    android:id="@+id/tvHint"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_m"
-                    android:text="@string/capture_analyzing"
-                    android:textColor="@color/white" />
-
-                <!-- Hiện sau 15 giây: máy chủ Render đang khởi động hoặc AI đang bận -->
-                <TextView
-                    android:id="@+id/tvSlow"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
+                    android:layout_gravity="center"
+                    android:drawablePadding="@dimen/space_m"
                     android:gravity="center"
-                    android:paddingHorizontal="@dimen/space_l"
-                    android:text="@string/capture_slow"
-                    android:textColor="@color/white"
-                    android:visibility="gone" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCancel"
-                    style="@style/Widget.NutriSnap.Button.Outlined"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_m"
-                    android:text="@string/action_cancel"
-                    android:textColor="@color/white" />
-            </LinearLayout>
-        </FrameLayout>
+                    android:padding="@dimen/space_l"
+                    android:text="@string/capture_hint"
+                    android:textColor="@color/fixed_paper"
+                    app:drawableTint="@color/white"
+                    app:drawableTopCompat="@drawable/ic_duo_camera_large" />
+                <com.example.nutrisnap.ui.common.ViewfinderView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+                <LinearLayout
+                    android:id="@+id/layoutLoading"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#B315171A"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="true" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/capture_analyzing"
+                        android:textColor="@color/white" />
+                    <TextView
+                        android:id="@+id/tvSlow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:gravity="center"
+                        android:paddingHorizontal="@dimen/space_l"
+                        android:text="@string/capture_slow"
+                        android:textColor="@color/white"
+                        android:visibility="gone" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCancel"
+                        style="@style/Widget.NutriSnap.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/action_cancel"
+                        android:textColor="@color/white" />
+                </LinearLayout>
+            </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <!-- Lỗi (mất mạng, hết lượt, máy chủ lỗi...) + nút Thử lại với cùng ảnh -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardError"
             style="@style/Widget.NutriSnap.Card.Tinted"
@@ -120,14 +102,12 @@
             android:visibility="gone"
             app:cardBackgroundColor="?attr/colorErrorContainer"
             tools:visibility="visible">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/space_s">
-
                 <TextView
                     android:id="@+id/tvError"
                     android:layout_width="0dp"
@@ -135,7 +115,6 @@
                     android:layout_weight="1"
                     android:textColor="?attr/colorOnErrorContainer"
                     tools:text="Không có kết nối mạng. Vui lòng kiểm tra Wi-Fi hoặc dữ liệu di động." />
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRetry"
                     style="@style/Widget.Material3.Button.TextButton"
@@ -144,8 +123,6 @@
                     android:text="@string/action_retry" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <!-- Có ảnh nhưng chưa có kết quả (ví dụ app vừa được khôi phục sau khi bị tắt ngầm) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRecognize"
             style="@style/Widget.NutriSnap.Button.Tonal"
@@ -154,15 +131,12 @@
             android:layout_marginTop="@dimen/space_s"
             android:text="@string/action_recognize"
             android:visibility="gone" />
-
-        <!-- Loại bữa: mặc định chọn theo giờ hiện tại -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
             android:text="@string/label_meal_type"
             android:textAppearance="@style/TextAppearance.NutriSnap.Section" />
-
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipMealType"
             android:layout_width="match_parent"
@@ -170,28 +144,24 @@
             app:checkedChip="@id/chipLunch"
             app:selectionRequired="true"
             app:singleSelection="true">
-
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBreakfast"
                 style="@style/Widget.NutriSnap.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/meal_breakfast" />
-
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipLunch"
                 style="@style/Widget.NutriSnap.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/meal_lunch" />
-
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipDinner"
                 style="@style/Widget.NutriSnap.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/meal_dinner" />
-
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSnack"
                 style="@style/Widget.NutriSnap.Chip.Filter"
@@ -199,13 +169,11 @@
                 android:layout_height="wrap_content"
                 android:text="@string/meal_snack" />
         </com.google.android.material.chip.ChipGroup>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
             android:orientation="horizontal">
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGallery"
                 style="@style/Widget.NutriSnap.Button.Outlined"
@@ -215,7 +183,6 @@
                 android:layout_weight="1"
                 android:text="@string/action_pick_gallery"
                 app:icon="@drawable/ic_image" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTakePhoto"
                 android:layout_width="0dp"
@@ -224,12 +191,12 @@
                 android:text="@string/action_take_photo"
                 app:icon="@drawable/ic_camera_fill" />
         </LinearLayout>
-
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnCaptureConsent"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCaptureConsent"
             style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/ai_read_policy" />
-        <!-- Lối thoát khi AI lỗi / mất mạng: nhập tay (U08) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnManual"
             style="@style/Widget.Material3.Button.TextButton"

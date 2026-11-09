@@ -85,6 +85,20 @@ public class StatsFragment extends Fragment {
         v.findViewById(R.id.btnRangeCustom).setOnClickListener(b -> openRangePicker());
         swipe.setOnRefreshListener(() -> vm.refresh());
         v.findViewById(R.id.btnStatsRetry).setOnClickListener(b -> vm.refresh());
+        com.google.android.material.card.MaterialCardView lead = v.findViewById(R.id.tileAvg);
+        lead.setCardBackgroundColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.studio_panel));
+        TextView leadValue = lead.findViewById(R.id.tvTileValue);
+        leadValue.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.studio_on_panel));
+        leadValue.setTextSize(38);
+        ((TextView) lead.findViewById(R.id.tvTileLabel)).setTextColor(
+                androidx.core.content.ContextCompat.getColor(requireContext(), R.color.studio_panel_muted));
+        v.findViewById(R.id.btnChartDetails).setOnClickListener(b -> {
+            View note = v.findViewById(R.id.tvKcalNote);
+            boolean show = note.getVisibility() != View.VISIBLE;
+            note.setVisibility(show ? View.VISIBLE : View.GONE);
+            ((com.google.android.material.button.MaterialButton) b).setText(
+                    show ? R.string.refresh_chart_less : R.string.refresh_chart_details);
+        });
         v.findViewById(R.id.btnOpenWater).setOnClickListener(b -> startActivity(new Intent(requireContext(), WaterActivity.class)));
         v.findViewById(R.id.btnOpenWeight).setOnClickListener(b -> startActivity(new Intent(requireContext(), WeightActivity.class)));
 
@@ -177,6 +191,7 @@ public class StatsFragment extends Fragment {
         CombinedChart chartKcal = v.findViewById(R.id.chartKcal);
         Charts.calories(chartKcal, kcal, requireContext());
         String note = getString(R.string.kcal_note_status, s.daysOnTarget, s.daysOver, s.daysUnder);
+        ((TextView) v.findViewById(R.id.tvKcalSummary)).setText(note);
         if (!kcal.notLogged.isEmpty()) note += "\n" + getString(R.string.kcal_note_not_logged, ChartData.dateList(kcal.notLogged, kcal.dates));
         if (!kcal.zeroLogged.isEmpty()) note += "\n" + getString(R.string.kcal_note_zero, ChartData.dateList(kcal.zeroLogged, kcal.dates));
         ((TextView) v.findViewById(R.id.tvKcalNote)).setText(note);

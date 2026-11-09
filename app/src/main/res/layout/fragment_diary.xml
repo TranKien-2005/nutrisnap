@@ -1,31 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U10: nhật ký theo ngày - dải tuần (vuốt đổi tuần), lịch để nhảy xa, tổng ngày (backend cộng), bữa theo loại.
-     Bấm vào bữa: xem chi tiết + Sửa / Sao chép / Xóa. Kéo xuống để làm mới. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ui.diary.DiaryFragment">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="@dimen/screen_padding"
-        android:paddingTop="@dimen/space_s"
-        android:paddingEnd="@dimen/space_s">
-
-        <TextView
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/space_s"
+        android:paddingBottom="12dp">
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/nav_diary"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
-
-        <!-- Thêm bữa nhập tay cho ngày đang xem (U08) -->
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/studio_diary"
+                android:textAppearance="@style/TextAppearance.NutriSnap.Studio.Display"
+                android:accessibilityHeading="true"
+                android:textSize="34sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/refresh_diary_subtitle"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/ns_on_surface_variant" />
+        </LinearLayout>
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddManual"
             style="@style/Widget.NutriSnap.Button.Round"
@@ -34,7 +44,6 @@
             android:contentDescription="@string/action_add_manual_meal"
             app:icon="@drawable/ic_add"
             app:iconTint="?attr/colorOnSurface" />
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPickCalendar"
             style="@style/Widget.NutriSnap.Button.Round"
@@ -44,51 +53,46 @@
             app:icon="@drawable/ic_calendar_fill"
             app:iconTint="?attr/colorOnSurface" />
     </LinearLayout>
-
     <com.example.nutrisnap.ui.diary.WeekStripView
         android:id="@+id/weekStrip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_padding"
         android:layout_marginTop="@dimen/space_xs"
-        android:background="@drawable/bg_card"
+        android:background="@drawable/bg_studio_lime"
         android:paddingHorizontal="@dimen/space_xs"
-        android:paddingVertical="6dp" />
-
-    <!-- Tổng của ngày đang xem: do backend cộng, luôn bằng trang chủ (nghiệm thu GĐ6) -->
+        android:paddingVertical="12dp" />
     <TextView
         android:id="@+id/tvDayTotal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_padding"
         android:layout_marginTop="8dp"
-        android:background="@drawable/bg_card"
-        android:gravity="center"
-        android:padding="14dp"
+        android:background="@drawable/bg_studio_nav"
+        android:gravity="start"
+        android:padding="20dp"
         android:textAppearance="?attr/textAppearanceTitleSmall"
-        tools:text="Tổng: 1.246 kcal · P 68 g · C 150 g · F 38 g" />
-
+        tools:text="Tổng: 1.246 kcal · P 68 g · C 150 g · F 38 g"
+        android:lineSpacingExtra="6dp"
+        android:textColor="@color/ns_on_surface" />
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeDiary"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvMeals"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
                 android:paddingHorizontal="@dimen/screen_padding"
-                android:paddingBottom="@dimen/nav_clearance"
+                android:paddingBottom="128dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:itemCount="4"
                 tools:listitem="@layout/item_meal" />
-
             <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/progressDiary"
                 android:layout_width="wrap_content"
@@ -97,8 +101,6 @@
                 android:indeterminate="true"
                 android:visibility="gone"
                 app:indicatorColor="@color/accent" />
-
-            <!-- Rỗng hoặc lỗi (kèm nút Thử lại) -->
             <LinearLayout
                 android:id="@+id/layoutDiaryMessage"
                 android:layout_width="match_parent"
@@ -108,7 +110,6 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_l"
                 android:visibility="gone">
-
                 <TextView
                     android:id="@+id/tvEmpty"
                     android:layout_width="wrap_content"
@@ -118,7 +119,6 @@
                     android:text="@string/empty_meals_day"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     app:drawableTopCompat="@drawable/spot_diary" />
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDiaryRetry"
                     style="@style/Widget.Material3.Button.TextButton"

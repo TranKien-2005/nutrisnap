@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- U19: thông báo từ hệ thống; chạm để đánh dấu đã đọc -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="@string/notifications_title" />
-
+        app:title="@string/notifications_title"
+        style="@style/Widget.NutriSnap.Toolbar" />
     <TextView
         android:id="@+id/notificationStatus"
         android:layout_width="match_parent"
@@ -23,24 +23,21 @@
         android:paddingTop="96dp"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:visibility="gone" />
-
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/notificationRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
             <LinearLayout
                 android:id="@+id/notificationList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingHorizontal="@dimen/screen_padding"
-                    android:paddingTop="@dimen/space_xs"
-                    android:paddingBottom="@dimen/screen_padding" />
+                android:paddingTop="@dimen/space_xs"
+                android:paddingBottom="@dimen/screen_padding" />
         </androidx.core.widget.NestedScrollView>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

@@ -127,7 +127,7 @@ Chụp bữa đầu tiên nhé!</string>
     <string name="label_avg_per_day">Trung bình / ngày</string>
     <string name="label_days_on_target">Ngày đạt mục tiêu</string>
     <string name="section_kcal_chart">Calo theo ngày</string>
-    <string name="section_macro_chart">Tỷ lệ macro</string>
+    <string name="section_macro_chart">Phân bố dinh dưỡng</string>
     <string name="section_weight_chart">Cân nặng</string>
     <string name="section_top_foods">Món ăn thường gặp</string>
     <string name="placeholder_bar_chart">Biểu đồ cột calo (MPAndroidChart, GĐ7)</string>
@@ -186,7 +186,7 @@ Chụp bữa đầu tiên nhé!</string>
     <string name="result_bmi">BMI: %1$s (%2$s)</string>
     <string name="result_bmr_tdee">BMR: %1$s kcal · TDEE: %2$s kcal</string>
     <string name="result_target">Mục tiêu: %1$s kcal/ngày</string>
-    <string name="result_macros">Protein %1$d g · Carb %2$d g · Fat %3$d g · Nước %4$s ml</string>
+    <string name="result_macros">Đạm %1$d g · Tinh bột %2$d g · Béo %3$d g · Nước %4$s ml</string>
     <string name="warn_lose_not_allowed">Với độ tuổi dưới 18, đang mang thai / cho con bú hoặc có bệnh lý, mục tiêu giảm cân đã bị tắt. Hãy hỏi ý kiến bác sĩ hoặc chuyên gia dinh dưỡng.</string>
     <string name="no_name">bạn</string>
     <string name="profile_incomplete">Chưa có đủ thông tin cơ thể</string>
@@ -198,9 +198,9 @@ Chụp bữa đầu tiên nhé!</string>
 
     <!-- ===== GĐ4: trang chủ ===== -->
     <string name="kcal_value">%1$s kcal</string>
-    <string name="macro_protein">Protein</string>
-    <string name="macro_carb">Carb</string>
-    <string name="macro_fat">Fat</string>
+    <string name="macro_protein">Đạm</string>
+    <string name="macro_carb">Tinh bột</string>
+    <string name="macro_fat">Chất béo</string>
     <string name="macro_value">%1$d / %2$d g</string>
     <string name="water_progress">%1$s / %2$s ml</string>
 
@@ -231,9 +231,9 @@ Chụp bữa đầu tiên nhé!</string>
     <string name="ai_recognized_as">AI nhận diện: %1$s</string>
     <string name="serving_default_label">1 phần</string>
     <string name="serving_hint">Khẩu phần mẫu: %1$s = %2$.0f g (bấm để dùng)</string>
-    <string name="item_nutrition">%1$.0f kcal · P %2$.1f g · C %3$.1f g · F %4$.1f g</string>
+    <string name="item_nutrition">%1$.0f kcal · Đạm %2$.1f g · Tinh bột %3$.1f g · Béo %4$.1f g</string>
     <string name="item_manual_suffix">%1$s (nhập tay ✎)</string>
-    <string name="macros_short">P %1$.1f g · C %2$.1f g · F %3$.1f g</string>
+    <string name="macros_short">Đạm %1$.1f g · Tinh bột %2$.1f g · Béo %3$.1f g</string>
     <string name="saving">Đang lưu…</string>
     <string name="meal_saved">Đã lưu bữa ăn: %1$s kcal</string>
     <string name="discard_title">Bỏ bữa ăn này?</string>
@@ -345,8 +345,8 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="stats_empty">Chưa đủ dữ liệu để thống kê. Hãy ghi bữa ăn vài ngày rồi quay lại.</string>
     <string name="chart_no_data">Chưa có dữ liệu</string>
     <string name="chart_macro_center">% năng lượng</string>
-    <string name="tile_avg">Trung bình / ngày có ghi</string>
-    <string name="tile_logged">Ngày có ghi bữa ăn</string>
+    <string name="tile_avg">TB / ngày có ghi</string>
+    <string name="tile_logged">Ngày ghi bữa ăn</string>
     <string name="tile_on_target">Ngày đạt mục tiêu (±%1$d%%)</string>
     <string name="tile_goal">Mục tiêu trung bình</string>
     <string name="status_on_target">Đạt</string>
@@ -360,7 +360,7 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="kcal_note_not_logged">Không ghi (không vẽ cột, không tính vào trung bình): %1$s</string>
     <string name="kcal_note_zero">Có ghi nhưng 0 kcal: %1$s</string>
     <string name="cd_chart_kcal">Biểu đồ calo %1$d ngày, %2$d ngày có ghi. %3$s</string>
-    <string name="macro_pct_text">Protein %1$s%% · Carb %2$s%% · Fat %3$s%%</string>
+    <string name="macro_pct_text">Đạm %1$s%% · Tinh bột %2$s%% · Béo %3$s%%</string>
     <string name="top_food_line">%1$d. %2$s: %3$d lần (%4$d ngày)</string>
     <string name="section_water_chart">Nước uống theo ngày</string>
     <string name="action_details">Chi tiết</string>
@@ -453,7 +453,7 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="ai_menu_date">Ngày %1$s · lệch %2$+.1f%% · %3$s</string>
     <string name="ai_menu_within">Trong dung sai backend</string>
     <string name="ai_menu_outside">⚠ Ngoài dung sai backend</string>
-    <string name="ai_menu_nutrition">%1$.0f kcal · Đạm %2$.1f g · Carb %3$.1f g · Béo %4$.1f g</string>
+    <string name="ai_menu_nutrition">%1$.0f kcal · Đạm %2$.1f g · Tinh bột %3$.1f g · Béo %4$.1f g</string>
     <string name="ai_menu_item">%1$s · %2$.0f g · %3$.0f kcal</string>
     <string name="ai_swap">Đổi món (không gọi AI)</string>
     <string name="ai_add_diary">Thêm bữa vào nhật ký</string>
@@ -571,7 +571,7 @@ Bạn có thể tìm và dùng món sẵn có khi thêm bữa ăn.</string>
     <string name="water_hint_left">Còn %1$s ml nữa là đủ</string>
     <string name="water_hint_done">Đủ nước hôm nay rồi!</string>
     <string name="water_hint_over">Vượt %1$s ml, tốt lắm!</string>
-    <string name="meal_macros">P %1$d · C %2$d · F %3$d g</string>
+    <string name="meal_macros">Đạm %1$d · Tinh bột %2$d · Béo %3$d\u00a0g</string>
     <string name="ai_bot_name">NutriSnap AI</string>
     <string name="ai_status_ready">Đã nắm mục tiêu và nhật ký hôm nay</string>
     <string name="ai_status_reading">Đang đọc nhật ký hôm nay…</string>

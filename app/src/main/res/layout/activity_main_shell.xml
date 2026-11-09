@@ -1,46 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Khung chính: 4 fragment, thanh điều hướng trắng + nút chụp tròn nằm giữa -->
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.main.MainShellActivity">
-
     <FrameLayout
         android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="80dp"
+        android:layout_marginBottom="0dp"
         tools:layout="@layout/fragment_home" />
-
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="76dp"
         android:layout_gravity="bottom"
-        android:background="@color/ns_card"
+        android:background="@drawable/bg_studio_nav"
         app:elevation="0dp"
-        app:itemActiveIndicatorStyle="@style/Widget.NutriSnap.BottomNav.Indicator"
-        app:itemIconTint="@color/nav_icon"
+        app:itemActiveIndicatorStyle="@style/Widget.NutriSnap.Studio.NavIndicator"
+        app:itemIconTint="@color/studio_nav"
         app:itemRippleColor="@android:color/transparent"
         app:itemTextAppearanceActive="?attr/textAppearanceLabelSmall"
         app:itemTextAppearanceInactive="?attr/textAppearanceLabelSmall"
-        app:itemTextColor="@color/nav_text"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/menu_bottom_nav" />
-
-    <!-- Nút chụp ảnh nổi bật (U06), luôn hiện ở mọi tab -->
+        app:itemTextColor="@color/studio_nav"
+        app:labelVisibilityMode="selected"
+        app:menu="@menu/menu_bottom_nav"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="12dp" />
     <ImageButton
         android:id="@+id/fabSnap"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="30dp"
-        android:background="@drawable/bg_fab"
+        android:layout_marginBottom="38dp"
+        android:background="@drawable/bg_studio_scan"
         android:contentDescription="@string/action_snap"
-        android:elevation="6dp"
+        android:elevation="0dp"
         android:src="@drawable/ic_camera_fill"
         android:stateListAnimator="@animator/press_scale"
-        app:tint="@color/on_accent" />
+        app:tint="@color/studio_ink"
+        android:padding="18dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/studio_snap"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:textColor="@color/studio_nav_text"
+        android:textSize="10sp"
+        android:importantForAccessibility="no" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

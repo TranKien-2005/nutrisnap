@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="macro_protein_bg">#FF352622</color>
+    <color name="macro_carb_bg">#FF332D20</color>
+    <color name="macro_fat_bg">#FF202D3A</color>
+    <color name="water_container">#FF1D3039</color>
+    <color name="water_on_container">#FFA6D6EA</color>
+</resources>

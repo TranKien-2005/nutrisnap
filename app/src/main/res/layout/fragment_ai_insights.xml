@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tab Nhận xét -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
-
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_studio_lime"
+            android:layout_marginBottom="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/studio_ai_insight"
+                android:textAppearance="@style/TextAppearance.NutriSnap.Studio.Display"
+                android:textColor="@color/studio_ink"
+                android:textSize="34sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/refresh_insights_body"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/studio_secondary_ink"
+                android:lineSpacingExtra="3dp" />
+        </LinearLayout>
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggleInsightPeriod"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:selectionRequired="true"
             app:singleSelection="true">
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnInsightDay"
                 style="@style/Widget.NutriSnap.Button.Segment"
@@ -25,7 +46,6 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/ai_insight_day" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnInsightWeek"
                 style="@style/Widget.NutriSnap.Button.Segment"
@@ -34,14 +54,13 @@
                 android:layout_weight="1"
                 android:text="@string/ai_insight_week" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnInsightCheck"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="@string/ai_insight_check" />
-
+            android:text="@string/ai_insight_check"
+            style="@style/Widget.NutriSnap.Studio.Button" />
         <TextView
             android:id="@+id/tvInsightStatus"
             android:layout_width="match_parent"
@@ -49,8 +68,11 @@
             android:accessibilityLiveRegion="polite"
             android:text="@string/ai_insight_empty"
             android:layout_marginTop="12dp"
-            android:textColor="?attr/colorOnSurfaceVariant" />
-
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:padding="16dp"
+            android:background="@drawable/bg_refresh_panel"
+            android:lineSpacingExtra="3dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
         <TextView
             android:id="@+id/tvInsightSlow"
             android:visibility="gone"
@@ -60,7 +82,6 @@
             android:text="@string/ai_slow"
             android:layout_marginTop="12dp"
             android:textColor="?attr/colorOnSurfaceVariant" />
-
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardInsight"
             style="@style/Widget.NutriSnap.Card"
@@ -68,20 +89,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:visibility="gone">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="@dimen/space_m">
-
                 <TextView
                     android:id="@+id/tvInsightClass"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite"
                     android:textAppearance="?attr/textAppearanceTitleMedium" />
-
                 <TextView
                     android:id="@+id/tvInsightContent"
                     android:layout_width="match_parent"
@@ -92,15 +110,13 @@
                     android:textAppearance="?attr/textAppearanceBodyLarge" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnInsightRefresh"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.NutriSnap.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/ai_insight_refresh" />
-
         <TextView
             android:id="@+id/tvInsightDisclaimer"
             android:layout_width="match_parent"

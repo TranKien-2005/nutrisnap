@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="studio_wordmark">NUTRISNAP / DAILY</string>
+    <string name="studio_home_title">Eat well.\nFeel more.</string>
+    <string name="studio_energy">YOUR DAILY ENERGY</string>
+    <string name="studio_macros">THE GOOD STUFF</string>
+    <string name="studio_water">STAY HYDRATED</string>
+    <string name="studio_streak">YOUR RHYTHM</string>
+    <string name="studio_snap">Scan food</string>
+    <string name="studio_diary">Meals &amp; you.</string>
+    <string name="studio_stats">Life,\nin numbers.</string>
+    <string name="studio_profile">Made of\nyou.</string>
+    <string name="studio_community">Good food.\nBetter stories.</string>
+    <string name="studio_meals">On the table today</string>
+    <string name="studio_ai_menu">Your next\ngreat meal.</string>
+    <string name="studio_ai_insight">A fresh\nperspective.</string>
+    <string name="studio_today">TODAY</string>
+    <string name="studio_compose">What is\nyour story?</string>
+</resources>

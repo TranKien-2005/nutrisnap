@@ -126,7 +126,10 @@
                 android:stepSize="10"
                 android:value="100"
                 android:valueFrom="10"
-                android:valueTo="1500" />
+                android:valueTo="1500"
+                app:tickVisible="false"
+                app:trackHeight="4dp"
+                app:thumbRadius="9dp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilGrams"

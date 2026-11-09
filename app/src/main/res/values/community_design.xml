@@ -14,10 +14,10 @@
         <item name="subtitleTextColor">@color/ns_on_surface_variant</item>
     </style>
     <style name="Widget.NutriSnap.Community.Primary" parent="Widget.NutriSnap.Button">
-        <item name="backgroundTint">@color/brand_primary</item>
-        <item name="android:textColor">@color/brand_on_primary</item>
-        <item name="iconTint">@color/brand_on_primary</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/studio_lime</item>
+        <item name="android:textColor">@color/studio_ink</item>
+        <item name="iconTint">@color/studio_ink</item>
+        <item name="cornerRadius">100dp</item>
     </style>
     <style name="Widget.NutriSnap.Community.Empty" parent="">
         <item name="android:gravity">center</item>

@@ -91,7 +91,7 @@ public class DiaryFragment extends Fragment {
 
             // Tổng ngày: lấy `totals` do backend cộng (bằng /stats/daily), không tự cộng ở app
             if (hasData && data.totals != null) {
-                tvTotal.setText(getString(R.string.day_total, String.format(VI, "%,.0f", data.totals.kcal),
+                tvTotal.setText(getString(R.string.refresh_day_total, String.format(VI, "%,.0f", data.totals.kcal),
                         data.totals.protein, data.totals.carb, data.totals.fat));
             } else if (r.isLoading()) {
                 tvTotal.setText(R.string.loading_short);

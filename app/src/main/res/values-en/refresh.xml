@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_home_title">Your day, at a glance</string>
+    <string name="refresh_diary_subtitle">Small meals. Lasting habits.</string>
+    <string name="refresh_stats_subtitle">Your nutrition journey in focus</string>
+    <string name="refresh_profile_title">Your space</string>
+    <string name="refresh_profile_track">Health &amp; habits</string>
+    <string name="refresh_profile_ai">Your AI companion</string>
+    <string name="refresh_profile_account">Account &amp; essentials</string>
+    <string name="refresh_menu_title">What sounds good today?</string>
+    <string name="refresh_menu_body">Meal ideas tailored to your goals and preferences.</string>
+    <string name="refresh_insights_title">Get to know your meals</string>
+    <string name="refresh_insights_body">Look back at your diary and find a small step for tomorrow.</string>
+    <string name="refresh_chart_details">Understanding your data</string>
+    <string name="refresh_chart_less">Hide details</string>
+    <string name="refresh_compose_hint">Share your story…</string>
+    <string name="refresh_day_total">%1$s kcal logged\nProtein %2$.1f g · Carbs %3$.1f g · Fat %4$.1f g</string>
+</resources>

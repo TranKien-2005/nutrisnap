@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một bữa ăn: ảnh món, tên, giờ, calo. Dùng ở trang chủ (U11) và nhật ký (U10) -->
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.NutriSnap.Card.Clickable"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/space_s">
-
+    android:layout_marginBottom="@dimen/space_s"
+    app:strokeWidth="0dp"
+    app:cardCornerRadius="24dp">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,9 +17,6 @@
         android:paddingVertical="10dp"
         android:paddingStart="10dp"
         android:paddingEnd="14dp">
-
-        <!-- Ảnh bữa ăn (Glide + signed URL); bữa nhập tay hiện icon mặc định -->
-        <!-- Bữa không có ảnh: ô giờ ăn -->
         <TextView
             android:id="@+id/tvMealTime"
             android:layout_width="@dimen/meal_thumb_size"
@@ -28,7 +26,6 @@
             android:textAppearance="?attr/textAppearanceLabelLarge"
             android:visibility="gone"
             tools:text="12:10" />
-
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivMealThumb"
             android:layout_width="@dimen/meal_thumb_size"
@@ -36,38 +33,41 @@
             android:contentDescription="@string/cd_meal_image"
             android:scaleType="centerCrop"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.NutriSnap.Thumb" />
-
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
-
             <TextView
                 android:id="@+id/tvMealItems"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textAppearance="?attr/textAppearanceTitleSmall"
                 tools:text="Cơm tấm sườn, canh chua" />
-
             <TextView
                 android:id="@+id/tvMealType"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                tools:text="Bữa trưa · 12:15" />
+                tools:text="Bữa trưa · 12:15"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:lineSpacingExtra="2dp" />
         </LinearLayout>
-
         <TextView
             android:id="@+id/tvMealKcal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_s"
             android:textAppearance="?attr/textAppearanceTitleSmall"
-            tools:text="682 kcal" />
+            tools:text="682 kcal"
+            android:background="@drawable/bg_studio_lime"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/studio_ink"
+            android:textSize="12sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
